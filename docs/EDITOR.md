@@ -1,6 +1,6 @@
 # The editor, profiles and sharing
 
-<img src="media/editor.webp" alt="The DodoHub editor with a widget library on the left, a live preview of the Hub in the middle and the settings of the selected music player on the right" width="100%">
+<img src="media/editor.webp" alt="The DodoHub editor: the widget library on the left, a live preview of the screen in the middle, the settings of the page on the right" width="100%">
 
 The first time you open the editor, a short tutorial walks you through it on a practice page: place a widget, move and resize it, add a page, hide the side bar. Do what the card asks and it moves on by itself. Nothing you do there touches your own pages, and you can leave it at any step.
 

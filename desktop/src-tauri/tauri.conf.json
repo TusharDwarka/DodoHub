@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "DodoHub",
-  "version": "0.4.8",
+  "version": "0.5.0",
   "identifier": "com.dodohub.desktop",
   "build": {
     "frontendDist": "../splash"
@@ -18,7 +18,7 @@
       "desktop": { "schemes": ["dashhub"] }
     },
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUzMUMyMTIyRUQ3NEIxMDkKUldRSnNYVHRJaUVjNDU1V2dXZ3BiQ01PRkI2cE5qcXNLaEgraXB5ckJVNmtocm8wYzRCMzBUS1gK",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDEzM0UyNTA0NzQ2ODE0M0QKUldROUZHaDBCQ1UrRTFBVHFpZGFPSFAvQXMrbXRYOEdTRktINlNSaTdCVVBJYVJUMkhlVlpzVkQK",
       "endpoints": ["https://github.com/TusharDwarka/DodoHub/releases/latest/download/latest.json"],
       "windows": { "installMode": "passive" }
     }

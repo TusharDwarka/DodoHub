@@ -66,7 +66,7 @@ A screen needs a recent browser: Chrome or Edge 120, Firefox 121, Safari 17 (iOS
 
 The starter pages use the extensions you enabled. You can skip the app steps and connect them later in the editor's **Extensions** panel.
 
-<img src="media/themes.webp" alt="The same DodoHub page split in two: dark on the left, light on the right" width="100%">
+<img src="media/themes.webp" alt="The same DodoHub page in four glass themes: Lagoon, Le Morne, Chamarel in light mode and Pieter Both" width="100%">
 
 You can choose Light or Dark mode in **Settings → Appearance**, switch between them at set hours or with sunrise and sunset, or follow your PC's choice.
 

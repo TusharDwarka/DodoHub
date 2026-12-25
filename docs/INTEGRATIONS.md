@@ -4,8 +4,6 @@ What the pages can show, and how to connect each app or device. Discord has [its
 
 ## What the pages show
 
-<img src="media/pages.webp" alt="Six DodoHub pages on a Nest Hub: Discord voice and chat, Spotify playlists, a SteelSeries Sonar mixer, OBS with its live view, Home Assistant rooms, and a PC page with power keys and system load" width="100%">
-
 - **Discord:** see who's in your voice channel and who's talking, mute, deafen or leave, and read a text channel.
 - **Now playing:** cover art, controls and lyrics synced word by word when they're available. Works with Spotify and your browser. Once the Spotify extension is signed in, the same player gets like, shuffle and repeat buttons while Spotify is playing.
 - **Mixing:** SteelSeries Sonar channel volumes and mutes, Windows volume and Discord output, as faders or buttons.

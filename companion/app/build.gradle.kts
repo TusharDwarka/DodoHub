@@ -16,8 +16,8 @@ android {
         applicationId = "com.dodohub.companion"
         minSdk = 21
         targetSdk = 36
-        versionCode = 17
-        versionName = "0.3.11"
+        versionCode = 18
+        versionName = "0.4.0"
         val releasesRepo = System.getenv("DASHHUB_RELEASES_REPO") ?: "TusharDwarka/DodoHub"
         require(releasesRepo.matches(Regex("[A-Za-z0-9-]+/[A-Za-z0-9_.-]+")))
         buildConfigField("String", "RELEASES_REPO", "\"$releasesRepo\"")
