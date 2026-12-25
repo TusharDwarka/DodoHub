@@ -1335,10 +1335,11 @@ RACING_GAMES = ("f1 23", "f1 24", "f1 25", "forza", "assetto corsa", "iracing", 
 
 # The page of the island is among the first ones only on a PC that lives there.
 HERE = ("mauritius",) if place.MAURITIUS else ()
+ELSEWHERE = () if HERE else ("mauritius",)
 
 PACKS = (
     Pack("everyday", "core.pack_everyday", "core.pack_everyday_hint", "home", ("home", *HERE, "desk", "pc_controls"),
-         ("sound", "flip_clock", "wellbeing", "screens", "morning", "at_a_glance", "weather", "agenda", "music", "radio", "news", "laptop", "screen_time", "big_clock", "nightstand", "browser")),
+         ("sound", "flip_clock", "wellbeing", "screens", "morning", "at_a_glance", "weather", "agenda", "music", "radio", "news", "laptop", "screen_time", "big_clock", "nightstand", "browser", *ELSEWHERE)),
     # Steam only points to it. A shop window in front is not a game that runs.
     Pack("gamer", "core.pack_gamer", "core.pack_gamer_hint", "gamepad", ("game_hud", "game_library", "discord_voice"),
          ("match", "clips", "performance", "gaming_stats", "what_to_play", "party", "game_server", "mixer", "sound"),

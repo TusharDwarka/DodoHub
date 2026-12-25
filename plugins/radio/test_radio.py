@@ -243,10 +243,14 @@ async def main():
     host = Host()
     plugin = radio.Radio(host, HERE)
     plugin.storage = Storage()
-    first = radio.Radio(Host(), HERE)
-    first.storage, first.config = Storage(), {}
-    await first.start()
-    assert [s["country"] for s in first.favorites] == ["MU"] * 4 and all(s["url"].startswith("https://") for s in first.favorites), "someone new gets the local stations"
+    home = radio.place.MAURITIUS
+    for radio.place.MAURITIUS, countries in ((True, ["MU"] * 4), (False, [])):
+        first = radio.Radio(Host(), HERE)
+        first.storage, first.config = Storage(), {}
+        await first.start()
+        assert [s["country"] for s in first.favorites] == countries, "someone new gets the stations of the island only there"
+        assert all(s["url"].startswith("https://") for s in first.favorites)
+    radio.place.MAURITIUS = home
     plugin.storage.data["favorites"] = []
     plugin.config = {"output": "pc"}
     http = host.http
