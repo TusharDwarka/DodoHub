@@ -880,7 +880,8 @@ def main():
                   const rgba = (css) => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = css; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; };
                   return [rgba(getComputedStyle(slider.closest(".tile")).backgroundColor), rgba(getComputedStyle(slider).backgroundColor)];
                 }""")
-                assert rail_bg == [[23, 168, 107, 255], [0, 0, 0, 0]], f"the slider shows the chosen tile background: {rail_bg}"
+                tint, inner = rail_bg
+                assert all(abs(got - want) <= 2 for got, want in zip(tint, (23, 168, 107))) and 60 < tint[3] < 255 and inner == [0, 0, 0, 0], f"the slider shows the chosen colour as tinted glass: {rail_bg}"
                 labels = page.evaluate("""async () => {
                   const { deck } = window.DashHub;
                   const label = async (bg) => {

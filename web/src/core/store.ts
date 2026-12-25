@@ -919,7 +919,7 @@ export function paint(bg: string) {
 	if (!light.value) return flat(bg);
 	if (bg === "#4a4a50") return flat("oklch(0.5 0.012 60)");
 	if (ON_FILLS.has(bg.toLowerCase()) || /^oklch\(0\.[34]\d* 0\.11 \d+\)$/.test(bg)) {
-		if (!RELATIVE) return shift(flat(bg), (l, c) => [Math.min(0.54, Math.max(0.46, l)), Math.min(c + 0.04, 0.17)]);
+		if (!RELATIVE) return shift(flat(bg), (l, c) => [Math.min(0.52, Math.max(0.46, l)), Math.min(c + 0.04, 0.17)]);
 		return `oklch(from ${bg} clamp(var(--a-lo), l, var(--a-hi)) min(calc(c + var(--a-add)), var(--a-c)) h)`;
 	}
 	const old = /^oklch\(0\.[23]\d* 0\.045 (\d+)\)$/.exec(bg);
@@ -1031,7 +1031,7 @@ function oldAccent() {
 	const root = document.documentElement,
 		raw = root.style.getPropertyValue("--accent-raw") || "#6b1a22",
 		on = root.hasAttribute("data-light");
-	const accent = (l: number, c: number): [number, number] => (on ? [Math.min(0.54, Math.max(0.46, l)), Math.min(c + 0.04, 0.17)] : [Math.min(0.42, Math.max(0.3, l)), Math.min(c, 0.14)]);
+	const accent = (l: number, c: number): [number, number] => (on ? [Math.min(0.52, Math.max(0.46, l)), Math.min(c + 0.04, 0.17)] : [Math.min(0.42, Math.max(0.3, l)), Math.min(c, 0.14)]);
 	root.style.setProperty("--accent", shift(flat(raw), accent));
 	root.style.setProperty(
 		"--accent-hi",
