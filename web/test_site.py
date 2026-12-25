@@ -5,7 +5,7 @@ import json
 import threading
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1] / "site"
 BASE = "https://github.com/TusharDwarka/DodoHub/releases/download/v9.8.7/"
@@ -41,11 +41,16 @@ def open_page(browser, answer=True, **options):
     return page
 
 
+def worn(page, i):
+    """Waits for look i: the page changes inside a view transition, which takes a slow machine a moment."""
+    expect(page.locator("[data-swatches] button").nth(i)).to_have_attribute("aria-pressed", "true")
+
+
 def clear(page):
     """In every look the name stays clear of the words below it. For a page that has not been scrolled."""
     for i in [*range(1, 8), 0]:
         page.evaluate("i => document.querySelectorAll('[data-swatches] button')[i].click()", i)
-        page.wait_for_timeout(60)
+        worn(page, i)
         gap = page.evaluate("document.querySelector('.lead').getBoundingClientRect().top - document.querySelector('.word').getBoundingClientRect().bottom")
         assert gap >= 8, f"look {i}: {gap} px between the name and the text"
 
@@ -113,7 +118,7 @@ with sync_playwright() as p:
     seen = set()
     for i in range(page.locator("[data-swatches] button").count()):
         page.locator("[data-swatches] button").nth(i).click()
-        page.wait_for_timeout(60)
+        worn(page, i)
         for _ in range(2):
             seen.add(ground())
             # Every colour that ends up behind plain text, against that text.
@@ -128,8 +133,10 @@ with sync_playwright() as p:
                 return all.sort((x, y) => x[0] - y[0])[0];
             }""")
             assert worst[0] >= 4.5, f"look {i}: {worst}"
-            page.locator("[data-shade]").click()
-            page.wait_for_timeout(60)
+            shade = page.locator("[data-shade]")
+            other = "Dark version" if shade.inner_text() == "Light version" else "Light version"
+            shade.click()
+            expect(shade).to_have_text(other)
     assert len(seen) == 16, "every look has a dark and a light version"
     page.close()
 

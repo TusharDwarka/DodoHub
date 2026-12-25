@@ -91,7 +91,8 @@ function change(from, next, nextMode) {
 	const box = from.getBoundingClientRect();
 	root.style.setProperty("--x", `${box.left + box.width / 2}px`);
 	root.style.setProperty("--y", `${box.top + box.height / 2}px`);
-	document.startViewTransition(go);
+	// A quicker second choice skips this one's animation, which is fine: its colours are applied all the same.
+	document.startViewTransition(go).ready.catch(() => {});
 }
 
 for (const each of LOOKS) {

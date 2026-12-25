@@ -1619,6 +1619,11 @@ footer nav {
 		}
 	}
 
+	/* The page stays usable while a look spreads. */
+	::view-transition {
+		pointer-events: none;
+	}
+
 	::view-transition-old(root) {
 		animation: none;
 	}
