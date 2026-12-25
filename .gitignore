@@ -1,0 +1,37 @@
+# Local data: settings, Discord secrets, log
+data/
+*.log
+
+# Dependencies and the built interface (pnpm build regenerates it)
+web/node_modules/
+web/dist/
+market/demo/dist/
+
+# Bundled server build output (packaging/build.py)
+packaging/build/
+# macOS Now Playing helper built from a source checkout (plugins/media/mediaremote.py build)
+plugins/media/native/*.dylib
+
+__pycache__/
+*.pyc
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/design.json
+.impeccable/surfaces/
+
+# Environnement Python local
+server/.venv/
+
+# Signing keys and GitHub Actions secrets (never commit)
+secrets/
+
+# Promo video tooling, generated locally only
+promo/
+showcase/
+
+# Private notes, design thinking and release drafts, kept on this PC only
+.claude/
+DESIGN.md
+PRODUCT.md

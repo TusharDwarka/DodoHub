@@ -1,0 +1,449 @@
+import asyncio
+import json
+import os
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE.parents[1] / "server"), str(HERE.parent)]
+home = tempfile.mkdtemp()
+os.environ.update(HOME=home, USERPROFILE=home, DASHHUB_DATA=tempfile.mkdtemp(), CODEX_HOME=os.path.join(home, ".codex"))
+
+from aiohttp import web  # noqa: E402
+
+from agents import plugin as agents  # noqa: E402
+
+agents.APPROVAL_TIMEOUT = 0.6
+
+
+class Host:
+    def __init__(self):
+        self.state, self.notes, self.settings, self.data = {}, [], {"port": 1}, Path(os.environ["DASHHUB_DATA"])
+
+    def set_state(self, key, value):
+        self.state[key] = value
+
+    def notify(self, *args, **kwargs):
+        self.notes.append((*args, kwargs))
+
+    def kick(self, *_):
+        pass
+
+
+class Transport:
+    closing = False
+
+    def is_closing(self):
+        return self.closing
+
+
+class Request(dict):
+    def __init__(self, body, name="claude-approval", remote="127.0.0.1", transport=None):
+        super().__init__(role="admin")
+        self.body, self.remote, self.headers, self.content_type = body, remote, {}, "application/json"
+        self.match_info, self.transport, self.host, self.query = {"name": name}, transport or Transport(), "127.0.0.1:1", {}
+
+    async def json(self):
+        return self.body
+
+
+EVENT = {"hook_event_name": "PermissionRequest", "session_id": "s1", "tool_name": "Bash", "cwd": "C:/secret/project",
+         "tool_input": {"command": "rm -rf build"}}
+
+
+async def ask(plugin, transport=None, event=EVENT, name="claude-approval"):
+    before = set(plugin.pending)
+    task = asyncio.create_task(plugin.approval_hook(Request(dict(event), name=name, transport=transport)))
+    while set(plugin.pending) == before:
+        await asyncio.sleep(0.01)
+    return task, next(iter(set(plugin.pending) - before))
+
+
+async def decide(plugin, rid, choice):
+    try:
+        await plugin.decide(Request({"id": rid, "choice": choice}, name=""))
+        return "ok"
+    except web.HTTPConflict:
+        return "conflict"
+
+
+async def main():
+    host = Host()
+    plugin = agents.Agents(host, HERE)
+    await plugin.stop()
+    await plugin.start()
+    plugin.config["confirm_risky"] = False
+
+    task, rid = await ask(plugin)
+    shown = host.state["agents_approvals"][rid]
+    assert shown["expires"] >= shown["since"] and shown["cwd"] == "C:/secret/project" and "rm -rf" in shown["detail"]
+
+    results = await asyncio.gather(decide(plugin, rid, "allow"), decide(plugin, rid, "deny"))
+    assert sorted(results) == ["conflict", "ok"], results
+    reply = await task
+    assert b'"behavior": "allow"' in reply.body or b'"behavior": "deny"' in reply.body
+    assert host.state["agents_resolved"][rid]["state"] == "answered"
+    assert await decide(plugin, rid, "allow") == "conflict"
+
+    task, rid = await ask(plugin)
+    reply = await task
+    assert reply.body == b"{}" and host.state["agents_resolved"][rid]["state"] == "expired"
+    assert await decide(plugin, rid, "allow") == "conflict"
+
+    transport = Transport()
+    task, rid = await ask(plugin, transport)
+    transport.closing = True
+    assert await decide(plugin, rid, "allow") == "conflict"
+    reply = await task
+    assert reply.body == b"{}" and host.state["agents_resolved"][rid]["state"] == "disconnected"
+    assert plugin.sessions[("claude", "s1")]["status"] == "idle"
+
+    task, rid = await ask(plugin)
+    assert await decide(plugin, rid, "defer") == "ok"
+    assert (await task).body == b"{}" and host.state["agents_resolved"][rid]["state"] == "deferred"
+
+    task, rid = await ask(plugin)
+    public = plugin.redact("agents_approvals", host.state["agents_approvals"])[rid]
+    assert public["redacted"] and public["detail"] == "" and public["cwd"] == "" and public["expires"]
+    assert all(set(o) == {"id", "label"} for o in public["options"])
+    sessions = plugin.redact("agents", host.state["agents"])["sessions"]
+    assert sessions and all("log" not in s and "cwd" not in s and s["private"] for s in sessions)
+    view = Request({}, name="")
+    view["role"] = "view"
+    for route in (plugin.diff, plugin.subagent, plugin.git):
+        try:
+            await route(view)
+            raise AssertionError("view-only screen read private data")
+        except web.HTTPForbidden:
+            pass
+    await decide(plugin, rid, "deny")
+    await task
+    await answered_elsewhere(plugin, host)
+
+    wrap = {"tool_name": "mcp__ccd_turn__wrap_up", "tool_input": {"recap": "r", "ask": "Ship it?", "actions": [
+        {"action": "commit", "label": "x"}, {"label": "Not yet"}, {"label": " "}, "junk"]}}
+    hook(plugin, "claude", "UserPromptSubmit")
+    hook(plugin, "claude", "PostToolUse", **wrap)
+    hook(plugin, "claude", "Stop")
+    s = plugin.sessions[("claude", "s1")]
+    assert (s["status"], s["detail"]) == ("waiting", "Ship it?") and host.state["agents"]["attention"] >= 1
+    assert host.notes[-1][-1].get("until") == "agents.attention"
+    assert host.notes[-1][-1]["open"] == {"plugin": "agents", "params": {"agent": "claude", "id": "s1"}}
+    assert s["choices"] == [agents.approvals.i18n.t("agents.app_action_commit", agents.approvals.LOCALES), "Not yet"]
+    hook(plugin, "claude", "UserPromptSubmit")
+    assert s["status"] == "working" and host.state["agents"]["attention"] == 0 and "ask" not in s and "choices" not in s
+    hook(plugin, "claude", "PostToolUse", tool_name="mcp__ccd_turn__wrap_up", tool_input={"recap": "r"})
+    hook(plugin, "claude", "Stop")
+    assert plugin.sessions[("claude", "s1")]["status"] == "done"
+
+    plugin.config["free_answer"] = False
+    question = {**EVENT, "tool_name": "AskUserQuestion", "tool_input": {"questions": [{"question": "Which?", "options": [{"label": "A"}]}]}}
+    task, rid = await ask(plugin, event=question)
+    assert host.state["agents_approvals"][rid]["other"] is False
+    await decide(plugin, rid, "dismiss")
+    await task
+    await plugin.stop()
+
+
+def hook(plugin, agent, name, **fields):
+    plugin._event(agent, {"hook_event_name": name, "session_id": "s1", **fields})
+    plugin._emit()
+
+
+async def still_waiting(task):
+    await asyncio.sleep(0.05)
+    return not task.done()
+
+
+async def settled(host, task, rid, state="elsewhere"):
+    reply = await asyncio.wait_for(task, 3)
+    assert reply.body == b"{}" and host.state["agents_resolved"][rid]["state"] == state, host.state["agents_resolved"][rid]
+    assert rid not in host.state["agents_approvals"]
+
+
+def stamp(at):
+    return time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(at))
+
+
+async def answered_elsewhere(plugin, host):
+    agents.APPROVAL_TIMEOUT = 30
+    claude = {**EVENT, "prompt_id": "p1"}
+
+    task, rid = await ask(plugin, event=claude)
+    hook(plugin, "claude", "PostToolUse", tool_name="Bash", tool_input={"command": "ls"}, prompt_id="p1")
+    hook(plugin, "claude", "Stop", agent_id="sub-1", prompt_id="p1")
+    hook(plugin, "claude", "UserPromptSubmit", prompt_id="p1")
+    assert await still_waiting(task)
+    hook(plugin, "claude", "PostToolUse", tool_name="Bash", tool_input={"command": "rm -rf build"}, prompt_id="p1")
+    await settled(host, task, rid)
+    assert plugin.sessions[("claude", "s1")]["status"] == "working"
+
+    for name, fields in (("Stop", {"prompt_id": "p1"}), ("UserPromptSubmit", {"prompt_id": "p2"}),
+                         ("PostToolUseFailure", {"tool_name": "Bash", "tool_input": {"command": "rm -rf build"}})):
+        task, rid = await ask(plugin, event=claude)
+        hook(plugin, "claude", name, **fields)
+        await settled(host, task, rid)
+
+    task, rid = await ask(plugin, event={**claude, "agent_id": "sub-1"})
+    hook(plugin, "claude", "Stop", prompt_id="p1")
+    assert await still_waiting(task)
+    hook(plugin, "claude", "SubagentStop", agent_id="sub-1")
+    await settled(host, task, rid)
+
+    hook(plugin, "claude", "PreCompact", trigger="auto")
+    live = plugin.sessions[("claude", "s1")]
+    assert live["compacting"]["trigger"] == "auto" and live["status"] == "working" and live["detail"] == "Compacting the conversation", live
+    hook(plugin, "claude", "PostCompact")
+    assert "compacting" not in live and live["detail"] == "", live
+    hook(plugin, "claude", "PreCompact", trigger="manual")
+    hook(plugin, "claude", "Stop")
+    assert "compacting" not in live
+
+    task, rid = await ask(plugin, event=claude)
+    hook(plugin, "claude", "SessionEnd")
+    await settled(host, task, rid, "disconnected")
+
+    task, rid = await ask(plugin, event={**EVENT, "tool_input": {"command": "x"}}, name="opencode-approval")
+    hook(plugin, "opencode", "PermissionReplied")
+    await settled(host, task, rid)
+
+    sid = "01a24189-1e2b-7241-b83f-381f90d863e1"
+    folder = os.path.join(os.environ["CODEX_HOME"], "sessions", "2026", "12", "04")
+    os.makedirs(folder, exist_ok=True)
+    rollout = os.path.join(folder, f"rollout-2026-12-04T15-50-35-{sid}.jsonl")
+
+    def write(*lines):
+        with open(rollout, "a", encoding="utf-8") as f:
+            f.writelines(json.dumps(o) + "\n" for o in lines)
+        home = os.environ["CODEX_HOME"]
+        plugin._codex(home, *plugin._codex_scan(home))
+
+    def event(at, kind, **payload):
+        return {"timestamp": stamp(at), "type": "event_msg", "payload": {"type": kind, **payload}}
+
+    now = time.time()
+    write({"timestamp": stamp(now - 60), "type": "session_meta", "payload": {"id": sid, "cwd": "C:/p"}}, event(now - 60, "task_started"))
+    task, rid = await ask(plugin, event={**EVENT, "session_id": sid, "tool_use_id": "c1"}, name="codex-approval")
+    key = ("codex", sid)
+    assert plugin.sessions[key]["status"] == "approval"
+    write(event(now - 30, "item_completed", item={"type": "CommandExecution"}))
+    assert await still_waiting(task) and plugin.sessions[key]["status"] == "approval"
+    write(event(now + 5, "item_completed", item={"type": "CommandExecution"}))
+    assert await still_waiting(task) and plugin.sessions[key]["status"] == "working"
+    write(event(now - 30, "task_complete"))
+    assert await still_waiting(task)
+    write({"timestamp": stamp(now + 6), "type": "response_item",
+           "payload": {"type": "function_call", "name": "request_user_input_async", "call_id": "c2", "arguments": "{}"}},
+          event(now + 7, "task_complete", last_agent_message="Which one?"))
+    await settled(host, task, rid)
+    assert plugin.sessions[key]["status"] == "waiting"
+    write(event(now + 8, "task_started"), event(now + 9, "task_complete", error={"message": "boom"}))
+    assert plugin.sessions[key]["status"] == "error"
+
+    task, rid = await ask(plugin, event={**EVENT, "session_id": sid}, name="codex-approval")
+    write(event(time.time() + 1, "turn_aborted"))
+    await settled(host, task, rid)
+
+
+async def commands():
+    CANARY = "CANARY_cmd_77"
+    host = Host()
+    plugin = agents.Agents(host, HERE)
+    await plugin.stop()
+    await plugin.start()
+    plugin.config["confirm_risky"] = False
+
+    def fire(name, **fields):
+        plugin._event("claude", {"hook_event_name": name, "session_id": "s7", "cwd": "C:/work/proj", **fields})
+        plugin._emit()
+
+    fire("PreToolUse", tool_name="Bash", tool_use_id="t1", tool_input={"command": f"curl -H 'X: {CANARY}' x"})
+    fire("SubagentStart", agent_id="a" * 36, agent_type="Explore")
+    fire("PreToolUse", tool_name="Bash", tool_use_id="t2", agent_id="a" * 36, agent_type="Explore", tool_input={"command": f"echo {CANARY}"})
+    state = host.state["agents"]
+    full = json.dumps(state)
+    assert full.count(CANARY) >= 3, "paired screens keep seeing commands by default"
+    shown = plugin.hide_commands("agents", state)
+    assert shown is not state
+    hidden = json.dumps(shown)
+    assert CANARY not in hidden and CANARY in json.dumps(state), "the source state is never touched"
+    session = shown["sessions"][0]
+    original = state["sessions"][0]
+    assert session["status"] == original["status"] == "working" and session["since"] == original["since"]
+    assert session["detail"] == "" and all(c["text"] == "" and c["state"] == "running" for c in session["calls"])
+    assert [e["status"] for e in session["log"]] == [e["status"] for e in original["log"]] and all(e["text"] for e in session["log"])
+    sub = next(iter(session["subagents"].values()))
+    assert sub["status"] == "working" and sub["detail"] == "" and all(c["text"] == "" for c in sub.get("calls", []))
+    assert plugin.hide_commands("other", state) is state and plugin.hide_commands("agents", "x") == "x"
+
+    task, rid = await ask(plugin, event={**EVENT, "session_id": "s7", "tool_input": {"command": f"rm {CANARY}"}})
+    assert CANARY not in json.dumps(host.notes[-1]), "the approval request banner never carries the command"
+    assert CANARY in json.dumps(host.state["agents_approvals"])
+    approvals_shown = host.state["agents_approvals"][rid]
+    assert approvals_shown["detail"] and approvals_shown["options"], "authorized screens keep the approval request"
+    assert plugin.hide_commands("agents_approvals", host.state["agents_approvals"]) == host.state["agents_approvals"]
+    assert CANARY not in json.dumps(plugin.hide_commands("agents", host.state["agents"]))
+    await decide(plugin, rid, "deny")
+    await task
+
+    before = len(host.notes)
+    fire("PermissionRequest", tool_name="Bash", tool_input={"command": f"deploy {CANARY}"})
+    banner = host.notes[-1][-1]
+    assert len(host.notes) > before and banner["safe"] == "proj" and CANARY not in banner["safe"]
+    assert CANARY in host.notes[-1][2], "the banner shows the command by default"
+
+    named = {"agent": "codex", "title": "Fix the login page"}
+    assert "Fix the login page" in plugin._done_title(named), "the end of a session names it"
+    assert "Codex" in plugin._done_title({"agent": "codex"}), "a session without a name falls back to its agent"
+    assert len(plugin._done_title({**named, "title": "word " * 24})) < 110
+
+    def req(see, commands):
+        r = Request({})
+        r["role"], r["see"], r["commands"] = "control", see, commands
+        return r
+
+    for route in (plugin.diff, plugin.git):
+        try:
+            await route(req("view", False))
+            raise AssertionError("an unpaired client read private data")
+        except web.HTTPForbidden:
+            pass
+    try:
+        await plugin.subagent(req("control", False))
+        raise AssertionError("a screen with commands off read a sub-agent conversation")
+    except web.HTTPForbidden:
+        pass
+    try:
+        await plugin.subagent(req("control", True))
+    except web.HTTPNotFound:
+        pass
+    await plugin.stop()
+
+
+async def replies():
+    agents.SCREEN_GRACE = 0
+    host = Host()
+    plugin = agents.Agents(host, HERE)
+    await plugin.stop()
+    await plugin.start()
+    said = "All tests pass.\nWant me to open a pull request?"
+    stop = {"hook_event_name": "Stop", "session_id": "r1", "cwd": "C:/work/app", "stop_hook_active": False,
+            "last_assistant_message": said}
+
+    async def reply_card(event=stop):
+        before = set(plugin.pending)
+        task = asyncio.create_task(plugin.reply_hook(Request(dict(event), name="claude-reply")))
+        while set(plugin.pending) == before and not task.done():
+            await asyncio.sleep(0.01)
+        return task, next(iter(set(plugin.pending) - before), None)
+
+    task, rid = await reply_card()
+    assert rid is None and (await task).body == b"{}", "the option is off by default: the turn ends at once"
+
+    plugin.config["reply_on_stop"] = True
+    task, rid = await reply_card()
+    card = host.state["agents_approvals"][rid]
+    assert card["reply"] and card["kind"] == "question" and card["message"] == said and card["questions"][0]["question"] == said
+    assert card["options"] == [{"id": "done", "label": agents.approvals.i18n.t("agents.done_no_reply", agents.approvals.LOCALES)}]
+    assert host.state["agents"]["sessions"][0]["status"] == "waiting"
+    hidden = plugin.hide_commands("agents_approvals", host.state["agents_approvals"])[rid]
+    assert said not in json.dumps(hidden) and hidden["detail"] and hidden["options"], "no conversation on a screen without it"
+    assert said not in json.dumps(plugin.redact("agents_approvals", host.state["agents_approvals"]))
+    hook(plugin, "claude", "Stop", session_id="r1")
+    assert await still_waiting(task), "the async Stop that runs beside it leaves the card up"
+    try:
+        await plugin.decide(Request({"id": rid, "choice": "reply", "message": "  "}, name=""))
+        raise AssertionError("an empty reply was sent")
+    except web.HTTPBadRequest:
+        pass
+    assert await decide_with(plugin, rid, "reply", message=" Yes, open it. ") == "ok"
+    reply = json.loads((await task).body)
+    assert reply == {"decision": "block", "reason": "Yes, open it."}, reply
+    assert plugin.sessions[("claude", "r1")]["status"] == "working"
+
+    task, rid = await reply_card()
+    assert await decide_with(plugin, rid, "answer", answers={"anything": {"labels": [], "other": "Run it again"}}) == "ok"
+    assert json.loads((await task).body)["reason"] == "Run it again", "the core question form works too"
+
+    task, rid = await reply_card()
+    assert await decide(plugin, rid, "done") == "ok"
+    assert (await task).body == b"{}" and host.state["agents_resolved"][rid]["state"] == "answered"
+
+    task, rid = await reply_card({**stop, "stop_hook_active": True})
+    plugin.pending[rid]["at"] -= 5
+    hook(plugin, "claude", "UserPromptSubmit", session_id="r1")
+    await settled(host, task, rid)
+
+    host.clients = set()
+    task, rid = await reply_card()
+    assert rid is None and (await task).body == b"{}", "no screen: the turn ends at once"
+    host.clients = {object()}
+
+    plugin.config["only_away"] = True
+
+    async def present(): return False
+    plugin._away = present
+    task, rid = await reply_card()
+    assert rid is None and (await task).body == b"{}", "at the PC: nothing goes to the Hub"
+    plugin.config["only_away"] = False
+
+    rules = [{"type": "addRules", "behavior": "allow", "destination": "localSettings", "rules": [{"toolName": "Bash", "ruleContent": "rm:*"}]}]
+    task, rid = await ask(plugin, event={**EVENT, "permission_suggestions": rules})
+    shown = host.state["agents_approvals"][rid]
+    assert shown["risky"] and [o["id"] for o in shown["options"]] == ["allow", "deny", "defer"], shown["options"]
+    first = await plugin.decide(Request({"id": rid, "choice": "allow"}, name=""))
+    assert json.loads(first.body) == {"ok": True, "confirm": True} and not task.done()
+    label = agents.approvals.i18n.t("agents.tap_again_to_allow", agents.approvals.LOCALES)
+    assert host.state["agents_approvals"][rid]["options"][0]["label"] == label
+    await plugin.decide(Request({"id": rid, "choice": "allow"}, name="", remote="192.168.1.9"))
+    assert not task.done(), "a tap from another screen starts over"
+    await plugin.decide(Request({"id": rid, "choice": "allow"}, name="", remote="192.168.1.9"))
+    assert b'"behavior": "allow"' in (await task).body
+    task, rid = await ask(plugin, event={**EVENT, "tool_name": "Read", "tool_input": {"file_path": "a.py"}, "permission_suggestions": rules})
+    assert not host.state["agents_approvals"][rid].get("risky") and len(host.state["agents_approvals"][rid]["options"]) == 4
+    await decide(plugin, rid, "allow")
+    assert b'"behavior": "allow"' in (await task).body, "a read-only tool is allowed in one tap"
+    assert agents.approvals.risky({"tool_name": "mcp__github__create_issue"}) and not agents.approvals.risky({"tool_name": "Grep"})
+
+    host.clients = set()
+    task = asyncio.create_task(plugin.approval_hook(Request(dict(EVENT))))
+    assert (await asyncio.wait_for(task, 2)).body == b"{}" and not plugin.pending, "no screen: straight back to the agent"
+    host.clients = {object()}
+
+    cursor = {**EVENT, "session_id": "c9", "tool_input": {"command": "npm publish"}}
+    done = await plugin.approval_hook(Request(dict(cursor), name="cursor-approval"))
+    assert done.body == b"{}" and not plugin.pending
+    plugin.config["cursor_approvals"] = True
+    task, rid = await ask(plugin, event=cursor, name="cursor-approval")
+    assert host.state["agents_approvals"][rid]["app"] == "Cursor"
+    await decide(plugin, rid, "deny")
+    body = json.loads((await task).body)
+    assert body["hookSpecificOutput"]["decision"]["behavior"] == "deny" and body["hookSpecificOutput"]["decision"]["message"]
+
+    hook(plugin, "claude", "UserPromptSubmit", session_id="d1")
+    hook(plugin, "claude", "PreToolUse", session_id="d1", tool_name="Grep", tool_input={"pattern": "x"})
+    s = plugin.sessions[("claude", "d1")]
+    assert s["doing"] == "reading" and s["tool"] == "Grep" and "took" not in s["turn"]
+    hook(plugin, "claude", "PreToolUse", session_id="d1", tool_name="Bash", tool_input={"command": "python -m pytest -q"})
+    assert s["doing"] == "testing"
+    hook(plugin, "claude", "PostToolUse", session_id="d1", tool_name="Bash", tool_input={"command": "python -m pytest -q"}, tests="fail")
+    assert s["tests"]["ok"] is False and "doing" not in s
+    hook(plugin, "claude", "Stop", session_id="d1")
+    assert s["turn"]["took"] >= 0
+    await plugin.stop()
+
+
+async def decide_with(plugin, rid, choice, **extra):
+    try:
+        await plugin.decide(Request({"id": rid, "choice": choice, **extra}, name=""))
+        return "ok"
+    except web.HTTPConflict:
+        return "conflict"
+
+
+asyncio.run(main())
+asyncio.run(commands())
+asyncio.run(replies())
+print("approvals: ok")

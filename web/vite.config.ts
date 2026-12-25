@@ -1,0 +1,56 @@
+import preact from "@preact/preset-vite";
+import { resolve } from "node:path";
+import { defineConfig } from "vite";
+import { DERIVED, plain } from "./src/core/oklch";
+
+// Chromium 95, the last WebView on Android 5, has neither color-mix() nor relative colours, and Lightning CSS cannot lower one built on a var().
+// It also lacks the translate property, and drops a whole rule when one of its selectors uses :has().
+const oldColors = {
+  postcssPlugin: "old-colors",
+  Once(root: any, { AtRule, list }: any) {
+    root.walkRules((rule: any) => {
+      const has = rule.selectors.filter((s: string) => s.includes(":has("));
+      if (!has.length || has.length === rule.selectors.length) return;
+      rule.before(rule.clone({ selectors: has }));
+      rule.selectors = rule.selectors.filter((s: string) => !s.includes(":has("));
+    });
+    root.walkRules((rule: any) => {
+      if (rule.parent?.type === "atrule" && /keyframes$/.test(rule.parent.name)) return;
+      const groups = new Map<string, any[]>();
+      rule.each((decl: any) => {
+        if (decl.type === "decl" && decl.prop === "translate") {
+          const test = "not (translate: 0)";
+          const parts = list.space(decl.value);
+          const value = decl.value.trim() === "none" ? "none" : `${parts.length > 2 ? "translate3d" : "translate"}(${parts.join(", ")})`;
+          groups.set(test, [...(groups.get(test) ?? []), decl.clone({ prop: "transform", value })]);
+          return;
+        }
+        if (decl.type !== "decl" || !decl.value.includes("var(") || !decl.value.match(DERIVED)) return;
+        const test = /[a-z]+\(\s*from\s/.test(decl.value) ? "not (color: oklch(from red l c h))" : "not (color: color-mix(in srgb, red, red))";
+        groups.set(test, [...(groups.get(test) ?? []), decl.clone({ value: plain(decl.value) })]);
+      });
+      for (const [params, decls] of [...groups].reverse()) rule.after(new AtRule({ name: "supports", params, nodes: [rule.clone({ nodes: decls })] }));
+    });
+  },
+};
+
+// The server refuses a Host or an Origin that is not its own. Only a request from this dev page gets the server's Origin, so another site still can't post through the proxy.
+const TARGET = "http://127.0.0.1:47615";
+const SERVER = {
+  target: TARGET,
+  changeOrigin: true,
+  configure: (proxy: any) =>
+    proxy.on("proxyReq", (out: any, req: any) => {
+      if (req.headers.origin === `http://${req.headers.host}`) out.setHeader("origin", TARGET);
+    }),
+};
+
+export default defineConfig({
+  plugins: [preact()],
+  css: { postcss: { plugins: [oldColors] } },
+  build: {
+    target: "chrome95",
+    rollupOptions: { input: { index: resolve(import.meta.dirname, "index.html"), edit: resolve(import.meta.dirname, "edit.html"), setup: resolve(import.meta.dirname, "setup.html") } },
+  },
+  server: { proxy: Object.fromEntries(["/api", "/ext", "/p", "/icons", "/photos"].map((path) => [path, SERVER])) },
+});

@@ -1,0 +1,595 @@
+import { computed, signal } from "@preact/signals";
+import { locale, t } from "../core/i18n";
+import { allWidgets } from "../core/registry";
+import { api, ask, deck, deckRev, editingServer, machineFor, pageIndex, plugins, say, state, type Deck, type Page, type PluginInfo, type Widget } from "../core/store";
+import { moving, without } from "./drag";
+import { FONT_FILE, FONTS, type Look } from "../core/theme";
+import type { Option } from "./ui";
+
+export const selected = signal<string | null>(null);
+export const dialog = signal<"plugins" | "settings" | "automations" | "profiles" | null>(null);
+export const saving = signal<"saved" | "saving" | "error">("saved");
+export const storeSlug = signal<string | undefined>(new URLSearchParams(location.search).get("install") ?? undefined);
+
+export const uid = () => Math.random().toString(16).slice(2, 10);
+
+export type ShareOrigin = { slug: string; revision: number };
+
+export async function fetchShare(slug: string): Promise<{ data: unknown; share?: ShareOrigin }> {
+	const r = await fetch(`/api/admin/shares/${encodeURIComponent(slug)}`);
+	if (!r.ok) throw new Error();
+	const revision = Number(r.headers.get("X-Share-Revision"));
+	return { data: await r.json(), share: Number.isInteger(revision) && revision > 0 ? { slug, revision } : undefined };
+}
+
+export const surface = signal<"screens" | "streamdeck">(new URLSearchParams(location.search).get("surface") === "streamdeck" ? "streamdeck" : "screens");
+export const onSurface = (p: Page) => (surface.value === "streamdeck") === (p.target === "streamdeck");
+// A Stream Deck key is one whole button (two grid units), so its widgets move and grow by whole keys.
+export const stepOf = (page?: Page | null) => (page?.target ? 2 : 1);
+// With dials, a Stream Deck page has one more row: its top half is the touch strip, its bottom half holds one item per dial.
+export const gridRows = (grid: { rows: number; dials?: number }) => grid.rows + (grid.dials ? 1 : 0);
+export const dialTop = (page?: Page | null) => (page?.target && deck.value?.streamdeck?.dials ? deck.value.streamdeck.rows * 2 : Infinity);
+export const isDial = (w?: { type: string } | null) => w?.type === "dial";
+type Box = { x: number; y: number; w: number; h: number };
+// A box that reaches under the keys lies on the touch strip (half a row, above the dials), and one brought back up is a whole key again.
+export function seat(page: Page, box: Box): Box {
+	const top = dialTop(page),
+		wide = (deck.value?.streamdeck?.dials ?? 0) * 2;
+	if (box.y + box.h <= top) return page.target && box.h % 2 ? { ...box, h: box.h + 1 } : box;
+	const w = Math.min(box.w, wide);
+	return { x: Math.min(box.x, wide - w), y: top, w, h: 1 };
+}
+// Every Stream Deck page keeps one item per dial, as the server does when it saves.
+function seatDials(d: Deck) {
+	const grid = d.streamdeck;
+	for (const p of d.pages) {
+		if (!p.target || !grid) continue;
+		const own = p.widgets.filter(isDial);
+		p.widgets = p.widgets.filter((w) => !isDial(w));
+		for (let x = 0; x < (grid.dials ?? 0) * 2; x += 2)
+			p.widgets.push({ id: uid(), mode: "follow", ...own.find((w) => w.x === x), type: "dial", x, y: grid.rows * 2 + 1, w: 2, h: 1 } as Widget);
+	}
+}
+export function keySized(page: Page, box: { w: number; h: number }) {
+	if (!page.target) return box;
+	const whole = (n: number, most: number) => Math.min(Math.max(2, Math.ceil(n / 2) * 2), most * 2);
+	return { w: whole(box.w, page.cols), h: whole(box.h, page.rows) };
+}
+
+const narrow = () => matchMedia("(max-width: 1179px)").matches;
+const PANELS = "dashhub.editor.panels";
+function savedPanels() {
+	try {
+		return JSON.parse(localStorage.getItem(PANELS) ?? "{}");
+	} catch {
+		return {};
+	}
+}
+const kept = savedPanels();
+export const panels = signal({ left: !narrow() && kept.left !== false, right: !narrow() && kept.right !== false });
+export function showPanel(side: "left" | "right", open: boolean) {
+	const other = side === "left" ? "right" : "left";
+	panels.value = { ...panels.peek(), [side]: open, ...(open && narrow() ? { [other]: false } : {}) };
+	if (!narrow()) localStorage.setItem(PANELS, JSON.stringify(panels.value));
+}
+
+export type Spot = { x: number; y: number; mid?: { x: number; y: number } };
+export type Carried = { label: string; icon: string; w: number; h: number; add: (at?: Spot) => void; x: number; y: number };
+export const carried = signal<Carried | null>(null);
+export const spotUnder: { find: ((x: number, y: number, w: number, h: number) => (Spot & { ok: boolean }) | null) | null } = { find: null };
+
+// Saves go one after the other, each with the revision the previous one returned: two in flight would refuse each other.
+let timer = 0,
+	waiting = false,
+	queued = 0,
+	chain = Promise.resolve();
+function scheduleSave(wait = 350, force = false) {
+	saving.value = "saving";
+	deckRev.busy = waiting = true;
+	clearTimeout(timer);
+	timer = window.setTimeout(() => {
+		waiting = false;
+		queued++;
+		chain = chain.then(() => send(force));
+	}, wait);
+}
+async function send(force: boolean) {
+	try {
+		const out = await api("PUT", editingServer ? "/api/admin/deck?deck=server" : "/api/admin/deck", { ...deck.value, rev: force ? null : deckRev.value });
+		deckRev.value = out.rev ?? null;
+		if (!waiting && queued === 1) {
+			saving.value = "saved";
+			deckRev.busy = false;
+		}
+	} catch (e) {
+		saving.value = "error";
+		if ((e as { status?: number }).status === 409) {
+			ask(
+				t("editor.deck_conflict"),
+				{ label: t("editor.deck_conflict_theirs"), run: () => location.reload() },
+				{ label: t("editor.deck_conflict_mine"), run: () => scheduleSave(0, true) }
+			);
+		} else say(t("editor.couldnt_save_error", { error: (e as Error).message }));
+	} finally {
+		queued--;
+	}
+}
+export const saveNow = () => scheduleSave(0);
+
+export function tourUrl(tour?: string) {
+	const url = new URL(location.href);
+	url.hash = "";
+	if (tour) url.searchParams.set("tour", tour);
+	else url.searchParams.delete("tour");
+	return url.toString();
+}
+
+export async function openTour(tour: string) {
+	while (saving.peek() === "saving") await new Promise((done) => setTimeout(done, 100));
+	if (saving.peek() === "error") return say(t("editor.not_saved"));
+	location.assign(tourUrl(tour));
+}
+
+// Undo: the decks before each change. Changes that follow one another closely (typing, a slider) count as one step.
+const STEPS = 50,
+	SAME_STEP = 500;
+const past: Deck[] = [],
+	future: Deck[] = [];
+let known: Deck | null = null,
+	stamp = 0;
+export const steps = signal({ undo: 0, redo: 0 });
+const count = () => (steps.value = { undo: past.length, redo: future.length });
+
+export function mutate(change: (draft: Deck) => void, apart = false) {
+	if (!deck.value) return;
+	// The deck was replaced from outside (an import, a restore): the older steps no longer lead to it.
+	if (deck.value !== known) past.length = 0;
+	const now = Date.now();
+	if (apart || !past.length || deck.value !== known || now - stamp > SAME_STEP) past.push(deck.value);
+	if (past.length > STEPS) past.shift();
+	stamp = apart ? 0 : now;
+	future.length = 0;
+	const draft = structuredClone(deck.value);
+	change(draft);
+	seatDials(draft);
+	if (moving.item) Object.assign(draft, without(draft, moving.item));
+	known = deck.value = draft;
+	count();
+	scheduleSave();
+}
+
+function step(from: Deck[], to: Deck[]) {
+	if (deck.value !== known) past.length = future.length = 0;
+	if (!deck.value || !from.length) return (count(), false);
+	to.push(deck.value);
+	known = deck.value = from.pop()!;
+	stamp = 0;
+	if (!findWidget(known, selected.value)) selected.value = null;
+	pageIndex.value = Math.min(pageIndex.value, known.pages.length - 1);
+	count();
+	scheduleSave();
+	return true;
+}
+export const undo = () => step(past, future);
+export const redo = () => step(future, past);
+
+export const currentPage = () => deck.value?.pages[Math.min(pageIndex.value, (deck.value?.pages.length ?? 1) - 1)];
+
+export function findWidget(d: Deck, id: string | null): Widget | undefined {
+	for (const p of d.pages) for (const w of tilesOf(p)) if (w.id === id) return w;
+}
+
+/** A page's widgets, the ones its stacks hold included. */
+export const tilesOf = (page: Page): Widget[] => page.widgets.flatMap((w) => [w, ...(w.children ?? [])]);
+
+/** The stack that holds a widget, for a widget inside one. */
+export function stackOf(d: Deck, id: string | null): Widget | undefined {
+	for (const p of d.pages) for (const w of p.widgets) if ((w.children as Widget[] | undefined)?.some((c) => c.id === id)) return w;
+}
+
+// A copy gets ids of its own, the widgets of a copied stack included: a press finds a widget by its id.
+const renewed = <T extends Record<string, any>>(w: T): T & { id: string } => ({
+	...w,
+	id: uid(),
+	...(Array.isArray(w.children) && { children: w.children.map((c: Widget) => ({ ...c, id: uid() })) }),
+});
+
+// A widget in a stack takes the stack's place, so it keeps none of its own.
+const bare = (w: Record<string, any>) => Object.fromEntries(Object.entries(w).filter(([k]) => !["x", "y", "w", "h"].includes(k))) as Widget;
+
+export function makeStack(id: string) {
+	const page = currentPage();
+	const w = page?.widgets.find((x) => x.id === id);
+	if (!page || page.target || !w || w.type === "stack" || isDial(w)) return;
+	const stack = { id: uid(), type: "stack", mode: "swipe", x: w.x, y: w.y, w: w.w, h: w.h, children: [bare(w)] } as Widget;
+	mutate((d) => {
+		const widgets = d.pages[pageIndex.value].widgets;
+		widgets.splice(
+			widgets.findIndex((x) => x.id === id),
+			1,
+			stack
+		);
+	}, true);
+	selected.value = stack.id;
+}
+
+/** Puts a widget of the page, or a new one of a type ("new:<type>"), at the end of a stack. */
+export function addToStack(stackId: string, what: string) {
+	const made = what.startsWith("new:") ? newWidget(what.slice(4)) : null;
+	if (what.startsWith("new:") && !made) return;
+	mutate((d) => {
+		const widgets = d.pages[pageIndex.value].widgets;
+		const stack = widgets.find((x) => x.id === stackId);
+		const at = widgets.findIndex((x) => x.id === what);
+		if (!stack || (!made && at < 0)) return;
+		const child = made ? { ...bare(made), id: uid() } : bare(widgets.splice(at, 1)[0]);
+		stack.children = [...(stack.children ?? []), child];
+	}, true);
+}
+
+export function moveInStack(stackId: string, id: string, by: number) {
+	mutate((d) => {
+		const kids: Widget[] | undefined = findWidget(d, stackId)?.children;
+		const from = kids?.findIndex((c) => c.id === id) ?? -1;
+		if (!kids || from < 0 || from + by < 0 || from + by >= kids.length) return;
+		kids.splice(from + by, 0, kids.splice(from, 1)[0]);
+	}, true);
+}
+
+export function patchWidget(id: string, patch: Record<string, unknown>) {
+	mutate((d) => {
+		const w = findWidget(d, id);
+		if (w) Object.assign(w, patch);
+	});
+}
+
+export function overlaps(page: Page, box: { x: number; y: number; w: number; h: number }, ignore?: string) {
+	return page.widgets.some((o) => o.id !== ignore && box.x < o.x + o.w && o.x < box.x + box.w && box.y < o.y + o.h && o.y < box.y + box.h);
+}
+
+export function fits(page: Page, box: Box, ignore?: string) {
+	const top = dialTop(page);
+	const placed = box.y >= top ? box.y === top && box.h === 1 && box.x + box.w <= deck.value!.streamdeck!.dials! * 2 : box.y + box.h <= Math.min(top, page.rows * 2);
+	return box.x >= 0 && box.y >= 0 && box.w >= 1 && box.h >= 1 && box.x + box.w <= page.cols * 2 && box.y + box.h <= page.rows * 2 && placed && !overlaps(page, box, ignore);
+}
+
+// The biggest box that still covers the point aimed at (the pointer, else the middle of the box asked), from its size
+// down to half of it, the shape closest to it first, then the place closest to centred. Else the nearest free place.
+export function fitAround(page: Page, box: Box, ignore?: string, mid?: { x: number; y: number }): Box | null {
+	const clamp = (n: number | undefined, lo: number, size: number) => (n === undefined ? lo + size / 2 : Math.min(Math.max(n, lo), lo + size - 0.01));
+	const step = stepOf(page),
+		cx = clamp(mid?.x, box.x, box.w),
+		cy = clamp(mid?.y, box.y, box.h);
+	const least = (n: number) => Math.min(n, Math.max(step, Math.ceil(n / 2 / step) * step));
+	const shape = (w: number, h: number) => Math.abs(Math.log((w / h) * (box.h / box.w)));
+	const sizes: [number, number][] = [];
+	for (let w = box.w; w >= least(box.w); w -= step) for (let h = box.h; h >= least(box.h); h -= step) sizes.push([w, h]);
+	sizes.sort((a, b) => b[0] * b[1] - a[0] * a[1] || shape(...a) - shape(...b));
+	const places = (mid: number, size: number, most: number) => {
+		const out: number[] = [];
+		for (let n = Math.max(0, Math.ceil((mid - size) / step) * step); n <= Math.min(mid, most - size); n += step) out.push(n);
+		return out.sort((a, b) => Math.abs(a + size / 2 - mid) - Math.abs(b + size / 2 - mid));
+	};
+	const bottom = box.y < dialTop(page) ? Math.min(dialTop(page), page.rows * 2) : page.rows * 2;
+	for (const [w, h] of sizes)
+		for (const y of places(cy, h, bottom))
+			for (const x of places(cx, w, page.cols * 2)) {
+				const at = seat(page, { x, y, w, h });
+				if (fits(page, at, ignore)) return at;
+			}
+	// Nothing covers the point: the free place closest to it, at the biggest size that has one.
+	for (const [w, h] of sizes) {
+		let best: Box | null = null,
+			far = Infinity;
+		for (let y = 0; y + h <= bottom; y += step)
+			for (let x = 0; x + w <= page.cols * 2; x += step) {
+				const at = seat(page, { x, y, w, h });
+				const d = Math.hypot(Math.max(at.x - cx, 0, cx - at.x - at.w), Math.max(at.y - cy, 0, cy - at.y - at.h));
+				if (d < far && fits(page, at, ignore)) [best, far] = [at, d];
+			}
+		if (best) return best;
+	}
+	return null;
+}
+
+function freeSpot(page: Page, w: number, h: number) {
+	const step = stepOf(page);
+	for (let y = page.target && h < 2 ? dialTop(page) : 0; y + h <= page.rows * 2; y += step)
+		for (let x = 0; x + w <= page.cols * 2; x += step) if (fits(page, { x, y, w, h })) return { x, y };
+	return null;
+}
+
+function drop(given: Record<string, any> & { type: string; w: number; h: number }, at?: Spot) {
+	const page = currentPage();
+	if (!page) return;
+	const base = stamped(page, { ...given, ...keySized(page, given) });
+	if (at) {
+		const box = fitAround(page, seat(page, { x: at.x, y: at.y, w: base.w, h: base.h }), undefined, at.mid);
+		if (!box) return say(t("editor.that_spot_is_taken_or_goes"));
+		const widget = { ...renewed(structuredClone(base)), ...box } as Widget;
+		mutate((d) => d.pages[pageIndex.value].widgets.push(widget));
+		selected.value = widget.id;
+		return;
+	}
+	const size = [[base.w, base.h], [2, 2], ...(page.target ? [] : [[1, 1]])].find(([w, h]) => freeSpot(page, w, h));
+	if (!size)
+		return say(t("editor.this_page_is_full_free_up"), {
+			label: t("editor.add_to_a_new_page"),
+			run: () => {
+				addPage();
+				drop(given);
+			},
+		});
+	const widget = { ...renewed(structuredClone(base)), ...freeSpot(page, size[0], size[1])!, w: size[0], h: size[1] } as Widget;
+	mutate((d) => d.pages[pageIndex.value].widgets.push(widget));
+	selected.value = widget.id;
+}
+
+export function newWidget(type: string) {
+	const meta = allWidgets().find((m) => m.type === type);
+	if (!meta) return null;
+	const defaults = Object.fromEntries(meta.fields.filter((f) => f.default !== undefined).map((f) => [f.key, f.default]));
+	const extra = type === "button" ? { label: t("editor.button"), icon: "star", actions: [] } : type === "slider" ? { label: t("editor.volume"), icon: "volume" } : {};
+	return { type, w: meta.w, h: meta.h, ...defaults, ...extra };
+}
+
+export function addPreset(widget: Record<string, any>, at?: Spot) {
+	drop(widget as { type: string; w: number; h: number }, at);
+}
+
+export function removeWidget(id: string) {
+	const dial = deck.value && findWidget(deck.value, id);
+	if (isDial(dial))
+		return mutate(
+			(d) => d.pages.forEach((p) => (p.widgets = p.widgets.map((w) => (w.id === id ? ({ id, type: "dial", mode: "follow", x: w.x, y: w.y, w: 2, h: 1 } as Widget) : w)))),
+			true
+		);
+	const stack = deck.value && stackOf(deck.value, id);
+	mutate(
+		(d) =>
+			d.pages.forEach((p) => {
+				p.widgets = p.widgets.filter((w) => w.id !== id);
+				for (const w of p.widgets) if (w.children) w.children = w.children.filter((c: Widget) => c.id !== id);
+			}),
+		true
+	);
+	selected.value = stack?.id ?? null;
+	say(t("editor.widget_deleted"), {
+		label: t("editor.undo"),
+		run: () => {
+			if (undo()) selected.value = id;
+		},
+	});
+}
+
+export function duplicateWidget(id: string) {
+	const page = currentPage();
+	const source = page?.widgets.find((w) => w.id === id);
+	if (!page || !source || isDial(source)) return;
+	const spot = freeSpot(page, source.w, source.h);
+	if (!spot) return say(t("editor.not_enough_room_for_a_copy"));
+	const copy = { ...renewed(structuredClone(source)), ...spot };
+	mutate((d) => d.pages[pageIndex.value].widgets.push(copy));
+	selected.value = copy.id;
+}
+
+export const copied = signal<Widget | null>(null);
+// A page menu carries the order of the page row it was opened from, so Move left and Move right follow what the row shows.
+export const menu = signal<{ x: number; y: number; id?: string; page?: number; order?: number[] } | null>(null);
+
+export function copyWidget(id: string) {
+	const source = deck.value && findWidget(deck.value, id);
+	if (!source || isDial(source)) return;
+	const stack = stackOf(deck.value!, id);
+	copied.value = structuredClone(stack ? { ...source, w: stack.w, h: stack.h } : source);
+	say(t("editor.widget_copied"));
+}
+
+export function pasteWidget() {
+	if (copied.value) drop(copied.value);
+}
+
+export function moveWidget(id: string, to: number) {
+	const target = deck.value?.pages[to];
+	const source = deck.value && findWidget(deck.value, id);
+	if (!target || !source || isDial(source) || target.widgets.includes(source)) return;
+	const spot = freeSpot(target, source.w, source.h);
+	if (!spot) return say(t("editor.that_page_is_full"));
+	const from = deck.value?.pages.find((p) => p.widgets.includes(source));
+	const moved = stamped(target, { ...structuredClone(source), ...spot }, from);
+	mutate((d) => {
+		d.pages.forEach((p) => (p.widgets = p.widgets.filter((w) => w.id !== id)));
+		d.pages[to].widgets.push(moved);
+	}, true);
+	selected.value = null;
+	say(t("editor.moved_to_page", { page: target.name }), { label: t("editor.undo"), run: undo });
+}
+
+function freeName(d: Deck, kind: string | undefined, name: (n: number) => string, from: number) {
+	const taken = new Set(d.pages.filter((p) => !p.target === !kind).map((p) => p.name));
+	let n = from;
+	while (taken.has(name(n))) n++;
+	return name(n);
+}
+
+export function addPage(template?: Page, profile?: string) {
+	const keys = surface.value === "streamdeck" && !template ? deck.value?.streamdeck : undefined;
+	const id = uid();
+	const home = !profile && !keys && !template?.target ? deck.value?.profiles?.find((p) => p.id === deck.value?.defaultProfile) : undefined;
+	// An empty profile shows every page: joining it would leave only the new blank page on the screens.
+	const fallback = home?.pages.some((id) => deck.value?.pages.some((x) => x.id === id)) ? home : undefined;
+	mutate((d) => {
+		const kind = template ? template.target : keys ? "streamdeck" : undefined;
+		const count = d.pages.filter((p) => !p.target === !kind).length;
+		const name = template ? freeName(d, kind, (n) => (n === 1 ? template.name : `${template.name} (${n})`), 1) : freeName(d, kind, (n) => t("editor.page_n", { n }), count + 1);
+		d.pages.push(
+			template
+				? { ...template, id, name, widgets: template.widgets.map(renewed) }
+				: keys
+					? { id, name, icon: "grid", cols: keys.cols, rows: gridRows(keys), widgets: [], target: "streamdeck" }
+					: { id, name, icon: "grid", cols: 8, rows: 5, widgets: [] }
+		);
+		if (!kind) d.profiles?.find((p) => p.id === (profile ?? fallback?.id))?.pages.push(id);
+	});
+	pageIndex.value = (deck.value?.pages.length ?? 1) - 1;
+	selected.value = null;
+	if (fallback) say(t("editor.page_joined_profile", { profile: fallback.name }));
+}
+
+export function duplicatePage(index: number) {
+	const source = deck.value?.pages[index];
+	if (!source) return;
+	const copy = structuredClone(source);
+	mutate((d) => {
+		const name = freeName(d, source.target, (n) => `${source.name} (${n})`, 2);
+		const id = uid();
+		d.pages.splice(index + 1, 0, { ...copy, id, name, widgets: copy.widgets.map(renewed) });
+		for (const p of d.profiles ?? []) if (p.pages.includes(source.id)) p.pages.push(id);
+	});
+	pageIndex.value = index + 1;
+	selected.value = null;
+}
+
+export function removePage(index: number) {
+	const gone = deck.value?.pages[index];
+	if (!gone) return;
+	const kind = gone.target;
+	// The screens always keep one page. A Stream Deck can lose its last one: that takes DashHub off its keys.
+	if (!kind && deck.value!.pages.filter((p) => !p.target).length < 2) return say(t("editor.you_need_to_keep_at_least"));
+	mutate((d) => {
+		d.pages.splice(index, 1);
+		if (kind && !d.pages.some((p) => p.target)) delete d.streamdeck;
+	});
+	const left = deck.value!.pages;
+	let next = -1;
+	left.forEach((p, i) => {
+		if (p.target === kind && (i < index || next < 0)) next = i;
+	});
+	pageIndex.value = Math.max(0, next);
+	selected.value = null;
+}
+
+export function movePage(index: number, by: number) {
+	const target = index + by;
+	if (!by || target < 0 || target >= (deck.value?.pages.length ?? 0)) return;
+	mutate((d) => d.pages.splice(target, 0, d.pages.splice(index, 1)[0]), true);
+	pageIndex.value = target;
+}
+
+const PC_KEY = /^pc-[0-9a-f]{8}$/;
+
+export const extensionOf = (w: { type: string; control?: string; actions?: { do: string }[] }) =>
+	(w.type.includes(".") ? w.type : w.control || w.actions?.[0]?.do || w.type).split(".")[0];
+
+export const relayedOf = (p?: PluginInfo) => (p?.relayed ? p : undefined);
+export const relayedMachines = (pid: string) => relayedOf(plugins.value.find((p) => p.id === pid))?.machines ?? null;
+
+export const machineName = (m: string) =>
+	m === "server" ? t("hosting.short_server") : (((state.value as Record<string, any>)[`pc-${m.slice(3)}`]?.name as string | undefined) ?? m.slice(3));
+/** The linked PCs' names, as one value that changes only when a name does: a dependency for lists that show them. */
+export const pcNames = computed(() =>
+	Object.entries(state.value)
+		.filter(([k]) => PC_KEY.test(k))
+		.map(([k, v]) => `${k}=${(v as any)?.name ?? ""}`)
+		.join("|")
+);
+export const machineList = (machines: string[]) => new Intl.ListFormat(locale(), { type: "conjunction" }).format(machines.map(machineName));
+
+// A page shows one machine per relayed extension: a tile arriving on a page follows the tiles of its extension already
+// there, else keeps its machine, else the one it had on the page it comes `from`, else the page's when it has the
+// extension, else the first machine that shares it.
+function stamped<T extends Record<string, any> & { type: string }>(page: Page, w: T, from?: Page): T {
+	const pid = extensionOf(w);
+	const machines = page.target ? null : relayedMachines(pid);
+	if (!machines?.length) return w;
+	const sibling = page.widgets.find((o) => o.id !== w.id && extensionOf(o) === pid);
+	if (sibling) return { ...w, machine: sibling.machine };
+	if (w.machine) return w;
+	const was = from && machineFor(pid, {}, from);
+	const machine = was && was !== machineFor(pid, {}, page) ? was : machines.includes(page.machine ?? "") ? undefined : machines[0];
+	return machine ? { ...w, machine } : w;
+}
+
+export function aimTile(id: string, machine: string | undefined) {
+	const page = currentPage();
+	const w = page && tilesOf(page).find((o) => o.id === id);
+	if (!page || !w) return 0;
+	const pid = extensionOf(w);
+	const ids = new Set(
+		relayedMachines(pid)
+			? tilesOf(page)
+					.filter((o) => extensionOf(o) === pid)
+					.map((o) => o.id)
+			: [id]
+	);
+	mutate((d) =>
+		tilesOf(d.pages[pageIndex.value]).forEach((o) => {
+			if (ids.has(o.id)) o.machine = machine;
+		})
+	);
+	return ids.size - 1;
+}
+
+export function machineOptions(only?: string[] | null): Option[] {
+	const info = deck.value?.machine;
+	const pcs = Object.entries(state.value).filter(([k, v]) => PC_KEY.test(k) && (v as any)?.name) as [string, { name: string; online?: boolean }][];
+	if (!info || !pcs.length) return [];
+	const here = (id: string, name: string) => (id === info.me ? t("editor.machine_here", { name }) : name);
+	const all = [
+		{ value: "server", label: here("server", t("hosting.short_server")), icon: "cloud" },
+		...pcs.map(([k, v]) => ({ value: `pc:${k.slice(3)}`, label: here(`pc:${k.slice(3)}`, v.name), icon: "computer", hint: v.online ? undefined : t("hosting.device_off") })),
+	];
+	return only ? all.filter((o) => only.includes(o.value)) : all;
+}
+
+// ---- Theme fonts
+
+const FONT_TYPES = /\.(woff2|woff|ttf|otf)$/i;
+const FONT_BYTES = 5_000_000;
+type FontAnswer = { name: string; family: string } | { error: string };
+
+async function fontAnswer(res: Response | null, fallback: string): Promise<FontAnswer> {
+	if (!res) return { error: "hub.the_pc_didnt_answer" };
+	if (res.status === 413) return { error: "settings.theme_font_error_size" };
+	if (res.status === 404) return { error: "settings.theme_font_missing" };
+	if (!res.ok) return { error: "settings.theme_font_error_type" };
+	const body = await res.json().catch(() => ({}));
+	return typeof body.name === "string" && FONT_FILE.test(body.name) ? { name: body.name, family: String(body.family || fallback).slice(0, 40) } : { error: "settings.theme_font_error_type" };
+}
+
+// The fonts installed on the PC that runs DashHub, by family name.
+export const systemFonts = (): Promise<string[]> =>
+	fetch("/api/admin/fonts")
+		.then((r) => (r.ok ? r.json() : []))
+		.then((list: { value: string }[]) => list.map((f) => f.value))
+		.catch(() => []);
+
+// A font of the PC is copied for the screens, which do not have it.
+export const useFont = (family: string) =>
+	fetch("/api/admin/fonts/use", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ family }) })
+		.catch(() => null)
+		.then((res) => fontAnswer(res, family));
+
+export async function uploadFont(file: File): Promise<FontAnswer> {
+	if (!FONT_TYPES.test(file.name)) return { error: "settings.theme_font_error_type" };
+	if (file.size > FONT_BYTES) return { error: "settings.theme_font_error_size" };
+	const res = await fetch("/api/admin/fonts", { method: "POST", body: file }).catch(() => null);
+	return fontAnswer(res, file.name.replace(FONT_TYPES, ""));
+}
+
+// A theme travels with the name of its font, never the file: a font has its own licence.
+export const packLook = (look: Look): Record<string, unknown> => {
+	const { fontFile: _, fontName: __, ...rest } = look;
+	return { ...rest, ...(look.fontFile && !look.font ? { font: look.fontName } : {}) };
+};
+
+// An imported theme that names a font of its own gets it from this PC. `missing` is the family to warn about: the owner
+// then cancels, or goes on with the standard font.
+export async function fontFor(look: Look): Promise<{ look: Look; missing?: string }> {
+	const { fontFile: _, fontName: __, ...clean } = look;
+	if (!clean.font || Object.hasOwn(FONTS, clean.font)) return { look: clean };
+	const got = await useFont(clean.font);
+	if ("name" in got) return { look: { ...clean, font: got.family, fontFile: got.name, fontName: got.family } };
+	const { font, ...fallback } = clean;
+	return { look: fallback, missing: font };
+}

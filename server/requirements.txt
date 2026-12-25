@@ -1,0 +1,27 @@
+aiohttp
+certifi
+psutil
+PyChromecast
+h2
+Pillow
+segno
+hidapi
+streamdeck>=0.10,<0.11
+pywin32; sys_platform == "win32"
+winsdk; sys_platform == "win32"
+pycaw; sys_platform == "win32"
+comtypes; sys_platform == "win32"
+dbus-fast; sys_platform == "linux"
+quickjs
+python-dateutil
+tzdata; sys_platform == "win32"
+pyobjc-framework-Cocoa; sys_platform == "darwin"
+pyobjc-framework-Quartz; sys_platform == "darwin"
+pyobjc-framework-ApplicationServices; sys_platform == "darwin"
+pyobjc-framework-GameController; sys_platform == "darwin"
+pyobjc-framework-ScreenCaptureKit; sys_platform == "darwin"
+# Lightweight local capture and verification of optional, signed OCR packs
+mss>=10.2,<11
+PyNaCl>=1.5,<2
+# Pairing with a DashHub server: its certificate authority and mutual TLS
+cryptography>=42

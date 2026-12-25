@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "plugins/media/widget.css"
+        ],
+        "createdAt": "2026-12-04T10:33:35.998Z",
+        "reason": "Claude: karaoke word fill, the gradient is a hard two-color progress edge driven by word timing, not decorative text"
+      }
+    ]
+  }
+}
