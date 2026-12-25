@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DodoHub, a glass control deck for your PC on any spare screen</title>
+<meta name="description" content="Turn an old phone, a tablet or a Nest Hub into a touch deck for your PC: flip clock, music, notes, windows, smart home. Free and open source, for Windows, macOS, Linux and Android.">
+<meta name="theme-color" content="#06263a">
+<link rel="canonical" href="https://dodohub.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DodoHub">
+<meta property="og:description" content="A glass control deck for your PC, on any spare screen. Free and open source.">
+<meta property="og:url" content="https://dodohub.pages.dev/">
+<meta property="og:image" content="https://dodohub.pages.dev/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#download">Skip to the downloads</a>
+
+<header class="nav glass">
+  <a class="brand" href="#top"><img src="img/logo.svg" alt="" width="28" height="28">DodoHub</a>
+  <nav aria-label="Page">
+    <a href="#try">Try it</a>
+    <a href="#windows">Windows</a>
+    <a href="#looks">Looks</a>
+    <a href="https://github.com/TusharDwarka/DodoHub">GitHub</a>
+  </nav>
+  <a class="btn small" href="#download">Download</a>
+</header>
+
+<main id="top">
+
+<section class="hero" aria-labelledby="name">
+  <h1 id="name" class="sr">DodoHub</h1>
+  <svg class="layer far" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 380C320 300 520 460 860 400S1360 280 1600 360V1000H0Z"/></svg>
+
+  <div class="word">
+    <span class="l" aria-hidden="true">D</span>
+    <button class="o record" type="button" data-play aria-pressed="true" aria-label="Record: pause or play">
+      <span class="plate"><svg class="label" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><circle cx="50" cy="44" r="26"/><path d="M0 66h100v34H0z"/></svg></span>
+      <svg class="arm" viewBox="0 0 24 120" aria-hidden="true"><path class="rod" d="M12 12V88l-4 12"/><path class="head" d="M4.500 97l7 2.400-4 13-7-2.200z"/><circle class="base" cx="12" cy="12" r="11"/><circle class="cap" cx="12" cy="12" r="5"/></svg>
+    </button>
+    <span class="l" aria-hidden="true">D</span>
+    <button class="o dial" type="button" data-full aria-label="Clock: fill the screen">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="42.500"/><path class="ticks" d="M50 18v6M50 76v6M18 50h6M76 50h6"/><path class="hand h" d="M50 53V33"/><path class="hand m" d="M50 54V25"/><path class="hand s" d="M50 58V22"/><circle class="pin" cx="50" cy="50" r="3"/></svg>
+    </button>
+    <i class="turn"></i>
+    <span class="l" aria-hidden="true">H</span><span class="l" aria-hidden="true">U</span><span class="l" aria-hidden="true">B</span>
+  </div>
+
+  <svg class="layer mid" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 600C260 520 600 700 940 610S1420 520 1600 600V1000H0Z"/></svg>
+
+  <svg class="dodo" viewBox="50 50 240 370" aria-hidden="true">
+    <defs><linearGradient id="db" x1="0" y1="0" x2=".12" y2="1"><stop offset="0" stop-color="#fdf6e9"/><stop offset="1" stop-color="#e3d3b8"/></linearGradient><linearGradient id="dk" x1="0" y1="0" x2=".12" y2="1"><stop offset="0" stop-color="#ffb84d"/><stop offset="1" stop-color="#ee5f3d"/></linearGradient></defs>
+    <path fill="url(#db)" d="M136 58C178 58 206 86 204 126 202 158 184 172 184 198 184 228 222 244 222 300V420H58V300C58 246 86 218 86 178 86 160 74 148 74 122 74 86 98 58 136 58Z"/>
+    <path fill="url(#dk)" d="M178 92C214 76 276 88 280 142 281 166 272 184 258 193 257 174 247 164 229 161 209 158 192 164 178 158 190 138 190 112 178 92Z"/>
+    <g class="eye"><circle cx="148" cy="118" r="13" fill="#0c3442"/><circle class="glint" cx="152" cy="114" r="4" fill="#fff"/></g>
+  </svg>
+
+  <svg class="layer near" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 820C340 740 660 900 980 820S1440 760 1600 830V1000H0Z"/></svg>
+
+  <div class="pitch">
+    <p class="lead">A glass control deck for your PC, on any spare screen.</p>
+    <div class="row">
+      <a class="btn" data-main href="https://github.com/TusharDwarka/DodoHub/releases/latest">Download for Windows</a>
+      <a class="btn ghost" href="#download">Android, macOS and Linux</a>
+    </div>
+    <p class="fine">Free and open source. No account.</p>
+  </div>
+</section>
+
+<div class="below">
+
+<section class="try" id="try" aria-labelledby="try-h">
+  <div class="text">
+    <h2 id="try-h">This one works, so try it</h2>
+    <p>Pause the record, pour a glass of water, write on the note, tap the clock. At home it runs on an old phone, a tablet, a Nest Hub or any browser, and it controls your PC.</p>
+  </div>
+
+  <div class="stage">
+    <div class="device">
+      <div class="deck">
+        <div class="rail pane" role="toolbar" aria-label="Deck">
+          <button type="button" data-full aria-label="Full-screen clock"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg></button>
+          <button type="button" data-notify aria-label="Show a notification"><svg viewBox="0 0 24 24"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 1.500h-15zM10 20.500h4"/></svg></button>
+          <button type="button" data-next-look aria-label="Next look"><svg viewBox="0 0 24 24"><path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.600 0 2-1 1.600-2-.6-1.600.2-2.600 1.700-2.600h2a3.200 3.200 0 0 0 3.200-3.200c0-5.100-3.700-9.200-8.500-9.200z"/><path d="M8 11.500v.01M11 7.800v.01M15.500 8.800v.01"/></svg></button>
+          <a href="#download" aria-label="Go to the downloads"><svg viewBox="0 0 24 24"><path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 19.500h14"/></svg></a>
+        </div>
+
+        <button class="tile t-clock" type="button" data-full aria-label="Clock: fill the screen"><span class="flips" data-flips></span><span class="date" data-date>Friday, December 25</span></button>
+
+        <div class="tile t-day"><span class="pair"><b>Day</b><span data-day-text>46 %</span></span><span class="track"><i data-day></i></span></div>
+
+        <div class="tile t-player">
+          <button class="turntable" type="button" data-play aria-pressed="true" aria-label="Record: pause or play">
+            <span class="plate"><svg class="label" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100"/><circle cx="50" cy="44" r="26"/><path d="M0 66h100v34H0z"/></svg></span>
+            <svg class="arm" viewBox="0 0 24 120" aria-hidden="true"><path class="rod" d="M12 12V88l-4 12"/><path class="head" d="M4.500 97l7 2.400-4 13-7-2.200z"/><circle class="base" cx="12" cy="12" r="11"/><circle class="cap" cx="12" cy="12" r="5"/></svg>
+          </button>
+          <p class="song"><b data-title>Slow Tide</b><span data-artist>Paper Lanterns</span></p>
+          <div class="seek"><span data-at>1:59</span><span class="track"><i data-played></i></span><span data-length>3:20</span></div>
+          <div class="keys">
+            <button type="button" data-skip="-1" aria-label="Previous song"><svg viewBox="0 0 24 24"><path d="M18 6v12l-9-6zM6 6v12"/></svg></button>
+            <button class="main" type="button" data-play aria-pressed="true" aria-label="Pause or play"><svg class="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg><svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10.500-6.500z"/></svg></button>
+            <button type="button" data-skip="1" aria-label="Next song"><svg viewBox="0 0 24 24"><path d="M6 6v12l9-6zM18 6v12"/></svg></button>
+          </div>
+        </div>
+
+        <div class="tile t-weather"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.300 8.300 0 0 1 9.500 4 8.300 8.300 0 1 0 20 14.500z"/></svg><b>9°</b><span>Clear sky<br>Lisbon<br>9° to 17°</span></div>
+
+        <button class="tile t-water" type="button" data-water aria-label="Add a 250 ml glass of water"><span class="level"><svg viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 5C25 0 75 0 100 5s75 5 100 0 75-5 100 0 75 5 100 0v5H0z"/></svg></span><span class="amount"><b data-litres>1 L</b><span>of 2 L</span></span><span class="add">+ 250 ml</span></button>
+
+        <label class="tile t-volume"><span class="fill" data-fill></span><span class="vol">Volume<b data-volume>40%</b></span><input type="range" min="0" max="100" value="40" aria-label="Volume" data-range></label>
+
+        <div class="tile t-note paper"><span class="note-h">Notes <button type="button" data-wipe>Clear</button></span><p>Call the garage<br>Pick up the parcel</p><svg class="ink" data-ink viewBox="0 0 300 300" preserveAspectRatio="none" role="img" aria-label="Note paper: draw on it with a finger or the mouse"></svg><span class="hint" data-hint>Draw here</span></div>
+
+        <figure class="t-car">
+          <svg viewBox="0 0 480 172" aria-hidden="true"><defs><linearGradient id="cb" x2="0" y2="1"><stop offset="0" stop-color="#f26a4b"/><stop offset="1" stop-color="#a92c24"/></linearGradient></defs><ellipse cx="240" cy="160" rx="222" ry="9" fill="#000" opacity=".35"/><path fill="url(#cb)" d="M14 120C14 96 28 82 68 76L130 68C158 42 192 26 248 26 302 26 332 42 360 68L418 76C452 82 466 94 466 118 466 126 462 132 454 132H412A36 36 0 0 0 340 132H152A36 36 0 0 0 80 132H28C18 132 14 126 14 120Z"/><path fill="#0f2430" d="M152 68C174 48 202 38 238 37V68ZM250 37C290 37 314 48 336 68H250Z"/><path fill="#fff" opacity=".3" d="M170 66l22-20 10-4-26 24zM264 66l20-28 12 2-20 26z"/><path fill="none" stroke="#7c1d18" stroke-width="2" d="M244 70V126M40 98H440"/><path fill="#ffe7a8" d="M446 92c10 2 15 8 16 16h-14z"/><path fill="#ffb4a0" d="M18 104c2-8 8-12 14-13v13z"/><g fill="#17181b"><circle cx="116" cy="132" r="28"/><circle cx="376" cy="132" r="28"/></g><g fill="#d9dce1"><circle cx="116" cy="132" r="15"/><circle cx="376" cy="132" r="15"/></g><g fill="none" stroke="#7b8088" stroke-width="3"><path d="M116 118v28M102 132h28M376 118v28M362 132h28"/></g></svg>
+          <figcaption>Your own picture</figcaption>
+        </figure>
+
+        <div class="tile t-month"><b data-month>December 2026</b><div class="cal" data-cal></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="night" aria-labelledby="night-h">
+  <div class="screen">
+    <div class="wall"><span class="flips" data-flips="seconds"></span></div>
+    <div class="caption">
+      <h2 id="night-h">Tap the clock and it fills the screen</h2>
+      <p>Upright on a phone, across on a tablet, and as the screensaver too. Notifications still drop in on top.</p>
+      <div class="row"><button class="btn" type="button" data-full>Fill my screen</button><button class="btn ghost" type="button" data-notify>Drop a notification</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="windows" id="windows" aria-labelledby="win-h">
+  <div class="text">
+    <h2 id="win-h">Send a window to another monitor from your tablet</h2>
+    <p>The deck shows every monitor and what is open on it. Drag an icon across, or tap it, and watch the desk behind.</p>
+  </div>
+  <div class="desk">
+    <div class="monitors" data-monitors>
+      <div class="monitor big"><div class="glassy" data-screen="0"></div><span class="foot"></span></div>
+      <div class="monitor"><div class="glassy" data-screen="1"></div><span class="foot"></span></div>
+    </div>
+    <div class="pad"><div class="pad-in">
+      <div class="box"><span><b>1</b> Studio 27</span><div data-icons="0"></div></div>
+      <div class="box"><span><b>2</b> Laptop</span><div data-icons="1"></div></div>
+    </div></div>
+    <p class="sr" role="status" data-moved></p>
+  </div>
+</section>
+
+<section class="looks" id="looks" aria-labelledby="looks-h">
+  <div class="text">
+    <h2 id="looks-h">Pick a look and this page wears it</h2>
+    <p>Eighteen come with the app. Every one can be changed: colours, background, blur, gloss, transparency, corners and font, live on your screens.</p>
+  </div>
+  <div class="swatches" data-swatches role="group" aria-label="Looks"></div>
+  <div class="row"><button class="btn ghost" type="button" data-shade aria-pressed="false">Light version</button></div>
+  <figure class="shot wide"><img src="img/looks.webp" width="1612" height="1012" loading="lazy" alt="Four looks of the app: a white desk page with a car and a record, a flip clock that fills the screen, a grey control panel with round keys and faders, and an amber tape deck"></figure>
+</section>
+
+<section class="build" aria-labelledby="build-h">
+  <div class="text">
+    <h2 id="build-h">Build your pages on the PC, touch them anywhere</h2>
+    <p>Drag a widget in and resize it. The screen across the room updates while you edit. Start from a ready-made page for gaming, streaming, work, studying, music or the smart home.</p>
+  </div>
+  <div class="pair-shots">
+    <figure class="shot"><img src="img/editor.webp" width="1600" height="950" loading="lazy" alt="The editor: the widget library on the left, a live preview in the middle, the page settings on the right"></figure>
+    <figure class="handset"><img src="img/phone.webp" width="412" height="892" loading="lazy" alt="The same page on a phone"></figure>
+  </div>
+</section>
+
+<section class="works" aria-labelledby="works-h">
+  <h2 id="works-h">It talks to what you already use</h2>
+  <dl>
+    <div><dt>Music and video</dt><dd>Previous, pause and next for Spotify and for whatever plays in Chrome, Opera, Edge or Firefox. Lyrics in time with the song.</dd></div>
+    <div><dt>Sound and calls</dt><dd>Your audio mixer as faders, Discord voice, and a mute button for meetings.</dd></div>
+    <div><dt>AI coding agents</dt><dd>See what Claude Code, Codex and Cursor are doing, and allow or refuse a request with a tap.</dd></div>
+    <div><dt>Smart home</dt><dd>Home Assistant, Google Home, Hue, Sonos and many more.</dd></div>
+    <div><dt>Streaming and games</dt><dd>OBS, Twitch, Kick and YouTube. Clips of the last seconds of your game, and live dashes for sim racing.</dd></div>
+    <div><dt>Your day</dt><dd>Notes, calendar, water, eye and movement breaks, and calm breathing, with reminders you choose.</dd></div>
+    <div><dt>Buttons and macros</dt><dd>A hotkey, an app, a command, or several actions in a row, on a tap or at a set time.</dd></div>
+    <div><dt>Where you live</dt><dd>Weather for your city, 16 languages, and an extension for Mauritius with cyclone warnings, power cuts and rupee rates.</dd></div>
+  </dl>
+  <p><a href="https://github.com/TusharDwarka/DodoHub/blob/main/docs/INTEGRATIONS.md">See every app and device</a></p>
+</section>
+
+<section class="get" id="download" aria-labelledby="get-h">
+  <div class="text">
+    <h2 id="get-h">Download DodoHub <span data-version></span></h2>
+    <p>Install it on the PC first. Then open it on your spare screen with the Android app, a Nest Hub or any browser on the same network.</p>
+  </div>
+  <ul class="files">
+    <li><b>Windows</b><span>10 and 11</span><div><a class="btn" data-asset="x64-setup\.exe$" href="https://github.com/TusharDwarka/DodoHub/releases/latest">Installer</a></div></li>
+    <li><b>Android</b><span>5 or later, for the spare screen</span><div><a class="btn" data-asset="Companion\.apk$" href="https://github.com/TusharDwarka/DodoHub/releases/latest">App</a></div></li>
+    <li><b>macOS</b><span>With fewer integrations</span><div><a class="btn ghost" data-asset="aarch64\.dmg$" href="https://github.com/TusharDwarka/DodoHub/releases/latest">Apple silicon</a><a class="btn ghost" data-asset="x64\.dmg$" href="https://github.com/TusharDwarka/DodoHub/releases/latest">Intel</a></div></li>
+    <li><b>Linux</b><span>64-bit</span><div><a class="btn ghost" data-asset="amd64\.deb$" href="https://github.com/TusharDwarka/DodoHub/releases/latest">.deb</a><a class="btn ghost" data-asset="x86_64\.rpm$" href="https://github.com/TusharDwarka/DodoHub/releases/latest">.rpm</a><a class="btn ghost" data-asset="amd64\.AppImage$" href="https://github.com/TusharDwarka/DodoHub/releases/latest">AppImage</a></div></li>
+  </ul>
+  <details class="more">
+    <summary>Install from a terminal</summary>
+    <p>It downloads the latest version, checks it and installs it for your account.</p>
+    <div class="cmd"><span>Windows PowerShell</span><code>irm https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.ps1 | iex</code><button type="button" data-copy>Copy</button></div>
+    <div class="cmd"><span>Linux and macOS</span><code>curl -fsSL https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.sh | bash</code><button type="button" data-copy>Copy</button></div>
+  </details>
+  <p class="fine">Windows and macOS warn you the first time, because the installers have no paid certificate. On Windows choose <b>More info</b>, then <b>Run anyway</b>. <a href="https://github.com/TusharDwarka/DodoHub/releases/latest">Checksums and release notes</a> are on GitHub.</p>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <p>DodoHub is built on <a href="https://github.com/alexistb2904/DashHub">DashHub</a> by Alexis Thierry-Bellefond and shared under the same <a href="https://github.com/TusharDwarka/DodoHub/blob/main/LICENSE">MIT licence</a>. It is a separate project.</p>
+  <nav aria-label="More">
+    <a href="https://github.com/TusharDwarka/DodoHub">Source code</a>
+    <a href="https://github.com/TusharDwarka/DodoHub/blob/main/docs/README.md">Guides</a>
+    <a href="https://github.com/TusharDwarka/DodoHub/blob/main/docs/PRIVACY.md">Privacy</a>
+    <a href="https://github.com/TusharDwarka/DodoHub/issues">Report a problem</a>
+  </nav>
+</footer>
+
+<div class="popup glass" data-popup role="status" hidden><img src="img/logo.svg" alt="" width="36" height="36"><p><b></b><span></span></p></div>
+
+<dialog class="full" data-dialog aria-label="Clock"><button type="button" data-close aria-label="Close the clock"><span class="flips" data-flips="seconds"></span></button><p>Tap anywhere to go back</p></dialog>
+</body>
+</html>

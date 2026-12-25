@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/TusharDwarka/DodoHub/releases/latest"><strong>Download</strong></a> ·
+  <a href="https://dodohub.pages.dev">Website</a> ·
   <a href="docs/ANDROID.md">Android app</a> ·
   <a href="docs/README.md">Guides</a> ·
   <a href="https://github.com/TusharDwarka/DodoHub/issues">Report a problem</a>

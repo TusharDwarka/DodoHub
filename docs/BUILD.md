@@ -160,6 +160,15 @@ export LD_LIBRARY_PATH=$PWD/desktop/src-tauri/resources/server/_internal/hidapi.
 cd desktop && npx @tauri-apps/cli@2 build --bundles appimage
 ```
 
+## The website
+
+`site/` is [dodohub.pages.dev](https://dodohub.pages.dev): plain HTML, CSS and JavaScript, with no build step. It asks GitHub for the latest release, so its download links follow a new version by themselves. Test it, then send it to Cloudflare Pages:
+
+```sh
+python web/test_site.py
+npx wrangler pages deploy site --project-name dodohub --branch main
+```
+
 ## Installing on your own PC from the repository
 
 `packaging/build-install-windows.ps1` prepares `server/.venv` with the server dependencies and PyInstaller, builds the current repository (web, server, NSIS installer), and then runs `install-windows.ps1`. Run `install-windows.ps1` alone to reinstall the last build without rebuilding.
