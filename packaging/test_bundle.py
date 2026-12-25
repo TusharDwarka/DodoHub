@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import socket
 import subprocess
 import sys
@@ -77,7 +78,10 @@ with tempfile.TemporaryDirectory(prefix="dashhub-bundle-") as data:
             assert not plugins["weather"]["removable"]
             with urlopen(base + "/api/admin/logs", timeout=5) as response:
                 assert response.headers["Cache-Control"] == "no-store"
-                assert "Extension broken_check failed to load" in json.load(response)["content"]
+                content = json.load(response)["content"]
+            # Only the log tells when a built-in extension misses a module of the package. Two of them refuse other systems themselves.
+            broken = set(re.findall(r"Extension (\w+) failed to load", content)) - (set() if sys.platform == "win32" else {"voicemeeter", "sonar"})
+            assert broken == {"broken_check"}, f"Extensions that do not load once packaged: {broken}"
             try:
                 urlopen(Request(base + "/api/admin/plugin/weather", method="DELETE"), timeout=5)
             except HTTPError as error:

@@ -52,6 +52,9 @@ def imports(files):
                 found.update(alias.name for alias in node.names)
             elif isinstance(node, ast.ImportFrom) and node.module and not node.level:
                 found.add(node.module)
+                # "from dashhub import shots": a module that only extensions use is named by the second half.
+                parts = [(node.module, alias.name) for alias in node.names if node.module.split(".")[0] == "dashhub"]
+                found.update(f"{module}.{name}" for module, name in parts if (SERVER / module.replace(".", "/") / f"{name}.py").is_file())
     return found
 
 
