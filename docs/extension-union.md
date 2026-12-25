@@ -124,7 +124,7 @@ On the server, in the hub, merged into `Host.manifest()` (host.py:281). No new e
 
 | network                                                                                                       | reason               | local                                                     | reason                                  |
 | ------------------------------------------------------------------------------------------------------------- | -------------------- | --------------------------------------------------------- | --------------------------------------- |
-| calendar, rss                                                                                                 | feeds                | activity                                                  | apps                                    |
+| calendar, rss, mauritius                                                                                          | feeds                | activity                                                  | apps                                    |
 | elgato, hue, wled, sonos, printers                                                                            | LAN                  | agents                                                    | processes                               |
 | github, gitlab, jira, linear, todoist, slack, trello, twitch, youtube, jellyfin, plex, kodi, markets, weather | API                  | battery, streamdeck                                       | hardware                                |
 | homeassistant                                                                                                 | API                  | clipboard, media, notifications                           | session                                 |

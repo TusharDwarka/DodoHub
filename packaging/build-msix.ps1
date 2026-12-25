@@ -67,7 +67,7 @@ foreach ($key in "name", "publisher", "publisherDisplayName", "displayName") {
 
 $exe = Join-Path $tauri "target\release\dodohub.exe"
 $server = Join-Path $tauri "resources\server"
-foreach ($needed in $exe, (Join-Path $server "dashhub-server.exe")) {
+foreach ($needed in $exe, (Join-Path $server "dodohub-server.exe")) {
     if (-not (Test-Path -LiteralPath $needed)) { throw "$needed is missing: run without -SkipBuild." }
 }
 

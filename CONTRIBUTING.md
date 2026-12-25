@@ -7,7 +7,7 @@ Thanks for helping. Bug reports, translations, docs, extensions and code are all
 - **Bugs and ideas** go in [Issues](https://github.com/TusharDwarka/DodoHub/issues/new/choose). Search first, someone may have asked already.
 - **Security problems** never go in a public issue. Follow [SECURITY.md](SECURITY.md).
 - **A large change** (a new screen, a new extension in this repository, a change to the plugin API) starts with an issue, so we can agree on the approach before you spend time on it.
-- **An extension of your own** doesn't need to live here. Publish it from your own repository and list it on the [marketplace](https://dashhub.alexistb.com/): [docs/PLUGINS.md](docs/PLUGINS.md) explains how.
+- **An extension of your own** doesn't need to live here. Publish it from your own repository and list it on the [DashHub store](https://dashhub.alexistb.com/), which DodoHub also reads: [docs/PLUGINS.md](docs/PLUGINS.md) explains how.
 
 ## The repository
 
@@ -18,7 +18,6 @@ Thanks for helping. Bug reports, translations, docs, extensions and code are all
 | `web/`       | The Hub, the editor and the setup assistant (Preact, Vite, TypeScript)                                            |
 | `desktop/`   | The desktop app (Tauri 2, Rust): window, tray icon, updates                                                       |
 | `companion/` | The Android app (Kotlin)                                                                                          |
-| `market/`    | The website and the marketplace                                                                                   |
 | `packaging/` | The server bundle, the installers and the test runner                                                             |
 | `docs/`      | The guides linked from the README                                                                                 |
 

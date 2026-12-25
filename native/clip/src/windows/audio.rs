@@ -49,7 +49,7 @@ unsafe fn program(pid: u32) -> Option<String> {
 unsafe fn programs(device: &IMMDevice) -> Result<Vec<String>> {
 	let sessions = device.Activate::<IAudioSessionManager2>(CLSCTX_ALL, None)?.GetSessionEnumerator()?;
 	let pids = (0..sessions.GetCount()?).filter_map(|i| sessions.GetSession(i).ok()?.cast::<IAudioSessionControl2>().ok()?.GetProcessId().ok());
-	Ok(pids.filter(|pid| *pid != 0).filter_map(|pid| program(pid)).filter(|exe| !["audiodg.exe", "dashhub-clip.exe"].contains(&exe.to_lowercase().as_str())).collect())
+	Ok(pids.filter(|pid| *pid != 0).filter_map(|pid| program(pid)).filter(|exe| !["audiodg.exe", "dodohub-clip.exe"].contains(&exe.to_lowercase().as_str())).collect())
 }
 
 pub unsafe fn list() -> Vec<Value> {

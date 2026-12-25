@@ -27,7 +27,7 @@
     "active": true,
     "targets": "all",
     "category": "Utility",
-    "copyright": "Copyright (c) 2026 Alexis Thierry-Bellefond",
+    "copyright": "Copyright (c) 2026 Alexis Thierry-Bellefond (DashHub), TusharDwarka (DodoHub)",
     "shortDescription": "A touch control deck for your PC, on a Nest Hub or in a browser",
     "icon": [
       "icons/32x32.png",
@@ -56,14 +56,14 @@
         "depends": ["pulseaudio-utils"],
         "recommends": ["wl-clipboard", "xclip"],
         "files": {
-          "/usr/lib/udev/rules.d/70-dashhub.rules": "../../packaging/linux/70-dashhub.rules"
+          "/usr/lib/udev/rules.d/70-dodohub.rules": "../../packaging/linux/70-dodohub.rules"
         }
       },
       "rpm": {
         "depends": ["pulseaudio-utils"],
         "recommends": ["wl-clipboard", "xclip"],
         "files": {
-          "/usr/lib/udev/rules.d/70-dashhub.rules": "../../packaging/linux/70-dashhub.rules"
+          "/usr/lib/udev/rules.d/70-dodohub.rules": "../../packaging/linux/70-dodohub.rules"
         }
       }
     }

@@ -34,7 +34,8 @@ class NorwegianTests(unittest.TestCase):
     def test_catalogues_preserve_keys_and_placeholder_counts(self):
         sources = (list((ROOT / "web/src/i18n/en").glob("*.json"))
                    + [ROOT / "server/dashhub/locales/en.json"]
-                   + list(ROOT.glob("plugins/*/locales/en.json")))
+                   # The Mauritius extension is written in English and French only, see PARTIAL_PLUGINS in test_i18n.py.
+                   + [f for f in ROOT.glob("plugins/*/locales/en.json") if f.parts[-3] != "mauritius"])
         for source in sources:
             target = source.parents[1] / "nb" / source.name if source.parent.name == "en" else source.with_name("nb.json")
             with self.subTest(file=str(target.relative_to(ROOT))):

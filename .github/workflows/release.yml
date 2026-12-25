@@ -142,7 +142,7 @@ jobs:
                   expected="${{ matrix.os == 'macos-15-intel' && 'x86_64' || 'arm64' }}"
                   test "$(uname -m)" = "$expected"
                   test "$(python -c 'import platform; print(platform.machine())')" = "$expected"
-                  /usr/bin/lipo desktop/src-tauri/resources/server/dashhub-server -verify_arch "$expected"
+                  /usr/bin/lipo desktop/src-tauri/resources/server/dodohub-server -verify_arch "$expected"
 
             # macOS ties the Accessibility permission to the app's signature. With DodoHub's own certificate
             # (packaging/make-macos-signing-cert.sh, secrets MACOS_SIGNING_P12_BASE64 and MACOS_SIGNING_P12_PASSWORD), every
@@ -179,14 +179,14 @@ jobs:
                   # certificate for its Mach-O files, the executable last. No hardened runtime: with a certificate that has no
                   # Apple team, library validation would refuse the Python extension modules.
                   server=desktop/src-tauri/resources/server
-                  find "$server" -type f ! -path "$server/dashhub-server" -print0 | while IFS= read -r -d '' file; do
+                  find "$server" -type f ! -path "$server/dodohub-server" -print0 | while IFS= read -r -d '' file; do
                     if file -b "$file" | grep -q 'Mach-O'; then
                       codesign --force --sign "$identity" --keychain "$kc" --timestamp=none "$file" \
                         || echo "::warning::$file keeps its ad hoc signature"
                     fi
                   done
-                  codesign --force --sign "$identity" --keychain "$kc" --timestamp=none --identifier com.dodohub.server "$server/dashhub-server"
-                  codesign --verify --strict "$server/dashhub-server"
+                  codesign --force --sign "$identity" --keychain "$kc" --timestamp=none --identifier com.dodohub.server "$server/dodohub-server"
+                  codesign --verify --strict "$server/dodohub-server"
                   # Tauri signs with this identity instead of the ad hoc "-" in tauri.conf.json.
                   echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
                   echo "DASHHUB_SIGNING_KEYCHAIN=$kc" >> "$GITHUB_ENV"
@@ -237,7 +237,7 @@ jobs:
               shell: bash
               run: |
                   app="$GITHUB_WORKSPACE/desktop/src-tauri/target/release/bundle/macos/DodoHub.app"
-                  server="$app/Contents/Resources/server/dashhub-server"
+                  server="$app/Contents/Resources/server/dodohub-server"
 
                   /usr/bin/lipo "$server" -verify_arch "$(uname -m)"
                   /usr/bin/lipo "$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")" -verify_arch "$(uname -m)"

@@ -114,8 +114,6 @@
   "core.cpu_temperature": "CPU 온도",
   "core.gpu_temperature": "GPU 온도",
   "core.gpu_fan": "GPU 팬",
-  "core.feedback_too_many": "오늘은 이미 제안을 여러 번 보냈어요. 내일 다시 시도하거나 지금 Discord에서 알려 주세요.",
-  "core.feedback_not_sent": "제안을 보내지 못했어요. 연결을 확인하고 다시 시도하세요.",
   "core.system_disk": "시스템 디스크",
   "core.network": "네트워크",
   "core.page_file": "페이지 파일",

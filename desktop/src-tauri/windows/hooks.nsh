@@ -1,6 +1,6 @@
 !include "Win\RestartManager.nsh"
 
-# Agent hooks and the status line run server\dashhub-server.exe outside the app, so its files stay locked during an update.
+# Agent hooks and the status line run server\dodohub-server.exe outside the app, so its files stay locked during an update.
 # The Restart Manager asks the processes using these files to close, as Windows Installer does. A taskkill by name looks like malware to antivirus engines.
 !macro DASHHUB_FREE_SERVER
   Push $0
@@ -8,7 +8,7 @@
   !insertmacro RestartManager_StartSession $1
   ${If} $1 != ""
     !insertmacro RestartManager_RegisterFile $1 "$INSTDIR\${MAINBINARYNAME}.exe"
-    !insertmacro RestartManager_RegisterFile $1 "$INSTDIR\server\dashhub-server.exe"
+    !insertmacro RestartManager_RegisterFile $1 "$INSTDIR\server\dodohub-server.exe"
     !insertmacro RestartManager_Shutdown $1
     !insertmacro RestartManager_EndSession $1
   ${EndIf}

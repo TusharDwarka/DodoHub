@@ -10,11 +10,11 @@ from . import i18n, keyart
 LOCAL = {"127.0.0.1", "::1"}
 
 STYLE = """
-:root { color-scheme: dark; --ground: #0b090f; --tile: #1a181f; --raise: #27252e; --line: #36313e;
-  --text: #d8d0cd; --text-2: #a0978f; --accent: #6b1a22; --accent-hi: #e57175; --on-accent: #f1e7e4; --ease: cubic-bezier(0.16, 1, 0.3, 1); }
+:root { color-scheme: dark; --ground: #061420; --tile: #0d2430; --raise: #15323f; --line: #26505f;
+  --text: #e4f0f1; --text-2: #a3bcc2; --accent: #0b6b6f; --accent-hi: #5cd3cf; --on-accent: #e9fbfa; --ease: cubic-bezier(0.16, 1, 0.3, 1); }
 @media (prefers-color-scheme: light) {
-  :root { color-scheme: light; --ground: #dedad5; --tile: #ebe8e4; --raise: #f8f6f3; --line: #c0bab3;
-    --text: #26211f; --text-2: #524a45; --accent: #9c2a33; --accent-hi: #8a2a30; --on-accent: #fff; }
+  :root { color-scheme: light; --ground: #d5e9ec; --tile: #eaf6f6; --raise: #fbfefe; --line: #aecbd0;
+    --text: #0f272e; --text-2: #3f5b62; --accent: #0b6b6f; --accent-hi: #0a5f63; --on-accent: #fff; }
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--text); font: 15px/1.45 "Google Sans", "Segoe UI Variable Text", "Segoe UI", Roboto, system-ui, sans-serif; }

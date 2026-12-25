@@ -4,8 +4,8 @@ contact_links:
     url: https://github.com/TusharDwarka/DodoHub/security/advisories/new
     about: Privately, so it can be fixed before anyone else knows about it.
   - name: Guides and documentation
-    url: https://dashhub.alexistb.com/docs
+    url: https://github.com/TusharDwarka/DodoHub/blob/main/docs/INDEX.md
     about: Setup, screens, the Android app, extensions and DodoHub Server, step by step.
-  - name: Extensions marketplace
+  - name: DashHub extension store
     url: https://dashhub.alexistb.com/
-    about: Extensions written by others. Their bugs go to their own repository.
+    about: The community store of DashHub, the project DodoHub is built on. Extensions there are written by others. Their bugs go to their own repository.

@@ -60,7 +60,7 @@ On first launch, an assistant walks you through:
 4. what to show: the clock and weather, music, the PC's controls, your home, your agenda, gaming, streaming, Discord or AI agents. Each pick adds a page. Among the extensions, Websites starts ticked, and Discord too when it is on the PC. The few settings a pick needs are asked right there. Skipped, this step still leaves a home page
 5. connecting the screen: a QR code and the address to open, then one button to allow the device when it shows up. If nothing shows up after 20 seconds, the assistant lists what usually stops it: another Wi-Fi, a typo in the address, or the Windows firewall
 
-When the screen doesn't show up, check that Windows allowed DodoHub on this network. Windows asks the first time DodoHub starts. If you refused, open **Windows Security > Firewall & network protection > Allow an app through firewall** and tick `dashhub-server` for Private. If the network is set to Public, the screens can't reach the PC: set it to Private in **Settings > Network & internet**.
+When the screen doesn't show up, check that Windows allowed DodoHub on this network. Windows asks the first time DodoHub starts. If you refused, open **Windows Security > Firewall & network protection > Allow an app through firewall** and tick `dodohub-server` for Private. If the network is set to Public, the screens can't reach the PC: set it to Private in **Settings > Network & internet**.
 
 A screen needs a recent browser: Chrome or Edge 120, Firefox 121, Safari 17 (iOS or iPadOS 17). The Android app needs Android 5 or later.
 

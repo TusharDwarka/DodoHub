@@ -60,7 +60,7 @@ Use a dedicated X11 display with only the synthetic HUD. Start without the pack:
 
 ~~~sh
 python server/bench_vision_hud.py --allow-isolated-display --non-ocr-only --rates 5 20
-python packaging/verify_vision_bundle.py --isolated-display /path/to/dashhub-server
+python packaging/verify_vision_bundle.py --isolated-display /path/to/dodohub-server
 ~~~
 
 For OCR as well, use matching signed build artifacts in a local directory, a

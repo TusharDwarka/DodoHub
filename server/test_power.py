@@ -2,7 +2,7 @@
 
 The window messages are fed to power.on_message directly, so this runs on any OS. What only a real
 Windows PC shows is the shutdown screen itself: no "Application Error" box for ping.exe,
-dashhub-server.exe or spotify_cli.exe.
+dodohub-server.exe or spotify_cli.exe.
 """
 import asyncio
 import subprocess

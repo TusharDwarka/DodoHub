@@ -197,7 +197,7 @@ function Invoke-DodoHubInstaller {
     }
 
     function Stop-DodoHub {
-        $app = @(Get-Process -Name 'dashhub' -ErrorAction SilentlyContinue)
+        $app = @(Get-Process -Name 'dodohub' -ErrorAction SilentlyContinue)
         if ($app.Count) {
             $state.WasRunning = $true
             Write-Info 'Closing the running DodoHub ...'
@@ -205,7 +205,7 @@ function Invoke-DodoHubInstaller {
         }
         Start-Sleep -Milliseconds 500
         # the server it started, and copies that agent hooks run outside the app
-        foreach ($process in @(Get-Process -Name 'dashhub-server' -ErrorAction SilentlyContinue)) {
+        foreach ($process in @(Get-Process -Name 'dodohub-server' -ErrorAction SilentlyContinue)) {
             try { $process.Kill(); [void]$process.WaitForExit(10000) } catch { }
         }
     }
@@ -222,7 +222,7 @@ function Invoke-DodoHubInstaller {
         $arguments = @()
         if ($state.WasRunning) { $arguments = @('--hidden') }   # it was in the notification area: back there
         for ($try = 1; $try -le 3; $try++) {
-            if (-not (Get-Process -Name 'dashhub' -ErrorAction SilentlyContinue)) {
+            if (-not (Get-Process -Name 'dodohub' -ErrorAction SilentlyContinue)) {
                 if ($arguments.Count) { Start-Process -FilePath $Exe -ArgumentList $arguments -WorkingDirectory (Split-Path -Parent $Exe) }
                 else { Start-Process -FilePath $Exe -WorkingDirectory (Split-Path -Parent $Exe) }
             }
@@ -240,7 +240,7 @@ function Invoke-DodoHubInstaller {
             }
             Start-Sleep -Seconds 1
         }
-        if (Get-Process -Name 'dashhub' -ErrorAction SilentlyContinue) {
+        if (Get-Process -Name 'dodohub' -ErrorAction SilentlyContinue) {
             Write-Caution "DodoHub was started but its server did not answer yet. Its log: $DataDir\dashhub.log"
         } else {
             Write-Caution 'DodoHub did not start. Start it from the Start menu; if Windows blocked it, see Windows Security > App & browser control.'
@@ -391,11 +391,11 @@ function Invoke-DodoHubInstaller {
         $setupName = [IO.Path]::GetFileNameWithoutExtension($asset)
         $done = {
             $now = Get-InstallEntry
-            $now -and $now.Version -eq $ver -and (Test-Path -LiteralPath (Join-Path $now.Folder 'server\dashhub-server.exe'))
+            $now -and $now.Version -eq $ver -and (Test-Path -LiteralPath (Join-Path $now.Folder 'server\dodohub-server.exe'))
         }
         $finished = Wait-SetupProcesses $setupName $done 180
         $entry = Get-InstallEntry
-        if (-not $entry -or -not (Test-Path -LiteralPath (Join-Path $entry.Folder 'server\dashhub-server.exe'))) {
+        if (-not $entry -or -not (Test-Path -LiteralPath (Join-Path $entry.Folder 'server\dodohub-server.exe'))) {
             throw 'The setup did not finish: the DodoHub server folder is missing. Close DodoHub (tray icon > Quit) and run this again.'
         }
         if (-not $finished) { Write-Caution "The setup still reports DodoHub $($entry.Version); Settings > Apps may take a moment to show $ver." }

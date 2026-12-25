@@ -158,31 +158,10 @@
     <string name="advanced_charge_options">Advanced charge control</string>
     <string name="advanced_charge_options_hint">Optional external tool (Amply). Compatible devices may use ADB or Shizuku without root. Check its support list first.</string>
     <string name="suggestions">Suggestions</string>
-    <string name="suggestion_privacy">Your message, app version, language and Android version go to the DodoHub site and its private Discord channel. You can read replies on this device without an account. Avoid personal information.</string>
-    <string name="feedback_inbox">My feedback</string>
-    <string name="feedback_back">Back to feedback</string>
-    <string name="feedback_empty">No feedback on this installation yet.</string>
-    <string name="feedback_loading">Loading feedback…</string>
-    <string name="feedback_error">Couldn\'t load feedback. Try again in a moment.</string>
-    <string name="feedback_unread">Unread reply</string>
-    <string name="feedback_replied">DodoHub reply</string>
-    <string name="feedback_waiting">Waiting for a reply</string>
-    <string name="feedback_available">Already available</string>
-    <string name="feedback_image">Image from the DodoHub team</string>
-    <string name="feedback_talk">This inbox is for quick feedback, so there\'s no reply box here. If you\'d like to talk it over, come say hi on Discord or Reddit.</string>
-    <string name="feedback_number">Feedback %1$d</string>
-    <string name="feedback_yours">Your message</string>
+    <string name="suggestion_privacy">Opens a GitHub issue with your text, which anyone can read. You need a free GitHub account.</string>
     <string name="discord" translatable="false">Discord</string>
     <string name="reddit" translatable="false">Reddit</string>
-    <string name="feedback_sent_with_inbox">Sent. Replies will appear in My feedback.</string>
-    <string name="feedback_retry">Try again</string>
-    <string name="feedback_missing">This feedback is no longer available.</string>
-    <string name="feedback_inbox_count">My feedback (%1$d)</string>
-    <string name="suggestion_hint">Your suggestion</string>
     <string name="suggestion_send">Send suggestion</string>
-    <string name="suggestion_sent">Thanks for your suggestion!</string>
-    <string name="suggestion_rate_limit">You have sent several suggestions today. Try again tomorrow.</string>
-    <string name="suggestion_error">Could not send your suggestion. Check your connection and try again.</string>
     <string name="external_charge_options">External charging (experimental)</string>
     <string name="external_charge_options_hint">Optional direct local Shelly Gen2+ plug control. Adds battery cycles. Requires an independent auto-on timer.</string>
     <string name="plug_address">Dedicated Shelly plug IP</string>

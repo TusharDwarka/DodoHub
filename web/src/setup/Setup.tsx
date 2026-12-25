@@ -1722,9 +1722,9 @@ export function Setup() {
 						);
 					})}
 				</ol>
-				<a class="btn ghost su-help" href="https://discord.gg/M5Wr5Np6JK" target="_blank" rel="noreferrer" title={t("setup.help_on_discord")}>
-					<Icon name="discord" size={16} />
-					<span>{t("setup.help_on_discord")}</span>
+				<a class="btn ghost su-help" href="https://github.com/TusharDwarka/DodoHub/issues" target="_blank" rel="noreferrer" title={t("setup.help_on_github")}>
+					<Icon name="github" size={16} />
+					<span>{t("setup.help_on_github")}</span>
 				</a>
 				{!last && (
 					<button

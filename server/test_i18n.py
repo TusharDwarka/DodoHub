@@ -9,6 +9,8 @@ CALL = re.compile(r"\bt\(([^()]*)")
 SOURCE = "en"
 # The experimental companion ships a smaller set of desktop translations; others use the English fallback.
 PARTIAL_WEB = {"android"}
+# Made for one country: written in the languages read there, the others use the English fallback.
+PARTIAL_PLUGINS = {"mauritius"}
 sys.path.insert(0, str(ROOT / "server"))
 from dashhub.i18n import LANGUAGES  # noqa: E402
 from dashhub.paths import FOLDERS  # noqa: E402
@@ -47,7 +49,7 @@ for ref in web + [ROOT / f"server/dashhub/locales/{SOURCE}.json"] + sorted(ROOT.
             errors.append(f"{ref.relative_to(ROOT)}: {k} should start with {' or '.join(held) or ns + '.'}")
     langs = [ref.parents[1] / lang / ref.name for lang in OTHERS] if ref.parent.name == SOURCE else [ref.with_name(f"{lang}.json") for lang in OTHERS]
     for other in langs:
-        partial = ref in web and ns in PARTIAL_WEB and other.parent.name != "fr"
+        partial = ref in web and ns in PARTIAL_WEB and other.parent.name != "fr" or "plugins" in ref.parts and ns in PARTIAL_PLUGINS and other.stem != "fr"
         if partial and not other.exists():
             continue
         if not other.exists():

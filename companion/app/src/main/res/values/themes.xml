@@ -1,36 +1,36 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <style name="Theme.DodoHub" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="colorPrimary">#E57175</item>
-        <item name="colorOnPrimary">#2A0A0E</item>
-        <item name="colorPrimaryContainer">#6B1A22</item>
-        <item name="colorOnPrimaryContainer">#FFDAD8</item>
-        <item name="colorSecondary">#D9BFC2</item>
-        <item name="colorOnSecondary">#3B2A2E</item>
-        <item name="colorSecondaryContainer">#3B2D33</item>
-        <item name="colorOnSecondaryContainer">#F4DDE0</item>
+        <item name="colorPrimary">#5CD3CF</item>
+        <item name="colorOnPrimary">#00302E</item>
+        <item name="colorPrimaryContainer">#0B5358</item>
+        <item name="colorOnPrimaryContainer">#C4F4F1</item>
+        <item name="colorSecondary">#B5CCCB</item>
+        <item name="colorOnSecondary">#203534</item>
+        <item name="colorSecondaryContainer">#243B3F</item>
+        <item name="colorOnSecondaryContainer">#D3E8E7</item>
         <item name="colorError">#FFB4AB</item>
         <item name="colorOnError">#690005</item>
-        <item name="android:colorBackground">#100E13</item>
-        <item name="colorSurface">#100E13</item>
-        <item name="colorOnSurface">#F1E7E4</item>
-        <item name="colorSurfaceVariant">#2C2731</item>
-        <item name="colorOnSurfaceVariant">#BFB3B9</item>
-        <item name="colorOutline">#8A7E85</item>
-        <item name="colorOutlineVariant">#3A3340</item>
-        <item name="colorSurfaceContainerLowest">#0B0A0E</item>
-        <item name="colorSurfaceContainerLow">#18151B</item>
-        <item name="colorSurfaceContainer">#1D1A21</item>
-        <item name="colorSurfaceContainerHigh">#25212A</item>
-        <item name="colorSurfaceContainerHighest">#2F2A34</item>
-        <item name="android:windowBackground">#100E13</item>
+        <item name="android:colorBackground">#07151D</item>
+        <item name="colorSurface">#07151D</item>
+        <item name="colorOnSurface">#E6F1F2</item>
+        <item name="colorSurfaceVariant">#1D333B</item>
+        <item name="colorOnSurfaceVariant">#AFC4C8</item>
+        <item name="colorOutline">#7A9297</item>
+        <item name="colorOutlineVariant">#29424A</item>
+        <item name="colorSurfaceContainerLowest">#041017</item>
+        <item name="colorSurfaceContainerLow">#0C1E27</item>
+        <item name="colorSurfaceContainer">#10242E</item>
+        <item name="colorSurfaceContainerHigh">#172E39</item>
+        <item name="colorSurfaceContainerHighest">#1F3844</item>
+        <item name="android:windowBackground">#07151D</item>
         <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>
     </style>
 
     <style name="Theme.DodoHub.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">#100E13</item>
+        <item name="windowSplashScreenBackground">#07151D</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo_animated</item>
-        <item name="windowSplashScreenAnimationDuration">590</item>
+        <item name="windowSplashScreenAnimationDuration">520</item>
         <item name="postSplashScreenTheme">@style/Theme.DodoHub</item>
         <item name="android:windowLightStatusBar" tools:targetApi="23">false</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">false</item>

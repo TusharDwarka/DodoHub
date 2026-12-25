@@ -114,8 +114,6 @@
   "core.cpu_temperature": "CPU-temperatur",
   "core.gpu_temperature": "GPU temperatur",
   "core.gpu_fan": "GPU-vifte",
-  "core.feedback_too_many": "Du har allerede sendt noen forslag i dag. Prøv igjen i morgen, eller fortell oss på Discord med en gang.",
-  "core.feedback_not_sent": "Forslaget kunne ikke sendes. Sjekk tilkoblingen og prøv igjen.",
   "core.system_disk": "Systemdisk",
   "core.network": "Nettverk",
   "core.page_file": "Sidefil",

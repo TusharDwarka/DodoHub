@@ -18,7 +18,7 @@
 
 ## What leaves your PC
 
-The website and its store have their own [privacy policy](https://dashhub.alexistb.com/privacy).
+The extension store belongs to DashHub, the project DodoHub is built on, and has its own [privacy policy](https://dashhub.alexistb.com/privacy).
 
 **DodoHub itself**
 
@@ -28,13 +28,15 @@ The website and its store have their own [privacy policy](https://dashhub.alexis
 | At startup and every 15 minutes, if you installed something from the store | dashhub.alexistb.com | The names and versions of those extensions, themes and widgets, and your DodoHub version |
 | When you open the store or install from it | dashhub.alexistb.com, then GitHub or GitLab for the files | What you open or install, and your DodoHub version |
 | When you install the Companion app or a text recognition pack from DodoHub | GitHub | A download request |
-| When you send a suggestion or read the replies | dashhub.alexistb.com | Your text, the app version, your language and a short description of your setup: the system and its version (on Linux, the distribution and the desktop), the kind of package, the processor type and the web engine |
+| When you send a suggestion | GitHub, in your browser | It opens a public issue with your text and your browser's version. You review it before it is posted |
 
 **Extensions included with DodoHub**, only while you use them
 
 | Extension | Where | What |
 | --- | --- | --- |
 | Weather | Open-Meteo | Your city name, then its coordinates. While the PC is off, the screen asks Open-Meteo itself |
+| Mauritius | The Mauritius Meteorological Services, GitHub (power cuts published by the CEB), Google Calendar (public holidays) and open.er-api.com (rates) | Requests for the same public pages for everyone. Your district and town stay on the PC. It checks for cyclone warnings with no widget placed, unless you turn off **Notify cyclone and torrential rain warnings** |
+| RSS | The sites of your feeds, Le Défi and ION News at first | A request for each feed |
 | Media, for lyrics | LRCLIB, Unison, lrc.red and lrcmux | The track title, artist and length |
 | Games | Steam, GOG, Epic Games, Microsoft and Wikipedia, plus SteamGridDB if you add a key | The games you have, to find covers, descriptions and ratings. Turn off **Get missing covers and game details online** to stop it |
 | AI agents, for quotas | The provider of each agent you use, such as Anthropic, OpenAI, GitHub, Google, xAI or Mistral | A usage request made with the sign-in that agent already keeps on your PC. Turn off **Read quotas from your agent accounts** to stop it |
@@ -55,6 +57,6 @@ Any service you contact sees your IP address. HTML and web page widgets, and ext
 
 The server uses about 50 MB of memory and less than 0.2% of the CPU. The compiled interface is under 20 KB compressed.
 
-### Android Companion battery data and suggestions
+### Android Companion battery data
 
-Battery measurements and the rolling 24-hour sample history stay on the Android device and are sent only to its paired DodoHub PC through the existing local Companion sync. Measurements are collected while Companion is running. Suggestions are optional: tapping Send transfers the message, Companion version, language and Android version to the DodoHub website and its private Discord feedback channel. New versions keep a private access key on the Android or desktop installation that sent the suggestion so it can read replies without an account. The site stores only the key's hash and deletes private feedback tickets and replies after 90 days. The Discord notification does not include that key. The site uses the existing IP-based daily feedback rate limit. No pairing token, battery measurements or device identifiers are attached. Optional local Shelly control stores its private address and device ID only on Android; the paired PC receives only the control mode, thresholds and last reported status.
+Battery measurements and the rolling 24-hour sample history stay on the Android device and are sent only to its paired DodoHub PC through the existing local Companion sync. Measurements are collected while Companion is running. Suggestions open a public GitHub issue in the browser, which you review before posting. Optional local Shelly control stores its private address and device ID only on Android; the paired PC receives only the control mode, thresholds and last reported status.

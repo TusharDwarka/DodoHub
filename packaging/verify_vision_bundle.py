@@ -1,6 +1,6 @@
 """Opt-in end-to-end test of the PyInstaller server on an isolated X11 display.
 
-Usage: python packaging/verify_vision_bundle.py --isolated-display --ocr-assets PATH /path/to/dashhub-server
+Usage: python packaging/verify_vision_bundle.py --isolated-display --ocr-assets PATH /path/to/dodohub-server
 Needs an X11 test display, tkinter, aiohttp, Pillow and psutil. The HUD is synthetic;
 an optional, signed test asset is installed into a temp directory after the lean checks.
 """
@@ -168,7 +168,7 @@ def workers_of(pid):
             args = proc.cmdline()
             if args and (
                 "--multiprocessing-fork" in args[1:]
-                or (Path(args[0]).stem == "dashhub-server" and args[1:] == ["--vision-worker"])
+                or (Path(args[0]).stem == "dodohub-server" and args[1:] == ["--vision-worker"])
                 or Path(args[0]).stem == "dashhub-ocr"
             ):
                 workers.append(proc)

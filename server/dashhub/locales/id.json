@@ -114,8 +114,6 @@
   "core.cpu_temperature": "Suhu CPU",
   "core.gpu_temperature": "Suhu GPU",
   "core.gpu_fan": "Kipas GPU",
-  "core.feedback_too_many": "Anda sudah mengirim beberapa saran hari ini. Coba lagi besok, atau sampaikan langsung kepada kami di Discord.",
-  "core.feedback_not_sent": "Saran tidak dapat dikirim. Periksa koneksi Anda lalu coba lagi.",
   "core.system_disk": "Disk sistem",
   "core.network": "Jaringan",
   "core.page_file": "File halaman",

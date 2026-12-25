@@ -474,7 +474,7 @@ fn server_command(app: &AppHandle) -> Command {
         cmd.args(parts).current_dir(concat!(env!("CARGO_MANIFEST_DIR"), "/../../server"));
         return cmd;
     }
-    let exe = if cfg!(windows) { "dashhub-server.exe" } else { "dashhub-server" };
+    let exe = if cfg!(windows) { "dodohub-server.exe" } else { "dodohub-server" };
     Command::new(app.path().resource_dir().unwrap_or_default().join("server").join(exe))
 }
 

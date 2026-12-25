@@ -6,14 +6,14 @@
   <title>DodoHub</title>
   <style>
     :root {
-      --ground: #08070d;
-      --raise: #27252e;
-      --line: #36313e;
-      --accent: #6b1a22;
-      --accent-hi: #e57175;
-      --on-accent: #f1e7e4;
-      --text: #d8d0cd;
-      --text-2: #a0978f;
+      --ground: #061420;
+      --raise: #12303d;
+      --line: #24505f;
+      --accent: #0b6b6f;
+      --accent-hi: #5cd3cf;
+      --on-accent: #e9fbfa;
+      --text: #e4f0f1;
+      --text-2: #a3bcc2;
       --ease: cubic-bezier(0.16, 1, 0.3, 1);
       color-scheme: dark;
     }
@@ -34,7 +34,7 @@
       position: absolute;
       inset: -60%;
       border-radius: 50%;
-      background: radial-gradient(closest-side, rgb(213 43 62 / 0.16), transparent);
+      background: radial-gradient(closest-side, rgb(31 181 174 / 0.2), transparent);
       opacity: 0;
       animation: halo 1600ms var(--ease) 700ms both;
       pointer-events: none;
@@ -204,20 +204,24 @@
     <div class="mark">
       <svg class="logo intro busy" id="logo" width="104" height="104" viewBox="0 0 320 320" aria-hidden="true">
         <defs>
-          <linearGradient id="b" x1="0" y1="0" x2="0.16" y2="1"><stop offset="0" stop-color="#3b3f46" /><stop offset="1" stop-color="#292c33" /></linearGradient>
-          <linearGradient id="r" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#d52b3e" /><stop offset="1" stop-color="#cd2637" /></linearGradient>
-          <linearGradient id="s" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#90939f" /><stop offset="1" stop-color="#818592" /></linearGradient>
-          <linearGradient id="c" x1="0" y1="0" x2="0.1" y2="1"><stop offset="0" stop-color="#f64f4d" /><stop offset="1" stop-color="#ee4947" /></linearGradient>
-          <linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".19" /><stop offset="1" stop-color="#fff" stop-opacity=".025" /></linearGradient>
+          <linearGradient id="b" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0" stop-color="#1fb5ae" /><stop offset="1" stop-color="#0b5468" /></linearGradient>
+          <linearGradient id="body" x1="0" y1="0" x2="0.12" y2="1"><stop offset="0" stop-color="#fdf6e9" /><stop offset="1" stop-color="#e3d3b8" /></linearGradient>
+          <linearGradient id="beak" x1="0" y1="0" x2="0.12" y2="1"><stop offset="0" stop-color="#ffb84d" /><stop offset="1" stop-color="#ee5f3d" /></linearGradient>
+          <linearGradient id="eye" x1="0" y1="0" x2="0.12" y2="1"><stop offset="0" stop-color="#0f4250" /><stop offset="1" stop-color="#082c38" /></linearGradient>
+          <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
+          <linearGradient id="e" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75" /><stop offset="0.45" stop-color="#fff" stop-opacity=".08" /><stop offset="1" stop-color="#fff" stop-opacity=".3" /></linearGradient>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset="0.5" stop-color="#fff" stop-opacity=".16" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
           <clipPath id="p"><rect x="8" y="8" width="304" height="304" rx="65" /></clipPath>
         </defs>
-        <rect class="lg-plate" x="8" y="8" width="304" height="304" rx="65" fill="url(#b)" />
-        <g class="lg-keys" stroke="url(#e)" stroke-width="1.15">
-          <rect class="lg-key" x="52" y="55" width="102" height="102" rx="26" fill="url(#r)" style="--i: 0; --dx: 57px; --dy: 57px" />
-          <rect class="lg-key" x="166" y="55" width="102" height="102" rx="26" fill="url(#s)" style="--i: 1; --dx: -57px; --dy: 57px" />
-          <rect class="lg-key" x="166" y="169" width="102" height="102" rx="26" fill="url(#c)" style="--i: 2; --dx: -57px; --dy: -57px" />
-          <rect class="lg-key" x="52" y="169" width="102" height="102" rx="26" fill="url(#s)" style="--i: 3; --dx: 57px; --dy: -57px" />
+        <g class="lg-plate">
+          <rect x="8" y="8" width="304" height="304" rx="65" fill="url(#b)" />
+          <path d="M0,0 H320 V96 C240,140 110,120 0,170 Z" fill="url(#s)" clip-path="url(#p)" />
+          <rect x="10" y="10" width="300" height="300" rx="63" fill="none" stroke="url(#e)" stroke-width="4" />
+        </g>
+        <g class="lg-keys" clip-path="url(#p)">
+          <path class="lg-key" d="M136,58 C178,58 206,86 204,126 C202,158 184,172 184,198 C184,228 222,244 222,300 L222,420 L58,420 L58,300 C58,246 86,218 86,178 C86,160 74,148 74,122 C74,86 98,58 136,58 Z" fill="url(#body)" style="--i: 0; --dx: 0px; --dy: 60px" />
+          <path class="lg-key" d="M178,92 C214,76 276,88 280,142 C281,166 272,184 258,193 C257,174 247,164 229,161 C209,158 192,164 178,158 C190,138 190,112 178,92 Z" fill="url(#beak)" style="--i: 1; --dx: 0px; --dy: 0px" />
+          <path class="lg-key" d="M148,106 A12,12 0 1 1 148,130 A12,12 0 1 1 148,106 Z" fill="url(#eye)" style="--i: 2; --dx: 0px; --dy: 0px" />
         </g>
         <g clip-path="url(#p)"><rect class="lg-sheen" x="-200" y="-40" width="160" height="400" fill="url(#g)" /></g>
       </svg>

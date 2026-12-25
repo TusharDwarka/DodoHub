@@ -26,6 +26,7 @@ MAX_TITLE = 200
 MAX_WAIT = 6 * 3600
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DodoHub feed reader)", "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5"}
 TAG = re.compile(r"<[^>]*>")
+LOCAL = [{"name": "Le Défi", "url": "https://defimedia.info/rss.xml"}, {"name": "ION News", "url": "https://ionnews.mu/feed/"}]
 
 
 def open_url(url):
@@ -144,7 +145,7 @@ class Rss(Plugin):
     setup_help = "rss.feeds_help"
 
     settings = [
-        field("feeds", "rss.feeds", kind="entries", default=[], quick=True, required=True, help="rss.feeds_help",
+        field("feeds", "rss.feeds", kind="entries", default=LOCAL, quick=True, required=True, help="rss.feeds_help",
               choices=[["name", "rss.feed_name"], ["url", "rss.feed_link"]]),
         field("every", "rss.every", kind="number", default=15, min=5, max=1440, help="rss.every_help"),
     ]

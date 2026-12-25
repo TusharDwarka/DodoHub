@@ -54,13 +54,13 @@ cd desktop/src-tauri
 cargo tauri build                  # app and installers
 ```
 
-`packaging/build.py --skip-web` reuses `web/dist` without rebuilding it. The bundled server (a `dashhub-server/` folder rather than a single file: it starts faster and antivirus software trusts it more) lands in `desktop/src-tauri/resources/server/`, which Tauri ships with the app. Plugin folders whose name starts with `_`, such as the template, are left out of the bundle.
+`packaging/build.py --skip-web` reuses `web/dist` without rebuilding it. The bundled server (a `dodohub-server/` folder rather than a single file: it starts faster and antivirus software trusts it more) lands in `desktop/src-tauri/resources/server/`, which Tauri ships with the app. Plugin folders whose name starts with `_`, such as the template, are left out of the bundle.
 
 What `cargo tauri build` produces, in `desktop/src-tauri/target/release/bundle/`:
 
 - Windows: `nsis/DodoHub_0.1.0_x64-setup.exe` (per-user install, no admin rights). `cargo tauri build --bundles nsis` saves you from installing WiX for the `.msi`.
 - macOS: `macos/DodoHub.app` and `dmg/DodoHub_0.1.0_aarch64.dmg` on Apple Silicon or `dmg/DodoHub_0.1.0_x64.dmg` on Intel, ad-hoc signed. The release workflow builds both natively, including the bundled Python executable and architecture-specific updater signatures.
-- Linux: `deb/`, `rpm/` and `appimage/`. The `.deb` and `.rpm` install the udev rule `packaging/linux/70-dashhub.rules` (SteelSeries headsets over hidraw, `/dev/uinput`). `sh packaging/install-linux.sh` installs the local build into `~/.local` instead, without root (see [LINUX.md](LINUX.md)).
+- Linux: `deb/`, `rpm/` and `appimage/`. The `.deb` and `.rpm` install the udev rule `packaging/linux/70-dodohub.rules` (SteelSeries headsets over hidraw, `/dev/uinput`). `sh packaging/install-linux.sh` installs the local build into `~/.local` instead, without root (see [LINUX.md](LINUX.md)).
 
 ## The clip engine
 
@@ -68,7 +68,7 @@ On Windows and macOS, the **Clips** extension records with `native/clip`, a smal
 
 ```sh
 cd native/clip && cargo build --release
-python smoke.py target/release/dashhub-clip    # .exe on Windows: records this screen for a few seconds and checks the file
+python smoke.py target/release/dodohub-clip    # .exe on Windows: records this screen for a few seconds and checks the file
 ```
 
 Build it from its own folder, where `.cargo/config.toml` links the Visual C++ runtime into the program. Linux has nothing to build: DodoHub drives [GPU Screen Recorder](https://git.dec05eba.com/gpu-screen-recorder/about/), which the user installs, as a separate program.
@@ -86,7 +86,7 @@ In PowerShell: `$env:DASHHUB_SERVER_CMD = "python -m dashhub"` before `cargo run
 
 ## How the app and the server talk
 
-The app starts `dashhub-server --managed --data <folder>`, with standard input and output connected to it (and no console window on Windows).
+The app starts `dodohub-server --managed --data <folder>`, with standard input and output connected to it (and no console window on Windows).
 
 - On standard output, the server only writes announcements, one per line: `DASHHUB {"event": "ready", "port": …, "url": "http://127.0.0.1:<port>/app", "hub_url": …, "lang": "en", "autostart": true}`. `ready` arrives when it listens, and again after an in-place restart (new port). `settings` arrives when the settings change or when this PC's addresses change (an interface connects, disconnects or gets a new address). Everything else goes to `<folder>/dashhub.log`.
 - On `ready`, the window loads `url`. On `ready` and `settings`, the app rebuilds the tray menu in the language it received and turns start-at-sign-in on or off (with `--hidden`: the app then starts in the notification area, without a window).

@@ -1,14 +1,9 @@
 import os
-import platform
 import re
-import sys
 
 import aiohttp
 
-from .paths import FROZEN
-
 REPO = os.getenv("DASHHUB_RELEASES_REPO", "TusharDwarka/DodoHub")
-MAX_FEEDBACK = 1000
 LEAD = re.compile(r"\*\*(.+?)\*\*")
 LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 TIMEOUT = aiohttp.ClientTimeout(total=10)
@@ -42,28 +37,3 @@ async def release(tag):
                 r.raise_for_status()
                 _notes[tag] = highlights((await r.json()).get("body") or "")
     return _notes[tag]
-
-
-def _package(env):
-    for key, name in (("APPIMAGE", "AppImage"), ("FLATPAK_ID", "Flatpak"), ("SNAP", "Snap")):
-        if env.get(key):
-            return name
-    return "installed" if FROZEN else "source"
-
-
-def system(env=None):
-    """What tells one setup from another when something misbehaves. No name, no address and no path in it."""
-    env = os.environ if env is None else env
-    found = {"arch": platform.machine(), "package": _package(env)}
-    if sys.platform == "linux":
-        try:
-            release = platform.freedesktop_os_release()
-        except OSError:
-            release = {}
-        found["system"] = release.get("PRETTY_NAME") or release.get("NAME") or ""
-        found["desktop"] = " ".join(v for v in (env.get("XDG_CURRENT_DESKTOP"), env.get("XDG_SESSION_TYPE")) if v)
-    elif sys.platform == "win32":
-        found["system"] = f"Windows {platform.release()} {platform.version()}"
-    elif sys.platform == "darwin":
-        found["system"] = f"macOS {platform.mac_ver()[0]}"
-    return {key: value[:80] for key, value in found.items() if value}

@@ -58,5 +58,5 @@ Every file in `docs/` and what it is for. AI agents: start with the `ai/` files,
 
 ## Elsewhere
 
-- Public guides on the market site (custom HTML, widgets, publishing, API requests, MCP, themes, server): sources in `market/app/routes/docs/`.
+- Public guides of DashHub, which DodoHub is built on (custom HTML, widgets, API requests, MCP, themes, server): <https://dashhub.alexistb.com/docs>.
 - Images used by these docs: `media/`.

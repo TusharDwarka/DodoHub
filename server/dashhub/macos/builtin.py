@@ -299,7 +299,7 @@ def audio_defaults():
 
 
 def _close(name):
-    if not name or name in ("com.dodohub.desktop", "dashhub", "dashhub-server"):
+    if not name or name in ("com.dodohub.desktop", "dodohub", "dodohub-server"):
         raise ValueError("Select an application other than DodoHub")
     with objc.autorelease_pool():
         for app in NSWorkspace.sharedWorkspace().runningApplications():

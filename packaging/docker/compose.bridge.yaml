@@ -3,7 +3,7 @@
 # bridge, so Cast is limited: see docs/SERVER.md.
 services:
   dashhub:
-    image: ghcr.io/tushardwarka/dashhub-server:latest
+    image: ghcr.io/tushardwarka/dodohub-server:latest
     container_name: dashhub
     restart: unless-stopped
     ports:

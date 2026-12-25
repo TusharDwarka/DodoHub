@@ -1,5 +1,5 @@
 [package]
-name = "dashhub-clip"
+name = "dodohub-clip"
 version = "0.1.0"
 description = "The clip engine of DodoHub: keeps the last seconds of the screen and its sound, and writes them when asked"
 edition = "2021"

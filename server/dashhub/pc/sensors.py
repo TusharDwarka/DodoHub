@@ -14,7 +14,7 @@ FLAGS = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
 CONSENT = r"Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore"
 MAX_COMMANDS = 20
 MAX_OUTPUT = 200
-OWN = {Path(sys.executable).stem.lower(), "dashhub"}
+OWN = {Path(sys.executable).stem.lower(), "dodohub"}
 
 
 def slug(text):

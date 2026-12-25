@@ -84,7 +84,7 @@ jobs:
                   cd native/clip
                   cargo test --locked
                   cargo build --release --locked
-                  python smoke.py target/release/dashhub-clip
+                  python smoke.py target/release/dodohub-clip
             - name: Notifications regression test
               run: python plugins/notifications/test_notifications.py
             - name: Hub and editor in WebKit
@@ -137,11 +137,11 @@ jobs:
                   test -f "$app/Contents/Info.plist"
                   exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")
                   test -x "$app/Contents/MacOS/$exe"
-                  test -x "$app/Contents/Resources/server/dashhub-server"
+                  test -x "$app/Contents/Resources/server/dodohub-server"
                   arch="$(uname -m)"
                   helper=$(find "$app/Contents/Resources/server" -name libDodoHubMedia.dylib -path '*plugins/media/native/*' | head -1)
                   test -n "$helper"
-                  for binary in "$app/Contents/MacOS/$exe" "$app/Contents/Resources/server/dashhub-server" "$helper"; do
+                  for binary in "$app/Contents/MacOS/$exe" "$app/Contents/Resources/server/dodohub-server" "$helper"; do
                     echo "Checking $binary (expected $arch)"
                     /usr/bin/lipo -archs "$binary"
                     /usr/bin/lipo "$binary" -verify_arch "$arch"

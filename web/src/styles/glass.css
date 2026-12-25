@@ -149,6 +149,15 @@
 		background: none;
 	}
 
+	[data-glass] :is(.su-key:not(.on), .su-app-config) {
+		background: color-mix(in srgb, var(--tile) 52%, transparent);
+		box-shadow: inset 0 1px 0 color-mix(in srgb, var(--rim-hi) 50%, transparent);
+	}
+
+	[data-glass] button.su-key:hover:not(:disabled):not(.on) {
+		background: color-mix(in srgb, var(--raise) 72%, transparent);
+	}
+
 	[data-glass] .ed {
 		--field: color-mix(in srgb, var(--text) 8%, transparent);
 	}

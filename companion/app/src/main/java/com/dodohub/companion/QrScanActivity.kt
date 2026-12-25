@@ -144,7 +144,7 @@ class QrScanActivity : Activity() {
         }
         val controls = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(0xe9100e13.toInt())
+            setBackgroundColor(0xe907151d.toInt())
             addView(zoomControls, LinearLayout.LayoutParams(-1, -2))
             addView(instruction, LinearLayout.LayoutParams(-1, -2))
         }
@@ -561,11 +561,11 @@ class QrScanActivity : Activity() {
         }
         val fill = StateListDrawable().apply {
             addState(intArrayOf(-android.R.attr.state_enabled), shape(0xff1a171e.toInt(), 0xff302833.toInt()))
-            addState(intArrayOf(android.R.attr.state_focused), shape(0xff321e28.toInt(), 0xffe57175.toInt()))
-            addState(intArrayOf(), shape(0xff25212a.toInt(), 0xff514553.toInt()))
+            addState(intArrayOf(android.R.attr.state_focused), shape(0xff12353c.toInt(), 0xff5cd3cf.toInt()))
+            addState(intArrayOf(), shape(0xff172e39.toInt(), 0xff3a5963.toInt()))
         }
         backgroundTintList = null
-        background = RippleDrawable(ColorStateList.valueOf(0x33e57175), fill, null)
+        background = RippleDrawable(ColorStateList.valueOf(0x335cd3cf), fill, null)
         elevation = 0f
         stateListAnimator = null
     }

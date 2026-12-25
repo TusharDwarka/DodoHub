@@ -114,8 +114,6 @@
   "core.cpu_temperature": "Temperatura da CPU",
   "core.gpu_temperature": "Temperatura da GPU",
   "core.gpu_fan": "Ventoinha da GPU",
-  "core.feedback_too_many": "Você já enviou algumas sugestões hoje. Tente de novo amanhã ou fale com a gente no Discord agora mesmo.",
-  "core.feedback_not_sent": "Não foi possível enviar a sugestão. Verifique sua conexão e tente de novo.",
   "core.system_disk": "Disco do sistema",
   "core.network": "Rede",
   "core.page_file": "Arquivo de paginação",

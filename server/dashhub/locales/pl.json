@@ -114,8 +114,6 @@
   "core.cpu_temperature": "Temperatura procesora",
   "core.gpu_temperature": "Temperatura karty graficznej",
   "core.gpu_fan": "Wentylator karty graficznej",
-  "core.feedback_too_many": "Dziś wysłano już kilka sugestii. Spróbuj jutro albo napisz do nas od razu na Discordzie.",
-  "core.feedback_not_sent": "Nie udało się wysłać sugestii. Sprawdź połączenie i spróbuj ponownie.",
   "core.system_disk": "Dysk systemowy",
   "core.network": "Sieć",
   "core.page_file": "Plik stronicowania",

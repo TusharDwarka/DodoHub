@@ -661,6 +661,24 @@ Shows whether your websites answer, how fast, and warns you when one goes down.
 
 DodoHub opens each site from your PC, like a browser would, and checks its security certificate twice a day so it can warn you before it expires. A site counts as down after two failed checks in a row. Only the site's name shows on the screens.
 
+## Mauritius
+
+On out of the box, with a ready-made page under **Add a page → Mauritius**. Choose your **District** under **Extensions → Mauritius**, and a **Town or street** to narrow it down.
+
+- **Weather warnings:** the cyclone, torrential rain or special weather bulletin in force, in the words of the Mauritius Meteorological Services, or the forecast in quiet weather. A tap opens the whole bulletin. When the last answer is over an hour old, the widget says so instead of claiming that nothing is in force.
+- **Power cuts:** those the CEB has planned, from the community dataset [mauritius-dataset-electricity](https://github.com/MrSunshyne/mauritius-dataset-electricity). Unplanned cuts are not in it.
+- **Public holidays:** the next one and the ones after it. A feast set by the moon says that its date is to be confirmed.
+- **Rupee rates:** what one unit of each currency is worth, updated once a day by [Exchange Rate API](https://www.exchangerate-api.com).
+
+DodoHub notifies a new cyclone or torrential rain bulletin, and a power cut planned near you, once each. It is a convenience and not an official alert service: in a storm, follow the radio and the Meteorological Services.
+
+| State | What it holds |
+| --- | --- |
+| `mauritius.weather.level` | `calm`, `notice` or `alert`, for a rule or an automation |
+| `mauritius.cuts` | How many cuts are planned near you |
+| `mauritius.rates.USD` | Rupees for one US dollar, and the same for the other currencies |
+| `mauritius.holidays.0.name`, `mauritius.holidays.0.day` | The next public holiday |
+
 ## RSS feeds
 
 The latest headlines from RSS and Atom feeds, newest first.

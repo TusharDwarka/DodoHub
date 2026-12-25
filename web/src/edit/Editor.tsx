@@ -38,7 +38,6 @@ import { PagesFromCatalogue } from "./Catalogue";
 import { openPalette, paletteKeys } from "./CommandPalette";
 import { Extensions, QuickSettings } from "./Extensions";
 import { ExtensionUpdates } from "./ExtensionUpdates";
-import { FeedbackBadge } from "./FeedbackInbox";
 import { Fields, visibleFields } from "./Fields";
 import { Library } from "./Library";
 import { condsText, Gestures, States } from "./Logic";
@@ -1508,7 +1507,6 @@ export function Editor() {
 				<ThemeButton />
 				<button type="button" class="btn ed-icon ed-settings" aria-label={t("editor.settings")} title={t("editor.settings")} onClick={() => openDialog("settings")}>
 					<Icon name="settings" size={18} />
-					<FeedbackBadge />
 				</button>
 				<button
 					type="button"

@@ -20,7 +20,7 @@ KDE_X11 = {"DISPLAY": ":0", "XDG_SESSION_TYPE": "x11", "XDG_CURRENT_DESKTOP": "K
 r = check(UBUNTU, GNOME_WAYLAND, nothing, uinput_ok=False)
 assert [m["id"] for m in r["missing"]] == ["audio", "clipboard", "links", "dialog", "ping", "uinput"], r["missing"]
 assert r["command"].splitlines()[0] == "sudo apt install iputils-ping pulseaudio-utils wl-clipboard xdg-utils zenity"
-assert "sudo tee /etc/udev/rules.d/70-dashhub.rules" in r["command"] and 'KERNEL=="uinput"' in r["command"]
+assert "sudo tee /etc/udev/rules.d/70-dodohub.rules" in r["command"] and 'KERNEL=="uinput"' in r["command"]
 assert r["script"].startswith("apt-get update -q || true && DEBIAN_FRONTEND=noninteractive apt-get install -y ")
 
 r = check(MANJARO, KDE_X11, nothing, uinput_ok=True)

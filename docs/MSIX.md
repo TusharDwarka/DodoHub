@@ -54,7 +54,7 @@ The app knows it runs from a package because Windows gives it a package family n
 - Import: on its first start, if that folder does not exist and `%APPDATA%\com.dodohub.desktop\settings.json` does, the Store build copies the whole data folder of the installer build (settings, profiles, extensions, plugin data). The installer's data is left as it is.
 - Start at sign-in: the logon task runs the execution alias `%LOCALAPPDATA%\Microsoft\WindowsApps\dodohub.exe`, because the package folder changes with every update.
 - `dashhub://` links: declared in the manifest.
-- Firewall: the manifest opens inbound TCP 40000 to 48999 (the range the server picks its port from) for `server\dashhub-server.exe`, on every network profile. Windows removes the rule on uninstall.
+- Firewall: the manifest opens inbound TCP 40000 to 48999 (the range the server picks its port from) for `server\dodohub-server.exe`, on every network profile. Windows removes the rule on uninstall.
 
 ## Tests run
 
@@ -84,7 +84,7 @@ Nothing was removed from the Store build. These are the places where a reviewer 
 - Extensions and commands. DodoHub runs Python extensions installed from the market and commands the user types. Store policy 10.2.2 allows code that stays within the described features, so the listing has to say that DodoHub installs extensions and runs user commands.
 - Firewall rule on every profile. Limiting it to Private and Domain was tried first: on a network filed under Public (the Windows default) no device could connect. The server refuses any device that is not allowed in the settings.
 - Start at sign-in uses a scheduled task and not a manifest `StartupTask`, so it does not show under Settings, Apps, Startup, and the task stays after an uninstall (it then points to an alias that no longer exists and does nothing). Moving to `StartupTask` is the fix if a reviewer asks.
-- Agent hooks (Claude Code and others) hold the full path of `dashhub-server.exe`, which includes the package version. DodoHub rewrites them at each start, so they are stale only between a Store update and the next start. They stay in the agents' settings after an uninstall, like with the installer.
+- Agent hooks (Claude Code and others) hold the full path of `dodohub-server.exe`, which includes the package version. DodoHub rewrites them at each start, so they are stale only between a Store update and the next start. They stay in the agents' settings after an uninstall, like with the installer.
 - WebView2. An MSIX cannot run the WebView2 installer the `.exe` ships. Windows 11 always has the runtime, Windows 10 has it on updated PCs. The manifest asks for Windows 10 2004 (19041) or later.
 - Installer and Store build side by side. They share the single-instance lock, the logon task name and the saved port, so only one runs at a time and the last one started owns the task. Their data folders are separate after the import.
 - Icons come from `desktop/src-tauri/icons` at one size each (44, 50 and 150 px), without a `resources.pri`. The Start menu scales them, so they can look soft on a high-density screen.

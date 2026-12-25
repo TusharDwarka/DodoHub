@@ -310,7 +310,7 @@ async def main():
     await plugin.play_url("u1", "https://example.com/a.mp3")
     assert speaker.media_controller.calls == [("pause",), ("queue_next",), ("seek", 42.0), ("play_media", "https://example.com/a.mp3", "audio/mpeg")]
     assert speaker.calls == [("muted", True), ("up", 0.05), ("volume", 0.75), ("volume", 1.0)]
-    await fails(plugin.media("u2", "pause"), "dashhub")
+    await fails(plugin.media("u2", "pause"), "dodohub")
     await plugin.media("u2", "volume_down")
     await fails(plugin.media("u9", "pause"), "network")
     await fails(plugin.play_url("u1", "file:///etc/passwd"), "address")

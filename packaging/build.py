@@ -3,7 +3,7 @@
 python packaging/build.py             compile web/ (pnpm build), puis le serveur (PyInstaller)
 python packaging/build.py --skip-web  reuses web/dist as it is
 
-Output: desktop/src-tauri/resources/server/dashhub-server(.exe), ready for cargo tauri build.
+Output: desktop/src-tauri/resources/server/dodohub-server(.exe), ready for cargo tauri build.
 Requires: python -m pip install -r server/requirements.txt pyinstaller, pnpm for web/ and cargo for the license list.
 """
 import argparse
@@ -39,12 +39,12 @@ def main():
     # Without the column of each instruction, which only draws the ^^^^ of a traceback, the server keeps 0.9 MB less in memory.
     run([sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean",
          "--distpath", BUILD / "dist", "--workpath", BUILD / "work",
-         ROOT / "packaging" / "dashhub-server.spec"], ROOT, PYTHONNODEBUGRANGES="1")
+         ROOT / "packaging" / "dodohub-server.spec"], ROOT, PYTHONNODEBUGRANGES="1")
 
     shutil.rmtree(TARGET, ignore_errors=True)
-    shutil.copytree(BUILD / "dist" / "dashhub-server", TARGET, symlinks=True)
+    shutil.copytree(BUILD / "dist" / "dodohub-server", TARGET, symlinks=True)
     run([sys.executable, ROOT / "packaging" / "licenses.py", TARGET / "licenses"], ROOT)
-    exe = TARGET / ("dashhub-server.exe" if sys.platform == "win32" else "dashhub-server")
+    exe = TARGET / ("dodohub-server.exe" if sys.platform == "win32" else "dodohub-server")
     assert exe.exists(), f"{exe} is missing after the build"
     size = sum(f.stat().st_size for f in TARGET.rglob("*") if f.is_file())
     print(f"Server ready: {exe} ({size / 1e6:.0f} MB)")

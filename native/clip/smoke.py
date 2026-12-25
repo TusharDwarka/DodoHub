@@ -1,6 +1,6 @@
 """Records this screen for a few seconds with the built engine and checks the file it writes.
 
-    python native/clip/smoke.py <dashhub-clip> [seconds] [json merged into the settings]
+    python native/clip/smoke.py <dodohub-clip> [seconds] [json merged into the settings]
 
 Prints what the engine says, its cost, and where the clip is. Exits with 0 when macOS refuses the screen, as on a build server.
 """
@@ -39,7 +39,7 @@ def main():
     config = {"height": 1080, "fps": 60, "bitrate": 12_000_000, "seconds": 30, "sources": [{"id": "default", "kind": "output", "level": 1}], **extra}
     # Every screen of this computer, as when the owner picks them all.
     screens = [{**config, "monitor": m["id"], "strict": True} for m in found["monitors"]]
-    target = Path(tempfile.mkdtemp(prefix="dashhub-clip-")) / "clip é.mp4"
+    target = Path(tempfile.mkdtemp(prefix="dodohub-clip-")) / "clip é.mp4"
     engine = subprocess.Popen([exe], stdin=subprocess.PIPE, stdout=subprocess.PIPE, encoding="utf-8")
     events, changed = [], threading.Condition()
 

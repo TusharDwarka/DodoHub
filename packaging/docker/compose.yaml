@@ -2,7 +2,7 @@
 # them reach the dashboards. See docs/SERVER.md for bridge networking and the other settings.
 services:
   dashhub:
-    image: ghcr.io/tushardwarka/dashhub-server:latest
+    image: ghcr.io/tushardwarka/dodohub-server:latest
     # To build from this checkout instead:  build: ../..
     container_name: dashhub
     network_mode: host

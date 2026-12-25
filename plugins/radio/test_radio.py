@@ -243,6 +243,11 @@ async def main():
     host = Host()
     plugin = radio.Radio(host, HERE)
     plugin.storage = Storage()
+    first = radio.Radio(Host(), HERE)
+    first.storage, first.config = Storage(), {}
+    await first.start()
+    assert [s["country"] for s in first.favorites] == ["MU"] * 4 and all(s["url"].startswith("https://") for s in first.favorites), "someone new gets the local stations"
+    plugin.storage.data["favorites"] = []
     plugin.config = {"output": "pc"}
     http = host.http
     http.routes[radio.DISCOVERY] = Response([{"name": "de1.api.radio-browser.info"}, {"name": "evil.example.com"}, {"name": "de1.api.radio-browser.info"}])

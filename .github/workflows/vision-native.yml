@@ -104,7 +104,7 @@ jobs:
               timeout-minutes: 5
               run: |
                   set -euo pipefail
-                  server="desktop/src-tauri/resources/server/dashhub-server"
+                  server="desktop/src-tauri/resources/server/dodohub-server"
                   if [ "$RUNNER_OS" = Windows ]; then server="$server.exe"; fi
                   python packaging/test_vision_native.py smoke "$server" "$RUNNER_TEMP/vision-ocr-assets"
 
@@ -128,7 +128,7 @@ jobs:
                   $destination = Join-Path $env:RUNNER_TEMP 'dashhub-vision-install'
                   $installer = $installers[0].FullName
                   $assets = Join-Path $env:RUNNER_TEMP 'vision-ocr-assets'
-                  $server = Join-Path $destination 'server/dashhub-server.exe'
+                  $server = Join-Path $destination 'server/dodohub-server.exe'
                   $remover = Join-Path $destination 'uninstall.exe'
                   try {
                     # NSIS consumes /D= as the final argument and treats all remaining characters as the path.
@@ -159,7 +159,7 @@ jobs:
                   /usr/bin/hdiutil attach "${images[0]}" -readonly -nobrowse -mountpoint "$mount"
                   trap '/usr/bin/hdiutil detach "$mount" -quiet; rmdir "$mount"' EXIT
                   app="$mount/DodoHub.app"
-                  server="$app/Contents/Resources/server/dashhub-server"
+                  server="$app/Contents/Resources/server/dodohub-server"
                   /usr/bin/lipo "$server" -verify_arch "$(uname -m)"
                   codesign --verify --deep --strict --verbose=2 "$app"
                   python packaging/test_vision_native.py smoke "$server" "$RUNNER_TEMP/vision-ocr-assets"
@@ -178,6 +178,6 @@ jobs:
               timeout-minutes: 5
               run: |
                   set -euo pipefail
-                  server="desktop/src-tauri/resources/server/dashhub-server"
+                  server="desktop/src-tauri/resources/server/dodohub-server"
                   if [ "$RUNNER_OS" = Windows ]; then server="$server.exe"; fi
                   python packaging/test_vision_native.py capture "$server" "$RUNNER_TEMP/vision-ocr-assets"

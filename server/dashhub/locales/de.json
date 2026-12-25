@@ -114,8 +114,6 @@
   "core.cpu_temperature": "CPU-Temperatur",
   "core.gpu_temperature": "GPU-Temperatur",
   "core.gpu_fan": "GPU-Lüfter",
-  "core.feedback_too_many": "Du hast heute schon einige Vorschläge gesendet. Versuch es morgen wieder oder schreib uns direkt auf Discord.",
-  "core.feedback_not_sent": "Der Vorschlag konnte nicht gesendet werden. Prüfe deine Verbindung und versuch es noch einmal.",
   "core.system_disk": "Systemlaufwerk",
   "core.network": "Netzwerk",
   "core.page_file": "Auslagerungsdatei",

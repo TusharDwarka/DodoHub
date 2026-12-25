@@ -92,7 +92,7 @@ const INDEX: [tab: Tab, id: string, label: string][] = [
 	["updates", "updates", "updates.title"],
 	["suggest", "suggest", "updates.suggest_label"],
 	["tutorials", "tour", "tour.all_name"],
-	["help", "discord", "setup.help_on_discord"],
+	["help", "github", "setup.help_on_github"],
 	["help", "logs", "editor.app_logs"],
 	["help", "macos", "setup.mac_title"],
 ];
@@ -684,10 +684,10 @@ function Help({ mac }: { mac: boolean }) {
 	return (
 		<>
 			<Group>
-				<Setting id="discord" label={t("setup.help_on_discord")} hint={t("settings.discord_hint")}>
-					<a class="btn" href="https://discord.gg/M5Wr5Np6JK" target="_blank" rel="noreferrer">
-						<Icon name="discord" size={16} />
-						{t("settings.open_discord")}
+				<Setting id="github" label={t("setup.help_on_github")} hint={t("settings.github_hint")}>
+					<a class="btn" href="https://github.com/TusharDwarka/DodoHub/issues" target="_blank" rel="noreferrer">
+						<Icon name="github" size={16} />
+						{t("settings.open_github")}
 						<Icon name="external" size={14} />
 					</a>
 				</Setting>
@@ -852,9 +852,9 @@ function SettingsBody() {
 							))}
 						</ul>
 						{!found.length && (
-							<a class="btn" href="https://discord.gg/M5Wr5Np6JK" target="_blank" rel="noreferrer">
-								<Icon name="discord" size={16} />
-								{t("setup.help_on_discord")}
+							<a class="btn" href="https://github.com/TusharDwarka/DodoHub/issues" target="_blank" rel="noreferrer">
+								<Icon name="github" size={16} />
+								{t("setup.help_on_github")}
 							</a>
 						)}
 					</>

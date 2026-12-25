@@ -1,5 +1,5 @@
 # DodoHub Server: the same engine as the desktop app, without a screen, for a home lab running day and night.
-# Build: docker build -t dashhub-server .
+# Build: docker build -t dodohub-server .
 # Run:   docker compose -f packaging/docker/compose.yaml up -d   (see docs/SERVER.md)
 
 FROM node:22-slim AS web

@@ -11,6 +11,6 @@ In short:
 
 ## Reporting
 
-If someone breaks these rules, use **Report content** in the menu of the comment or issue on GitHub, or contact the maintainer, [@alexistb2904](https://github.com/alexistb2904), privately. Every report is read and kept confidential.
+If someone breaks these rules, use **Report content** in the menu of the comment or issue on GitHub, or contact the maintainer, [@TusharDwarka](https://github.com/TusharDwarka), privately. Every report is read and kept confidential.
 
 The maintainer may remove comments, lock threads, or block people who break these rules, as described in the Contributor Covenant's enforcement guidelines.

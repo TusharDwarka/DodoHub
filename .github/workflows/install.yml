@@ -57,20 +57,20 @@ jobs:
               run: cat install.sh | bash -s -- --yes --format ${{ matrix.format }}
             - name: Check the running app
               run: &check_linux |
-                  pgrep -a dashhub
+                  pgrep -a dodohub
                   port=$(python3 -c 'import json, os; print(json.load(open(os.path.expanduser("~/.local/share/com.dodohub.desktop/settings.json")))["port"])')
                   curl -fsS "http://127.0.0.1:$port/api/ping"; echo
                   if [ "${{ matrix.format }}" = deb ]; then dpkg -S /usr/bin/dodohub; else test -x ~/.local/share/DodoHub/DodoHub.AppImage && test -L ~/.local/bin/dodohub; fi
             - name: Second run updates a running DodoHub
               run: |
                   bash install.sh --yes
-                  pgrep -af 'dashhub --hidden'
+                  pgrep -af 'dodohub --hidden'
             - name: Check the running app again
               run: *check_linux
             - name: Uninstall with --purge
               run: |
                   bash install.sh --uninstall --purge --yes
-                  if pgrep -x dashhub; then echo "DodoHub still runs"; exit 1; fi
+                  if pgrep -x dodohub; then echo "DodoHub still runs"; exit 1; fi
                   test ! -e /usr/bin/dodohub
                   test ! -e ~/.local/share/DodoHub/DodoHub.AppImage
                   test ! -e ~/.local/bin/dodohub
@@ -80,11 +80,11 @@ jobs:
               if: failure()
               run: |
                   tail -n 60 ~/.local/share/com.dodohub.desktop/dashhub.log || true
-                  app=$(command -v dashhub || echo ~/.local/bin/dodohub)
+                  app=$(command -v dodohub || echo ~/.local/bin/dodohub)
                   timeout 25 "$app" --hidden 2>&1 | tail -n 60 || true
             - name: Stop the app
               if: always()
-              run: pkill -x dashhub || true
+              run: pkill -x dodohub || true
 
     macos:
         name: install.sh (${{ matrix.os }})
@@ -103,7 +103,7 @@ jobs:
             - name: Check the running app
               run: &check_macos |
                   test -d /Applications/DodoHub.app
-                  /usr/bin/lipo /Applications/DodoHub.app/Contents/Resources/server/dashhub-server -verify_arch "$(uname -m)"
+                  /usr/bin/lipo /Applications/DodoHub.app/Contents/Resources/server/dodohub-server -verify_arch "$(uname -m)"
                   pgrep -fl 'DodoHub.app/Contents/MacOS/'
                   port=$(python3 -c 'import json, os; print(json.load(open(os.path.expanduser("~/Library/Application Support/com.dodohub.desktop/settings.json")))["port"])')
                   curl -fsS "http://127.0.0.1:$port/api/ping"; echo
@@ -138,8 +138,8 @@ jobs:
             - name: Check the running app
               shell: powershell
               run: &check_windows |
-                  Get-Process dashhub | Format-Table Id, Path -AutoSize
-                  if (-not (Test-Path "$env:LOCALAPPDATA\DodoHub\server\dashhub-server.exe")) { throw 'the server folder is missing' }
+                  Get-Process dodohub | Format-Table Id, Path -AutoSize
+                  if (-not (Test-Path "$env:LOCALAPPDATA\DodoHub\server\dodohub-server.exe")) { throw 'the server folder is missing' }
                   $port = (Get-Content -Raw "$env:APPDATA\com.dodohub.desktop\settings.json" | ConvertFrom-Json).port
                   (Invoke-WebRequest -UseBasicParsing "http://127.0.0.1:$port/api/ping").Content
             - name: Second run updates a running DodoHub (PowerShell 7, with options)
@@ -153,10 +153,10 @@ jobs:
               run: |
                   & ([scriptblock]::Create((Get-Content -Raw .\install.ps1))) -Uninstall -Purge -Yes
                   Start-Sleep -Seconds 3
-                  if (Get-Process dashhub -ErrorAction SilentlyContinue) { throw 'DodoHub still runs' }
+                  if (Get-Process dodohub -ErrorAction SilentlyContinue) { throw 'DodoHub still runs' }
                   if (Test-Path "$env:LOCALAPPDATA\DodoHub\dodohub.exe") { throw 'dodohub.exe is still installed' }
                   if (Test-Path "$env:APPDATA\com.dodohub.desktop") { throw 'the data folder is still there' }
             - name: Stop the app
               if: always()
               shell: powershell
-              run: Get-Process dashhub, dashhub-server -ErrorAction SilentlyContinue | Stop-Process -Force
+              run: Get-Process dodohub, dodohub-server -ErrorAction SilentlyContinue | Stop-Process -Force

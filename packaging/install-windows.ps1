@@ -36,15 +36,15 @@ if (Test-Path (Join-Path $data "settings.json")) {
 
 Write-Host "3. Installing $($setup.Name)"
 # Close a running copy first: the installer can't replace its files while it runs.
-Get-Process -Name "dashhub", "dashhub-server" -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-Process -Name "dodohub", "dodohub-server" -ErrorAction SilentlyContinue | Stop-Process -Force
 Start-Sleep -Seconds 1
 Start-Process $setup.FullName -ArgumentList "/S" -Wait
 
 Write-Host "4. Waiting for the installer to finish"
 # The installer returns while its copy of the old uninstaller still removes and replaces files.
 # Starting DodoHub before that locks dodohub.exe, and the install ends up without its server folder.
-$server = Join-Path $env:LOCALAPPDATA "DodoHub\server\dashhub-server.exe"
-$bundled = Join-Path $repo "desktop\src-tauri\resources\server\dashhub-server.exe"
+$server = Join-Path $env:LOCALAPPDATA "DodoHub\server\dodohub-server.exe"
+$bundled = Join-Path $repo "desktop\src-tauri\resources\server\dodohub-server.exe"
 $built = if (Test-Path $bundled) { (Get-Item $bundled).LastWriteTime } else { $null }
 foreach ($wait in 1..90) {
     $running = Get-Process | Where-Object { $_.ProcessName -match "^(Un_?A|Au_)$" -or $_.ProcessName -eq $setup.BaseName }
@@ -57,10 +57,10 @@ if (-not (Test-Path $server)) { throw "The installer did not finish: $server is 
 Write-Host "5. Starting"
 $exe = Join-Path $env:LOCALAPPDATA "DodoHub\dodohub.exe"
 foreach ($try in 1..3) {
-    if (-not (Get-Process -Name "dashhub" -ErrorAction SilentlyContinue)) { Start-Process $exe }
+    if (-not (Get-Process -Name "dodohub" -ErrorAction SilentlyContinue)) { Start-Process $exe }
     Start-Sleep -Seconds 5
 }
-if (Get-Process -Name "dashhub" -ErrorAction SilentlyContinue) {
+if (Get-Process -Name "dodohub" -ErrorAction SilentlyContinue) {
     Write-Host "DodoHub is installed and running. It will also start when you sign in."
 } else {
     Write-Host "DodoHub is installed but did not start. Start it from the Start menu."

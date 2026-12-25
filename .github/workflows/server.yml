@@ -1,7 +1,7 @@
 # DodoHub Server: the headless mode for a home lab. Tests the server path end to end, builds the Docker image
 # and checks it starts without a screen.
 # The server has its own version (server/VERSION), released apart from the desktop apps: push a tag server-vX.Y.Z
-# matching that file and this publishes ghcr.io/<owner>/dashhub-server:X.Y.Z, X.Y and latest, then a GitHub release
+# matching that file and this publishes ghcr.io/<owner>/dodohub-server:X.Y.Z, X.Y and latest, then a GitHub release
 # that is never marked latest, so the desktop updater keeps reading the apps' own latest.json.
 # A manual run from main with "publish" pushes the edge tag.
 name: server
@@ -19,7 +19,7 @@ on:
             - "packaging/docker/**"
             - "packaging/licenses.py"
             - "docker-compose*.yaml"
-            - "packaging/linux/dashhub-server.service"
+            - "packaging/linux/dodohub-server.service"
             - ".github/workflows/server.yml"
     pull_request:
         paths:
@@ -31,7 +31,7 @@ on:
             - "packaging/docker/**"
             - "packaging/licenses.py"
             - "docker-compose*.yaml"
-            - "packaging/linux/dashhub-server.service"
+            - "packaging/linux/dodohub-server.service"
             - ".github/workflows/server.yml"
     workflow_dispatch:
         inputs:
@@ -48,7 +48,7 @@ concurrency:
     cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
 
 env:
-    IMAGE: ghcr.io/${{ github.repository_owner }}/dashhub-server
+    IMAGE: ghcr.io/${{ github.repository_owner }}/dodohub-server
 
 jobs:
     test:
@@ -93,11 +93,11 @@ jobs:
               with:
                   context: .
                   load: true
-                  tags: dashhub-server:ci
+                  tags: dodohub-server:ci
                   cache-from: type=gha
                   cache-to: ${{ github.ref_type == 'branch' && 'type=gha,mode=max' || '' }}
             - name: Start without a screen, set up, restart
-              run: bash packaging/docker/smoke.sh dashhub-server:ci
+              run: bash packaging/docker/smoke.sh dodohub-server:ci
 
     publish:
         name: publish ${{ matrix.arch }}
@@ -140,11 +140,11 @@ jobs:
                   context: .
                   platforms: linux/${{ matrix.arch }}
                   load: true
-                  tags: dashhub-server:ci
+                  tags: dodohub-server:ci
                   cache-from: type=gha,scope=publish-${{ matrix.arch }}
                   cache-to: ${{ github.ref_type == 'branch' && format('type=gha,scope=publish-{0},mode=max', matrix.arch) || '' }}
             - name: Start without a screen, set up, restart
-              run: bash packaging/docker/smoke.sh dashhub-server:ci
+              run: bash packaging/docker/smoke.sh dodohub-server:ci
             - name: Push by digest
               id: push
               uses: docker/build-push-action@v6

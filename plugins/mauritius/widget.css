@@ -1,0 +1,227 @@
+.mauritius {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  color: var(--text);
+  text-align: left;
+}
+
+.mauritius-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: calc(15px * var(--ts, 1));
+  font-weight: 500;
+}
+
+.mauritius-head svg {
+  flex: none;
+  color: var(--text-2);
+}
+
+.mauritius-name {
+  flex: 1;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.mauritius-side,
+.mauritius-foot,
+.mauritius-hint {
+  color: var(--text-2);
+  font-size: calc(13px * var(--ts, 1));
+}
+
+.mauritius-side {
+  font-variant-numeric: tabular-nums;
+}
+
+.mauritius-foot {
+  flex: none;
+}
+
+.mauritius-old,
+.mauritius-notice .mauritius-head svg {
+  color: var(--warn);
+}
+
+.mauritius-text {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  font-size: calc(15px * var(--ts, 1));
+  line-height: 1.45;
+  white-space: pre-line;
+  mask-image: linear-gradient(#000 calc(100% - 28px), transparent);
+}
+
+/* A notice may stay up for days: the forecast keeps its place under it. */
+.mauritius-notice .mauritius-said {
+  display: -webkit-box;
+  flex: none;
+  color: var(--text-2);
+  font-size: calc(14px * var(--ts, 1));
+  mask-image: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.mauritius-sky {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+
+.mauritius-alert {
+  background: var(--danger);
+  color: var(--on-danger);
+}
+
+.mauritius-alert .mauritius-head {
+  font-size: calc(19px * var(--ts, 1));
+}
+
+.mauritius-alert .mauritius-head svg,
+.mauritius-alert .mauritius-foot {
+  color: inherit;
+}
+
+.mauritius-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  scrollbar-width: none;
+  touch-action: pan-y;
+}
+
+.mauritius-list li {
+  display: flex;
+  gap: 16px;
+  padding: 8px 0;
+  font-size: calc(14px * var(--ts, 1));
+}
+
+.mauritius-list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.mauritius-list b,
+.mauritius-next b {
+  font-weight: 500;
+}
+
+.mauritius-when,
+.mauritius-where {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mauritius-when {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.mauritius-when span,
+.mauritius-where span,
+.mauritius-days .mauritius-when,
+.mauritius-list i,
+.mauritius-foot i {
+  color: var(--text-2);
+  font-style: normal;
+}
+
+.mauritius-where {
+  flex: 1;
+}
+
+.mauritius-on .mauritius-when b {
+  color: var(--warn);
+}
+
+.mauritius-next {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  font-size: calc(16px * var(--ts, 1));
+}
+
+.mauritius-next b {
+  min-width: 0;
+  overflow: hidden;
+  font-size: calc(28px * var(--ts, 1));
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.mauritius-days li,
+.mauritius-money li {
+  justify-content: space-between;
+}
+
+.mauritius-money li {
+  align-items: baseline;
+  font-size: calc(16px * var(--ts, 1));
+}
+
+.mauritius-money b {
+  font-size: calc(19px * var(--ts, 1));
+  font-variant-numeric: tabular-nums;
+}
+
+.mauritius-read {
+  flex: 1;
+  min-height: 0;
+  max-width: 68ch;
+  overflow-y: auto;
+  font-size: calc(16px * var(--ts, 1));
+  line-height: 1.55;
+  touch-action: pan-y;
+}
+
+.mauritius-read p {
+  margin: 0 0 8px;
+}
+
+.mauritius-read h3 {
+  margin: 24px 0 8px;
+  font-size: calc(17px * var(--ts, 1));
+  font-weight: 500;
+}
+
+.mauritius-read ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+@container (max-height: 190px) {
+  .mauritius {
+    gap: 4px;
+    padding: 10px 14px 8px;
+  }
+
+  .mauritius-days {
+    display: none;
+  }
+}
+
+@container (max-width: 260px) {
+  .mauritius-list li {
+    gap: 10px;
+  }
+
+  .mauritius-where span,
+  .mauritius-money + .mauritius-foot {
+    display: none;
+  }
+}

@@ -4,7 +4,6 @@ import { t } from "../core/i18n";
 import { Icon } from "../core/icons";
 import { Logo } from "../core/logo";
 import { api } from "../core/store";
-import { DISCORD, FeedbackInbox, refreshFeedback } from "./FeedbackInbox";
 import { Modal } from "./ui";
 
 const ENDPOINT = "/api/admin/whatsnew";
@@ -20,63 +19,23 @@ function engine() {
 
 export function Suggest({ plain }: { plain?: boolean }) {
 	const [text, setText] = useState("");
-	const [busy, setBusy] = useState(false);
-	const [sent, setSent] = useState(false);
-	const [error, setError] = useState("");
-
-	if (sent)
-		return (
-			<div>
-			<p class={`wn-sent${plain ? " plain" : ""}`} role="status">
-				<Icon name="check" size={16} />
-				{t("updates.suggest_sent")}
-			</p>
-			<FeedbackInbox />
-			</div>
-		);
-
-	const send = async (e: Event) => {
-		e.preventDefault();
-		setBusy(true);
-		setError("");
-		try {
-			await api("POST", "/api/admin/feedback", { text, web: engine() });
-			setSent(true);
-			void refreshFeedback().catch(() => {});
-		} catch (err) {
-			setError((err as Error).message);
-		} finally {
-			setBusy(false);
-		}
-	};
+	const body = text.trim();
+	const issue = `https://github.com/TusharDwarka/DodoHub/issues/new?${new URLSearchParams({ body: `${body}\n\n---\n${engine()}` })}`;
 
 	return (
-		<form class={`wn-form${plain ? " plain" : ""}`} onSubmit={send}>
+		<div class={`wn-form${plain ? " plain" : ""}`}>
 			<label class="field">
 				<span class="label">{t("updates.suggest_label")}</span>
 				<textarea rows={4} maxLength={MAX} value={text} placeholder={t("updates.suggest_placeholder")} onInput={(e) => setText(e.currentTarget.value)} />
 			</label>
-			<p class="hint">{t("updates.suggest_hint")} {t("updates.feedback_privacy")}</p>
-			{error && (
-				<p class="hint warn" role="alert">
-					{error}
-				</p>
-			)}
+			<p class="hint">{t("updates.suggest_hint")}</p>
 			<div class="wn-actions">
-				<button type="submit" class="btn primary" disabled={busy || !text.trim()}>
-					<Icon name="send" size={16} />
+				<button type="button" class="btn primary" disabled={!body} onClick={() => window.open(issue, "_blank", "noopener")}>
+					<Icon name="github" size={16} />
 					{t("updates.suggest_send")}
 				</button>
-				<FeedbackInbox />
-				{error && (
-					<a class="btn" href={DISCORD} target="_blank" rel="noreferrer">
-						<Icon name="discord" size={16} />
-						{t("settings.open_discord")}
-						<Icon name="external" size={14} />
-					</a>
-				)}
 			</div>
-		</form>
+		</div>
 	);
 }
 

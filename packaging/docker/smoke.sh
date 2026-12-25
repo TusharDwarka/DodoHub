@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Starts the DodoHub Server image with no screen and checks what a home lab relies on: it comes up healthy,
 # prints its setup code, keeps the editor behind HTTPS and a password, and keeps its data across a restart.
-# Usage: packaging/docker/smoke.sh [image]   (default dashhub-server:ci)
+# Usage: packaging/docker/smoke.sh [image]   (default dodohub-server:ci)
 set -euo pipefail
-IMAGE="${1:-dashhub-server:ci}"
+IMAGE="${1:-dodohub-server:ci}"
 NAME="dashhub-smoke-$$"
 VOLUME="dashhub-smoke-$$"
 PORT=18770

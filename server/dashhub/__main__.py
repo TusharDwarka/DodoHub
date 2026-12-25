@@ -108,6 +108,9 @@ def main():
         sys.stdout = sys.stderr = Stamped(log, old)
         if os.environ.get("DASHHUB_LAST_EXIT"):
             print(f"The previous server stopped: {os.environ.pop('DASHHUB_LAST_EXIT')}.")
+    from .adopt import at_start
+
+    at_start()
     from .web import serve
 
     if serve(managed) == "failed":

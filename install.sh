@@ -246,11 +246,11 @@ EOF
   appimage_dir="${XDG_DATA_HOME:-$HOME/.local/share}/DodoHub"
   appimage="$appimage_dir/DodoHub.AppImage"
   bin_link="$HOME/.local/bin/dodohub"
-  desktop_file="${XDG_DATA_HOME:-$HOME/.local/share}/applications/dashhub.desktop"
-  icon_file="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/128x128/apps/dashhub.png"
+  desktop_file="${XDG_DATA_HOME:-$HOME/.local/share}/applications/dodohub.desktop"
+  icon_file="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/128x128/apps/dodohub.png"
   autostart_file="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/DodoHub.desktop"
   local source_lib="$HOME/.local/lib/DodoHub"   # packaging/install-linux.sh
-  local udev_rule="/etc/udev/rules.d/70-dashhub.rules"
+  local udev_rule="/etc/udev/rules.d/70-dodohub.rules"
   local installed_format="" installed_pkg="" installed_ver="" installed_appimage="" was_running=0
 
   linux_detect() {
@@ -265,7 +265,7 @@ EOF
     if [ -f "$appimage" ]; then installed_appimage="$appimage"
     else
       # an AppImage started from elsewhere (Downloads, ~/Applications): its runtime sets APPIMAGE for the app
-      for pid in $(pgrep -u "$(id -u)" -x dashhub 2>/dev/null || true); do
+      for pid in $(pgrep -u "$(id -u)" -x dodohub 2>/dev/null || true); do
         out="$(tr '\0' '\n' <"/proc/$pid/environ" 2>/dev/null | sed -n 's/^APPIMAGE=//p' | head -n1)" || out=""
         if [ -n "$out" ] && [ -f "$out" ]; then installed_appimage="$out"; break; fi
       done
@@ -282,14 +282,14 @@ EOF
 
   stop_app_linux() {
     local i=0
-    pgrep -u "$(id -u)" -x dashhub >/dev/null 2>&1 || { pkill -u "$(id -u)" -x dashhub-server 2>/dev/null || true; return 0; }
+    pgrep -u "$(id -u)" -x dodohub >/dev/null 2>&1 || { pkill -u "$(id -u)" -x dodohub-server 2>/dev/null || true; return 0; }
     was_running=1
     info 'Closing the running DodoHub ...'
-    pkill -u "$(id -u)" -x dashhub 2>/dev/null || true
-    while pgrep -u "$(id -u)" -x dashhub >/dev/null 2>&1 && [ "$i" -lt 40 ]; do sleep 0.25; i=$((i + 1)); done
-    pkill -9 -u "$(id -u)" -x dashhub 2>/dev/null || true
+    pkill -u "$(id -u)" -x dodohub 2>/dev/null || true
+    while pgrep -u "$(id -u)" -x dodohub >/dev/null 2>&1 && [ "$i" -lt 40 ]; do sleep 0.25; i=$((i + 1)); done
+    pkill -9 -u "$(id -u)" -x dodohub 2>/dev/null || true
     sleep 1
-    pkill -u "$(id -u)" -x dashhub-server 2>/dev/null || true
+    pkill -u "$(id -u)" -x dodohub-server 2>/dev/null || true
   }
 
   has_lib() { # has_lib libfuse.so.2
@@ -322,7 +322,7 @@ EOF
     local pm="$1" pkg
     if [ -e /dev/fuse ] && { [ ! -r /dev/fuse ] || [ ! -w /dev/fuse ]; }; then
       caution 'This account cannot open /dev/fuse (common in containers), so the AppImage cannot mount itself.'
-      caution 'Start it with APPIMAGE_EXTRACT_AND_RUN=1 dashhub, or use --format deb or --format rpm.'
+      caution 'Start it with APPIMAGE_EXTRACT_AND_RUN=1 dodohub, or use --format deb or --format rpm.'
     fi
     if has_lib libfuse.so.2; then ok 'libfuse2 is installed (the AppImage needs it)'; return 0; fi
     pkg="$(fuse2_package "$pm")"
@@ -335,7 +335,7 @@ EOF
       fi
     fi
     caution 'Install libfuse2 with your package manager (Debian/Ubuntu: libfuse2t64 or libfuse2, Fedora: fuse-libs,'
-    caution 'Arch: fuse2, openSUSE: libfuse2). Until then, start DodoHub with APPIMAGE_EXTRACT_AND_RUN=1 dashhub'
+    caution 'Arch: fuse2, openSUSE: libfuse2). Until then, start DodoHub with APPIMAGE_EXTRACT_AND_RUN=1 dodohub'
   }
 
   egl_package() {
@@ -362,15 +362,15 @@ EOF
   }
 
   offer_udev() { # the AppImage cannot install the rule the .deb and .rpm ship (see docs/LINUX.md)
-    local d rule="$tmp/70-dashhub.rules"
+    local d rule="$tmp/70-dodohub.rules"
     for d in /etc/udev/rules.d /usr/lib/udev/rules.d /lib/udev/rules.d; do
-      if [ -f "$d/70-dashhub.rules" ]; then ok "udev rule already installed ($d/70-dashhub.rules)"; return 0; fi
+      if [ -f "$d/70-dodohub.rules" ]; then ok "udev rule already installed ($d/70-dodohub.rules)"; return 0; fi
     done
     have udevadm || { info 'No udevadm here, so the udev rule is skipped.'; return 0; }
     step 'Keyboard, mouse and headset permissions (udev rule)'
     info 'DodoHub presses keys and moves the mouse through /dev/uinput, and reads SteelSeries headsets over hidraw.'
     info 'A udev rule gives these two devices to the user at the computer, as Steam'"'"'s rules do for controllers.'
-    if ! download_text "https://raw.githubusercontent.com/$repo/v$ver/packaging/linux/70-dashhub.rules" >"$rule" 2>/dev/null \
+    if ! download_text "https://raw.githubusercontent.com/$repo/v$ver/packaging/linux/70-dodohub.rules" >"$rule" 2>/dev/null \
       || ! grep -q 'uinput' "$rule"; then
       caution 'The rule could not be downloaded. See docs/LINUX.md, "One-time step for the AppImage".'
       return 0
@@ -408,7 +408,7 @@ EOF
     [ -d "$source_lib" ] || return 0
     rm -rf "$source_lib"
     if [ -f "$bin_link" ] && [ ! -L "$bin_link" ]; then rm -f "$bin_link"; fi
-    rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/dashhub.svg"
+    rm -f "$HOME/.local/share/icons/hicolor/scalable/apps/dodohub.svg"
     info "Removed the copy built from source ($source_lib)."
   }
 
@@ -430,10 +430,10 @@ Name=DodoHub
 Comment=A touch control deck for your PC, on a Nest Hub or in any browser
 Comment[fr]=Un Stream Deck tactile pour le PC, sur un Nest Hub ou dans un navigateur
 Exec="$exec_path"
-Icon=dashhub
+Icon=dodohub
 Terminal=false
 Categories=Utility;
-StartupWMClass=dashhub
+StartupWMClass=dodohub
 EOF
     have update-desktop-database && update-desktop-database -q "$(dirname "$desktop_file")" 2>/dev/null || true
     have gtk-update-icon-cache && gtk-update-icon-cache -q -t -f "${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor" 2>/dev/null || true
@@ -555,7 +555,7 @@ EOF
         ok "$appimage"
         ok "Command: $bin_link"
         write_desktop_entry "$appimage"
-        case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) caution "$HOME/.local/bin is not in your PATH, so the dashhub command needs its full path (the menu entry works)." ;; esac
+        case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) caution "$HOME/.local/bin is not in your PATH, so the dodohub command needs its full path (the menu entry works)." ;; esac
         bin="$appimage" ;;
     esac
     ok "DodoHub $ver installed"
@@ -643,7 +643,7 @@ EOF
     esac
     if [ -d "$source_lib" ]; then
       remove_source_install
-      rm -f "$HOME/.local/share/applications/dashhub.desktop" "$HOME/.local/share/icons/hicolor/128x128/apps/dashhub.png"
+      rm -f "$HOME/.local/share/applications/dodohub.desktop" "$HOME/.local/share/icons/hicolor/128x128/apps/dodohub.png"
     fi
     if [ -f "$autostart_file" ]; then rm -f "$autostart_file"; ok 'Removed the start-at-login entry'; fi
     if [ -f "$udev_rule" ]; then
@@ -688,7 +688,7 @@ EOF
     while pgrep -u "$me" -f 'DodoHub\.app/Contents/MacOS/' >/dev/null 2>&1 && [ "$i" -lt 40 ]; do sleep 0.25; i=$((i + 1)); done
     pkill -u "$me" -f 'DodoHub\.app/Contents/MacOS/' 2>/dev/null || true
     sleep 1
-    pkill -u "$me" -f 'DodoHub\.app/Contents/Resources/server/dashhub-server' 2>/dev/null || true
+    pkill -u "$me" -f 'DodoHub\.app/Contents/Resources/server/dodohub-server' 2>/dev/null || true
   }
 
   install_macos() {

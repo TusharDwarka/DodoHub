@@ -49,7 +49,7 @@ class Weather(Plugin):
     description = "weather.temperature_and_conditions_for_your_city"
     interval = 900
     read_at = 0
-    settings = [field("city", "weather.city", kind="remote", url="/p/weather/cities?q={query}", custom=True, default="Paris", quick=True,
+    settings = [field("city", "weather.city", kind="remote", url="/p/weather/cities?q={query}", custom=True, default="Port Louis, Port Louis District, Mauritius", quick=True,
                       help="weather.city_help"),
                 field("unit", "weather.unit", kind="select", default="celsius", quick=True,
                       choices=[["celsius", "weather.celsius"], ["fahrenheit", "weather.fahrenheit"]])]

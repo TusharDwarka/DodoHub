@@ -23,9 +23,7 @@ p{margin:0;color:#a0978f;white-space:pre-line}
 p:empty{display:none}
 @keyframes in{from{opacity:0;transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){body{animation:none}}
-</style><header><svg width="18" height="18" viewBox="0 0 320 320" aria-hidden="true"><rect x="8" y="8" width="304" height="304" rx="65" fill="#33363d"/>
-<rect x="52" y="55" width="102" height="102" rx="26" fill="#d52b3e"/><rect x="166" y="55" width="102" height="102" rx="26" fill="#90939f"/>
-<rect x="166" y="169" width="102" height="102" rx="26" fill="#f64f4d"/><rect x="52" y="169" width="102" height="102" rx="26" fill="#90939f"/></svg>DodoHub</header>
+</style><header><svg width="18" height="18" viewBox="0 0 320 320" aria-hidden="true"><clipPath id="p"><rect x="8" y="8" width="304" height="304" rx="65"/></clipPath><g clip-path="url(#p)"><path d="M0,0H320V320H0Z" fill="#14878a"/><path d="M136,58 C178,58 206,86 204,126 C202,158 184,172 184,198 C184,228 222,244 222,300 L222,420 L58,420 L58,300 C58,246 86,218 86,178 C86,160 74,148 74,122 C74,86 98,58 136,58 Z" fill="#f3e8d4"/><path d="M178,92 C214,76 276,88 280,142 C281,166 272,184 258,193 C257,174 247,164 229,161 C209,158 192,164 178,158 C190,138 190,112 178,92 Z" fill="#f58b45"/><path d="M148,106 A12,12 0 1 1 148,130 A12,12 0 1 1 148,106 Z" fill="#0b3a49"/></g></svg>DodoHub</header>
 <b>TITLE</b><p>BODY</p>BUTTONS
 <script>addEventListener("load",()=>{document.title="h"+Math.ceil(document.body.getBoundingClientRect().height)})</script>"""
 
@@ -33,7 +31,7 @@ p:empty{display:none}
 CHOICES = """<style>
 nav{display:flex;gap:6px;margin-top:10px}
 button{flex:1;min-height:32px;padding:6px 10px;border:0;border-radius:8px;background:#2a2426;color:#d8d0cd;font:inherit;font-weight:600;cursor:pointer}
-button:first-child{background:#6b1a22;color:#fff}
+button:first-child{background:#0b6b6f;color:#fff}
 button:hover{filter:brightness(1.15)}
 button:focus-visible{outline:2px solid #d8d0cd;outline-offset:2px}
 button:disabled{opacity:.5;cursor:default}

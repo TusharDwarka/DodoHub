@@ -93,7 +93,7 @@ if sys.platform == "darwin":
     helper = mediaremote.build(Path(CONF["workpath"]) / "mediaremote" / mediaremote.DYLIB_NAME)
     binaries.append((str(helper), "plugins/media/native"))
 if sys.platform.startswith("linux"):
-    datas.append((str(ROOT / "packaging" / "linux" / "70-dashhub.rules"), "linux"))
+    datas.append((str(ROOT / "packaging" / "linux" / "70-dodohub.rules"), "linux"))
 datas.append((str(SERVER / "dashhub" / "remix.json"), "dashhub"))
 datas.append((str(SERVER / "dashhub" / "themes.json"), "dashhub"))
 if (SERVER / "dashhub" / "locales").exists():
@@ -124,7 +124,7 @@ def version_info(description, file):
 if sys.platform in ("win32", "darwin"):
     clip = ROOT / "native" / "clip"
     subprocess.run(["cargo", "build", "--release", "--locked"], cwd=clip, check=True)
-    name = "dashhub-clip.exe" if sys.platform == "win32" else "dashhub-clip"
+    name = "dodohub-clip.exe" if sys.platform == "win32" else "dodohub-clip"
     engine = Path(shutil.copy2(clip / "target" / "release" / name, CONF["workpath"]))
     if sys.platform == "win32":
         from PyInstaller.utils.win32.versioninfo import write_version_info_to_executable
@@ -167,7 +167,7 @@ for entry, *_ in [*a.datas, *a.binaries, *a.pure]:
             or "opencv" in normalized or "onnxruntime" in normalized
             or "external-plugins/" in normalized or "dashhub-ocr" in normalized):
         raise SystemExit(f"Base server unexpectedly contains an OCR pack component: {entry}")
-version = version_info("DodoHub server", "dashhub-server.exe") if sys.platform == "win32" else None
+version = version_info("DodoHub server", "dodohub-server.exe") if sys.platform == "win32" else None
 
 # A running server never reads its docstrings, and they took 1.6 MB of its memory. Its asserts stay: dateutil needs them to refuse a time zone.
 CONF["code_cache"][id(a.pure)] = {name: without_docstrings(path) for name, path, _ in a.pure if path and path.endswith(".py")}
@@ -177,10 +177,10 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name="dashhub-server",
+    name="dodohub-server",
     console=True,
     upx=False,
     version=version,
     icon=str(ICON) if ICON.exists() and sys.platform == "win32" else None,
 )
-coll = COLLECT(exe, a.binaries, a.datas, name="dashhub-server", upx=False)
+coll = COLLECT(exe, a.binaries, a.datas, name="dodohub-server", upx=False)

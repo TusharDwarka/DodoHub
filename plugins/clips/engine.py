@@ -9,7 +9,7 @@ from dashhub.paths import BUNDLE, FROZEN
 from dashhub.xdg import clean_env
 
 HERE = Path(__file__).resolve().parent
-NAME = "dashhub-clip.exe" if sys.platform == "win32" else "dashhub-clip"
+NAME = "dodohub-clip.exe" if sys.platform == "win32" else "dodohub-clip"
 FLAGS = subprocess.CREATE_NO_WINDOW if sys.platform == "win32" else 0
 LINE = 1 << 20
 DLL_NOT_FOUND = (0xC0000135, 0xC0000135 - (1 << 32))

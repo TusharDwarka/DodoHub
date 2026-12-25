@@ -92,9 +92,9 @@ SHELL = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#08070d"><title>{title} · DodoHub</title>
 <style>
-:root{{--accent:oklch(36% .12 18);--accent-hi:oklch(72% .13 20);--on-accent:#f1e7e4;--ground:color-mix(in oklab,var(--accent) 8%,#050506);
+:root{{--accent:#0b6b6f;--accent-hi:#5cd3cf;--on-accent:#e9fbfa;--ground:color-mix(in oklab,var(--accent) 8%,#050506);
 --panel:color-mix(in oklab,var(--accent) 12%,#0a0a0b);--field:color-mix(in oklab,var(--accent) 6%,#1c1c1e);
---line:color-mix(in oklab,var(--accent) 16%,#323235);--text:#d8d0cd;--text-2:#a0978f;--bad:#ef8a7d;--ease:cubic-bezier(.16,1,.3,1)}}
+--line:color-mix(in oklab,var(--accent) 16%,#323235);--text:#e4f0f1;--text-2:#a3bcc2;--bad:#ef8a7d;--ease:cubic-bezier(.16,1,.3,1)}}
 *{{box-sizing:border-box}}
 html{{color-scheme:dark;background:var(--ground);accent-color:var(--accent-hi);-webkit-tap-highlight-color:transparent}}
 ::selection{{background:color-mix(in oklab,var(--accent-hi) 40%,transparent)}}
@@ -143,17 +143,18 @@ font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:any
 </style></head>
 <body><main>{logo}<h1>{title}</h1>{content}</main></body></html>"""
 
-# The DodoHub mark of web/src/core/logo.tsx, drawn once: keys slide out from the centre as in the app's boot screen.
+# The DodoHub mark of web/src/core/logo.tsx, drawn once: the dodo rises into its frame as in the app's boot screen.
 LOGO = ('<svg class="logo" width="52" height="52" viewBox="0 0 320 320" aria-hidden="true"><defs>'
-        '<linearGradient id="b" x1="0" y1="0" x2=".16" y2="1"><stop offset="0" stop-color="#3b3f46"/><stop offset="1" stop-color="#292c33"/></linearGradient>'
-        '<linearGradient id="r" x1="0" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#d52b3e"/><stop offset="1" stop-color="#cd2637"/></linearGradient>'
-        '<linearGradient id="s" x1="0" y1="0" x2=".15" y2="1"><stop offset="0" stop-color="#90939f"/><stop offset="1" stop-color="#818592"/></linearGradient>'
-        '<linearGradient id="c" x1="0" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#f64f4d"/><stop offset="1" stop-color="#ee4947"/></linearGradient>'
-        '<linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".19"/><stop offset="1" stop-color="#fff" stop-opacity=".025"/></linearGradient>'
-        '</defs><rect x="8" y="8" width="304" height="304" rx="65" fill="url(#b)"/><g stroke="url(#e)" stroke-width="1.15">'
-        + "".join(f'<rect class="lg-key" x="{x}" y="{y}" width="102" height="102" rx="26" fill="url(#{f})" style="--i:{i};--dx:{109 - x}px;--dy:{112 - y}px"/>'
-                  for i, (x, y, f) in enumerate(((52, 55, "r"), (166, 55, "s"), (166, 169, "c"), (52, 169, "s"))))
-        + '</g></svg>')
+        '<linearGradient id="b" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#1fb5ae"/><stop offset="1" stop-color="#0b5468"/></linearGradient>'
+        '<linearGradient id="body" x1="0" y1="0" x2=".12" y2="1"><stop offset="0" stop-color="#fdf6e9"/><stop offset="1" stop-color="#e3d3b8"/></linearGradient>'
+        '<linearGradient id="beak" x1="0" y1="0" x2=".12" y2="1"><stop offset="0" stop-color="#ffb84d"/><stop offset="1" stop-color="#ee5f3d"/></linearGradient>'
+        '<linearGradient id="eye" x1="0" y1="0" x2=".12" y2="1"><stop offset="0" stop-color="#0f4250"/><stop offset="1" stop-color="#082c38"/></linearGradient>'
+        '<clipPath id="p"><rect x="8" y="8" width="304" height="304" rx="65"/></clipPath></defs>'
+        '<g clip-path="url(#p)"><path d="M0,0 H320 V320 H0 Z" fill="url(#b)"/><path d="M0,0 H320 V96 C240,140 110,120 0,170 Z" fill="#fff" fill-opacity=".14"/>'
+        '<path class="lg-key" d="M136,58 C178,58 206,86 204,126 C202,158 184,172 184,198 C184,228 222,244 222,300 L222,420 L58,420 L58,300 C58,246 86,218 86,178 C86,160 74,148 74,122 C74,86 98,58 136,58 Z" fill="url(#body)" style="--i:0;--dx:0px;--dy:60px"/>'
+        '<path class="lg-key" d="M178,92 C214,76 276,88 280,142 C281,166 272,184 258,193 C257,174 247,164 229,161 C209,158 192,164 178,158 C190,138 190,112 178,92 Z" fill="url(#beak)" style="--i:1;--dx:0px;--dy:0px"/>'
+        '<path class="lg-key" d="M148,106 A12,12 0 1 1 148,130 A12,12 0 1 1 148,106 Z" fill="url(#eye)" style="--i:2;--dx:0px;--dy:0px"/>'
+        '</g></svg>')
 
 CODE_PLACEHOLDER = "XXXX-XXXX-XXXX"
 
@@ -220,7 +221,7 @@ def login_page(auth, next_path="/edit", error="", code=""):
                   + _field("confirm", t("core.server_setup_confirm"), auto="new-password", extra=f'minlength="{MIN_PASSWORD}"'))
         title, intro, button = t("core.server_setup_title"), t("core.server_setup_how"), t("core.server_setup_button")
         help_ = (_help(t("core.server_help_code_title"), t("core.server_help_code_log"), ("cmd", "docker compose logs dashhub"),
-                       ("cmd", "journalctl -u dashhub-server"), t("core.server_help_code_file"), t("core.server_help_code_once"))
+                       ("cmd", "journalctl -u dodohub-server"), t("core.server_help_code_file"), t("core.server_help_code_once"))
                  + _help(t("core.server_help_cert_title"), t("core.server_help_cert_body")))
     else:
         fields = _field("password", t("core.server_login_password"), extra="autofocus")
@@ -244,7 +245,7 @@ def _welcome_page(req):
     t = i18n.t
     content = (f'<p class="lead">{html.escape(t("core.server_welcome_intro"))}</p>'
                f'<a class="go" href="{html.escape(secure_url(req, "/login"), quote=True)}">{html.escape(t("core.server_welcome_button"))}</a>'
-               f'<div class="help">{_help(t("core.server_help_code_title"), t("core.server_help_code_log"), ("cmd", "docker compose logs dashhub"), ("cmd", "journalctl -u dashhub-server"), t("core.server_help_code_file"))}'
+               f'<div class="help">{_help(t("core.server_help_code_title"), t("core.server_help_code_log"), ("cmd", "docker compose logs dashhub"), ("cmd", "journalctl -u dodohub-server"), t("core.server_help_code_file"))}'
                f'{_help(t("core.server_help_cert_title"), t("core.server_help_cert_body"))}</div>')
     return _shell(t("core.server_welcome_title"), content)
 

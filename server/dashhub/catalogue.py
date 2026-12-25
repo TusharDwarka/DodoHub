@@ -254,6 +254,10 @@ SCREEN_OFF = {"hold": [{"do": "windows.sleep"}], "hint": "core.hold_to_sleep", "
 
 DAY_PAGES = (
     kit_page("home", "core.tpl_home", "core.tpl_home_hint", "home", lambda k: k.home()),
+    Template("mauritius", "mauritius.name", "mauritius.description", "map-pin", (
+        tile("clock", 0, 0, 5, 4), tile("weather.now", 5, 0, 5, 4), tile("mauritius.weather", 10, 0, 6, 5),
+        tile("mauritius.power", 0, 4, 6, 6), tile("mauritius.rates", 6, 4, 4, 6), tile("mauritius.holidays", 10, 5, 6, 5),
+    ), primary="mauritius"),
     Template("morning", "core.tpl_morning", "core.tpl_morning_hint", "sun", (
         tile("clock", 0, 0, 6, 4), tile("weather.hours", 6, 0, 10, 4),
         opt(tile("calendar.agenda", 0, 4, 5, 6), stack(0, 4, 5, 6, kid("weather.days", when("weather.city")), kid("notes.list"))),
@@ -1314,7 +1318,7 @@ RACING_GAMES = ("f1 23", "f1 24", "f1 25", "forza", "assetto corsa", "iracing", 
                 "dirt rally 2", "beamng")
 
 PACKS = (
-    Pack("everyday", "core.pack_everyday", "core.pack_everyday_hint", "home", ("home", "sound", "pc_controls"),
+    Pack("everyday", "core.pack_everyday", "core.pack_everyday_hint", "home", ("home", "mauritius", "sound", "pc_controls"),
          ("morning", "at_a_glance", "weather", "agenda", "music", "radio", "news", "laptop", "screen_time", "big_clock", "nightstand", "browser")),
     # Steam only points to it. A shop window in front is not a game that runs.
     Pack("gamer", "core.pack_gamer", "core.pack_gamer_hint", "gamepad", ("game_hud", "game_library", "discord_voice"),
@@ -1336,7 +1340,7 @@ PACKS = (
          ("zoom.exe", "zoom workplace", "ms-teams.exe", "teams.exe", "microsoft teams.app"),
          opens="core.pack_calls_opens", extra=while_true("meetings.in_call", 5)),
     Pack("student", "core.pack_student", "core.pack_student_hint", "note", ("study", "habits", "screen_time"),
-         ("agenda", "tasks", "focus", "music", "nightstand"), ("calendar", "activity"), ("anki.exe", "anki.app", "obsidian.exe", "obsidian.app")),
+         ("mauritius", "agenda", "tasks", "focus", "music", "nightstand"), ("calendar", "activity"), ("anki.exe", "anki.app", "obsidian.exe", "obsidian.app")),
     Pack("developer", "core.pack_developer", "core.pack_developer_hint", "terminal", ("dev_desk", "agents", "github"),
          ("incident", "gitlab", "linear", "jira", "coding_stats", "deep_work", "services", "servers", "inbox", "music"),
          ("github", "gitlab", "linear", "jira"), EDITORS, True,

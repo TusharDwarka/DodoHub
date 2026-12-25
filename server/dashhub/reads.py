@@ -12,8 +12,8 @@ HOST_OWN = {"clients", "data", "deck", "http", "kick", "notify", "publish", "run
 HOST_KEY = re.compile(r"""\s*(?:\[\s*|\.get\(\s*)(f?)(["'])([^"']*)\2""")
 TAKEN = re.compile(r"\b(?:super\(\)|Plugin)\.__init__\((?:self,\s*)?(?:(\w+)\s*,|\*)")
 GETATTR = re.compile(r"""getattr\(\s*((?:\w+\.)*host)\s*,\s*["'](\w+)["']""")
-API_NAMES = re.compile(r"\{([^{}]*)\}\s*=\s*window\.DodoHub\b(?!\s*[.?\[])")
-API_WHOLE = re.compile(r"""(?:\w\.|[=(,:?&|\[]\s*)DodoHub\b(?!\.(?!state\b|live\b|widgetFor\b)\w)|\[\s*["']DodoHub\b""")
+API_NAMES = re.compile(r"\{([^{}]*)\}\s*=\s*window\.DashHub\b(?!\s*[.?\[])")
+API_WHOLE = re.compile(r"""(?:\w\.|[=(,:?&|\[]\s*)DashHub\b(?!\.(?!state\b|live\b|widgetFor\b)\w)|\[\s*["']DashHub\b""")
 PAGE_STATE = re.compile(r"(?<![\w$\-.])state\b(?!\s*:)|\.\.\.state\b")
 PAGE_KEY = re.compile(r"""(?:\.value|\.peek\(\))(?:(?:\?\.|\.)(\w+)|(?:\?\.)?\[\s*(["'])(\w+)\2\s*\])""")
 FILES = r"(?!(?:py|m?js|json|css|svg|png|jpe?g|webp|html|gz|zip|txt|md)\b)"

@@ -294,11 +294,11 @@ A Stream Deck plugged into the server stays on day and night and works like on a
       - plugdev
 ```
 
-On the host, install `packaging/linux/70-dashhub.rules` in `/etc/udev/rules.d/` and reload udev.
+On the host, install `packaging/linux/70-dodohub.rules` in `/etc/udev/rules.d/` and reload udev.
 
 ### Docker containers on the server
 
-The Docker extension can show and restart the host's containers. The server's container needs the Docker socket for that, and mounting it read-only doesn't make Docker read-only. [Apps and devices](INTEGRATIONS.md#dashhub-server-in-docker) shows how to give it access, and how a socket proxy limits it.
+The Docker extension can show and restart the host's containers. The server's container needs the Docker socket for that, and mounting it read-only doesn't make Docker read-only. [Apps and devices](INTEGRATIONS.md#dodohub-server-in-docker) shows how to give it access, and how a socket proxy limits it.
 
 ### Forgot the password
 
@@ -325,10 +325,10 @@ cd /opt/dashhub
 sudo python3 -m venv .venv
 sudo .venv/bin/pip install -r server/requirements.txt
 cd web && sudo corepack pnpm install --frozen-lockfile && sudo corepack pnpm build && cd ..
-sudo cp packaging/linux/dashhub-server.service /etc/systemd/system/
+sudo cp packaging/linux/dodohub-server.service /etc/systemd/system/
 sudo systemctl daemon-reload
-sudo systemctl enable --now dashhub-server
-journalctl -u dashhub-server -f
+sudo systemctl enable --now dodohub-server
+journalctl -u dodohub-server -f
 ```
 
 The service runs as the `dashhub` user with its data in `/var/lib/dashhub`, restarts after a crash and stops cleanly on shutdown.
@@ -360,7 +360,7 @@ sudo git fetch --tags
 sudo git checkout server-v0.1.9
 sudo .venv/bin/pip install -r server/requirements.txt
 cd web && sudo corepack pnpm install --frozen-lockfile && sudo corepack pnpm build && cd ..
-sudo systemctl restart dashhub-server
+sudo systemctl restart dodohub-server
 ```
 
 The data stays where it is in every case.
