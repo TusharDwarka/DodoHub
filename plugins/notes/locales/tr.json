@@ -1,6 +1,6 @@
 {
   "notes.name": "Notlar",
-  "notes.description": "Ekranda işaretlediğin notlar ve kontrol listeleri. Hiçbir şey bilgisayardan çıkmaz.",
+  "notes.description": "Ekranda notlar, kontrol listeleri ve çizimler. Hiçbir şey bilgisayardan çıkmaz.",
   "notes.notes": "Notlar",
   "notes.list": "Liste",
   "notes.list_help": "Bir liste seç ya da yeni bir ad yaz. Ana listen için boş bırak.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Öğe eklemek için + simgesine dokun.",
   "notes.item_done": "{text}, bitti",
   "notes.item_open": "{text}, yapılacak",
-  "notes.turn_it_on": "Uzantılar bölümünden Notlar'ı aç."
+  "notes.turn_it_on": "Uzantılar bölümünden Notlar'ı aç.",
+  "notes.show_drawing": "Bir çizim",
+  "notes.paper": "Kâğıt",
+  "notes.paper_none": "Yok",
+  "notes.paper_yellow": "Yapışkan not",
+  "notes.paper_white": "Beyaz",
+  "notes.paper_lined": "Çizgili",
+  "notes.paper_grid": "Kareli",
+  "notes.paper_night": "Siyah",
+  "notes.handwriting": "El yazısı",
+  "notes.draw": "Elle yaz veya çiz",
+  "notes.drawing": "Çizim",
+  "notes.drawing_too_big": "Bu çizim çok büyük. Önce bir kısmını sil.",
+  "notes.undo": "Geri al",
+  "notes.clear_drawing": "Çizimi sil",
+  "notes.empty_drawing": "Boş sayfa",
+  "notes.draw_hint": "Parmağınla ya da kalemle yaz."
 }

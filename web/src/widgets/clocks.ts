@@ -72,3 +72,21 @@ export function inWords(h: number, m: number, lang: string): [string, string] {
 	const said = ["", "five", "ten", "quarter", "twenty", "twenty-five", "half"][left / 5];
 	return ["It's", `${said} ${to ? "to" : "past"} ${name}`];
 }
+
+export const PERIODS = ["day", "week", "month", "year"];
+const MINUTES = 1440;
+
+/** How much of a period is gone, for a wall clock counted in minutes, and the grid of dots that shows it. */
+export function elapsed(period: string, minutes: number): { done: number; total: number; cols: number } {
+	const date = new Date(minutes * 60000);
+	const [y, m] = [date.getUTCFullYear(), date.getUTCMonth()];
+	const day = Math.floor(minutes / MINUTES) * MINUTES;
+	const span = (from: number, to: number, cols: number, total = (to - from) / MINUTES) => ({ done: (minutes - from) / (to - from), total, cols });
+	if (period === "week") {
+		const monday = day - ((date.getUTCDay() + 6) % 7) * MINUTES;
+		return span(monday, monday + 7 * MINUTES, 7);
+	}
+	if (period === "month") return span(Date.UTC(y, m) / 60000, Date.UTC(y, m + 1) / 60000, 7);
+	if (period === "year") return span(Date.UTC(y, 0) / 60000, Date.UTC(y + 1, 0) / 60000, 26);
+	return span(day, day + MINUTES, 6, 24);
+}

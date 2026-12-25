@@ -17,6 +17,8 @@ export type Look = {
 	gloss?: number;
 	scene?: string;
 	css?: string;
+	// Made for the light: putting it on turns the light theme on too.
+	mode?: "light";
 	share?: { slug: string; revision: number };
 };
 export type Theme = {
@@ -61,6 +63,7 @@ export const BASE: Record<"dark" | "light", Palette> = {
 };
 
 export const LOOK_VERSION = 1;
+export const CLEAREST = 0.12;
 export const LOOK_BYTES = 64 * 1024;
 export const FONT_FILE = /^[0-9a-f]{24}\.(?:woff2|woff|ttf|otf)$/;
 export const FONTS: Record<string, string> = {
@@ -129,7 +132,7 @@ export function readLook(raw: unknown): Look | string {
 	}
 	const radius = number(v.radius, 0, 28),
 		blur = number(v.blur, 0, 24),
-		opacity = number(v.opacity, 0.3, 1);
+		opacity = number(v.opacity, CLEAREST, 1);
 	if (typeof v.fontFile === "string" && FONT_FILE.test(v.fontFile)) {
 		look.fontFile = v.fontFile;
 		look.fontName = typeof v.fontName === "string" && v.fontName.trim() ? v.fontName.trim().slice(0, 40) : look.fontFile;
@@ -140,6 +143,7 @@ export function readLook(raw: unknown): Look | string {
 	if (radius !== undefined) look.radius = Math.round(radius);
 	if (blur) look.blur = Math.round(blur);
 	if (opacity !== undefined && opacity < 1) look.opacity = Math.round(opacity * 100) / 100;
+	if (v.mode === "light") look.mode = "light";
 	const css = typeof v.css === "string" ? themeCss(v.css) : "";
 	if (css) look.css = css;
 	return look;
@@ -176,29 +180,50 @@ export const SCENES: Record<string, Scene> = {
 	lagoon: {
 		glow: "cx='1240' cy='120' r='760'",
 		ground: [`M0 380C320 300 520 460 860 400S1360 280 1600 360${HILLS}`, `M0 600C260 520 600 700 940 610S1420 520 1600 600${HILLS}`, `M0 820C340 740 660 900 980 820S1440 760 1600 830${HILLS}`],
-		dark: ["#06263a", "#0d4a5c", "#1f7374", "#0f5f6c", "#0c4a5e", "#082f45"],
+		dark: ["#06263a", "#0d4a5c", "#1e6e6f", "#0f5f6c", "#0c4a5e", "#082f45"],
 		light: ["#bfe9ee", "#d9f4f1", "#ffffff", "#9fe0e0", "#7fd0d6", "#5fb9c8"],
 	},
 	// Le Morne Brabant at the end of the day.
 	lemorne: {
 		glow: "cx='460' cy='600' r='700'",
 		ground: ["M700 650C800 630 860 590 890 490L922 412C950 380 1010 388 1064 374 1132 358 1196 362 1244 380 1296 396 1314 440 1340 510 1356 556 1400 620 1500 650Z", `M0 646H1600${HILLS}`, `M0 820C300 780 520 870 860 832S1380 760 1600 806${HILLS}`],
-		dark: ["#1d1838", "#6a3550", "#a5563a", "#251a38", "#33264a", "#1c1730"],
+		dark: ["#1d1838", "#6a3550", "#984f35", "#251a38", "#33264a", "#1c1730"],
 		light: ["#cfd3f0", "#ffd9c2", "#fff1dc", "#a99cc4", "#c6c0e0", "#e8d4c6"],
 	},
 	// The seven coloured earths.
 	chamarel: {
 		glow: "cx='1180' cy='220' r='680'",
 		ground: [`M0 520C200 460 380 500 560 540S920 440 1120 480 1440 560 1600 500${HILLS}`, `M0 690C240 610 460 750 720 680S1180 590 1600 710${HILLS}`, `M0 850C280 780 560 900 860 830S1340 790 1600 870${HILLS}`],
-		dark: ["#2b1b2e", "#6b3340", "#a25638", "#7a3f32", "#5b2f42", "#3a2036"],
+		dark: ["#2b1b2e", "#6b3340", "#954f34", "#7a3f32", "#5b2f42", "#3a2036"],
 		light: ["#f6dcc6", "#fbe9d6", "#fff6e6", "#e9b897", "#dba089", "#c98f93"],
 	},
 	// Pieter Both and its balanced rock, over the cane fields.
 	pieterboth: {
 		glow: "cx='420' cy='240' r='720'",
 		ground: [`M0 620L150 560 290 590 430 500 560 540 650 430C668 400 684 360 694 320 680 308 680 284 698 276 716 270 732 282 731 299 730 308 726 315 719 320 732 370 752 420 790 460L900 520 1010 470 1120 540 1290 490 1430 560 1600 530${HILLS}`, `M0 700C260 640 520 720 800 680S1340 640 1600 700${HILLS}`, `M0 850C300 810 620 880 900 840S1400 810 1600 860${HILLS}`],
-		dark: ["#0c2433", "#2a5a55", "#587140", "#1b3d40", "#275238", "#17361f"],
+		dark: ["#0c2433", "#2a5a55", "#51683b", "#1b3d40", "#275238", "#17361f"],
 		light: ["#cfe6ee", "#eaf3dc", "#fffbe2", "#a9c4bd", "#b6d59a", "#93bf7c"],
+	},
+	// Fuji over the haze of the morning, with its snow.
+	fuji: {
+		glow: "cx='1130' cy='330' r='640'",
+		ground: ["M80 770C360 700 520 560 640 400 680 346 706 318 728 312L764 322 800 308 838 322 872 312C896 320 920 350 960 404 1080 560 1240 700 1520 770Z", "M640 400C680 346 706 318 728 312L764 322 800 308 838 322 872 312C896 320 920 350 960 404L920 452 882 418 846 478 806 430 768 486 730 424 688 458Z", `M0 742C300 702 560 774 860 744S1360 702 1600 744${HILLS}`],
+		dark: ["#16234a", "#4a4068", "#8a5069", "#25385f", "#4a6285", "#1a2947"],
+		light: ["#cfe0f7", "#fbe3e6", "#fff4ee", "#a9bfe0", "#f1f6fd", "#c3d3ea"],
+	},
+	// Northern lights over a frozen coast.
+	aurora: {
+		glow: "cx='900' cy='300' r='720'",
+		ground: ["M-20 520C200 300 420 480 640 300S1080 120 1300 240 1520 180 1640 100V300C1500 380 1400 330 1240 420S860 460 660 560 260 540-20 700Z", `M0 700L150 610 270 670 420 560 560 660 700 600 840 690 1010 570 1150 660 1300 590 1440 680 1600 610${HILLS}`, `M0 840C300 790 560 870 880 830S1360 790 1600 846${HILLS}`],
+		dark: ["#08122b", "#123a4a", "#1f7562", "#1b5f5c", "#14253d", "#0a1628"],
+		light: ["#cfe4f5", "#e3f3ec", "#d2f5df", "#b5e6d3", "#b9cbdd", "#9db4cb"],
+	},
+	// Dunes in the last hour of light.
+	dunes: {
+		glow: "cx='1200' cy='260' r='660'",
+		ground: [`M0 560C220 470 420 470 640 540 760 578 860 520 1040 470S1420 500 1600 560${HILLS}`, `M0 720C260 560 480 600 700 700 780 736 900 760 1060 700S1440 600 1600 690${HILLS}`, `M0 900C320 760 560 760 900 880S1400 900 1600 830${HILLS}`],
+		dark: ["#2a1a2c", "#743f35", "#90552f", "#6b3c33", "#54302f", "#3a2228"],
+		light: ["#f9e3c4", "#fdf0dc", "#fffaf0", "#f0cd9c", "#e6b987", "#d8a478"],
 	},
 	// No place at all: light in the theme's own colours.
 	aura: { glow: "", ground: [], dark: [], light: [] },
@@ -234,6 +259,9 @@ export function textContrast(look: Look, mode: "dark" | "light", p: Palette) {
 	return Math.min(...[p.tile, ...(look.scene ? [] : [p.ground]), ...over].map((on) => contrast(p.text, on)));
 }
 
+// Second lines stay closer to the text on glass, which already takes some of their contrast.
+export const GLASS_SOFT = 0.08;
+
 function tokens(p: Palette, glass = false) {
 	return {
 		"--ground": p.ground,
@@ -244,7 +272,7 @@ function tokens(p: Palette, glass = false) {
 		"--hover": mix(p.tile, p.text, 0.15),
 		"--well": mix(p.tile, p.text, 0.04),
 		"--text": p.text,
-		"--text-2": mix(p.text, p.tile, glass ? 0.14 : 0.28),
+		"--text-2": mix(p.text, p.tile, glass ? GLASS_SOFT : 0.28),
 	};
 }
 

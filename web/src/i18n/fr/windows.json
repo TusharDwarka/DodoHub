@@ -3,5 +3,12 @@
 	"windows.none": "Aucune fenêtre ouverte",
 	"windows.none_hint": "Les fenêtres s'affichent ici dès que tu les ouvres.",
 	"windows.unavailable": "Impossible de lister les fenêtres",
-	"windows.minimized": "Réduite"
+	"windows.minimized": "Réduite",
+	"windows.screens_hint": "Glisse une fenêtre vers un autre écran, ou appuie dessus pour plus d'options.",
+	"windows.one_screen": "Appuie sur une fenêtre pour la déplacer.",
+	"windows.move_to": "Déplacer {app} vers l'écran {screen}",
+	"windows.front": "Mettre au premier plan",
+	"windows.left": "Moitié gauche",
+	"windows.fill": "Remplir l'écran",
+	"windows.right": "Moitié droite"
 }

@@ -1,6 +1,6 @@
 {
   "notes.name": "Notater",
-  "notes.description": "Notater og sjekklister du huker av på skjermen. Ingenting forlater PC-en.",
+  "notes.description": "Notater, sjekklister og tegninger på skjermen. Ingenting forlater PC-en.",
   "notes.notes": "Notater",
   "notes.list": "Liste",
   "notes.list_help": "Velg en liste eller skriv et nytt navn. La feltet stå tomt for hovedlisten din.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Trykk på + for å legge til et punkt.",
   "notes.item_done": "{text}, fullført",
   "notes.item_open": "{text}, gjenstår",
-  "notes.turn_it_on": "Slå på Notater under Utvidelser."
+  "notes.turn_it_on": "Slå på Notater under Utvidelser.",
+  "notes.show_drawing": "En tegning",
+  "notes.paper": "Papir",
+  "notes.paper_none": "Ingen",
+  "notes.paper_yellow": "Gul lapp",
+  "notes.paper_white": "Hvitt",
+  "notes.paper_lined": "Linjert",
+  "notes.paper_grid": "Rutet",
+  "notes.paper_night": "Svart",
+  "notes.handwriting": "Håndskrift",
+  "notes.draw": "Skriv eller tegn for hånd",
+  "notes.drawing": "Tegning",
+  "notes.drawing_too_big": "Denne tegningen er for stor. Slett en del av den først.",
+  "notes.undo": "Angre",
+  "notes.clear_drawing": "Slett tegningen",
+  "notes.empty_drawing": "Blank side",
+  "notes.draw_hint": "Skriv med en finger eller en penn."
 }

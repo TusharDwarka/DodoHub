@@ -433,5 +433,21 @@
 	"hub.read_r_write_w_mb_s": "Read {r} · write {w} MB/s",
 	"hub.n_mb_s": "{n} MB/s",
 	"hub.battery_of_this_pc": "Battery of this PC",
-	"hub.n_plugged_in": "{n}%, plugged in"
+	"hub.n_plugged_in": "{n}%, plugged in",
+	"hub.clock_flip": "Flip cards: they turn like the clocks in old stations",
+	"hub.clock_big": "Poster: huge figures that fill the tile",
+	"hub.clock_full": "A tap fills the screen",
+	"hub.clock_fill": "Fill the screen with this clock",
+	"hub.clock_close": "Close the full-screen clock",
+	"hub.progress": "Time gone by",
+	"hub.progress_keywords": "progress, day, week, month, year, dots, percent",
+	"hub.progress_period": "Counts",
+	"hub.progress_day": "Day",
+	"hub.progress_week": "Week",
+	"hub.progress_month": "Month",
+	"hub.progress_year": "Year",
+	"hub.progress_dots": "Dots: one for each hour, day or week",
+	"hub.progress_bar": "Bar",
+	"hub.gallery_cutout": "Cut-out: a picture without a tile, such as your car",
+	"hub.gallery_caption": "Words under it"
 }

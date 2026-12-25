@@ -161,13 +161,13 @@ def check_themes(page, base):
     assert "Palatino" in page.evaluate("getComputedStyle(document.body).fontFamily"), "the theme's font reaches the hub"
 
     for look in looks:
-        page.evaluate(PUT_DECK, {"theme": {"look": look, "accent": look["accent"], "mode": "light"}})
+        page.evaluate(PUT_DECK, {"theme": {"look": look, "accent": look["accent"], "mode": "light", "css": look.get("css", "")}})
         page.reload()
         page.wait_for_selector("nav.rail")
         wait_token(page, "--ground", look["light"]["ground"], f"{look['id']} in light mode")
         check_contrast(page, f"theme {look['id']}")
 
-    page.evaluate(PUT_DECK, {"theme": {"look": paper, "accent": paper["accent"], "mode": "light"}})
+    page.evaluate(PUT_DECK, {"theme": {"look": paper, "accent": paper["accent"], "mode": "light", "css": ""}})
     page.reload()
     page.wait_for_selector("nav.rail")
     switch = lambda theme: page.request.post(f"{base}/api/admin/run", data={"actions": [{"do": "flow.theme", "theme": theme}]})

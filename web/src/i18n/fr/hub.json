@@ -433,5 +433,21 @@
 	"hub.read_r_write_w_mb_s": "Lecture {r} · écriture {w} Mo/s",
 	"hub.n_mb_s": "{n} Mo/s",
 	"hub.battery_of_this_pc": "Batterie de ce PC",
-	"hub.n_plugged_in": "{n} %, branché"
+	"hub.n_plugged_in": "{n} %, branché",
+	"hub.clock_flip": "À volets : ils basculent comme les horloges des anciennes gares",
+	"hub.clock_big": "Affiche : des chiffres immenses qui remplissent la tuile",
+	"hub.clock_full": "Un appui remplit l'écran",
+	"hub.clock_fill": "Remplir l'écran avec cette horloge",
+	"hub.clock_close": "Fermer l'horloge plein écran",
+	"hub.progress": "Temps écoulé",
+	"hub.progress_keywords": "progression, jour, semaine, mois, année, points, pourcentage",
+	"hub.progress_period": "Compte",
+	"hub.progress_day": "Jour",
+	"hub.progress_week": "Semaine",
+	"hub.progress_month": "Mois",
+	"hub.progress_year": "Année",
+	"hub.progress_dots": "Points : un par heure, jour ou semaine",
+	"hub.progress_bar": "Barre",
+	"hub.gallery_cutout": "Détourée : une image sans tuile, comme ta voiture",
+	"hub.gallery_caption": "Texte en dessous"
 }

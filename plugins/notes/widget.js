@@ -21,25 +21,37 @@ function AddSheet({ w, close }) {
     </div>`;
 }
 
-function NoteSheet({ w, close }) {
+function NoteSheet({ w, open, close }) {
   const list = state.value.notes?.lists?.[keyOf(w.list)];
   const [text, setText] = hooks.useState(list?.note ?? "");
-  const save = async () => {
-    if (!editing.value && (await run(w, "notes.set_note", { list: w.list ?? "", text }))) close();
+  // A tap beside the sheet closes it: what was written stays, only Cancel throws it away.
+  const kept = hooks.useRef({ was: text });
+  kept.current.text = text;
+  const store = () => {
+    const { was, text } = kept.current;
+    if (editing.value || text === was) return true;
+    kept.current.was = text;
+    return run(w, "notes.set_note", { list: w.list ?? "", text }).then((ok) => ok || ((kept.current.was = was), false));
+  };
+  hooks.useEffect(() => () => void store(), [open]);
+  const save = async () => (await store()) && close();
+  const cancel = () => {
+    kept.current.was = kept.current.text;
+    close();
   };
   return html`
     <div class="sheet-body nt-sheet">
       <h2 class="sheet-title">${titleOf(w, list)}</h2>
       <${TextField} class="nt-field" multiline rows=${8} value=${text} onInput=${setText} label=${t("notes.note")} placeholder=${t("notes.write_here")} />
       <div class="nt-actions">
-        <${Key} class="nt-go" label=${t("notes.cancel")} onPress=${close}>${t("notes.cancel")}<//>
+        <${Key} class="nt-go" label=${t("notes.cancel")} onPress=${cancel}>${t("notes.cancel")}<//>
         <${Key} class="nt-go nt-primary" label=${t("notes.save")} onPress=${save}>${t("notes.save")}<//>
       </div>
     </div>`;
 }
 
 function Note({ w, list }) {
-  const edit = () => !editing.value && openSheet(NoteSheet, { w });
+  const edit = () => !editing.value && openSheet(NoteSheet, { w, key: Date.now() });
   if (!list?.note) {
     return html`
       <div class="nt nt-empty">
@@ -51,6 +63,88 @@ function Note({ w, list }) {
     <${Key} class="nt-note" label=${t("notes.edit_the_note")} onPress=${edit}>
       <span class="nt-head"><${Icon} name="note" size=${18} /><span data-fit="0.8">${titleOf(w, list)}</span></span>
       <span class="nt-body">${list.note}</span>
+    <//>`;
+}
+
+const WIDE = 1000, MOST = 15000;
+// "M1 2 3 4M5 6h0", as the PC keeps it, and back to [[1, 2, 3, 4], [5, 6]].
+const linesOf = (d) => (d ?? "").split("M").filter(Boolean).map((line) => line.replace("h0", "").split(" ").map(Number));
+const pathOf = (lines) => lines.map((line) => `M${line.join(" ")}${line.length === 2 ? "h0" : ""}`).join("");
+
+function DrawSheet({ w, open, close }) {
+  const saved = state.value.notes_ink?.[keyOf(w.list)];
+  const [lines, setLines] = hooks.useState(() => linesOf(saved?.d));
+  const [high, setHigh] = hooks.useState(saved?.high);
+  const svg = hooks.useRef(null), wet = hooks.useRef(null), pen = hooks.useRef(null), kept = hooks.useRef({});
+  kept.current = { ...kept.current, lines, high, was: kept.current.was ?? pathOf(lines) };
+  hooks.useLayoutEffect(() => {
+    const box = svg.current.getBoundingClientRect();
+    if (!high && box.width) setHigh(Math.max(100, Math.min(4 * WIDE, Math.round((box.height / box.width) * WIDE))));
+  }, []);
+  const store = () => {
+    const { lines, high, was } = kept.current, now = pathOf(lines);
+    if (editing.value || now === was) return true;
+    kept.current.was = now;
+    return run(w, "notes.set_ink", { list: w.list ?? "", ink: lines.length ? JSON.stringify({ high, lines }) : "" }).then((ok) => ok || ((kept.current.was = was), false));
+  };
+  hooks.useEffect(() => () => void store(), [open]);
+  const at = (e) => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.current.getScreenCTM().inverse());
+    return [Math.round(Math.max(0, Math.min(WIDE, p.x))), Math.round(Math.max(0, Math.min(high, p.y)))];
+  };
+  const room = lines.reduce((n, line) => n + line.length, 0) < MOST;
+  const lift = () => {
+    const line = pen.current?.line;
+    pen.current = null;
+    wet.current.setAttribute("d", "");
+    if (line) setLines((all) => [...all, line]);
+  };
+  return html`
+    <div class="sheet-body nt-sheet nt-draw">
+      <h2 class="sheet-title">${titleOf(w, state.value.notes?.lists?.[keyOf(w.list)])}</h2>
+      <svg ref=${svg} class=${`nt-pad nt-paper p-${w.paper || "white"}`} viewBox=${`0 0 ${WIDE} ${high || WIDE}`} role="img" aria-label=${t("notes.drawing")} data-noswipe
+        onPointerDown=${(e) => {
+          if (pen.current || editing.value || !room || !high) return;
+          e.preventDefault();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          pen.current = { id: e.pointerId, line: at(e) };
+          wet.current.setAttribute("d", pathOf([pen.current.line]));
+        }}
+        onPointerMove=${(e) => {
+          const p = pen.current;
+          if (p?.id !== e.pointerId) return;
+          for (const one of e.getCoalescedEvents?.() ?? [e]) {
+            const [x, y] = at(one), n = p.line.length;
+            if (n < MOST / 10 && Math.hypot(x - p.line[n - 2], y - p.line[n - 1]) > 3) p.line.push(x, y);
+          }
+          wet.current.setAttribute("d", pathOf([p.line]));
+        }}
+        onPointerUp=${(e) => pen.current?.id === e.pointerId && lift()}
+        onPointerCancel=${(e) => pen.current?.id === e.pointerId && lift()}>
+        <path d=${pathOf(lines)} />
+        <path ref=${wet} />
+      </svg>
+      <div class="nt-actions">
+        <${Key} class="nt-go nt-tool" label=${t("notes.undo")} onPress=${() => setLines((all) => all.slice(0, -1))}><${Icon} name="undo" size=${22} /><//>
+        <${Key} class="nt-go nt-tool" label=${t("notes.clear_drawing")} onPress=${() => setLines([])}><${Icon} name="trash" size=${22} /><//>
+        <${Key} class="nt-go nt-primary" label=${t("notes.done")} onPress=${async () => (await store()) && close()}>${t("notes.done")}<//>
+      </div>
+    </div>`;
+}
+
+function Drawing({ w }) {
+  const ink = state.value.notes_ink?.[keyOf(w.list)];
+  const draw = () => !editing.value && openSheet(DrawSheet, { w, key: Date.now() });
+  if (!ink) {
+    return html`
+      <div class="nt nt-empty">
+        <${Empty} icon="edit" title=${w.list || t("notes.empty_drawing")} hint=${t("notes.draw_hint")} />
+        <${Key} class="nt-add" label=${t("notes.draw")} onPress=${draw}><${Icon} name="edit" size=${22} /><//>
+      </div>`;
+  }
+  return html`
+    <${Key} class="nt-note nt-drawn" label=${t("notes.draw")} onPress=${draw}>
+      <svg viewBox=${`0 0 ${WIDE} ${ink.high}`} aria-hidden="true"><path d=${ink.d} /></svg>
     <//>`;
 }
 
@@ -96,7 +190,8 @@ function Notes({ w }) {
   const s = state.value.notes;
   if (!s) return html`<${Empty} icon="note" title=${t("notes.notes")} hint=${t("notes.turn_it_on")} />`;
   const list = s.lists?.[keyOf(w.list)];
-  return w.show === "note" ? html`<${Note} w=${w} list=${list} />` : html`<${Checklist} w=${w} list=${list} />`;
+  const Shown = w.show === "note" ? Note : w.show === "draw" ? Drawing : Checklist;
+  return html`<div class=${`nt-paper p-${w.paper || "none"}${w.hand ? " nt-hand" : ""}`}><${Shown} w=${w} list=${list} /></div>`;
 }
 
 registerWidget("notes.list", Notes);

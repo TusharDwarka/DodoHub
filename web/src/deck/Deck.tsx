@@ -19,6 +19,7 @@ import {
 	lookOverride,
 	backdrop,
 	banner,
+	fullClock,
 	closeSheet,
 	deck,
 	dimmed,
@@ -239,6 +240,7 @@ export function Tile({ w, box, machine }: { w: Widget; box?: Box; machine?: stri
 			data-id={w.id}
 			data-nofit={w.textFit === false ? "" : undefined}
 			inert={!shown}
+			data-bare={w.type === "gallery" && w.design === "cutout" ? "" : undefined}
 			style={{ ...place(box ?? w), ...tileStyle(w) }}>
 			{away?.kind === "server" && (
 				<span class="tile-from" title={why!}>
@@ -365,6 +367,27 @@ function Standby({ d, on }: { d: DeckConfig; on: boolean }) {
 	);
 }
 
+/** A tap on a clock spreads it over the whole screen, with the song and the last notification under it. */
+function FullClock({ d }: { d: DeckConfig }) {
+	const w = fullClock.value;
+	useEffect(() => {
+		if (!w) return;
+		const key = (e: KeyboardEvent) => e.key === "Escape" && (fullClock.value = null);
+		window.addEventListener("keydown", key);
+		document.documentElement.dataset.covered = "clock";
+		return () => {
+			window.removeEventListener("keydown", key);
+			delete document.documentElement.dataset.covered;
+		};
+	}, [w]);
+	if (!w) return null;
+	return (
+		<button type="button" class="full-clock-layer" autofocus aria-label={t("hub.clock_close")} onClick={() => (fullClock.value = null)}>
+			<SaverFace idle={{ ...d.idle, overlays: ["music", "notification"] }} mode="clock" clockTile={w} />
+		</button>
+	);
+}
+
 function Banner() {
 	const current = banner.value;
 	const approvalId = current?.approval_id;
@@ -433,11 +456,19 @@ function Banner() {
 			}}
 			onClick={(e) => e.detail === 0 && tap()}>
 			{n && (
-				<>
-					<span class="banner-app">{n.app}</span>
-					<span class="banner-title">{n.title}</span>
-					{n.body && <span class="banner-body">{n.body}</span>}
-				</>
+				<span key={n.id} class="banner-in" style={{ "--secs": `${seconds}s` }}>
+					<span class="banner-ico" aria-hidden="true">
+						<Icon name="bell" size={20} />
+						<svg viewBox="0 0 40 40">
+							<circle cx="20" cy="20" r="18.500" pathLength={1} />
+						</svg>
+					</span>
+					<span class="banner-text">
+						<span class="banner-app">{n.app}</span>
+						<span class="banner-title">{n.title}</span>
+						{n.body && <span class="banner-body">{n.body}</span>}
+					</span>
+				</span>
 			)}
 		</button>
 	);
@@ -584,7 +615,8 @@ function SheetLayer() {
 	const Component = shown?.component;
 	return (
 		<div ref={box} class={`sheet${current ? " show" : ""}`} role="dialog" aria-modal="true" aria-hidden={!current} inert={!current} data-noswipe>
-			{Component && <Component {...shown!.props} close={closeSheet} />}
+			{/* It stays drawn once closed: `open` tells it, and a `key` starts it afresh. */}
+			{Component && <Component key={shown!.props.key} {...shown!.props} open={!!current} close={closeSheet} />}
 			<button class="sheet-close" aria-label={t("editor.close")} onClick={closeSheet}>
 				<Icon name="x" size={24} />
 			</button>
@@ -849,6 +881,7 @@ export function Deck() {
 			<div class={`toast${toast.value ? " show" : ""}`} role="status">
 				{toast.value}
 			</div>
+			<FullClock d={d} />
 			<Standby d={d} on={dim} />
 			<LinkLayer covered={companionScreen} />
 		</div>

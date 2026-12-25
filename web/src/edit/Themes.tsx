@@ -3,7 +3,7 @@ import { useId, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { t } from "../core/i18n";
 import { Icon } from "../core/icons";
 import { deck, light, say } from "../core/store";
-import { asLook, BASE, fontFace, fontOf, FONTS, LOOK_BYTES, readLook, sceneImage, SCENES, slug, textContrast, type Look, type Palette, type Theme } from "../core/theme";
+import { asLook, BASE, CLEAREST, fontFace, fontOf, FONTS, LOOK_BYTES, readLook, sceneImage, SCENES, slug, textContrast, type Look, type Palette, type Theme } from "../core/theme";
 import { setEditorAccent } from "../core/server";
 import { dialog, fetchShare, fontFor, mutate, packLook, systemFonts, uploadFont, useFont } from "./model";
 import { CssField } from "./Code";
@@ -33,7 +33,7 @@ const builtinIds = () => new Set((builtinLooks.value ?? []).map((l) => l.id));
 export const savedLooks = () => (deck.value?.themes ?? []).map(asLook).filter((l): l is Look => !!l && !builtinIds().has(l.id));
 const currentLook = () => asLook(deck.value?.theme.look);
 const isSaved = (look?: Look) => !!look && (deck.value?.themes ?? []).some((l) => l?.id === look.id) && !builtinIds().has(look.id);
-const BUILTIN_NAMES: Record<string, string> = { lagoon: "Lagoon", lemorne: "Le Morne", chamarel: "Chamarel", pieterboth: "Pieter Both", ink: "Ink", moss: "Moss", paper: "Paper", terminal: "Terminal", glass: "Glass" };
+const BUILTIN_NAMES: Record<string, string> = { lagoon: "Lagoon", lemorne: "Le Morne", chamarel: "Chamarel", pieterboth: "Pieter Both", ink: "Ink", moss: "Moss", paper: "Paper", terminal: "Terminal", glass: "Glass", aurora: "Northern Lights", fuji: "Fuji", dunes: "Dunes", desk: "Desk", noir: "Noir", field: "Field", tape: "Tape", cockpit: "Cockpit", departures: "Departures" };
 export const lookName = (look?: Look) =>
 	!look ? t("settings.theme_default") : BUILTIN_NAMES[look.id] === look.name && builtinIds().has(look.id) ? t(`settings.theme_name_${look.id}`) : look.name;
 
@@ -42,9 +42,16 @@ const snapshot = (theme: Theme) => ({ ...(theme.look ? { look: theme.look } : {}
 // The screens' CSS is the owner's own when it differs from what the current theme brought.
 const ownCss = (theme: Theme) => !!theme.css?.trim() && theme.css !== (theme.look?.css ?? "");
 
+// A theme made for the light brings it, and takes it away again. Hours or the sun, chosen by hand, stay.
+function matchLight(theme: Theme, look: Look | undefined) {
+	if (look?.mode && !theme.mode) theme.mode = look.mode;
+	else if (!look?.mode && theme.look?.mode && theme.mode === theme.look.mode) delete theme.mode;
+}
+
 function wear(x: { theme: Theme }, look: Look | undefined, css: "theirs" | "mine") {
 	const keep = ownCss(x.theme) && css === "mine";
 	x.theme.previous = snapshot(x.theme);
+	matchLight(x.theme, look);
 	if (look) {
 		x.theme.look = look;
 		x.theme.accent = look.accent;
@@ -74,6 +81,7 @@ export function undoLook() {
 	if (!before) return;
 	mutate((x) => {
 		const now = snapshot(x.theme);
+		matchLight(x.theme, before.look);
 		if (before.look) x.theme.look = before.look;
 		else delete x.theme.look;
 		x.theme.accent = before.accent;
@@ -955,10 +963,10 @@ function LookDialog({ look }: { look: Look }) {
 								label={t("settings.theme_opacity")}
 								text={`${Math.round((look.opacity ?? 1) * 100)} %`}
 								value={look.opacity ?? 1}
-								min={0.3}
+								min={CLEAREST}
 								max={1}
-								step={0.05}
-								onChange={(v) => set({ opacity: Math.round(v * 20) / 20 })}
+								step={0.02}
+								onChange={(v) => set({ opacity: Math.round(v * 100) / 100 })}
 							/>
 							<Slider
 								label={t("settings.theme_blur")}

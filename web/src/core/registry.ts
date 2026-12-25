@@ -3,7 +3,7 @@ import htm from "htm";
 import { h, type ComponentType } from "preact";
 import * as hooks from "preact/hooks";
 import { Approval, Markdown } from "../widgets/Approval";
-import { ZONES } from "../widgets/clocks";
+import { PERIODS, ZONES } from "../widgets/clocks";
 import { choices, DEFAULT_METRICS, statChoices } from "../widgets/measures";
 import { locale, t } from "./i18n";
 import { Icon } from "./icons";
@@ -361,6 +361,8 @@ export const CORE_WIDGETS: WidgetMeta[] = [
 				"hub.style",
 				[
 					["digital", "hub.clock_digital"],
+					["flip", "hub.clock_flip"],
+					["big", "hub.clock_big"],
 					["analog", "hub.clock_analog"],
 					["hour", "hub.clock_hour"],
 					["words", "hub.clock_words"],
@@ -382,6 +384,28 @@ export const CORE_WIDGETS: WidgetMeta[] = [
 				],
 				""
 			),
+			bool("full", "hub.clock_full", true),
+		],
+	},
+	{
+		type: "progress",
+		label: "hub.progress",
+		icon: "calendar",
+		w: 4,
+		h: 3,
+		keywords: ["hub.progress_keywords"],
+		fields: [
+			choice("period", "hub.progress_period", PERIODS.map((p) => [p, `hub.progress_${p}`]), "day"),
+			variant(
+				"design",
+				"hub.style",
+				[
+					["dots", "hub.progress_dots"],
+					["bar", "hub.progress_bar"],
+				],
+				"dots"
+			),
+			text("label", "hub.label"),
 		],
 	},
 	{
@@ -429,11 +453,13 @@ export const CORE_WIDGETS: WidgetMeta[] = [
 				[
 					["slideshow", "hub.gallery_slideshow"],
 					["single", "hub.gallery_single"],
+					["cutout", "hub.gallery_cutout"],
 					["grid", "hub.gallery_grid"],
 					["carousel", "hub.gallery_carousel"],
 				],
 				"slideshow"
 			),
+			text("caption", "hub.gallery_caption", { when: "design=cutout" }),
 			{
 				key: "every",
 				label: "hub.gallery_every",

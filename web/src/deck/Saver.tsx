@@ -2,7 +2,8 @@ import { useMemo } from "preact/hooks";
 import { locale, t } from "../core/i18n";
 import { Icon } from "../core/icons";
 import { PHOTO_DIM } from "../core/registry";
-import { deck, ink, onPhoto, paint, photoUrl, live as state, type Idle, type Saver } from "../core/store";
+import { deck, ink, onPhoto, paint, photoUrl, live as state, type Idle, type Saver, type Widget } from "../core/store";
+import { Clock } from "../widgets/core";
 import { shuffled, Slideshow } from "../widgets/Gallery";
 import { PageGrid } from "./Deck";
 import { clock, SleepFace, sleepShows, useClock } from "./Link";
@@ -67,13 +68,19 @@ function Photos({ idle }: { idle: Idle }) {
 }
 
 /** What the screen shows when nobody touches it, for every mode but "dim", which only lowers the brightness. */
-export function SaverFace({ idle, mode, wakes, preview }: { idle: Idle; mode: Saver; wakes?: boolean; preview?: boolean }) {
+export function SaverFace({ idle, mode, wakes, preview, clockTile }: { idle: Idle; mode: Saver; wakes?: boolean; preview?: boolean; clockTile?: Widget }) {
+	const tile = clockTile ?? (idle.face ? ({ id: "saver", type: "clock", design: idle.face, seconds: true, date: sleepShows().includes("date") } as unknown as Widget) : null);
 	const page = mode === "page" ? deck.value?.pages.find((p) => p.id === idle.page) : undefined;
 	const face = mode === "photos" && idle.photos?.length ? "photos" : mode === "page" && page ? "page" : mode === "black" ? "black" : "clock";
 	const weather = state.value.weather;
 	return (
 		<div class={`saver saver-${face}${wakes ? " wakes" : ""}${preview ? " preview" : ""}`} style={face === "clock" ? background(idle) : undefined} aria-hidden="true">
-			{face === "clock" && (
+			{face === "clock" && tile && (
+				<div class="full-clock">
+					<Clock w={tile} />
+				</div>
+			)}
+			{face === "clock" && !tile && (
 				<SleepFace
 					shows={sleepShows()}
 					weather={weather && { ...weather, hours: weather.hours?.slice(1, 6) }}

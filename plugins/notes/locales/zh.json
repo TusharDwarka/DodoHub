@@ -1,6 +1,6 @@
 {
   "notes.name": "笔记",
-  "notes.description": "在屏幕上勾选的笔记和清单。数据不会离开电脑。",
+  "notes.description": "屏幕上的笔记、清单和手绘。数据不会离开电脑。",
   "notes.notes": "笔记",
   "notes.list": "列表",
   "notes.list_help": "选择一个列表或输入新名称。留空则使用主列表。",
@@ -33,5 +33,21 @@
   "notes.add_hint": "点按 + 添加一项。",
   "notes.item_done": "{text}，已完成",
   "notes.item_open": "{text}，待办",
-  "notes.turn_it_on": "在“扩展”中开启“笔记”。"
+  "notes.turn_it_on": "在“扩展”中开启“笔记”。",
+  "notes.show_drawing": "手绘",
+  "notes.paper": "纸张",
+  "notes.paper_none": "无",
+  "notes.paper_yellow": "便利贴",
+  "notes.paper_white": "白色",
+  "notes.paper_lined": "横线",
+  "notes.paper_grid": "方格",
+  "notes.paper_night": "黑色",
+  "notes.handwriting": "手写字体",
+  "notes.draw": "手写或手绘",
+  "notes.drawing": "手绘",
+  "notes.drawing_too_big": "这幅手绘太大，请先清除一部分。",
+  "notes.undo": "撤销",
+  "notes.clear_drawing": "清除手绘",
+  "notes.empty_drawing": "空白页",
+  "notes.draw_hint": "用手指或手写笔书写。"
 }

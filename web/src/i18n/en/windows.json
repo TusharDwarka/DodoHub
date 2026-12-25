@@ -3,5 +3,12 @@
 	"windows.none": "No open window",
 	"windows.none_hint": "Windows show here as you open them.",
 	"windows.unavailable": "Windows can't be listed",
-	"windows.minimized": "Minimized"
+	"windows.minimized": "Minimized",
+	"windows.screens_hint": "Drag a window to another screen, or tap it for more.",
+	"windows.one_screen": "Tap a window to move it.",
+	"windows.move_to": "Move {app} to screen {screen}",
+	"windows.front": "Bring to the front",
+	"windows.left": "Left half",
+	"windows.fill": "Fill the screen",
+	"windows.right": "Right half"
 }

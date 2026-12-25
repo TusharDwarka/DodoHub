@@ -64,6 +64,14 @@ async def plugin():
     await p.set_note("Ideas", "")
     assert "ideas" not in host.state["notes"]["lists"]
 
+    await p.set_ink("Ideas", '{"high": 600, "lines": [[1, 2, 30, 40], [500, 600]]}')
+    assert host.state["notes_ink"] == {"ideas": {"high": 600, "d": "M1 2 30 40M500 600h0"}}
+    for wrong in ('{"high": 600, "lines": [[1, 2, 3]]}', '{"high": 600, "lines": [[1001, 2]]}', '{"high": 600, "lines": [["a", 2]]}', '{"lines": []}', "[", '{"high": 9, "lines": [[1, 2]]}',
+                  '{"high": 600, "lines": [[' + ", ".join(["1"] * (mod.MAX_INK + 2)) + "]]}"):
+        await fails(p.set_ink("Ideas", wrong), "too big")
+    await p.set_ink("Ideas", "")
+    assert host.state["notes_ink"] == {}
+
     await p.toggle("Shopping list", "Eggs")
     await p.clear_done("Shopping list")
     assert "shopping_list" not in host.state["notes"]["lists"]

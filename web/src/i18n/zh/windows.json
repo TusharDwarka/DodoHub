@@ -3,5 +3,12 @@
   "windows.none": "没有打开的窗口",
   "windows.none_hint": "窗口打开后会显示在这里。",
   "windows.unavailable": "无法列出窗口",
-  "windows.minimized": "已最小化"
+  "windows.minimized": "已最小化",
+  "windows.screens_hint": "将窗口拖到另一块屏幕，或点按查看更多操作。",
+  "windows.one_screen": "点按窗口即可移动。",
+  "windows.move_to": "将 {app} 移到屏幕 {screen}",
+  "windows.front": "置于最前",
+  "windows.left": "左半边",
+  "windows.fill": "铺满屏幕",
+  "windows.right": "右半边"
 }

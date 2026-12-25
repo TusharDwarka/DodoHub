@@ -6,58 +6,238 @@
     "author": "DodoHub",
     "accent": "#12a5a5",
     "editor": "#12a5a5",
-    "dark": { "ground": "#051a28", "tile": "#0b2433", "text": "#eef8f9" },
-    "light": { "ground": "#d9f1f1", "tile": "#ffffff", "text": "#0b2530" },
+    "dark": {
+      "ground": "#051a28",
+      "tile": "#0b2433",
+      "text": "#eef8f9"
+    },
+    "light": {
+      "ground": "#d9f1f1",
+      "tile": "#ffffff",
+      "text": "#0b2530"
+    },
     "radius": 22,
-    "blur": 16,
-    "opacity": 0.42,
-    "gloss": 0.8,
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
     "scene": "lagoon"
   },
   {
     "dashhub_theme": 1,
-    "id": "lemorne",
-    "name": "Le Morne",
+    "id": "aurora",
+    "name": "Northern Lights",
     "author": "DodoHub",
-    "accent": "#d9663f",
-    "editor": "#d9663f",
-    "dark": { "ground": "#161227", "tile": "#1d1730", "text": "#f8eff0" },
-    "light": { "ground": "#f3e2dc", "tile": "#ffffff", "text": "#2a1d33" },
+    "accent": "#2fa37c",
+    "editor": "#2fa37c",
+    "dark": {
+      "ground": "#071024",
+      "tile": "#0c1a30",
+      "text": "#eefaf5"
+    },
+    "light": {
+      "ground": "#dcecf2",
+      "tile": "#ffffff",
+      "text": "#0e2230"
+    },
     "radius": 22,
-    "blur": 16,
-    "opacity": 0.42,
-    "gloss": 0.8,
-    "scene": "lemorne"
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
+    "scene": "aurora"
   },
   {
     "dashhub_theme": 1,
-    "id": "chamarel",
-    "name": "Chamarel",
+    "id": "fuji",
+    "name": "Fuji",
     "author": "DodoHub",
-    "accent": "#c2513a",
-    "editor": "#c2513a",
-    "dark": { "ground": "#21131f", "tile": "#2a1722", "text": "#fbf0ea" },
-    "light": { "ground": "#f6e4d6", "tile": "#ffffff", "text": "#33201f" },
+    "accent": "#d6486b",
+    "editor": "#d6486b",
+    "dark": {
+      "ground": "#0e1730",
+      "tile": "#141d38",
+      "text": "#f3f6fc"
+    },
+    "light": {
+      "ground": "#dfe8f6",
+      "tile": "#ffffff",
+      "text": "#141d2e"
+    },
     "radius": 22,
-    "blur": 16,
-    "opacity": 0.42,
-    "gloss": 0.8,
-    "scene": "chamarel"
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
+    "scene": "fuji"
   },
   {
     "dashhub_theme": 1,
-    "id": "pieterboth",
-    "name": "Pieter Both",
+    "id": "dunes",
+    "name": "Dunes",
     "author": "DodoHub",
-    "accent": "#4f9a55",
-    "editor": "#4f9a55",
-    "dark": { "ground": "#0b1c1c", "tile": "#122620", "text": "#f0f7ec" },
-    "light": { "ground": "#e4efd9", "tile": "#ffffff", "text": "#16281c" },
+    "accent": "#c4702c",
+    "editor": "#c4702c",
+    "dark": {
+      "ground": "#241519",
+      "tile": "#2a1a18",
+      "text": "#fdf3e8"
+    },
+    "light": {
+      "ground": "#f7e6cf",
+      "tile": "#ffffff",
+      "text": "#2b1c12"
+    },
     "radius": 22,
-    "blur": 16,
-    "opacity": 0.42,
-    "gloss": 0.8,
-    "scene": "pieterboth"
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
+    "scene": "dunes"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "glass",
+    "name": "Glass",
+    "author": "DodoHub",
+    "accent": "#8273ea",
+    "editor": "#8273ea",
+    "dark": {
+      "ground": "#0c0b13",
+      "tile": "#1a1827",
+      "text": "#e7e4f3"
+    },
+    "light": {
+      "ground": "#dcd9e8",
+      "tile": "#f5f3fb",
+      "text": "#201c33"
+    },
+    "font": "rounded",
+    "radius": 22,
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
+    "scene": "aura"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "desk",
+    "name": "Desk",
+    "author": "DodoHub",
+    "accent": "#d23b3b",
+    "editor": "#d23b3b",
+    "dark": {
+      "ground": "#121314",
+      "tile": "#121314",
+      "text": "#f1f1ee"
+    },
+    "light": {
+      "ground": "#fbfbf9",
+      "tile": "#fbfbf9",
+      "text": "#17181a"
+    },
+    "radius": 16,
+    "mode": "light",
+    "css": ".tile:not([data-type=\"stack\"],[data-bare]){background:var(--tile-bg,none);box-shadow:none;}.tile[data-type=\"button\"]{background:var(--tile-bg,color-mix(in srgb,var(--text) 6%,var(--tile)));}"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "noir",
+    "name": "Noir",
+    "author": "DodoHub",
+    "accent": "#8b8b90",
+    "editor": "#8b8b90",
+    "dark": {
+      "ground": "#000000",
+      "tile": "#000000",
+      "text": "#f5f5f7"
+    },
+    "light": {
+      "ground": "#ffffff",
+      "tile": "#ffffff",
+      "text": "#0c0c0d"
+    },
+    "radius": 18,
+    "css": ".tile:not([data-type=\"stack\"],[data-bare]){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 14%,transparent);}"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "field",
+    "name": "Field",
+    "author": "DodoHub",
+    "accent": "#e8591c",
+    "editor": "#e8591c",
+    "dark": {
+      "ground": "#191a1b",
+      "tile": "#292a2c",
+      "text": "#f3f2ee"
+    },
+    "light": {
+      "ground": "#cfd0cd",
+      "tile": "#e9eae8",
+      "text": "#1a1b1d"
+    },
+    "radius": 9,
+    "mode": "light",
+    "css": ":root{--lit:.1;--cap:#4a4b4e;--cap-lo:#2c2d2f;}:root[data-light]{--lit:.8;--cap:#fff;--cap-lo:#c6c7c5;}:is(.deck,.hub):not(.photo){background:radial-gradient(circle,rgb(0 0 0/.2) 0 1.1px,transparent 1.6px) 0 0/11px 11px,var(--ground);}.tile:not([data-type=\"stack\"],[data-bare]){background:linear-gradient(color-mix(in srgb,var(--tile-bg,var(--tile)) 88%,#fff),color-mix(in srgb,var(--tile-bg,var(--tile)) 94%,#000));box-shadow:inset 0 1px 0 rgb(255 255 255/var(--lit)),inset 0 -1px 1px rgb(0 0 0/.18),0 1px 1px rgb(0 0 0/.35),0 6px 10px -5px rgb(0 0 0/.45);}.tile[data-type=\"button\"]{box-shadow:inset 0 2px 1px rgb(255 255 255/var(--lit)),inset 0 -3px 4px rgb(0 0 0/.16),0 0 0 2px rgb(0 0 0/.28),0 5px 7px -2px rgb(0 0 0/.5);}.tile[data-type=\"button\"]:not(:has(.key-label)){border-radius:99px;}.tile[data-type=\"button\"]:active{box-shadow:inset 0 3px 6px rgb(0 0 0/.35),0 0 0 2px rgb(0 0 0/.28);}.tile:is([data-type=\"clock\"],[data-type=\"worldclock\"],[data-type=\"timer\"],[data-type=\"pomodoro\"],[data-type=\"value\"],[data-type=\"graph\"],[data-type=\"stat\"],[data-type=\"gauge\"],[data-type=\"progress\"]){--tile:#0d0e0f;--text:#f4f3ec;--text-2:#b8b6ad;--raise:#242527;--line:#3b3c40;--accent-hi:#ff8a52;color:var(--text);background:var(--tile-bg,linear-gradient(160deg,#202123,#0b0c0d 42%));box-shadow:inset 0 2px 6px #000,0 1px 0 rgb(255 255 255/var(--lit));}.slider.v .slider-fill::after{content:\"\";position:absolute;inset:-9px 8% auto;height:18px;border-radius:4px;background:linear-gradient(var(--cap),var(--cap-lo) 44%,#e8591c 45% 55%,var(--cap-lo) 56%,var(--cap));box-shadow:0 3px 6px rgb(0 0 0/.5);}.slider.h .slider-fill::after{content:\"\";position:absolute;inset:8% -9px 8% auto;width:18px;border-radius:4px;background:linear-gradient(90deg,var(--cap),var(--cap-lo) 44%,#e8591c 45% 55%,var(--cap-lo) 56%,var(--cap));box-shadow:3px 0 6px rgb(0 0 0/.5);}.rail-btn{border-radius:50%;}"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "tape",
+    "name": "Tape",
+    "author": "DodoHub",
+    "accent": "#c97a22",
+    "editor": "#c97a22",
+    "dark": {
+      "ground": "#1d130c",
+      "tile": "#2b211a",
+      "text": "#f7ecdc"
+    },
+    "light": {
+      "ground": "#ddc9ab",
+      "tile": "#ece2d0",
+      "text": "#2a1c10"
+    },
+    "radius": 7,
+    "css": ":root{--lit:.09;}:root[data-light]{--lit:.6;}:is(.deck,.hub):not(.photo){background:repeating-linear-gradient(91deg,rgb(255 214 160/.05) 0 2px,transparent 2px 9px,rgb(0 0 0/.12) 9px 11px,transparent 11px 23px),linear-gradient(90deg,rgb(0 0 0/.18),transparent 30% 70%,rgb(0 0 0/.22)),var(--ground);}.tile:not([data-type=\"stack\"],[data-bare]){background:repeating-linear-gradient(90deg,rgb(255 255 255/.03) 0 1px,transparent 1px 3px),linear-gradient(color-mix(in srgb,var(--tile-bg,var(--tile)) 93%,#fff),var(--tile-bg,var(--tile)));box-shadow:inset 0 1px 0 rgb(255 255 255/var(--lit)),inset 0 0 0 1px rgb(0 0 0/.22),0 4px 10px -4px rgb(0 0 0/.6);}.tile[data-type=\"button\"]:active{box-shadow:inset 0 3px 7px rgb(0 0 0/.45);}.tile:is([data-type=\"clock\"],[data-type=\"worldclock\"],[data-type=\"timer\"],[data-type=\"pomodoro\"],[data-type=\"value\"],[data-type=\"graph\"],[data-type=\"stat\"],[data-type=\"gauge\"],[data-type=\"progress\"]){--tile:#120b05;--text:#ffba55;--text-2:#d49a45;--raise:#2a1c0e;--line:#4c3418;--accent-hi:#ffcf86;color:var(--text);text-shadow:0 0 14px rgb(255 160 40/.4);background:var(--tile-bg,linear-gradient(#1a1007,#0f0904));box-shadow:inset 0 2px 8px #000,0 0 0 2px rgb(0 0 0/.35),0 1px 0 2px rgb(255 255 255/var(--lit));}"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "cockpit",
+    "name": "Cockpit",
+    "author": "DodoHub",
+    "accent": "#d92632",
+    "editor": "#d92632",
+    "dark": {
+      "ground": "#0a0b0d",
+      "tile": "#15171a",
+      "text": "#f2f4f6"
+    },
+    "light": {
+      "ground": "#c6ccd3",
+      "tile": "#eef0f2",
+      "text": "#14171a"
+    },
+    "radius": 16,
+    "font": "condensed",
+    "css": ":is(.deck,.hub):not(.photo){background:repeating-linear-gradient(45deg,rgb(255 255 255/.05) 0 3px,transparent 3px 6px),repeating-linear-gradient(-45deg,rgb(0 0 0/.22) 0 3px,transparent 3px 6px),var(--ground);}.tile:not([data-type=\"stack\"],[data-bare]){background:radial-gradient(120% 100% at 50% 0,color-mix(in srgb,var(--tile-bg,var(--tile)) 90%,#fff),var(--tile-bg,var(--tile)) 62%);box-shadow:inset 0 0 0 1px rgb(255 255 255/.1),inset 0 0 0 3px rgb(0 0 0/.16),0 8px 16px -8px rgb(0 0 0/.7);}.tile:is([data-type=\"clock\"],[data-type=\"worldclock\"],[data-type=\"timer\"],[data-type=\"pomodoro\"],[data-type=\"value\"],[data-type=\"graph\"],[data-type=\"stat\"],[data-type=\"gauge\"],[data-type=\"progress\"]){--tile:#0b0c0e;--text:#f6f7f8;--text-2:#b4b9bf;--raise:#22252a;--line:#3a3e44;--accent-hi:#ff6a70;color:var(--text);background:var(--tile-bg,radial-gradient(90% 120% at 50% 110%,#2a1114,#0b0c0e 62%));box-shadow:inset 0 0 0 1px rgb(255 255 255/.12),inset 0 -3px 0 #d92632,0 8px 16px -8px rgb(0 0 0/.7);}"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "departures",
+    "name": "Departures",
+    "author": "DodoHub",
+    "accent": "#c99700",
+    "editor": "#c99700",
+    "dark": {
+      "ground": "#0c0d0f",
+      "tile": "#191b1e",
+      "text": "#f7f4e8"
+    },
+    "light": {
+      "ground": "#d3d4d2",
+      "tile": "#f1f1ee",
+      "text": "#18191b"
+    },
+    "radius": 5,
+    "font": "condensed",
+    "css": ".tile:not([data-type=\"stack\"],[data-bare]){box-shadow:inset 0 0 0 1px rgb(0 0 0/.3),inset 0 1px 0 1px rgb(255 255 255/.07);}.tile:is([data-type=\"clock\"],[data-type=\"worldclock\"],[data-type=\"timer\"],[data-type=\"pomodoro\"],[data-type=\"value\"],[data-type=\"graph\"],[data-type=\"stat\"],[data-type=\"gauge\"],[data-type=\"progress\"]){--tile:#131416;--text:#ffd84a;--text-2:#cfb552;--raise:#26282c;--line:#3d4046;--accent-hi:#ffe794;--flip-hi:#26282c;--flip-lo:#1b1d20;color:var(--text);background:var(--tile-bg,linear-gradient(#1f2125 50%,#141518 50%));}.tile:is([data-type=\"clock\"],[data-type=\"value\"]):not(:has(.flips))::before{content:\"\";position:absolute;inset:50% 0 auto;height:2px;z-index:2;background:rgb(0 0 0/.6);pointer-events:none;}"
   },
   {
     "dashhub_theme": 1,
@@ -66,8 +246,16 @@
     "author": "DodoHub",
     "accent": "#4f7fe0",
     "editor": "#4f7fe0",
-    "dark": { "ground": "#080b12", "tile": "#121824", "text": "#dbe3ef" },
-    "light": { "ground": "#dce2ec", "tile": "#f2f5fa", "text": "#18202d" },
+    "dark": {
+      "ground": "#080b12",
+      "tile": "#121824",
+      "text": "#dbe3ef"
+    },
+    "light": {
+      "ground": "#dce2ec",
+      "tile": "#f2f5fa",
+      "text": "#18202d"
+    },
     "radius": 12
   },
   {
@@ -77,8 +265,16 @@
     "author": "DodoHub",
     "accent": "#5f8f4a",
     "editor": "#5f8f4a",
-    "dark": { "ground": "#0a0d09", "tile": "#151b13", "text": "#dfe6d6" },
-    "light": { "ground": "#dfe4d6", "tile": "#f3f5ed", "text": "#1d2819" },
+    "dark": {
+      "ground": "#0a0d09",
+      "tile": "#151b13",
+      "text": "#dfe6d6"
+    },
+    "light": {
+      "ground": "#dfe4d6",
+      "tile": "#f3f5ed",
+      "text": "#1d2819"
+    },
     "font": "rounded",
     "radius": 20
   },
@@ -89,8 +285,16 @@
     "author": "DodoHub",
     "accent": "#b4492f",
     "editor": "#b4492f",
-    "dark": { "ground": "#13100d", "tile": "#1e1915", "text": "#ede4d6" },
-    "light": { "ground": "#e8e0d2", "tile": "#f8f3ea", "text": "#2a211a" },
+    "dark": {
+      "ground": "#13100d",
+      "tile": "#1e1915",
+      "text": "#ede4d6"
+    },
+    "light": {
+      "ground": "#e8e0d2",
+      "tile": "#f8f3ea",
+      "text": "#2a211a"
+    },
     "font": "serif",
     "radius": 6
   },
@@ -101,25 +305,86 @@
     "author": "DodoHub",
     "accent": "#d99a2b",
     "editor": "#d99a2b",
-    "dark": { "ground": "#050504", "tile": "#100f0c", "text": "#ebdfc2" },
-    "light": { "ground": "#e2dfd4", "tile": "#f5f3eb", "text": "#1d1b15" },
+    "dark": {
+      "ground": "#050504",
+      "tile": "#100f0c",
+      "text": "#ebdfc2"
+    },
+    "light": {
+      "ground": "#e2dfd4",
+      "tile": "#f5f3eb",
+      "text": "#1d1b15"
+    },
     "font": "mono",
     "radius": 2
   },
   {
     "dashhub_theme": 1,
-    "id": "glass",
-    "name": "Glass",
+    "id": "lemorne",
+    "name": "Le Morne",
     "author": "DodoHub",
-    "accent": "#8273ea",
-    "editor": "#8273ea",
-    "dark": { "ground": "#0c0b13", "tile": "#1a1827", "text": "#e7e4f3" },
-    "light": { "ground": "#dcd9e8", "tile": "#f5f3fb", "text": "#201c33" },
-    "font": "rounded",
+    "accent": "#d9663f",
+    "editor": "#d9663f",
+    "dark": {
+      "ground": "#161227",
+      "tile": "#1d1730",
+      "text": "#f8eff0"
+    },
+    "light": {
+      "ground": "#f3e2dc",
+      "tile": "#ffffff",
+      "text": "#2a1d33"
+    },
     "radius": 22,
-    "blur": 14,
-    "opacity": 0.42,
-    "gloss": 0.8,
-    "scene": "aura"
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
+    "scene": "lemorne"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "chamarel",
+    "name": "Chamarel",
+    "author": "DodoHub",
+    "accent": "#c2513a",
+    "editor": "#c2513a",
+    "dark": {
+      "ground": "#21131f",
+      "tile": "#2a1722",
+      "text": "#fbf0ea"
+    },
+    "light": {
+      "ground": "#f6e4d6",
+      "tile": "#ffffff",
+      "text": "#33201f"
+    },
+    "radius": 22,
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
+    "scene": "chamarel"
+  },
+  {
+    "dashhub_theme": 1,
+    "id": "pieterboth",
+    "name": "Pieter Both",
+    "author": "DodoHub",
+    "accent": "#4f9a55",
+    "editor": "#4f9a55",
+    "dark": {
+      "ground": "#0b1c1c",
+      "tile": "#122620",
+      "text": "#f0f7ec"
+    },
+    "light": {
+      "ground": "#e4efd9",
+      "tile": "#ffffff",
+      "text": "#16281c"
+    },
+    "radius": 22,
+    "blur": 10,
+    "opacity": 0.24,
+    "gloss": 0.9,
+    "scene": "pieterboth"
   }
 ]

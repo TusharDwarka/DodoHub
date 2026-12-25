@@ -1,0 +1,397 @@
+/* ---- Split-flap clock. Sized from its box alone, so a phone, a tablet on its side and a wall screen all get whole cards. */
+
+.clock.flips,
+.clock.big {
+	align-items: center;
+	gap: calc(5cqmin);
+	padding: 3cqmin;
+	--fw: min(44cqw, 84cqh);
+}
+
+.flips-row {
+	display: flex;
+	gap: calc(var(--fw) * 0.06);
+	font-variant-numeric: tabular-nums;
+}
+
+.flip {
+	position: relative;
+	display: block;
+	width: var(--fw);
+	height: calc(var(--fw) * 0.92);
+	perspective: calc(var(--fw) * 3);
+	color: var(--flip-ink, var(--text));
+	font-size: calc(var(--fw) * 0.74);
+	font-weight: 600;
+	letter-spacing: -0.045em;
+	line-height: 1;
+}
+
+.flip-half {
+	position: absolute;
+	inset: 0 0 auto;
+	height: calc(50% - 0.5px);
+	overflow: hidden;
+	border-radius: calc(var(--fw) * 0.11) calc(var(--fw) * 0.11) calc(var(--fw) * 0.02) calc(var(--fw) * 0.02);
+	background: linear-gradient(var(--flip-hi, color-mix(in srgb, var(--text) 13%, var(--tile))), var(--flip-lo, color-mix(in srgb, var(--text) 9%, var(--tile))));
+	backface-visibility: hidden;
+}
+
+.flip-half.low {
+	inset: auto 0 0;
+	border-radius: calc(var(--fw) * 0.02) calc(var(--fw) * 0.02) calc(var(--fw) * 0.11) calc(var(--fw) * 0.11);
+	background: linear-gradient(var(--flip-lo, color-mix(in srgb, var(--text) 9%, var(--tile))), var(--flip-hi, color-mix(in srgb, var(--text) 13%, var(--tile))));
+}
+
+.flip-half b {
+	position: absolute;
+	inset: 0 0 auto;
+	display: grid;
+	place-items: center;
+	height: calc(var(--fw) * 0.92);
+	font-weight: inherit;
+	transform: translateY(-4%);
+}
+
+.flip-half.low b {
+	inset: auto 0 0;
+}
+
+.flip-half.fall {
+	transform-origin: 50% 100%;
+	animation: flip-fall 260ms cubic-bezier(0.5, 0, 0.9, 0.5) both;
+}
+
+.flip-half.land {
+	transform-origin: 50% 0;
+	animation: flip-land 340ms 260ms cubic-bezier(0.2, 0.7, 0.3, 1.25) both;
+}
+
+@keyframes flip-fall {
+	to {
+		transform: rotateX(-90deg);
+	}
+}
+
+@keyframes flip-land {
+	from {
+		transform: rotateX(90deg);
+	}
+}
+
+.flip-tag {
+	position: absolute;
+	bottom: 6%;
+	left: 6%;
+	font-size: calc(var(--fw) * 0.075);
+	font-weight: 600;
+	letter-spacing: 0;
+}
+
+.flip-last {
+	position: relative;
+}
+
+.flips-secs {
+	position: absolute;
+	right: 6%;
+	bottom: 6%;
+	z-index: 1;
+	font-size: calc(var(--fw) * 0.1);
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1;
+}
+
+/* ---- Big numerals */
+
+.clock.big {
+	gap: 2cqmin;
+}
+
+.big-time {
+	display: flex;
+	gap: 0.12em;
+	padding-inline: 0.06em;
+	font-family: ui-rounded, "SF Pro Rounded", Nunito, "Varela Round", "Segoe UI Variable Display", system-ui, sans-serif;
+	font-size: min(38cqw, 88cqh);
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+	letter-spacing: -0.06em;
+	line-height: 0.86;
+}
+
+.big-time b {
+	font-weight: inherit;
+}
+
+.big-time b + b {
+	color: var(--accent-hi);
+}
+
+.clock:is(.flips, .big):has(.clock-date) {
+	--fw: min(44cqw, 72cqh);
+}
+
+.clock.big:has(.clock-date) .big-time {
+	font-size: min(38cqw, 72cqh);
+}
+
+.clock:is(.flips, .big) .clock-date {
+	font-size: clamp(11px, 5.5cqmin, 34px);
+	text-align: center;
+}
+
+@container (max-aspect-ratio: 1/1) {
+	.clock:is(.flips, .big),
+	.clock:is(.flips, .big):has(.clock-date) {
+		--fw: min(80cqw, 41cqh);
+	}
+
+	.flips-row,
+	.big-time {
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.clock.big .big-time,
+	.clock.big:has(.clock-date) .big-time {
+		font-size: min(74cqw, 46cqh);
+	}
+}
+
+/* ---- A clock over the whole screen: standby, or a tap on the clock of a page */
+
+.clock-tap {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.clock-tap:focus-visible {
+	outline: 2px solid var(--accent-hi);
+	outline-offset: -3px;
+}
+
+.full-clock {
+	position: absolute;
+	inset: max(2.5vmin, var(--safe-t, 0px)) max(2.5vmin, var(--safe-r, 0px)) max(2.5vmin, var(--safe-b, 0px)) max(2.5vmin, var(--safe-l, 0px));
+	container-type: size;
+	--tile: #000;
+	--text: #f5f5f7;
+	--text-2: #a1a1a6;
+	--flip-hi: #202023;
+	--flip-lo: #161618;
+	color: var(--text);
+}
+
+.full-clock .clock {
+	align-items: center;
+	text-align: center;
+}
+
+.full-clock .clock-date {
+	font-size: clamp(14px, 3.6cqmin, 34px);
+}
+
+.full-clock .clock-time {
+	font-size: min(60cqh, 30cqw);
+	font-weight: 600;
+}
+
+.full-clock .clock.secs .clock-time {
+	font-size: min(60cqh, 20cqw);
+}
+
+.full-clock .clock.hour .clock-time {
+	font-size: min(64cqh, 40cqw);
+}
+
+.full-clock .clock-bar {
+	width: 60cqw;
+}
+
+.full-clock .clock-lead {
+	font-size: 5cqmin;
+}
+
+.full-clock .clock-words {
+	font-size: min(20cqh, 11cqw);
+}
+
+.full-clock .clock.analog {
+	flex-direction: column;
+	gap: 4cqmin;
+}
+
+.full-clock .dial {
+	height: min(82cqh, 92cqw);
+}
+
+.full-clock .clock.analog .clock-date {
+	display: block;
+}
+
+.saver-clock .saver-card {
+	color: #f5f5f7;
+}
+
+/* ---- Day, week, month and year in dots */
+
+.progress {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 6cqmin;
+	padding: calc(8px + 4cqmin) calc(10px + 4cqmin);
+}
+
+.progress-head {
+	display: flex;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: calc(clamp(12px, 11cqmin, 20px) * var(--ts, 1));
+	line-height: 1.2;
+}
+
+.progress-head b {
+	overflow: hidden;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.progress-head b + span {
+	flex: none;
+	color: var(--text-2);
+	font-variant-numeric: tabular-nums;
+}
+
+.progress svg {
+	flex: 1;
+	min-height: 0;
+	fill: none;
+	stroke-linecap: round;
+	stroke-width: 0.56;
+}
+
+.progress .rest {
+	stroke: color-mix(in oklab, var(--text) 22%, transparent);
+}
+
+.progress .gone {
+	stroke: var(--text);
+}
+
+.progress .now {
+	stroke: var(--accent-hi);
+}
+
+.progress.p-bar {
+	justify-content: center;
+}
+
+.progress-bar {
+	height: clamp(6px, 9cqh, 18px);
+	overflow: hidden;
+	border-radius: 99px;
+	background: color-mix(in oklab, var(--text) 14%, transparent);
+}
+
+.progress-bar i {
+	display: block;
+	height: 100%;
+	background: var(--accent-hi);
+	transform-origin: 0 50%;
+}
+
+/* ---- A picture without its background, standing on the page */
+
+.tile[data-bare],
+[data-glass] .tile[data-bare]:not([data-type="stack"]) {
+	overflow: visible;
+	background: none;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+[data-glass] .tile[data-bare]::after {
+	content: none;
+}
+
+.gl-cut {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 4cqmin;
+	margin: 0;
+	/* Room for the shadow, which the tile would cut off. */
+	padding: 0 14px;
+	color: var(--text);
+}
+
+.gl-cut .gl-img,
+.cut-car {
+	flex: 0 1 auto;
+	width: 100%;
+	min-height: 0;
+	max-height: 100%;
+	object-fit: contain;
+	filter: drop-shadow(0 6px 5px rgb(0 0 0 / 0.26));
+}
+
+.gl-cut .gl-img {
+	flex: 1 1 0;
+}
+
+.gl-cut figcaption {
+	flex: none;
+	max-width: 100%;
+	overflow: hidden;
+	font-size: calc(clamp(12px, 13cqmin, 40px) * var(--ts, 1));
+	font-weight: 650;
+	letter-spacing: 0.22em;
+	line-height: 1.2;
+	text-indent: 0.22em;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.cut-car {
+	fill: var(--text);
+}
+
+.cut-car .glass {
+	fill: color-mix(in oklab, var(--text) 62%, var(--ground));
+}
+
+.cut-car .line {
+	fill: none;
+	stroke: color-mix(in oklab, var(--text) 70%, var(--ground));
+	stroke-width: 1;
+}
+
+.cut-car .wheel {
+	stroke: var(--ground);
+	stroke-width: 2.4;
+}
+
+.cut-car .rim {
+	fill: color-mix(in oklab, var(--text) 45%, var(--ground));
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.flip-half.fall {
+		display: none;
+	}
+
+	.flip-half.land {
+		animation: none;
+	}
+}

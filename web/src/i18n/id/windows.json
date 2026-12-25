@@ -3,5 +3,12 @@
   "windows.none": "Tidak ada jendela terbuka",
   "windows.none_hint": "Jendela muncul di sini begitu Anda membukanya.",
   "windows.unavailable": "Daftar jendela tidak tersedia",
-  "windows.minimized": "Diminimalkan"
+  "windows.minimized": "Diminimalkan",
+  "windows.screens_hint": "Seret jendela ke layar lain, atau ketuk untuk pilihan lain.",
+  "windows.one_screen": "Ketuk jendela untuk memindahkannya.",
+  "windows.move_to": "Pindahkan {app} ke layar {screen}",
+  "windows.front": "Bawa ke depan",
+  "windows.left": "Separuh kiri",
+  "windows.fill": "Penuhi layar",
+  "windows.right": "Separuh kanan"
 }

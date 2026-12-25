@@ -1,6 +1,6 @@
 {
   "notes.name": "Note",
-  "notes.description": "Note e liste da spuntare sullo schermo. Nulla lascia il PC.",
+  "notes.description": "Note, liste e disegni sullo schermo. Nulla lascia il PC.",
   "notes.notes": "Note",
   "notes.list": "Lista",
   "notes.list_help": "Scegli una lista o scrivi un nuovo nome. Lascia vuoto per la tua lista principale.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Tocca + per aggiungere un elemento.",
   "notes.item_done": "{text}, fatto",
   "notes.item_open": "{text}, da fare",
-  "notes.turn_it_on": "Attiva Note in Estensioni."
+  "notes.turn_it_on": "Attiva Note in Estensioni.",
+  "notes.show_drawing": "Un disegno",
+  "notes.paper": "Carta",
+  "notes.paper_none": "Nessuna",
+  "notes.paper_yellow": "Post-it",
+  "notes.paper_white": "Bianca",
+  "notes.paper_lined": "A righe",
+  "notes.paper_grid": "A quadretti",
+  "notes.paper_night": "Nera",
+  "notes.handwriting": "Scrittura a mano",
+  "notes.draw": "Scrivi o disegna a mano",
+  "notes.drawing": "Disegno",
+  "notes.drawing_too_big": "Questo disegno è troppo grande. Cancellane prima una parte.",
+  "notes.undo": "Annulla",
+  "notes.clear_drawing": "Cancella il disegno",
+  "notes.empty_drawing": "Pagina vuota",
+  "notes.draw_hint": "Scrivi con un dito o una penna."
 }

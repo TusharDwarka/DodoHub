@@ -3,5 +3,12 @@
   "windows.none": "Nessuna finestra aperta",
   "windows.none_hint": "Le finestre compaiono qui man mano che le apri.",
   "windows.unavailable": "Impossibile elencare le finestre",
-  "windows.minimized": "Ridotta a icona"
+  "windows.minimized": "Ridotta a icona",
+  "windows.screens_hint": "Trascina una finestra su un altro schermo o toccala per altre opzioni.",
+  "windows.one_screen": "Tocca una finestra per spostarla.",
+  "windows.move_to": "Sposta {app} sullo schermo {screen}",
+  "windows.front": "Porta in primo piano",
+  "windows.left": "Metà sinistra",
+  "windows.fill": "Riempi lo schermo",
+  "windows.right": "Metà destra"
 }

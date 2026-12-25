@@ -3,5 +3,12 @@
   "windows.none": "Немає відкритих вікон",
   "windows.none_hint": "Вікна з'являтимуться тут, щойно ви їх відкриєте.",
   "windows.unavailable": "Не вдається отримати список вікон",
-  "windows.minimized": "Згорнуто"
+  "windows.minimized": "Згорнуто",
+  "windows.screens_hint": "Перетягніть вікно на інший екран або торкніться його, щоб побачити дії.",
+  "windows.one_screen": "Торкніться вікна, щоб перемістити його.",
+  "windows.move_to": "Перемістити {app} на екран {screen}",
+  "windows.front": "На передній план",
+  "windows.left": "Ліва половина",
+  "windows.fill": "На весь екран",
+  "windows.right": "Права половина"
 }

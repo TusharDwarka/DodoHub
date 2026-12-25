@@ -1,6 +1,6 @@
 {
   "notes.name": "Notizen",
-  "notes.description": "Notizen und Checklisten zum Abhaken auf dem Bildschirm. Nichts verlässt den PC.",
+  "notes.description": "Notizen, Checklisten und Zeichnungen auf dem Bildschirm. Nichts verlässt den PC.",
   "notes.notes": "Notizen",
   "notes.list": "Liste",
   "notes.list_help": "Wähle eine Liste oder gib einen neuen Namen ein. Leer lassen für deine Hauptliste.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Tippe auf +, um einen Eintrag hinzuzufügen.",
   "notes.item_done": "{text}, erledigt",
   "notes.item_open": "{text}, offen",
-  "notes.turn_it_on": "Aktiviere „Notizen“ unter „Erweiterungen“."
+  "notes.turn_it_on": "Aktiviere „Notizen“ unter „Erweiterungen“.",
+  "notes.show_drawing": "Eine Zeichnung",
+  "notes.paper": "Papier",
+  "notes.paper_none": "Keins",
+  "notes.paper_yellow": "Haftnotiz",
+  "notes.paper_white": "Weiß",
+  "notes.paper_lined": "Liniert",
+  "notes.paper_grid": "Kariert",
+  "notes.paper_night": "Schwarz",
+  "notes.handwriting": "Handschrift",
+  "notes.draw": "Von Hand schreiben oder zeichnen",
+  "notes.drawing": "Zeichnung",
+  "notes.drawing_too_big": "Diese Zeichnung ist zu groß. Lösche zuerst einen Teil davon.",
+  "notes.undo": "Rückgängig",
+  "notes.clear_drawing": "Zeichnung löschen",
+  "notes.empty_drawing": "Leere Seite",
+  "notes.draw_hint": "Schreib mit dem Finger oder einem Stift."
 }

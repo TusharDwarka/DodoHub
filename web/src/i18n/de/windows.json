@@ -3,5 +3,12 @@
   "windows.none": "Kein offenes Fenster",
   "windows.none_hint": "Fenster erscheinen hier, sobald du sie öffnest.",
   "windows.unavailable": "Fenster können nicht aufgelistet werden",
-  "windows.minimized": "Minimiert"
+  "windows.minimized": "Minimiert",
+  "windows.screens_hint": "Zieh ein Fenster auf einen anderen Bildschirm oder tippe es für mehr an.",
+  "windows.one_screen": "Tippe ein Fenster an, um es zu verschieben.",
+  "windows.move_to": "{app} auf Bildschirm {screen} verschieben",
+  "windows.front": "In den Vordergrund",
+  "windows.left": "Linke Hälfte",
+  "windows.fill": "Bildschirm füllen",
+  "windows.right": "Rechte Hälfte"
 }

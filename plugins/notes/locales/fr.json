@@ -1,6 +1,6 @@
 {
   "notes.name": "Notes",
-  "notes.description": "Des notes et des listes à cocher sur l'écran. Rien ne quitte le PC.",
+  "notes.description": "Des notes, des listes et des dessins sur l'écran. Rien ne quitte le PC.",
   "notes.notes": "Notes",
   "notes.list": "Liste",
   "notes.list_help": "Choisis une liste ou tape un nouveau nom. Laisse vide pour ta liste principale.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Appuie sur + pour ajouter un élément.",
   "notes.item_done": "{text}, fait",
   "notes.item_open": "{text}, à faire",
-  "notes.turn_it_on": "Active Notes dans Extensions."
+  "notes.turn_it_on": "Active Notes dans Extensions.",
+  "notes.show_drawing": "Un dessin",
+  "notes.paper": "Papier",
+  "notes.paper_none": "Aucun",
+  "notes.paper_yellow": "Pense-bête",
+  "notes.paper_white": "Blanc",
+  "notes.paper_lined": "Ligné",
+  "notes.paper_grid": "Quadrillé",
+  "notes.paper_night": "Noir",
+  "notes.handwriting": "Écriture manuscrite",
+  "notes.draw": "Écrire ou dessiner à la main",
+  "notes.drawing": "Dessin",
+  "notes.drawing_too_big": "Ce dessin est trop grand. Effaces-en d'abord une partie.",
+  "notes.undo": "Annuler",
+  "notes.clear_drawing": "Effacer le dessin",
+  "notes.empty_drawing": "Page blanche",
+  "notes.draw_hint": "Écris avec un doigt ou un stylet."
 }

@@ -1,6 +1,6 @@
 {
   "notes.name": "Catatan",
-  "notes.description": "Catatan dan daftar periksa yang kamu centang di layar. Tidak ada yang keluar dari PC.",
+  "notes.description": "Catatan, daftar periksa, dan gambar di layar. Tidak ada yang keluar dari PC.",
   "notes.notes": "Catatan",
   "notes.list": "Daftar",
   "notes.list_help": "Pilih daftar atau ketik nama baru. Biarkan kosong untuk daftar utama.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Ketuk + untuk menambah item.",
   "notes.item_done": "{text}, selesai",
   "notes.item_open": "{text}, belum",
-  "notes.turn_it_on": "Aktifkan Catatan di Ekstensi."
+  "notes.turn_it_on": "Aktifkan Catatan di Ekstensi.",
+  "notes.show_drawing": "Gambar tangan",
+  "notes.paper": "Kertas",
+  "notes.paper_none": "Tidak ada",
+  "notes.paper_yellow": "Catatan tempel",
+  "notes.paper_white": "Putih",
+  "notes.paper_lined": "Bergaris",
+  "notes.paper_grid": "Kotak-kotak",
+  "notes.paper_night": "Hitam",
+  "notes.handwriting": "Tulisan tangan",
+  "notes.draw": "Tulis atau gambar dengan tangan",
+  "notes.drawing": "Gambar",
+  "notes.drawing_too_big": "Gambar ini terlalu besar. Hapus sebagian dulu.",
+  "notes.undo": "Urungkan",
+  "notes.clear_drawing": "Hapus gambar",
+  "notes.empty_drawing": "Halaman kosong",
+  "notes.draw_hint": "Tulis dengan jari atau pena."
 }

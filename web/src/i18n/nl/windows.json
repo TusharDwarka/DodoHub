@@ -3,5 +3,12 @@
   "windows.none": "Geen open vensters",
   "windows.none_hint": "Vensters verschijnen hier zodra je ze opent.",
   "windows.unavailable": "Vensters kunnen niet worden getoond",
-  "windows.minimized": "Geminimaliseerd"
+  "windows.minimized": "Geminimaliseerd",
+  "windows.screens_hint": "Sleep een venster naar een ander scherm, of tik erop voor meer.",
+  "windows.one_screen": "Tik op een venster om het te verplaatsen.",
+  "windows.move_to": "{app} naar scherm {screen} verplaatsen",
+  "windows.front": "Naar voren halen",
+  "windows.left": "Linkerhelft",
+  "windows.fill": "Scherm vullen",
+  "windows.right": "Rechterhelft"
 }

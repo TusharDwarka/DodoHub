@@ -1,6 +1,6 @@
 {
   "notes.name": "Notes",
-  "notes.description": "Notes and checklists you tick on the screen. Nothing leaves the PC.",
+  "notes.description": "Notes, checklists and drawings on the screen. Nothing leaves the PC.",
   "notes.notes": "Notes",
   "notes.list": "List",
   "notes.list_help": "Pick a list or type a new name. Leave it empty for your main list.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Tap + to add an item.",
   "notes.item_done": "{text}, done",
   "notes.item_open": "{text}, to do",
-  "notes.turn_it_on": "Turn Notes on under Extensions."
+  "notes.turn_it_on": "Turn Notes on under Extensions.",
+  "notes.show_drawing": "A drawing",
+  "notes.paper": "Paper",
+  "notes.paper_none": "None",
+  "notes.paper_yellow": "Sticky note",
+  "notes.paper_white": "White",
+  "notes.paper_lined": "Lined",
+  "notes.paper_grid": "Squared",
+  "notes.paper_night": "Black",
+  "notes.handwriting": "Handwriting",
+  "notes.draw": "Write or draw by hand",
+  "notes.drawing": "Drawing",
+  "notes.drawing_too_big": "This drawing is too big. Clear part of it first.",
+  "notes.undo": "Undo",
+  "notes.clear_drawing": "Clear the drawing",
+  "notes.empty_drawing": "Blank page",
+  "notes.draw_hint": "Write with a finger or a pen."
 }

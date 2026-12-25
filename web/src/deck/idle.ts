@@ -1,6 +1,8 @@
 import type { Idle, Saver } from "../core/store";
 
 export const SAVERS: Saver[] = ["dim", "clock", "photos", "page", "black"];
+// The designs of the clock widget that read well across a room. "" is the time with the weather under it.
+export const FACES = ["", "flip", "big", "analog", "words"];
 export const OVERLAYS = ["time", "music", "notification"];
 
 const minutes = (hour: string) => Number(hour.slice(0, 2)) * 60 + Number(hour.slice(3, 5));

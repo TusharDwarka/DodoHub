@@ -3,5 +3,12 @@
   "windows.none": "Ninguna ventana abierta",
   "windows.none_hint": "Las ventanas aparecen aquí a medida que las abres.",
   "windows.unavailable": "No se pueden mostrar las ventanas",
-  "windows.minimized": "Minimizada"
+  "windows.minimized": "Minimizada",
+  "windows.screens_hint": "Arrastra una ventana a otra pantalla o tócala para ver más.",
+  "windows.one_screen": "Toca una ventana para moverla.",
+  "windows.move_to": "Mover {app} a la pantalla {screen}",
+  "windows.front": "Traer al frente",
+  "windows.left": "Mitad izquierda",
+  "windows.fill": "Llenar la pantalla",
+  "windows.right": "Mitad derecha"
 }

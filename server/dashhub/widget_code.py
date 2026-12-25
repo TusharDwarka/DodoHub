@@ -9,7 +9,7 @@ FORMAT = "dashhub_widget"
 VERSION = 1
 MAX_BYTES = 256 * 1024
 MAX_ACTIONS = 32
-CORE = {"button", "slider", "clock", "worldclock", "gallery", "stack", "video", "timer", "pomodoro", "value", "gauge", "graph", "stat",
+CORE = {"button", "slider", "clock", "worldclock", "progress", "gallery", "stack", "video", "timer", "pomodoro", "value", "gauge", "graph", "stat",
         "linechart", "barchart", "piechart", "ranking", "funnel", "heatmap", "goal", "rings", "text", "web", "html"}
 # grants and refused are the owner's answers to what a shared page asks for: code that carried them would answer for its next owner.
 DROP = ("id", "x", "y", "machine", "review", "off", "shared", "allow", "share", "grants", "refused")

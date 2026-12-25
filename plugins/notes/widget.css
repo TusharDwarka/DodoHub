@@ -246,3 +246,92 @@ textarea.nt-field {
     display: none;
   }
 }
+
+/* ---- Paper. Each kind brings its own ink, so it reads on any theme. */
+
+.nt-paper {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.nt-paper:is(.p-yellow, .p-white, .p-lined, .p-grid) {
+  --text: #26241d;
+  --text-2: #5c574a;
+  --line: rgb(38 36 29 / 0.32);
+  --raise: rgb(38 36 29 / 0.09);
+  background-color: #fdfcf8;
+  color: var(--text);
+}
+
+.nt-paper.p-yellow {
+  background: linear-gradient(#ffec9e, #fbdf7d);
+}
+
+.nt-paper.p-lined {
+  --rule: calc(29px * var(--ts, 1));
+  background-image: linear-gradient(90deg, transparent 29px, rgb(214 90 90 / 0.5) 29px 30px, transparent 30px), repeating-linear-gradient(transparent 0 calc(var(--rule) - 1px), rgb(74 120 190 / 0.34) calc(var(--rule) - 1px) var(--rule));
+  background-position: 0 0, 0 12px;
+}
+
+.nt-paper.p-grid {
+  background-image: linear-gradient(rgb(74 120 190 / 0.2) 1px, transparent 1px), linear-gradient(90deg, rgb(74 120 190 / 0.2) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.nt-paper.p-night {
+  --text: #f4f1e8;
+  --text-2: #b6b1a3;
+  --line: rgb(255 255 255 / 0.3);
+  --raise: rgb(255 255 255 / 0.12);
+  background: #1b1c20;
+  color: var(--text);
+}
+
+.nt-paper.p-lined .key.nt-note {
+  padding-left: 42px;
+}
+
+.nt-paper.p-lined .nt-body {
+  font-size: calc(17px * var(--ts, 1));
+  line-height: var(--rule);
+}
+
+.nt-hand :is(.nt-body, .nt-text, .nt-head) {
+  font-family: "Segoe Print", "Bradley Hand", Noteworthy, "Ink Free", "Comic Neue", cursive;
+}
+
+.nt-pad,
+.nt-drawn svg {
+  fill: none;
+  stroke: var(--text);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 6;
+}
+
+.nt-draw {
+  height: 100%;
+}
+
+.nt-pad {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  width: 100%;
+  min-height: 220px;
+  border-radius: var(--r);
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.nt-drawn svg {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.key.nt-tool {
+  min-width: 56px;
+  padding: 0;
+}

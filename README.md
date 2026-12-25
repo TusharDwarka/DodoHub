@@ -5,7 +5,7 @@
 <h1 align="center">DodoHub</h1>
 
 <p align="center">
-  <strong>A glass control deck for your PC, made for Mauritius.</strong><br>
+  <strong>A glass control deck for your PC, on any spare screen.</strong><br>
   Put it on an old phone, a tablet, a Nest Hub or any browser on your network.
 </p>
 
@@ -16,36 +16,40 @@
   <a href="https://github.com/TusharDwarka/DodoHub/issues">Report a problem</a>
 </p>
 
-<img src="docs/media/hero.webp" alt="The Mauritius page of DodoHub: the time, Port Louis weather, the Meteorological Services bulletin, planned power cuts, rupee rates and the next public holidays" width="100%">
+<img src="docs/media/hero.webp" alt="A DodoHub page behind glass: a flip clock, a record turning with the song that plays, the weather, water, a note, every monitor with its windows and the month" width="100%">
 
-DodoHub runs on your PC (Windows, Linux or macOS) and shows pages of widgets and buttons on another screen over your local network. You build the pages in a desktop editor. It needs no account.
+DodoHub runs on your PC (Windows, Linux or macOS) and shows pages of widgets and buttons on another screen over your local network. You build the pages in a desktop editor. It speaks 16 languages and needs no account.
 
-It is built on [DashHub](https://github.com/alexistb2904/DashHub) by Alexis Thierry-Bellefond and keeps its features. DodoHub adds the glass themes, the Mauritius extension and Mauritian defaults.
+It is built on [DashHub](https://github.com/alexistb2904/DashHub) by Alexis Thierry-Bellefond and keeps its features. DodoHub adds the glass themes and the widgets below.
 
-## The Mauritius page
+## A screen worth leaving on
 
-- **Weather bulletin** from the Mauritius Meteorological Services, with cyclone and torrential rain warnings, and a notification for each new one
-- **Planned power cuts** in your district, or only in the places you name
-- **Rupee rates** for the currencies you choose
-- **Public holidays**, with the next one first
+<img src="docs/media/looks.webp" alt="Four looks: a white desk page with a car and a record, a flip clock that fills the screen, a grey control panel with round keys and faders, and an amber tape deck" width="100%">
 
-Choose your district in **Extensions → Mauritius**. Port Louis is the default weather city, Le Défi and ION News are the default news feeds, and four Mauritian stations come first in the radio.
+- **A flip clock that fills the screen**, upright or on its side. Tap any clock to open it, or make it the screensaver
+- **A record that turns** while a song plays, with its tonearm. Previous, pause and next work for Spotify and for the video or song playing in Chrome, Opera, Edge or Firefox
+- **Notes** typed or written with a finger, on sticky, lined, squared or black paper
+- **Your own pictures without a tile**, such as your car on a transparent background, with a caption
+- **The day, week, month or year in dots**, filling up as time goes by
+- **Water, eye and movement breaks, and calm breathing**, with reminders you choose
+- **Every monitor with its windows**: drag a window to another screen from your tablet
+- **Notifications** that drop in over whatever page is open
 
-The page repeats what public sources say, and it can be late or wrong. In a cyclone, follow the Meteorological Services and the radio. Power cuts come from a [community dataset](https://github.com/MrSunshyne/mauritius-dataset-electricity) and cover planned ones only.
+Every one of them moves and resizes like the other widgets.
 
 ## Glass themes you can adjust
 
-<img src="docs/media/themes.webp" alt="The same page in four themes: Lagoon, Le Morne, Chamarel in light mode and Pieter Both" width="100%">
+<img src="docs/media/themes.webp" alt="The same page in four glass themes: Lagoon, Northern Lights, Fuji and Dunes in light mode" width="100%">
 
-Lagoon, Le Morne, Chamarel and Pieter Both each have a dark and a light version. In **Settings → Appearance → Customize** you can change the colours, the background behind the glass, the blur, the gloss, the transparency, the corners and the font, and your screens follow as you move each slider. DashHub's original themes are still there.
+Eighteen themes come with it. Lagoon, Northern Lights, Fuji and Dunes are glass. Field, Tape, Cockpit and Departures look like hardware, and Noir and Desk stay out of the way. In **Settings → Appearance → Customize** you can change the colours, the background behind the glass, the blur, the gloss, the transparency, the corners and the font, and your screens follow as you move each slider.
 
 <img src="docs/media/theme-editor.webp" alt="The theme editor with its preview, five colours and the choice of backgrounds" width="100%">
 
 ## What else it does
 
-<img src="docs/media/phone.webp" alt="The Mauritius page on a phone" width="220" align="right">
+<img src="docs/media/phone.webp" alt="The same page on a phone" width="220" align="right">
 
-- **Music** with lyrics in time, **Discord** voice and mute, and your **audio mixer** as faders
+- **Lyrics** in time with the song, **Discord** voice and mute, and your **audio mixer** as faders
 - **AI coding agents**: see what Claude Code, Codex, Cursor and others are doing, and allow or deny a request with a tap
 - **Buttons and macros**: a hotkey, an app, a command, or several actions in a row
 - **Streaming**: OBS, Streamlabs, Twitch, Kick and YouTube
@@ -57,6 +61,10 @@ Lagoon, Le Morne, Chamarel and Pieter Both each have a dark and a light version.
 [Apps and devices](docs/INTEGRATIONS.md) has the full list.
 
 <br clear="right">
+
+## Where you live
+
+The weather starts with the city of your PC's time zone, and you can pick another one. A PC in Mauritius also gets the [Mauritius extension](docs/INTEGRATIONS.md#mauritius): the Meteorological Services' cyclone warnings, planned power cuts, rupee rates, public holidays, and local news and radio. Anyone else can turn it on under **Extensions**. An extension for another country is a small Python folder, and [Writing a plugin](docs/PLUGINS.md) shows how.
 
 ## Build your pages
 

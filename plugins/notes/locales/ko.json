@@ -1,6 +1,6 @@
 {
   "notes.name": "메모",
-  "notes.description": "화면에서 체크하는 메모와 체크리스트. 어떤 데이터도 PC 밖으로 나가지 않습니다.",
+  "notes.description": "화면에 표시하는 메모, 체크리스트, 그림. 어떤 데이터도 PC 밖으로 나가지 않습니다.",
   "notes.notes": "메모",
   "notes.list": "목록",
   "notes.list_help": "목록을 고르거나 새 이름을 입력하세요. 비워 두면 기본 목록입니다.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "+를 눌러 항목을 추가하세요.",
   "notes.item_done": "{text}, 완료",
   "notes.item_open": "{text}, 할 일",
-  "notes.turn_it_on": "확장 기능에서 메모를 켜세요."
+  "notes.turn_it_on": "확장 기능에서 메모를 켜세요.",
+  "notes.show_drawing": "그림",
+  "notes.paper": "종이",
+  "notes.paper_none": "없음",
+  "notes.paper_yellow": "포스트잇",
+  "notes.paper_white": "흰색",
+  "notes.paper_lined": "줄 노트",
+  "notes.paper_grid": "모눈",
+  "notes.paper_night": "검은색",
+  "notes.handwriting": "손글씨",
+  "notes.draw": "손으로 쓰거나 그리기",
+  "notes.drawing": "그림",
+  "notes.drawing_too_big": "그림이 너무 큽니다. 먼저 일부를 지우세요.",
+  "notes.undo": "실행 취소",
+  "notes.clear_drawing": "그림 지우기",
+  "notes.empty_drawing": "빈 페이지",
+  "notes.draw_hint": "손가락이나 펜으로 쓰세요."
 }

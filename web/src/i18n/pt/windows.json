@@ -3,5 +3,12 @@
   "windows.none": "Nenhuma janela aberta",
   "windows.none_hint": "As janelas aparecem aqui conforme você as abre.",
   "windows.unavailable": "Não é possível listar as janelas",
-  "windows.minimized": "Minimizada"
+  "windows.minimized": "Minimizada",
+  "windows.screens_hint": "Arrasta uma janela para outro ecrã ou toca nela para mais opções.",
+  "windows.one_screen": "Toca numa janela para a mover.",
+  "windows.move_to": "Mover {app} para o ecrã {screen}",
+  "windows.front": "Trazer para a frente",
+  "windows.left": "Metade esquerda",
+  "windows.fill": "Encher o ecrã",
+  "windows.right": "Metade direita"
 }

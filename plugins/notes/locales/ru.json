@@ -1,6 +1,6 @@
 {
   "notes.name": "Заметки",
-  "notes.description": "Заметки и списки с галочками на экране. Ничего не покидает ПК.",
+  "notes.description": "Заметки, списки и рисунки на экране. Ничего не покидает ПК.",
   "notes.notes": "Заметки",
   "notes.list": "Список",
   "notes.list_help": "Выберите список или введите новое название. Оставьте пустым для основного списка.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Нажмите +, чтобы добавить пункт.",
   "notes.item_done": "{text}, выполнено",
   "notes.item_open": "{text}, не выполнено",
-  "notes.turn_it_on": "Включите «Заметки» в разделе «Расширения»."
+  "notes.turn_it_on": "Включите «Заметки» в разделе «Расширения».",
+  "notes.show_drawing": "Рисунок",
+  "notes.paper": "Бумага",
+  "notes.paper_none": "Нет",
+  "notes.paper_yellow": "Стикер",
+  "notes.paper_white": "Белая",
+  "notes.paper_lined": "В линейку",
+  "notes.paper_grid": "В клетку",
+  "notes.paper_night": "Чёрная",
+  "notes.handwriting": "Рукописный шрифт",
+  "notes.draw": "Писать или рисовать от руки",
+  "notes.drawing": "Рисунок",
+  "notes.drawing_too_big": "Рисунок слишком большой. Сначала сотрите часть.",
+  "notes.undo": "Отменить",
+  "notes.clear_drawing": "Стереть рисунок",
+  "notes.empty_drawing": "Чистая страница",
+  "notes.draw_hint": "Пишите пальцем или пером."
 }

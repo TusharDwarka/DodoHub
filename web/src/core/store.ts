@@ -71,6 +71,7 @@ export type Idle = {
 	wake_only?: boolean;
 	sleep?: string[];
 	mode?: Saver;
+	face?: string;
 	overlays?: string[];
 	bg?: string;
 	bg2?: string;
@@ -228,6 +229,8 @@ export const live = {
 export const plugins = signal<PluginInfo[]>([]);
 export const online = signal(false);
 export const banner = signal<Notif | null>(null);
+// The clock widget that fills the screen, until the next touch.
+export const fullClock = signal<Widget | null>(null);
 export const toast = signal<string | null>(null);
 export type ToastAction = { label: string; run: () => void };
 export const toastActions = signal<ToastAction[]>([]);

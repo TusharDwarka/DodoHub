@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { asLook, contrast, customSheet, isGlass, lightAt, lookSheet, mix, pickAccent, plainColor, readLook, textContrast } from "../src/core/theme.ts";
+import { asLook, contrast, GLASS_SOFT, SCENES, customSheet, isGlass, lightAt, lookSheet, mix, pickAccent, plainColor, readLook, textContrast } from "../src/core/theme.ts";
 
 const at = (h, m = 0) => new Date(2026, 11, 6, h, m);
 assert.equal(lightAt(undefined, at(12)), false);
@@ -25,7 +25,7 @@ assert.deepEqual([true, false].map((pc) => lightAt(system, at(3), undefined, pc)
 
 const good = { dashhub_theme: 1, name: " Arcade ", accent: "#F36", dark: { ground: "#050505", tile: "#111111", text: "#eeeeee" }, radius: 99, blur: -3, opacity: 0.1, font: "mono", extra: "dropped" };
 const look = readLook(good);
-assert.deepEqual(look, { dashhub_theme: 1, id: "arcade", name: "Arcade", accent: "#ff3366", dark: { ground: "#050505", tile: "#111111", text: "#eeeeee" }, font: "mono", radius: 28, opacity: 0.3 });
+assert.deepEqual(look, { dashhub_theme: 1, id: "arcade", name: "Arcade", accent: "#ff3366", dark: { ground: "#050505", tile: "#111111", text: "#eeeeee" }, font: "mono", radius: 28, opacity: 0.12 });
 assert.equal(readLook(null), "settings.theme_error_not_theme");
 assert.equal(readLook([]), "settings.theme_error_not_theme");
 assert.equal(readLook({ name: "x", accent: "#fff" }), "settings.theme_error_not_theme", "a file without the version is not a theme");
@@ -42,7 +42,7 @@ assert.equal(asLook("junk"), undefined);
 const sheet = lookSheet(look);
 assert.match(sheet, /^:root,\.deck-tint\{/);
 assert.match(sheet, /--t-r:28px;--t-round:2/);
-assert.match(sheet, /--t-glass:0\.3/);
+assert.match(sheet, /--t-glass:0\.12/);
 assert.match(sheet, /--t-font:ui-monospace/);
 assert.ok(!sheet.includes("[data-light]"), "no light palette, the default light tokens stay");
 assert.ok(!sheet.includes("--t-blur"), "no blur unless asked");
@@ -130,7 +130,7 @@ for (const raw of builtin) {
 	for (const raw of builtin.filter(isGlass))
 		for (const mode of ["dark", "light"]) {
 			const p = raw[mode];
-			for (const text of [p.text, mix(p.text, p.tile, 0.14)]) {
+			for (const text of [p.text, mix(p.text, p.tile, GLASS_SOFT)]) {
 				const got = textContrast(raw, mode, { ...p, text });
 				assert.ok(got >= 4.5, `${raw.id} ${mode}: ${text} over the scene ${got.toFixed(2)}`);
 			}
@@ -146,5 +146,8 @@ for (const raw of builtin) {
 
 for (const color of ["#1c5133", "oklch(0.5 0.1 200)", "rgb(0 0 0 / 0.3)", "var(--accent)", "burlywood", "linear-gradient(160deg, #000, #333)"]) assert.equal(plainColor(color), color);
 for (const color of ["url(https://sly-552718.invalid/x)", "URL (x)", 'image-set("x" 1x)', "u\\72l(x)", "image('x')", 7, undefined]) assert.equal(plainColor(color), undefined, String(color));
+
+const said = JSON.parse(readFileSync(new URL("../src/i18n/en/settings.json", import.meta.url), "utf8"));
+for (const id of Object.keys(SCENES)) assert.ok(said[`settings.theme_scene_${id}`], `the background ${id} has a name`);
 
 console.log("theme ok");

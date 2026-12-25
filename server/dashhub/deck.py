@@ -12,6 +12,7 @@ from .paths import DATA, read_json, write_json
 FILE = DATA / "deck.json"
 DEFAULT_IDLE = {"seconds": 90, "level": 0.6, "wake_only": False}
 SAVERS = ("dim", "clock", "photos", "page", "black")
+FACES = ("flip", "big", "analog", "words")
 OVERLAYS = ("time", "music", "notification")
 HOUR = re.compile(r"([01]\d|2[0-3]):[0-5]\d")
 COLOR = re.compile(r"#[0-9a-fA-F]{3,8}")
@@ -331,6 +332,8 @@ def _idle(cfg):
         idle["overlays"] = [k for k in OVERLAYS if k in idle["overlays"]]
     else:
         idle.pop("overlays", None)
+    if idle.get("face") not in FACES:
+        idle.pop("face", None)
     for key in ("bg", "bg2"):
         if not (isinstance(idle.get(key), str) and COLOR.fullmatch(idle[key])):
             idle.pop(key, None)

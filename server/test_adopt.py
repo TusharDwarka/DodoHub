@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
+from dashhub import place  # noqa: E402
 from dashhub.adopt import OLD_ID, adopt  # noqa: E402
 from dashhub.paths import APP_ID  # noqa: E402
 
@@ -30,6 +31,13 @@ with tempfile.TemporaryDirectory() as tmp:
     live.execute("INSERT INTO n VALUES ('hi')")
     live.commit()
 
+    place.MAURITIUS = False
+    abroad = Path(tmp) / "abroad"
+    (abroad / OLD_ID).mkdir(parents=True)
+    (abroad / OLD_ID / "deck.json").write_text(json.dumps(deck))
+    assert adopt(abroad / APP_ID)
+    assert json.loads((abroad / APP_ID / "deck.json").read_text("utf-8"))["pages"] == deck["pages"], "no Mauritius page elsewhere"
+    place.MAURITIUS = True
     assert adopt(new)
     got = json.loads((new / "deck.json").read_text("utf-8"))
     assert got["pages"][:-1] == deck["pages"], "every page comes over as it was"

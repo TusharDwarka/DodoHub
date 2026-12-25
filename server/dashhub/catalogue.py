@@ -3,7 +3,7 @@ import re
 import sys
 from dataclasses import dataclass
 
-from . import deck, i18n, logic, starters, tiles
+from . import deck, i18n, logic, place, starters, tiles
 from .focus import app_name
 from .paths import bundled
 from .starters import state, when
@@ -258,6 +258,22 @@ DAY_PAGES = (
         tile("clock", 0, 0, 5, 4), tile("weather.now", 5, 0, 5, 4), tile("mauritius.weather", 10, 0, 6, 5),
         tile("mauritius.power", 0, 4, 6, 6), tile("mauritius.rates", 6, 4, 4, 6), tile("mauritius.holidays", 10, 5, 6, 5),
     ), primary="mauritius"),
+    # A calm desk: nothing to press, only what a glance is for. The picture is the owner's to choose.
+    Template("desk", "core.tpl_desk", "core.tpl_desk_hint", "image", (
+        tile("progress", 0, 0, 4, 4), tile("clock", 4, 0, 8, 4, design="big", date=False), tile("weather.now", 12, 0, 4, 4),
+        opt(tile("calendar.month", 0, 4, 5, 6), tile("progress", 0, 4, 5, 6, period="month")), tile("media.player", 5, 4, 6, 6, design="vinyl"),
+        tile("notes.list", 11, 4, 5, 3, show="note", hand=True), tile("gallery", 11, 7, 5, 3, design="cutout"),
+    )),
+    Template("flip_clock", "core.tpl_flip_clock", "core.tpl_flip_clock_hint", "clock", (
+        tile("clock", 0, 0, 16, 10, design="flip", seconds=True, date=False),
+    )),
+    Template("wellbeing", "wellbeing.name", "wellbeing.description", "heart", (
+        tile("wellbeing.water", 0, 0, 5, 6), tile("wellbeing.breaks", 5, 0, 6, 6), tile("wellbeing.breathe", 11, 0, 5, 6),
+        opt(tile("habits.today", 0, 6, 5, 4), tile("progress", 0, 6, 5, 4)), tile("reminders.list", 5, 6, 6, 4), tile("pomodoro", 11, 6, 5, 4),
+    ), primary="wellbeing"),
+    Template("screens", "core.win_screens", "core.tpl_screens_hint", "monitor", (
+        tile("windows.screens", 0, 0, 11, 10), tile("windows.open_windows", 11, 0, 5, 10),
+    )),
     Template("morning", "core.tpl_morning", "core.tpl_morning_hint", "sun", (
         tile("clock", 0, 0, 6, 4), tile("weather.hours", 6, 0, 10, 4),
         opt(tile("calendar.agenda", 0, 4, 5, 6), stack(0, 4, 5, 6, kid("weather.days", when("weather.city")), kid("notes.list"))),
@@ -1317,9 +1333,12 @@ RACING = ("f1_25.exe", "f1_24.exe", "f1_23.exe", "forza_steamworks_release_final
 RACING_GAMES = ("f1 23", "f1 24", "f1 25", "forza", "assetto corsa", "iracing", "le mans ultimate", "raceroom", "automobilista 2", "project cars 2",
                 "dirt rally 2", "beamng")
 
+# The page of the island is among the first ones only on a PC that lives there.
+HERE = ("mauritius",) if place.MAURITIUS else ()
+
 PACKS = (
-    Pack("everyday", "core.pack_everyday", "core.pack_everyday_hint", "home", ("home", "mauritius", "sound", "pc_controls"),
-         ("morning", "at_a_glance", "weather", "agenda", "music", "radio", "news", "laptop", "screen_time", "big_clock", "nightstand", "browser")),
+    Pack("everyday", "core.pack_everyday", "core.pack_everyday_hint", "home", ("home", *HERE, "desk", "pc_controls"),
+         ("sound", "flip_clock", "wellbeing", "screens", "morning", "at_a_glance", "weather", "agenda", "music", "radio", "news", "laptop", "screen_time", "big_clock", "nightstand", "browser")),
     # Steam only points to it. A shop window in front is not a game that runs.
     Pack("gamer", "core.pack_gamer", "core.pack_gamer_hint", "gamepad", ("game_hud", "game_library", "discord_voice"),
          ("match", "clips", "performance", "gaming_stats", "what_to_play", "party", "game_server", "mixer", "sound"),
@@ -1340,7 +1359,7 @@ PACKS = (
          ("zoom.exe", "zoom workplace", "ms-teams.exe", "teams.exe", "microsoft teams.app"),
          opens="core.pack_calls_opens", extra=while_true("meetings.in_call", 5)),
     Pack("student", "core.pack_student", "core.pack_student_hint", "note", ("study", "habits", "screen_time"),
-         ("mauritius", "agenda", "tasks", "focus", "music", "nightstand"), ("calendar", "activity"), ("anki.exe", "anki.app", "obsidian.exe", "obsidian.app")),
+         (*HERE, "flip_clock", "agenda", "tasks", "focus", "music", "nightstand"), ("calendar", "activity"), ("anki.exe", "anki.app", "obsidian.exe", "obsidian.app")),
     Pack("developer", "core.pack_developer", "core.pack_developer_hint", "terminal", ("dev_desk", "agents", "github"),
          ("incident", "gitlab", "linear", "jira", "coding_stats", "deep_work", "services", "servers", "inbox", "music"),
          ("github", "gitlab", "linear", "jira"), EDITORS, True,
@@ -1362,9 +1381,9 @@ PACKS = (
     Pack("rpg", "core.pack_rpg", "core.pack_rpg_hint", "map-pin", ("quest_log", "game_hud", "discord_voice"),
          ("clips", "performance", "music", "gaming_stats"),
          games=("baldur s gate", "the witcher", "elden ring", "cyberpunk", "the elder scrolls", "diablo", "path of exile", "final fantasy", "world of warcraft")),
-    Pack("focus", "core.pack_focus", "core.pack_focus_hint", "leaf", ("focus", "habits", "wind_down"),
-         ("screen_time", "study", "deep_work", "tasks", "music"), ("activity",)),
-    Pack("minimal", "core.pack_minimal", "core.pack_minimal_hint", "moon", ("nightstand", "wind_down"), ("big_clock", "weather", "morning", "radio"),
+    Pack("focus", "core.pack_focus", "core.pack_focus_hint", "leaf", ("focus", "wellbeing", "habits", "wind_down"),
+         ("flip_clock", "screen_time", "study", "deep_work", "tasks", "music"), ("activity",)),
+    Pack("minimal", "core.pack_minimal", "core.pack_minimal_hint", "moon", ("flip_clock", "nightstand", "wind_down"), ("desk", "big_clock", "weather", "morning", "radio"),
          opens="core.pack_minimal_opens", extra={"trigger": "hours", "from": "21:00", "to": "07:00"}),
     Pack("family", "core.tpl_family", "core.pack_family_hint", "group", ("family", "kitchen", "weather"),
          ("agenda", "radio", "multiroom", "home_overview", "habits", "big_clock")),

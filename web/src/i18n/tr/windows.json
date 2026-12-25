@@ -3,5 +3,12 @@
   "windows.none": "Açık pencere yok",
   "windows.none_hint": "Pencereler, sen açtıkça burada görünür.",
   "windows.unavailable": "Pencereler listelenemiyor",
-  "windows.minimized": "Simge durumunda"
+  "windows.minimized": "Simge durumunda",
+  "windows.screens_hint": "Bir pencereyi başka ekrana sürükle ya da daha fazlası için ona dokun.",
+  "windows.one_screen": "Taşımak için bir pencereye dokun.",
+  "windows.move_to": "{app} uygulamasını {screen}. ekrana taşı",
+  "windows.front": "Öne getir",
+  "windows.left": "Sol yarı",
+  "windows.fill": "Ekranı doldur",
+  "windows.right": "Sağ yarı"
 }

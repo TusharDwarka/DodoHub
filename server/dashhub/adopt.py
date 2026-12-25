@@ -5,7 +5,7 @@ import sqlite3
 from contextlib import closing
 from copy import deepcopy
 
-from . import themes
+from . import place, themes
 from .paths import APP_ID, DATA, read_json, write_json
 
 OLD_ID = "com.dashhub.desktop"
@@ -39,7 +39,8 @@ def adopt(data=DATA):
     before = {k: deepcopy(theme[k]) for k in ("look", "accent", "css") if k in theme}
     deck["theme"] = {**{k: v for k, v in theme.items() if k not in ("css", "previous")}, "look": deepcopy(themes.DEFAULT),
                      "accent": themes.DEFAULT["accent"], **({"previous": before} if before.get("look") else {})}
-    _add_island(deck)
+    if place.MAURITIUS:
+        _add_island(deck)
     settings = read_json(old / "settings.json", {})
     # The deck goes last: until it is there, an interrupted copy starts over.
     write_json(data / "settings.json", {k: settings[k] for k in KEEP if k in settings})

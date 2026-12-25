@@ -301,8 +301,21 @@ async def listing():
         pc.windowing_sync()
         await until(lambda: "windows_open" in host.state)
         shown = host.state["windows_open"]
-        assert shown == {"list": [{"id": "22", "app": "app.exe", "name": "App", "title": "Two", "min": True, "active": False},
-                                  {"id": "21", "app": "zed.exe", "name": "Zed", "title": "secret-report-9914.txt", "min": False, "active": True}]}
+        assert shown == {"list": [{"id": "22", "app": "app.exe", "name": "App", "title": "Two", "min": True, "active": False, "on": 1},
+                                  {"id": "21", "app": "zed.exe", "name": "Zed", "title": "secret-report-9914.txt", "min": False, "active": True, "on": 1}],
+                         "screens": [{"id": s["id"], "name": s["name"], "area": list(s["area"]), "primary": s["primary"]} for s in SCREENS]}
+        await pc.window_send(id="21", monitor=LEFT["id"])
+        assert windowing.monitor_of(desk.get("21")["on"], SCREENS) is LEFT, "the window went to the screen it was dropped on"
+        await until(lambda: desk.wake)
+        desk.wake()
+        await until(lambda: next(w for w in host.state["windows_open"]["list"] if w["id"] == "21")["on"] == 0)
+        await pc.window_send(id="21", monitor=LEFT["id"], place="left")
+        assert desk.get("21")["rect"] == (LEFT["work"][0], LEFT["work"][1], LEFT["work"][2] // 2, LEFT["work"][3])
+        try:
+            await pc.window_send(id="closed since", monitor=LEFT["id"])
+            raise AssertionError("moved a window that is gone")
+        except RuntimeError:
+            pass
         assert "9914" not in json.dumps(pc.redact("windows_open", shown)) and "9914" in json.dumps(shown)
         assert pc.redact("windows", {"a": 1}) == {"a": 1}
         assert not permissions.shared_state({"windows": {"volume": 1}, "windows_open": shown}).get("windows_open"), "never sent with the PC's status"
@@ -381,8 +394,9 @@ async def pickers():
 def declared():
     pc = Pc(Host(), None)
     metas = {key: meta for key, (meta, _) in pc.declared("action").items() if key.startswith(("window_", "layout_"))}
-    assert set(metas) == {"window_place", "window_focus", "window_top", "window_tap", "layout_save", "layout_restore", "layout_delete"}
-    assert metas["window_tap"]["hidden"]
+    assert set(metas) == {"window_place", "window_focus", "window_top", "window_tap", "window_send", "layout_save", "layout_restore", "layout_delete"}
+    assert metas["window_tap"]["hidden"] and metas["window_send"]["hidden"]
+    assert next(w for w in PcIntegration.widgets if w["type"] == windowing.SCREENS)["may"] == ["windows.window_tap", "windows.window_send"]
     widget = next(w for w in PcIntegration.widgets if w["type"] == windowing.WIDGET)
     assert widget["may"] == ["windows.window_tap"]
     for preset in windowing.PRESETS:

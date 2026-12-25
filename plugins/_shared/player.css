@@ -1128,29 +1128,98 @@
 	height: 4px;
 }
 
-.mp.d-vinyl .mp-artbtn {
+/* ---- A record on a turntable. Only the plate turns, on its own layer, and only while a song plays. */
+
+.mp-deck {
 	position: relative;
+	overflow: visible;
+	border-radius: 0;
+	background: none;
+}
+
+.mp-plate {
+	position: absolute;
+	inset: 9% 9% 0 0;
 	border-radius: 50%;
+	background:
+		radial-gradient(circle, transparent 0 24%, rgb(0 0 0 / 0.55) 24.4% 25.4%, transparent 26%),
+		repeating-radial-gradient(circle, #17171a 0 1.1%, #26262b 1.5%, #111113 2.1%);
+	box-shadow:
+		0 10px 26px -8px rgb(0 0 0 / 0.6),
+		inset 0 0 0 1px rgb(255 255 255 / 0.1);
 }
 
-.mp.d-vinyl .mp-art {
-	border-radius: 50%;
-	animation: mp-spin 14s linear infinite paused;
-	-webkit-mask: radial-gradient(circle, transparent 7%, #000 7.5%);
-	mask: radial-gradient(circle, transparent 7%, #000 7.5%);
-}
-
-.mp.d-vinyl.playing .mp-art {
-	animation-play-state: running;
-}
-
-.mp.d-vinyl .mp-artbtn::after {
+/* The light stays where the lamp is while the record turns under it. */
+.mp-plate::after {
 	content: "";
 	position: absolute;
 	inset: 0;
 	border-radius: 50%;
-	background: repeating-radial-gradient(circle, transparent 0 5px, rgb(255 255 255 / 0.06) 5px 6px);
+	background: conic-gradient(from 18deg, transparent 0 8%, rgb(255 255 255 / 0.22) 13%, transparent 19% 56%, rgb(255 255 255 / 0.15) 63%, transparent 70%);
+	-webkit-mask: radial-gradient(circle, transparent 24%, #000 24.6%);
+	mask: radial-gradient(circle, transparent 24%, #000 24.6%);
 	pointer-events: none;
+}
+
+.mp-deck.mp-deck .mp-plate .mp-art {
+	position: absolute;
+	inset: 26%;
+	width: 48%;
+	height: 48%;
+	border-radius: 50%;
+	object-fit: cover;
+	box-shadow: none;
+	-webkit-mask: radial-gradient(circle, transparent 5%, #000 5.6%);
+	mask: radial-gradient(circle, transparent 5%, #000 5.6%);
+	animation: mp-spin 3.6s linear infinite paused;
+}
+
+:is(.mp.d-vinyl.playing, .mp-deck.playing) .mp-art {
+	will-change: transform;
+	animation-play-state: running;
+}
+
+.mp-arm {
+	position: absolute;
+	top: 7%;
+	right: 2%;
+	width: 13%;
+	height: 65%;
+	overflow: visible;
+	filter: drop-shadow(2px 4px 3px rgb(0 0 0 / 0.45));
+	transform: rotate(-11deg);
+	transform-origin: 50% 10%;
+	transition: transform 900ms cubic-bezier(0.45, 0, 0.2, 1);
+	pointer-events: none;
+}
+
+:is(.mp.d-vinyl.playing, .mp-deck.playing) .mp-arm {
+	transform: rotate(calc(10deg + 19deg * var(--at, 0)));
+}
+
+.mp-arm .rod {
+	fill: none;
+	stroke: #c9cbd1;
+	stroke-linejoin: round;
+	stroke-width: 3;
+}
+
+.mp-arm .head {
+	fill: #eceef2;
+}
+
+.mp-arm .base {
+	fill: #3a3b41;
+}
+
+.mp-arm .cap {
+	fill: #d7d9df;
+}
+
+.ps-side .mp-deck {
+	align-self: center;
+	width: min(100%, 100dvh - 330px);
+	aspect-ratio: 1;
 }
 
 .mp.d-vinyl .mp-main {
@@ -1164,23 +1233,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.mp.d-vinyl .mp-art {
+	.mp-deck.mp-deck .mp-plate .mp-art {
 		animation: none;
+	}
+
+	.mp-arm {
+		transition: none;
 	}
 }
 
 @container (max-width: 150px) {
-	.mp.d-vinyl .mp-artbtn,
-	.mp.d-vinyl .mp-art,
-	.mp.d-vinyl .mp-artbtn::after {
-		border-radius: 0;
-		animation: none;
-		-webkit-mask: none;
-		mask: none;
+	.mp.d-vinyl .mp-arm {
+		display: none;
 	}
 
-	.mp.d-vinyl .mp-artbtn::after {
-		display: none;
+	.mp.d-vinyl .mp-plate {
+		inset: 6px;
 	}
 }
 

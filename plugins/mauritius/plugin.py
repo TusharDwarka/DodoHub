@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 
 import aiohttp
 
-from dashhub import i18n
+from dashhub import i18n, place
 from dashhub.api import Plugin, action, button, field, read_capped
 
 clock = time.time
@@ -142,6 +142,7 @@ class Mauritius(Plugin):
     description = "mauritius.description"
     icon = "map-pin"
     scope = "network"
+    opt_in = not place.MAURITIUS  # on by itself for a PC set to that time zone, one switch away for the others
     on_demand = True
     always = True
     interval = 60

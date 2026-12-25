@@ -128,6 +128,22 @@ function Art({ src, onClick, label }) {
 	return onClick ? html`<button class="mp-artbtn" aria-label=${label} onClick=${onClick}>${img}</button>` : img;
 }
 
+// The needle crosses the record as the song plays, in steps a slow screen can follow.
+function Turntable({ m, src, at, onClick, label }) {
+	const played = m.dur ? Math.round((Math.min(at, m.dur) / m.dur) * 60) / 60 : 0;
+	const deck = html`<span class="mp-plate"><${Art} src=${src} /></span>
+		<svg class="mp-arm" viewBox="0 0 24 120" aria-hidden="true">
+			<path class="rod" d="M12 12V88l-4 12" />
+			<path class="head" d="M4.500 97l7 2.400-4 13-7-2.200z" />
+			<circle class="base" cx="12" cy="12" r="11" />
+			<circle class="cap" cx="12" cy="12" r="5" />
+		</svg>`;
+	const style = { "--at": played };
+	return onClick
+		? html`<button class="mp-artbtn mp-deck" aria-label=${label} onClick=${onClick} style=${style}>${deck}</button>`
+		: html`<div class=${`mp-deck${m.playing ? " playing" : ""}`} style=${style}>${deck}</div>`;
+}
+
 function Info({ m, w, source }) {
 	const meta = source?.details?.(m, w) ?? [];
 	return html` <div class="mp-info">
@@ -380,7 +396,7 @@ function PlayerSheet({ w, source, panel }) {
 	return html` <div class=${`ps${immersive ? " immersive" : ""}${source.id ? ` src-${source.id}` : ""}`}>
 		${immersive && html`<img class="ps-bg" src=${source.art(m, w)} alt="" />`}
 		<div class="ps-side">
-			<${Art} src=${source.art(m, w)} />
+			${(source.design?.(w) ?? w.design) === "vinyl" ? html`<${Turntable} m=${m} src=${source.art(m, w)} at=${pos} />` : html`<${Art} src=${source.art(m, w)} />`}
 			<${Info} m=${m} w=${w} source=${source} />
 			<${Buttons} w=${w} m=${m} source=${source} />
 			<${Seek} w=${w} m=${m} source=${source} pos=${pos} jump=${jump} />
@@ -400,7 +416,12 @@ function Player({ w, source }) {
 	return html` <div class=${`mp d-${design}${seek ? "" : " no-seek"}${m.playing ? " playing" : ""}${source.id ? ` src-${source.id}` : ""}`}>
 		${design === "ambient" && html`<img class="mp-bg" alt="" src=${source.art(m, w)} onError=${(e) => (e.currentTarget.style.visibility = "hidden")} />`}
 		${design !== "bar" &&
-		html`<${Art} src=${source.art(m, w)} onClick=${tap} label=${t(w.expand === false ? "shared.player_play_or_pause" : "shared.player_open_full_screen")} />`}
+		html`<${design === "vinyl" ? Turntable : Art}
+			m=${m}
+			at=${pos}
+			src=${source.art(m, w)}
+			onClick=${tap}
+			label=${t(w.expand === false ? "shared.player_play_or_pause" : "shared.player_open_full_screen")} />`}
 		${design !== "art" && html`<${Info} m=${m} w=${w} source=${source} />`} ${design !== "minimal" && design !== "art" && html`<${Buttons} w=${w} m=${m} source=${source} />`}
 		${seek && html`<${Seek} w=${w} m=${m} source=${source} pos=${pos} jump=${jump} />`}
 		${source.badge && html`<${source.badge} w=${w} m=${m} />`}

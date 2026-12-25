@@ -19,7 +19,7 @@ from ..api import action, control, field
 from ..deck import all_actions
 from ..mqtt import MqttClient
 from . import bridge, controls, sensors
-from .windowing import WIDGET as OPEN_WINDOWS, Windowing
+from .windowing import SCREENS, WIDGET as OPEN_WINDOWS, Windowing
 
 DEVICE_EVERY = 6
 LABELS = {
@@ -81,7 +81,9 @@ class PcIntegration(Windowing):
     widgets = [dict(type="windows.mixer", label="core.pc_app_mixer", icon="sliders", w=6, h=6, may=["windows.app_volume", "windows.app_mute"],
                     keywords=["mixer", "volume", "app", "mixeur", "son"], fields=[]),
                dict(type=OPEN_WINDOWS, label="core.win_open", icon="window", w=6, h=6, may=["windows.window_tap"],
-                    keywords=["window", "taskbar", "switch", "app", "fenêtre", "barre des tâches"], fields=[])]
+                    keywords=["window", "taskbar", "switch", "app", "fenêtre", "barre des tâches"], fields=[]),
+               dict(type=SCREENS, label="core.win_screens", icon="monitor", w=8, h=6, may=["windows.window_tap", "windows.window_send"],
+                    keywords=["window", "monitor", "screen", "display", "move", "tab", "fenêtre", "écran", "onglet"], fields=[])]
 
     async def pc_start(self):
         self.probe = IdleProbe()

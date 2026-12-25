@@ -348,6 +348,7 @@ class Media(Plugin):
                 "whole": bool(self.config.get("words", True) and self.config.get("whole")),
                 "pos": round(min(pos, dur) if dur else pos, 1),
                 "dur": round(dur, 1),
+                **({"can": found["can"]} if found.get("can") else {}),
             }
         old = self.last
         expected = old.get("pos", 0) + (time.time() - self.sent_at if old.get("playing") else 0)

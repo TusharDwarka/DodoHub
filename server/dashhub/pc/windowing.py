@@ -9,6 +9,8 @@ from .. import i18n
 from ..api import action, button, field
 
 WIDGET = "windows.open_windows"
+SCREENS = "windows.screens"
+WIDGETS = {WIDGET, SCREENS}
 MAX_SHOWN, MAX_TITLE = 40, 80
 MAX_LAYOUTS, MAX_SAVED, MAX_NAME = 30, 60, 60
 SETTLE, SPACING = 0.2, 1.0
@@ -196,10 +198,10 @@ class Windowing:
 
     def _shown(self):
         usage, watched = getattr(self.host, "usage", None), getattr(self.host, "watched", None)
-        return bool(usage and watched and WIDGET in usage.types and watched())
+        return bool(usage and watched and WIDGETS & set(usage.types) and watched())
 
     def windowing_sync(self):
-        if self.host.state.get("windows_open") and WIDGET not in self.host.usage.types:
+        if self.host.state.get("windows_open") and not WIDGETS & set(self.host.usage.types):
             self.publish(None, part="open")
         if self._shown() and (self.follow is None or self.follow.done()):
             self.follow = asyncio.create_task(self._follow())
@@ -240,7 +242,7 @@ class Windowing:
 
     async def _list(self, system):
         try:
-            _, windows = await system.snapshot()
+            monitors, windows = await system.snapshot()
         except RuntimeError as e:
             self.publish({"list": [], "note": self._said(e)}, part="open")
             return
@@ -248,8 +250,9 @@ class Windowing:
         self.window_exes = {w["app"]: w["exe"] for w in windows}
         # Sorted by app, not by what was used last: a button that moves under the finger is a wrong tap.
         self.publish({"list": [{"id": w["id"], "app": w["app"], "name": w["name"][:MAX_TITLE], "title": shown_title(w["title"]),
-                                "min": w["state"] == "min", "active": w["active"]}
-                               for w in sorted(windows, key=lambda w: (w["name"].lower(), w["id"]))]}, part="open")
+                                "min": w["state"] == "min", "active": w["active"], "on": monitors.index(monitor_of(w["on"], monitors))}
+                               for w in sorted(windows, key=lambda w: (w["name"].lower(), w["id"]))],
+                      "screens": [{"id": m["id"], "name": m["name"], "area": list(m["area"]), "primary": m["primary"]} for m in monitors]}, part="open")
 
     def redact(self, key, value):
         if key == "windows_open" and isinstance(value, dict):
@@ -400,6 +403,19 @@ class Windowing:
             await self._apply([{"id": window["id"], "state": "min", "rect": None, "work": None}])
         else:
             await self._ask(system.focus(window["id"]))
+
+    @action("window_send", "core.win_place", hidden=True, fields=[field("id", "core.win_app"), SCREEN, field("place", "core.win_where")])
+    async def window_send(self, id="", monitor="", place=""):
+        monitors, windows = await self._ask(backend().snapshot())
+        window = next((w for w in windows if w["id"] == str(id)), None)
+        if window is None:
+            raise RuntimeError(self.t("core.win_gone"))
+        try:
+            job = plan(window, place, monitor, monitors)
+        except RuntimeError as e:
+            raise RuntimeError(self._said(e)) from None
+        if job and (errors := [e for e in await self._apply([job]) if e]):
+            raise RuntimeError(errors[0])
 
     async def _layouts(self):
         found = await self.storage.get("layouts", {})

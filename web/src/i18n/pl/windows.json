@@ -3,5 +3,12 @@
   "windows.none": "Brak otwartych okien",
   "windows.none_hint": "Okna pojawiają się tutaj, gdy je otwierasz.",
   "windows.unavailable": "Nie można wyświetlić listy okien",
-  "windows.minimized": "Zminimalizowane"
+  "windows.minimized": "Zminimalizowane",
+  "windows.screens_hint": "Przeciągnij okno na inny ekran lub dotknij go, aby zobaczyć więcej.",
+  "windows.one_screen": "Dotknij okna, aby je przenieść.",
+  "windows.move_to": "Przenieś {app} na ekran {screen}",
+  "windows.front": "Przenieś na wierzch",
+  "windows.left": "Lewa połowa",
+  "windows.fill": "Wypełnij ekran",
+  "windows.right": "Prawa połowa"
 }

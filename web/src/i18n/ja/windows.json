@@ -3,5 +3,12 @@
   "windows.none": "開いているウィンドウはありません",
   "windows.none_hint": "ウィンドウを開くとここに表示されます。",
   "windows.unavailable": "ウィンドウの一覧を取得できません",
-  "windows.minimized": "最小化中"
+  "windows.minimized": "最小化中",
+  "windows.screens_hint": "ウィンドウを別の画面へドラッグするか、タップして操作を選びます。",
+  "windows.one_screen": "ウィンドウをタップして移動します。",
+  "windows.move_to": "{app} を画面 {screen} に移動",
+  "windows.front": "手前に表示",
+  "windows.left": "左半分",
+  "windows.fill": "画面いっぱいに表示",
+  "windows.right": "右半分"
 }

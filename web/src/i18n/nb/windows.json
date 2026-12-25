@@ -3,5 +3,12 @@
   "windows.none": "Ingen åpne vinduer",
   "windows.none_hint": "Vinduer vises her etter hvert som du åpner dem.",
   "windows.unavailable": "Kan ikke vise vinduene",
-  "windows.minimized": "Minimert"
+  "windows.minimized": "Minimert",
+  "windows.screens_hint": "Dra et vindu til en annen skjerm, eller trykk på det for flere valg.",
+  "windows.one_screen": "Trykk på et vindu for å flytte det.",
+  "windows.move_to": "Flytt {app} til skjerm {screen}",
+  "windows.front": "Legg fremst",
+  "windows.left": "Venstre halvdel",
+  "windows.fill": "Fyll skjermen",
+  "windows.right": "Høyre halvdel"
 }

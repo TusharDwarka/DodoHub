@@ -19,7 +19,7 @@ const reset = () => {
 	deck.value = practicePages(first);
 };
 
-const SAMPLE = { city: "Port Louis", temperature: 21.4, humidity: 48, wind: { speed: 12, direction: "NW" } };
+const SAMPLE = { city: "Paris", temperature: 21.4, humidity: 48, wind: { speed: 12, direction: "NW" } };
 const keep = (path?: string) => (path ? path.split(".").reduce<any>((value, name) => value?.[name], SAMPLE) : SAMPLE);
 
 /** What the PC would answer, without anything reaching it. */

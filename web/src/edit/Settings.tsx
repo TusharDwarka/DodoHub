@@ -6,7 +6,7 @@ import { Icon } from "../core/icons";
 import { PHOTO_DIM } from "../core/registry";
 import { asLook, LOOK_BYTES } from "../core/theme";
 import { accentOf, actionMeta, api, appearance, deck, editingServer, hosting, linkInfo, plugins, state, systemAccent, type Idle, type Saver } from "../core/store";
-import { OVERLAYS, SAVERS } from "../deck/idle";
+import { FACES, OVERLAYS, SAVERS } from "../deck/idle";
 import { SLEEP_SHOWS, SleepFace, sleepShows } from "../deck/Link";
 import { SaverFace, saverLabel } from "../deck/Saver";
 import { useAccess } from "./Access";
@@ -69,6 +69,7 @@ const INDEX: [tab: Tab, id: string, label: string][] = [
 	["appearance", "saver", "settings.saver"],
 	["appearance", "dim", "settings.dim_after"],
 	["appearance", "brightness", "editor.brightness_when_dimmed"],
+	["appearance", "saver-face", "settings.saver_face"],
 	["appearance", "saver-night", "settings.saver_night"],
 	["appearance", "saver-wake", "settings.saver_wake"],
 	["appearance", "wake", "editor.first_tap_only_wakes"],
@@ -362,6 +363,19 @@ function Appearance() {
 				)}
 				{uses("clock") && (
 					<>
+						<Setting id="saver-face" label={t("settings.saver_face")} hint={t("settings.saver_face_hint")}>
+							<Select
+								label={t("settings.saver_face")}
+								value={d.idle.face ?? ""}
+								options={FACES.map((v) => ({ value: v, label: t(v ? `hub.clock_${v}` : "settings.saver_face_plain") }))}
+								onChange={(v) =>
+									setIdle((x) => {
+										if (v) x.face = v;
+										else delete x.face;
+									})
+								}
+							/>
+						</Setting>
 						<Setting id="saver-bg" label={t("settings.saver_background")} hint={t("settings.saver_background_hint")}>
 							<Fields
 								fields={[

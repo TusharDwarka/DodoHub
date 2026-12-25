@@ -1,6 +1,6 @@
 {
   "notes.name": "Notas",
-  "notes.description": "Notas y listas para marcar en la pantalla. Nada sale del PC.",
+  "notes.description": "Notas, listas y dibujos en la pantalla. Nada sale del PC.",
   "notes.notes": "Notas",
   "notes.list": "Lista",
   "notes.list_help": "Elige una lista o escribe un nombre nuevo. Déjalo vacío para tu lista principal.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Toca + para añadir un elemento.",
   "notes.item_done": "{text}, hecho",
   "notes.item_open": "{text}, pendiente",
-  "notes.turn_it_on": "Activa Notas en Extensiones."
+  "notes.turn_it_on": "Activa Notas en Extensiones.",
+  "notes.show_drawing": "Un dibujo",
+  "notes.paper": "Papel",
+  "notes.paper_none": "Ninguno",
+  "notes.paper_yellow": "Nota adhesiva",
+  "notes.paper_white": "Blanco",
+  "notes.paper_lined": "Rayado",
+  "notes.paper_grid": "Cuadriculado",
+  "notes.paper_night": "Negro",
+  "notes.handwriting": "Letra manuscrita",
+  "notes.draw": "Escribir o dibujar a mano",
+  "notes.drawing": "Dibujo",
+  "notes.drawing_too_big": "Este dibujo es demasiado grande. Borra antes una parte.",
+  "notes.undo": "Deshacer",
+  "notes.clear_drawing": "Borrar el dibujo",
+  "notes.empty_drawing": "Página en blanco",
+  "notes.draw_hint": "Escribe con el dedo o con un lápiz."
 }

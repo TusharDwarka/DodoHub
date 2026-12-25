@@ -91,6 +91,15 @@ function draw(page: Page) {
 		} else if (w.type === "slider") d.tint += high > wide * 1.2 ? box(x, y + high * 0.38, wide, high * 0.62, 14) : box(x, y, wide * 0.62, high, 14);
 		else if (kind === "clock" || kind === "worldclock") word("10:24");
 		else if (kind === "timer" || kind === "pomodoro") word("25:00");
+		else if (kind === "progress") {
+			const step = Math.min((wide - 2 * pad) / 6, (high - 2 * pad) / 4);
+			for (let i = 0; i < 24; i++) d[i < 13 ? "bold" : "track"] += round(cx + step * ((i % 6) - 2.5), cy + step * (Math.floor(i / 6) - 1.5), step * 0.3);
+		} else if (kind === "screens") {
+			const room = (wide - 3 * pad) / 2;
+			d.track += box(x + pad, cy - room * 0.32, room, room * 0.64, 10) + box(x + 2 * pad + room, cy - room * 0.32, room, room * 0.64, 10);
+			for (const at of [0.2, 0.5]) d.tint += box(x + pad + room * at, cy - 14, 28, 28, 8);
+			d.bold += box(x + 2 * pad + room * 1.3, cy - 14, 28, 28, 8);
+		}
 		else if (kind === "player" || kind === "now") {
 			const tall = high > wide * 0.8;
 			const art = tall ? Math.min(wide - 2 * pad, high * 0.52) : high - 2 * pad;

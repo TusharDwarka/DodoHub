@@ -1,6 +1,6 @@
 {
   "notes.name": "メモ",
-  "notes.description": "画面でチェックできるメモとチェックリスト。データはPCの外に出ません。",
+  "notes.description": "画面上のメモ、チェックリスト、手書き。データはPCの外に出ません。",
   "notes.notes": "メモ",
   "notes.list": "リスト",
   "notes.list_help": "リストを選ぶか新しい名前を入力します。空欄ならメインのリストです。",
@@ -33,5 +33,21 @@
   "notes.add_hint": "+ をタップして項目を追加します。",
   "notes.item_done": "{text}、完了",
   "notes.item_open": "{text}、未完了",
-  "notes.turn_it_on": "[拡張機能] でメモをオンにしてください。"
+  "notes.turn_it_on": "[拡張機能] でメモをオンにしてください。",
+  "notes.show_drawing": "手書き",
+  "notes.paper": "用紙",
+  "notes.paper_none": "なし",
+  "notes.paper_yellow": "付せん",
+  "notes.paper_white": "白",
+  "notes.paper_lined": "罫線",
+  "notes.paper_grid": "方眼",
+  "notes.paper_night": "黒",
+  "notes.handwriting": "手書き風の文字",
+  "notes.draw": "手で書く・描く",
+  "notes.drawing": "手書き",
+  "notes.drawing_too_big": "この手書きは大きすぎます。先に一部を消してください。",
+  "notes.undo": "元に戻す",
+  "notes.clear_drawing": "手書きを消す",
+  "notes.empty_drawing": "白紙のページ",
+  "notes.draw_hint": "指またはペンで書けます。"
 }

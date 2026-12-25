@@ -1,6 +1,6 @@
 {
   "notes.name": "Нотатки",
-  "notes.description": "Нотатки та списки з позначками на екрані. Ніщо не залишає ПК.",
+  "notes.description": "Нотатки, списки та малюнки на екрані. Ніщо не залишає ПК.",
   "notes.notes": "Нотатки",
   "notes.list": "Список",
   "notes.list_help": "Виберіть список або введіть нову назву. Залиште порожнім для основного списку.",
@@ -33,5 +33,21 @@
   "notes.add_hint": "Натисніть +, щоб додати пункт.",
   "notes.item_done": "{text}, виконано",
   "notes.item_open": "{text}, не виконано",
-  "notes.turn_it_on": "Увімкніть «Нотатки» в розділі «Розширення»."
+  "notes.turn_it_on": "Увімкніть «Нотатки» в розділі «Розширення».",
+  "notes.show_drawing": "Малюнок",
+  "notes.paper": "Папір",
+  "notes.paper_none": "Немає",
+  "notes.paper_yellow": "Стікер",
+  "notes.paper_white": "Білий",
+  "notes.paper_lined": "У лінійку",
+  "notes.paper_grid": "У клітинку",
+  "notes.paper_night": "Чорний",
+  "notes.handwriting": "Рукописний шрифт",
+  "notes.draw": "Писати або малювати від руки",
+  "notes.drawing": "Малюнок",
+  "notes.drawing_too_big": "Малюнок завеликий. Спершу зітріть частину.",
+  "notes.undo": "Скасувати",
+  "notes.clear_drawing": "Стерти малюнок",
+  "notes.empty_drawing": "Чиста сторінка",
+  "notes.draw_hint": "Пишіть пальцем або пером."
 }

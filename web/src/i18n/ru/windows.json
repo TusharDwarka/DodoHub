@@ -3,5 +3,12 @@
   "windows.none": "Нет открытых окон",
   "windows.none_hint": "Окна появляются здесь, как только вы их открываете.",
   "windows.unavailable": "Не удаётся получить список окон",
-  "windows.minimized": "Свёрнуто"
+  "windows.minimized": "Свёрнуто",
+  "windows.screens_hint": "Перетащите окно на другой экран или нажмите на него, чтобы увидеть действия.",
+  "windows.one_screen": "Нажмите на окно, чтобы переместить его.",
+  "windows.move_to": "Переместить {app} на экран {screen}",
+  "windows.front": "На передний план",
+  "windows.left": "Левая половина",
+  "windows.fill": "На весь экран",
+  "windows.right": "Правая половина"
 }

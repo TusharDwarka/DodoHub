@@ -3,5 +3,12 @@
   "windows.none": "열린 창 없음",
   "windows.none_hint": "창을 열면 여기에 표시돼요.",
   "windows.unavailable": "창 목록을 가져올 수 없어요",
-  "windows.minimized": "최소화됨"
+  "windows.minimized": "최소화됨",
+  "windows.screens_hint": "창을 다른 화면으로 끌거나 눌러서 더 많은 동작을 보세요.",
+  "windows.one_screen": "창을 눌러 옮기세요.",
+  "windows.move_to": "{app}을(를) 화면 {screen}(으)로 옮기기",
+  "windows.front": "앞으로 가져오기",
+  "windows.left": "왼쪽 절반",
+  "windows.fill": "화면 채우기",
+  "windows.right": "오른쪽 절반"
 }

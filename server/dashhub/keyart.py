@@ -13,7 +13,7 @@ from . import deck, i18n, logic
 from .paths import ICONS, read_json
 
 SUPPORT = {"button": "full", "dial": "full", "timer": "timer", "pomodoro": "timer", "slider": "slider",
-           **dict.fromkeys(("clock", "worldclock", "value", "text", "gauge", "goal", "rings", "graph", "stat", "linechart", "barchart", "piechart",
+           **dict.fromkeys(("clock", "worldclock", "progress", "value", "text", "gauge", "goal", "rings", "graph", "stat", "linechart", "barchart", "piechart",
                             "ranking", "funnel", "heatmap"), "simple")}
 SUPPORT.update({"media.player": "keys", "discord.controls": "keys", "discord.lobby": "keys", "discord.soundboard": "keys", "soundboard.board": "keys",
                 "discord.voice": "simple", "discord.channel": "simple", "media.lyrics": "lyrics"})
@@ -641,6 +641,16 @@ def _goal(host, w, wide, high):
     return {"faces": [ring, _big(text, w.get("label") or "", icon=w.get("icon"), foot=f"/ {fmt(goal, w.get('format'), w.get('unit') or '')}")]}
 
 
+def _progress(host, w, wide, high):
+    """How much of the day, week, month or year is gone, as web/src/widgets/faces.tsx counts it."""
+    now = _now(None).replace(tzinfo=None)
+    day, period = now.replace(hour=0, minute=0, second=0, microsecond=0), w.get("period")
+    start = {"week": day - timedelta(days=day.weekday()), "month": day.replace(day=1), "year": day.replace(month=1, day=1)}.get(period, day)
+    end = {"week": start + timedelta(days=7), "month": (start + timedelta(days=32)).replace(day=1), "year": start.replace(year=start.year + 1)}.get(period, day + timedelta(days=1))
+    share = (now - start) / (end - start)
+    return {"faces": [{"t": "ring", "ratio": _part(share), "text": f"{int(share * 100)} %", **({"foot": w["label"]} if w.get("label") else {})}]}
+
+
 def _measures(state, keys, device):
     system = state.get("system") or {}
     gpus = system.get("gpus") or [{"gpu": system.get("gpu"), "vram": system.get("vram")}]
@@ -958,7 +968,7 @@ def _soundboard(host, w, wide, high):
 
 VIEWS = {"media.player": _player, "discord.controls": _discord_controls, "discord.voice": _discord_voice, "discord.lobby": _discord_lobby,
          "discord.channel": _discord_channel, "discord.soundboard": _discord_sounds, "soundboard.board": _soundboard, "media.lyrics": _lyrics,
-         "button": _button, "slider": _slider, "timer": _timer, "pomodoro": _timer, "clock": _clock, "worldclock": _world, "gauge": _gauge,
+         "button": _button, "slider": _slider, "timer": _timer, "pomodoro": _timer, "clock": _clock, "worldclock": _world, "progress": _progress, "gauge": _gauge,
          "goal": _goal, "rings": _rings, "graph": _graph, "stat": _stat, "linechart": _linechart, "barchart": _barchart, "piechart": _piechart,
          "ranking": _ranks, "funnel": _ranks, "heatmap": _heatmap, "value": _value, "text": _note}
 

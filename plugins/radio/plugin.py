@@ -8,6 +8,7 @@ from subprocess import DEVNULL
 import aiohttp
 from aiohttp import web
 
+from dashhub import place
 from dashhub.api import Plugin, action, field
 
 DISCOVERY = "https://all.api.radio-browser.info/json/servers"
@@ -59,7 +60,7 @@ else:
         return lambda: proc.returncode is None and proc.kill(), asyncio.ensure_future(wait())
 
 
-# What someone who never picked a station starts with.
+# What someone in Mauritius who never picked a station starts with.
 LOCAL = (("961a681b-0601-11e8-ae97-52543be04c81", "Radio Plus", "https://stream.radioplus.mu:8000/radio.mp3"),
          ("8b99281f-5cc6-4a2e-85db-012e4ca685ce", "Radio One", "https://centova57.instainternet.com/proxy/vivavoceltd?mp=/stream"),
          ("4d4f141e-250c-4d7a-8f21-c2c6352fc7a5", "NRJ Maurice", "https://streaming.nrjaudio.fm/oudbea2h9r57"),
@@ -104,7 +105,7 @@ class Radio(Plugin):
         self.current = self.where = self.url = self.title = None
         saved = await self.storage.get("favorites", None)
         if saved is None:
-            saved = [{"id": sid, "name": name, "url": url, "country": "MU", "codec": "MP3"} for sid, name, url in LOCAL]
+            saved = [{"id": sid, "name": name, "url": url, "country": "MU", "codec": "MP3"} for sid, name, url in LOCAL if place.MAURITIUS]
         self.favorites = [station(s) for s in saved]
         await self._sync()
         self._publish()

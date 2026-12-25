@@ -3,6 +3,7 @@ import { t } from "../core/i18n";
 import { registerWidget, type WidgetProps } from "../core/registry";
 import { api, editing, editingServer, photoUrl } from "../core/store";
 import { Empty } from "./core";
+import { Car } from "./faces";
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ORIGINS = ["30% 35%", "70% 60%", "45% 70%", "60% 30%"];
@@ -285,7 +286,12 @@ function Gallery({ w }: WidgetProps) {
 	const every = Math.max(3, Number(w.every) || 10);
 	return (
 		<div ref={root} class={`gallery fit-${w.fit === "contain" ? "contain" : "cover"}`}>
-			{!list.length ? (
+			{w.design === "cutout" ? (
+				<figure class="gl-cut">
+					{list.length ? <Photo src={sized(list[0])} alt={w.caption ?? ""} /> : <Car />}
+					{w.caption && <figcaption>{w.caption}</figcaption>}
+				</figure>
+			) : !list.length ? (
 				fromFolder && w.folder ? (
 					found && <Empty icon="folder" title={t("hub.gallery_folder_empty")} hint={t("hub.gallery_folder_empty_hint")} />
 				) : (

@@ -16,6 +16,7 @@ import {
 	controlMeta,
 	deck,
 	editing,
+	fullClock,
 	guess,
 	ink,
 	legible,
@@ -34,7 +35,9 @@ import { cpuTemperatureSetup } from "./cpuTemperature";
 import { readManifest, settingValues, sharedPaths } from "./htmlManifest";
 import { keyLabels, LABEL_SIZES } from "./labels";
 import { chosen, DEFAULT_METRICS, stats } from "./measures";
+import { Flip } from "./faces";
 import { ringPlan } from "./ringPlan";
+import { useNow } from "./useNow";
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const HOLD_MS = 600;
@@ -504,20 +507,11 @@ function Slider({ w, data, popup }: WidgetProps & { popup?: boolean }) {
 	);
 }
 
-function useNow(fast: boolean) {
-	const [now, setNow] = useState(new Date());
-	useEffect(() => {
-		const id = setInterval(() => setNow(new Date()), fast ? 1000 : 5000);
-		return () => clearInterval(id);
-	}, [fast]);
-	return now;
-}
-
 const cityOf = (zone: string) => t(ZONES.find(([z]) => z === zone)?.[1] ?? zone.split("/").pop()!.replace(/_/g, " "));
 
-function Clock({ w }: WidgetProps) {
+export function Clock({ w }: WidgetProps) {
 	const design = w.design || "digital";
-	const now = useNow(Boolean(w.seconds) && ["digital", "analog", "binary"].includes(design));
+	const now = useNow(Boolean(w.seconds) && ["digital", "analog", "binary", "flip"].includes(design));
 	const zone = zoneOk(w.zone);
 	const wall = wallTime(now, zone);
 	const hour12 = w.hours ? w.hours === "12" : undefined;
@@ -598,6 +592,28 @@ function Clock({ w }: WidgetProps) {
 			</div>
 		);
 	}
+	if (design === "flip" || design === "big") {
+		const hour = h12 ? String(wall.h % 12 || 12) : two(wall.h);
+		return (
+			<div class={`clock ${design === "flip" ? "flips" : "big"}`}>
+				{design === "flip" ? (
+					<span class="flips-row" role="img" aria-label={time}>
+						<Flip value={hour} tag={h12 ? (wall.h < 12 ? "AM" : "PM") : undefined} />
+						<span class="flip-last">
+							<Flip value={two(wall.m)} />
+							{w.seconds && <small class="flips-secs">{two(wall.s)}</small>}
+						</span>
+					</span>
+				) : (
+					<span class="big-time" role="img" aria-label={time}>
+						<b>{hour}</b>
+						<b>{two(wall.m)}</b>
+					</span>
+				)}
+				{foot}
+			</div>
+		);
+	}
 	const parts = time.split(":");
 	return (
 		<div class={`clock${w.seconds ? " secs" : ""}`}>
@@ -611,6 +627,16 @@ function Clock({ w }: WidgetProps) {
 			</span>
 			{foot}
 		</div>
+	);
+}
+
+function ClockTile(props: WidgetProps) {
+	const { w } = props;
+	return (
+		<>
+			<Clock {...props} />
+			{w.full !== false && !editing.value && <button type="button" class="clock-tap" aria-label={t("hub.clock_fill")} onClick={() => (fullClock.value = w)} />}
+		</>
 	);
 }
 
@@ -1542,7 +1568,7 @@ function Rings({ w, data }: WidgetProps) {
 
 registerWidget("button", Button);
 registerWidget("slider", Slider);
-registerWidget("clock", Clock);
+registerWidget("clock", ClockTile);
 registerWidget("worldclock", WorldClock);
 registerWidget("timer", TimerWidget);
 registerWidget("pomodoro", Pomodoro);

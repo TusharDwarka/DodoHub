@@ -327,6 +327,8 @@ The built-in **Computer** extension also moves the windows of your PC from a til
 
 The **Open windows** widget lists what's open, with the icon of each app. Tap a window to show it, and tap the one in front to minimize it. View-only screens see the names of the apps but not the window titles.
 
+The **Windows on your screens** widget draws every monitor where it stands, with the windows it shows. Drag a window to another monitor, or tap it and then a monitor. The buttons below bring it to the front, put it on the left or right half, or fill the screen. A browser tab moves only once it has a window of its own: drag it out of the browser first.
+
 ### Save and restore a layout
 
 1. Place your windows the way you like them.
@@ -494,11 +496,21 @@ Local reminders and alarms. Nothing leaves the PC.
 
 Add one from the Reminders widget (+, then a quick time), with an **Add a reminder** button or automation step (in N minutes, or at a time such as 18:30, repeating daily, on weekdays, weekly or monthly), or list daily ones as `08:30 Take my pills` under **Extensions → Reminders**. When a reminder is due, a banner stays on the screens until you tap it, which marks the reminder done. In the widget, tap a reminder to mark it done and hold it to snooze it. `reminders.due_count` counts the reminders waiting.
 
+## Wellbeing
+
+Water, breaks and breathing. Nothing leaves the PC, and nothing reminds you until one of its widgets is on a page.
+
+- **Water today:** tap to add your glass, and tap the arrow to take the last one back. The day starts at midnight. The goal is 2 L until you change it: the [European Food Safety Authority](https://pmc.ncbi.nlm.nih.gov/articles/PMC4713949/table/Tab1) counts 2 L a day for women and 2.5 L for men, about a fifth of it from food. Heat, sport, pregnancy or an illness change that.
+- **Breaks:** one ring for your eyes (every 20 minutes) and one to stand up (every 50 minutes). Five minutes away from the keyboard count as a break. Looking far away for 20 seconds is common advice, though [studies of it are few and mixed](https://pubmed.ncbi.nlm.nih.gov/35963776/).
+- **Breathe:** a circle that grows and shrinks at the rhythm you choose.
+
+The amounts, the hours and each reminder are under **Editor → Extensions → Wellbeing**. These are general figures and not medical advice.
+
 ## Notes
 
 Notes and checklists kept on the PC. Nothing leaves it.
 
-Add a Notes widget and pick a list, or type a new name to start one. Tap + to add an item and tap an item to tick it, then the bin in the corner clears what's done. Set the widget to show the note instead, and a tap opens the free text to edit. The **Add an item**, **Tick or untick an item**, **Clear done items** and **Write the note** actions work from buttons and automations too. `notes.left` counts the items left on every list, and `notes.lists.shopping_list.left` on a list named Shopping list.
+Add a Notes widget and pick a list, or type a new name to start one. Tap + to add an item and tap an item to tick it, then the bin in the corner clears what's done. Set the widget to show the note instead, and a tap opens the free text to edit. Set it to show a drawing, and a tap opens a page to write or draw on with a finger or a pen. Closing the sheet keeps what you wrote. **Paper** makes the widget a sticky note or a white, lined, squared or black sheet, and **Handwriting** changes the letters. The **Add an item**, **Tick or untick an item**, **Clear done items** and **Write the note** actions work from buttons and automations too. `notes.left` counts the items left on every list, and `notes.lists.shopping_list.left` on a list named Shopping list.
 
 ## Screen brightness
 
@@ -661,7 +673,7 @@ DodoHub opens each site from your PC, like a browser would, and checks its secur
 
 ## Mauritius
 
-On out of the box, with a ready-made page under **Add a page → Mauritius**. Choose your **District** under **Extensions → Mauritius**, and a **Town or street** to narrow it down.
+On by itself on a PC set to the time zone of Mauritius, with a ready-made page under **Add a page → Mauritius**. Anywhere else, turn it on in **Editor → Extensions**. Choose your **District** under **Extensions → Mauritius**, and a **Town or street** to narrow it down.
 
 - **Weather warnings:** the cyclone, torrential rain or special weather bulletin in force, in the words of the Mauritius Meteorological Services, or the forecast in quiet weather. A tap opens the whole bulletin. When the last answer is over an hour old, the widget says so instead of claiming that nothing is in force.
 - **Power cuts:** those the CEB has planned, from the community dataset [mauritius-dataset-electricity](https://github.com/MrSunshyne/mauritius-dataset-electricity). Unplanned cuts are not in it.
