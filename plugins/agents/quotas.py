@@ -54,7 +54,7 @@ def _pct(value):
 
 def _get(url, headers, body=None):
     data = json.dumps(body).encode() if body is not None else None
-    request = urllib.request.Request(url, data, headers={"Accept": "application/json", "User-Agent": "DashHub", **headers})
+    request = urllib.request.Request(url, data, headers={"Accept": "application/json", "User-Agent": "DodoHub", **headers})
     try:
         with urllib.request.urlopen(request, timeout=15, context=tls()) as response:
             return json.load(response)

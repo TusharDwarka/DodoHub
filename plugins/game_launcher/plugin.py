@@ -1153,7 +1153,7 @@ class Games(_Images, Plugin):
         self.discovered = ([a for a in self.discovered if a not in appids] + appids)[-60:]
 
     def _suggested(self, appid):
-        """A game DashHub itself just showed from Steam's store: a draw or one of the store front lists."""
+        """A game DodoHub itself just showed from Steam's store: a draw or one of the store front lists."""
         return appid in self.discovered or any(appid == g["id"] for _, lists in self.featured.values() for games in lists.values() for g in games)
 
     async def _free_details(self, req):
@@ -1265,7 +1265,7 @@ class Games(_Images, Plugin):
         return web.json_response(self._overrides_view())
 
     def _keep_overrides(self, mine, was):
-        """The pictures uploaded for a game are DashHub's photos, which go once no page uses them: the library keeps its own copy.
+        """The pictures uploaded for a game are DodoHub's photos, which go once no page uses them: the library keeps its own copy.
         Those of the changes still on disk stay until the new ones are written."""
         kept = _keep_photos(self._own_art, overrides.images(mine) | overrides.images(was))
         mine = {gid: {k: v for k, v in game.items() if k not in overrides.IMAGES or v in kept} for gid, game in mine.items()}

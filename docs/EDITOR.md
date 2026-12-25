@@ -1,6 +1,6 @@
 # The editor, profiles and sharing
 
-<img src="media/editor.webp" alt="The DashHub editor with a widget library on the left, a live preview of the Hub in the middle and the settings of the selected music player on the right" width="100%">
+<img src="media/editor.webp" alt="The DodoHub editor with a widget library on the left, a live preview of the Hub in the middle and the settings of the selected music player on the right" width="100%">
 
 The first time you open the editor, a short tutorial walks you through it on a practice page: place a widget, move and resize it, add a page, hide the side bar. Do what the card asks and it moves on by itself. Nothing you do there touches your own pages, and you can leave it at any step.
 
@@ -16,7 +16,7 @@ A button can run several actions in a row, branch on a condition, do something e
 
 **Create this profile** adds the profile with the pages you ticked. A second line on a key, such as "Hold: every track", says what a long press does.
 
-Every integration lives in its own extension folder, and you turn each one on or off in the editor. DashHub's own extensions (sound, hardware, keyboard, mouse, computer...) are on from the start and can be turned off the same way. A simple extension is a Python file of about thirty lines: start from the template in [plugins/_template/](../plugins/_template/) and read [PLUGINS.md](PLUGINS.md).
+Every integration lives in its own extension folder, and you turn each one on or off in the editor. DodoHub's own extensions (sound, hardware, keyboard, mouse, computer...) are on from the start and can be turned off the same way. A simple extension is a Python file of about thirty lines: start from the template in [plugins/_template/](../plugins/_template/) and read [PLUGINS.md](PLUGINS.md).
 
 ## Import and export
 
@@ -24,4 +24,4 @@ Every integration lives in its own extension folder, and you turn each one on or
 
 To have an AI assistant build a profile for you, give it [HUB_CREATOR.md](../HUB_CREATOR.md) and ask for a hub that fits you. It writes a profile file that you import here.
 
-**Import** reads a profile file, or a `deck.json` from an older DashHub. Before anything changes, DashHub shows what the file holds: the pages, the extensions it needs that you don't have, and the actions it will switch off. Nothing runs during the import. The pages arrive as a new profile next to yours. Actions that run commands, open apps, sleep or shut down the PC, type text, call the network, or act on any Home Assistant device or service stay off, and so do actions from missing extensions and every imported automation, until you turn each one on in the editor.
+**Import** reads a profile file, or a `deck.json` from an older DodoHub. Before anything changes, DodoHub shows what the file holds: the pages, the extensions it needs that you don't have, and the actions it will switch off. Nothing runs during the import. The pages arrive as a new profile next to yours. Actions that run commands, open apps, sleep or shut down the PC, type text, call the network, or act on any Home Assistant device or service stay off, and so do actions from missing extensions and every imported automation, until you turn each one on in the editor.

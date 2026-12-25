@@ -84,7 +84,7 @@ def release_config():
             data = json.loads((BUNDLE / "vision-release.json").read_text("utf-8"))
         else:
             conf = json.loads((BUNDLE / "desktop/src-tauri/tauri.conf.json").read_text("utf-8"))
-            data = {"app_version": conf["version"], "repo": os.getenv("DASHHUB_RELEASES_REPO", "alexistb2904/DashHub"),
+            data = {"app_version": conf["version"], "repo": os.getenv("DASHHUB_RELEASES_REPO", "TusharDwarka/DodoHub"),
                     "public_key": os.getenv("DASHHUB_OCR_PUBLIC_KEY", "")}
         version, repo = data["app_version"], data["repo"]
         key = base64.b64decode(data["public_key"], validate=True)

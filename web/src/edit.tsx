@@ -6,6 +6,7 @@ import { Editor } from "./edit/Editor";
 import "./core/fit";
 import "./styles/deck.css";
 import "./styles/edit.css";
+import "./styles/glass.css";
 import "./widgets/charts";
 import "./widgets/pc";
 import "./widgets/core";

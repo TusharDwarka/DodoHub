@@ -7,7 +7,7 @@
   "streamerbot.password": "Passwort",
   "streamerbot.password_help": "Nur, wenn du im WebSocket-Server von Streamer.bot die Authentifizierung aktiviert hast.",
   "streamerbot.events_to_follow": "Verfolgte Ereignisse",
-  "streamerbot.events_to_follow_help": "Ist keines gewählt, verfolgt DashHub die üblichen Alerts: Follows, Subs, Geschenke, Tips, Raids und Bestellungen. Die von Twitch und YouTube werden ausgelassen, solange die eigenen Twitch- und YouTube-Erweiterungen von DashHub an sind, damit nichts doppelt erscheint.",
+  "streamerbot.events_to_follow_help": "Ist keines gewählt, verfolgt DodoHub die üblichen Alerts: Follows, Subs, Geschenke, Tips, Raids und Bestellungen. Die von Twitch und YouTube werden ausgelassen, solange die eigenen Twitch- und YouTube-Erweiterungen von DodoHub an sind, damit nichts doppelt erscheint.",
   "streamerbot.show_events_as_banners": "Ereignisse als Banner anzeigen",
   "streamerbot.show_events_as_banners_help": "Jedes Ereignis landet trotzdem im Verlauf.",
   "streamerbot.event_history": "Streamer.bot-Ereignisse",

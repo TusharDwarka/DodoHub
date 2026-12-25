@@ -41,7 +41,7 @@ TITLES = {"ac": "Assetto Corsa", "acc": "Assetto Corsa Competizione", "acr": "As
 RAIN = ("none", "drizzle", "light", "medium", "heavy", "storm")
 CAPITALS = {"amg", "bmw", "gt", "gtr", "gto", "gts", "ktm", "lms", "nsx", "rs", "rc", "gp", "wrc", "tcr"}
 KELVIN = 273.15
-# Written by ac_app/DashHub.lua, which sees every car: the game's own pages only have ours
+# Written by ac_app/DodoHub.lua, which sees every car: the game's own pages only have ours
 APP, APP_VERSION, SLOTS, NAME = r"Local\dashhub_ac", 1, 256, 48
 APP_HEAD = Layout("version@0i tick@4i count@8i")
 APP_CARS = Layout("active@16i256 position@1040i256 lap@2064i256 last@3088i256 best@4112i256 pit@5136i256 x@6160f256 z@7184f256 spot@8208f256")

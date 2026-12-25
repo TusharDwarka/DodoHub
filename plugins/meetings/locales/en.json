@@ -1,6 +1,6 @@
 {
   "meetings.name": "Video calls",
-  "meetings.description": "Mute, camera, raised hand and leave in Microsoft Teams, Zoom and Google Meet. DashHub sends each app's keyboard shortcut to its window and sees a call from the apps using the microphone and the camera.",
+  "meetings.description": "Mute, camera, raised hand and leave in Microsoft Teams, Zoom and Google Meet. DodoHub sends each app's keyboard shortcut to its window and sees a call from the apps using the microphone and the camera.",
   "meetings.app": "App",
   "meetings.the_current_call": "The current call",
   "meetings.teams": "Microsoft Teams",

@@ -5,7 +5,7 @@
   "obs.address_help": "127.0.0.1 als OBS op deze pc draait.",
   "obs.port": "Poort",
   "obs.password": "Wachtwoord",
-  "obs.password_help": "In OBS: Hulpmiddelen, WebSocket-serverinstellingen, Verbindingsinfo weergeven. Laat leeg als OBS op deze pc draait: DashHub leest dan het wachtwoord dat OBS heeft opgeslagen.",
+  "obs.password_help": "In OBS: Hulpmiddelen, WebSocket-serverinstellingen, Verbindingsinfo weergeven. Laat leeg als OBS op deze pc draait: DodoHub leest dan het wachtwoord dat OBS heeft opgeslagen.",
   "obs.scenes": "OBS-scènes",
   "obs.current_scene": "Huidige scène",
   "obs.scene": "Scène",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "OBS heeft hem beëindigd zonder stopverzoek. Controleer je verbinding.",
   "obs.password_refused": "OBS heeft het wachtwoord geweigerd",
   "obs.check_the_password": "Controleer het bij Extensies, OBS Studio.",
-  "obs.setup_help": "Open in OBS Hulpmiddelen, WebSocket-serverinstellingen en vink WebSocket-server inschakelen aan. Als OBS op deze pc draait, leest DashHub het wachtwoord vanzelf."
+  "obs.setup_help": "Open in OBS Hulpmiddelen, WebSocket-serverinstellingen en vink WebSocket-server inschakelen aan. Als OBS op deze pc draait, leest DodoHub het wachtwoord vanzelf."
 }

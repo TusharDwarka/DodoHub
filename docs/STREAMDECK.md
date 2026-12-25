@@ -1,19 +1,19 @@
 # Stream Deck
 
-DashHub can put its buttons and widgets on the keys of an Elgato Stream Deck. It talks to the device over USB, the same way the Elgato app does, so only one of the two can use the keys at a time.
+DodoHub can put its buttons and widgets on the keys of an Elgato Stream Deck. It talks to the device over USB, the same way the Elgato app does, so only one of the two can use the keys at a time.
 
 It was built against a simulated Stream Deck MK.2 and a simulated Stream Deck +, then tried on a real Stream Deck, where it works. The table at the end lists what the automated tests cover.
 
 ## Set it up
 
-Stream Deck support is an extension, off until you turn it on. While it's off, DashHub doesn't look for a Stream Deck at all and the editor has no Stream Deck tab. Picking Stream Deck in the setup assistant turns it on. Otherwise, turn on "Stream Deck" in the extensions, and the tab appears in the editor.
+Stream Deck support is an extension, off until you turn it on. While it's off, DodoHub doesn't look for a Stream Deck at all and the editor has no Stream Deck tab. Picking Stream Deck in the setup assistant turns it on. Otherwise, turn on "Stream Deck" in the extensions, and the tab appears in the editor.
 
 1. Open the editor and pick Stream Deck in the switch at the top (next to Screens).
-2. Plug the Stream Deck in. DashHub shows the model it found and its grid. Without a device, pick the model in the list, or choose "Another model" and set the columns and rows yourself.
+2. Plug the Stream Deck in. DodoHub shows the model it found and its grid. Without a device, pick the model in the list, or choose "Another model" and set the columns and rows yourself.
 3. Choose the first page: a ready-made one (PC controls is the default) or a blank page. Then press "Create the profile". The keys appear as a grid, one square per key.
 4. Add buttons and widgets from the library. Drag an item to move it, and drag an edge to spread it over more keys.
 
-On a first install, the setup assistant offers Stream Deck next to the screens. Pick it there and DashHub creates the profile when you finish, then opens the editor on its keys.
+On a first install, the setup assistant offers Stream Deck next to the screens. Pick it there and DodoHub creates the profile when you finish, then opens the editor on its keys.
 
 Stream Deck pages live in the same deck as your screen pages. They use the same actions, sequences and states, and they are saved, exported and imported with the rest. Screens never show them.
 
@@ -21,7 +21,7 @@ A profile can have several pages. The action that changes page, placed on a key,
 
 The page panel also lists ready-made pages: PC controls, Music, This PC and Focus, plus Discord voice and Live with OBS when those extensions are set up. A click adds the page, laid out for your grid. With dials it also gives them a job (volume, music, brightness, pages). Everything on it can be changed afterwards.
 
-The brightness slider in the page panel sets the key brightness. DashHub applies it when it takes the device, and again each time you move it.
+The brightness slider in the page panel sets the key brightness. DodoHub applies it when it takes the device, and again each time you move it.
 
 ## What each widget shows
 
@@ -97,48 +97,48 @@ Touching the strip presses what is shown there. On a slider, the left half lower
 
 On a Stream Deck Neo, the two touch keys turn the pages and the small screen shows the page name and the time.
 
-## DashHub and the Elgato app
+## DodoHub and the Elgato app
 
-The Elgato app and DashHub both draw on the keys and read the presses, so they cannot share a Stream Deck. DashHub checks two separate things and shows both above the keys:
+The Elgato app and DodoHub both draw on the keys and read the presses, so they cannot share a Stream Deck. DodoHub checks two separate things and shows both above the keys:
 
 - whether the Elgato app is running
-- whether DashHub can actually open the device over USB
+- whether DodoHub can actually open the device over USB
 
-While the Elgato app is running, DashHub writes nothing to the device, even if it could open it. You then get three choices:
+While the Elgato app is running, DodoHub writes nothing to the device, even if it could open it. You then get three choices:
 
-- "Close the Elgato app". DashHub closes it (and the plugins it started), then takes the keys. If the system refuses, quit it yourself as below.
-- "Keep the Elgato app". DashHub stays away from the device until you change your mind, including after the Elgato app is closed.
+- "Close the Elgato app". DodoHub closes it (and the plugins it started), then takes the keys. If the system refuses, quit it yourself as below.
+- "Keep the Elgato app". DodoHub stays away from the device until you change your mind, including after the Elgato app is closed.
 - "I quit it, try again". Quit the Elgato app yourself first: right click its icon near the clock, then Quit. Closing its window is not enough, it keeps running in the notification area.
 
-DashHub closes the Elgato app only when you press that button. It never reads or writes Elgato profiles. They are files that belong to the Elgato app and DashHub does not touch them.
+DodoHub closes the Elgato app only when you press that button. It never reads or writes Elgato profiles. They are files that belong to the Elgato app and DodoHub does not touch them.
 
-If another program holds the device and the Elgato app is not running, DashHub says the USB access is refused and tries again every few seconds.
+If another program holds the device and the Elgato app is not running, DodoHub says the USB access is refused and tries again every few seconds.
 
-Unplugging and plugging back needs nothing from you. DashHub lets go of the device, then repaints every key when it comes back.
+Unplugging and plugging back needs nothing from you. DodoHub lets go of the device, then repaints every key when it comes back.
 
-## What DashHub does to the device
+## What DodoHub does to the device
 
-DashHub sends pictures (keys, touch strip, the Neo's small screen) and the brightness level, and reads key presses, dial turns and touches. That is all. It does not change the boot logo, the firmware or anything stored on the device. When DashHub lets go of the device (you remove the profile, or DashHub quits), it asks the device to show its own logo again. When the Elgato app starts while DashHub is driving, DashHub stops at once and leaves the keys as they are, so it does not draw over what the Elgato app is about to show.
+DodoHub sends pictures (keys, touch strip, the Neo's small screen) and the brightness level, and reads key presses, dial turns and touches. That is all. It does not change the boot logo, the firmware or anything stored on the device. When DodoHub lets go of the device (you remove the profile, or DodoHub quits), it asks the device to show its own logo again. When the Elgato app starts while DodoHub is driving, DodoHub stops at once and leaves the keys as they are, so it does not draw over what the Elgato app is about to show.
 
-A Stream Deck with no Stream Deck page in DashHub is never opened for writing.
+A Stream Deck with no Stream Deck page in DodoHub is never opened for writing.
 
 Elgato documents the USB protocol and states that using it is at the user's own responsibility and risk. The protocol pages are at <https://docs.elgato.com/streamdeck/hid/intro/>.
 
 ## Supported models
 
-The MK.2 (15 keys) is the main target. The Stream Deck + (8 keys, 4 dials, touch strip) is driven in full. The library DashHub uses also knows the Mini, the XL, the Neo and the + XL (36 keys, 6 dials), and DashHub lists them. The automated tests cover the MK.2 and the +. The other models were not checked one by one.
+The MK.2 (15 keys) is the main target. The Stream Deck + (8 keys, 4 dials, touch strip) is driven in full. The library DodoHub uses also knows the Mini, the XL, the Neo and the + XL (36 keys, 6 dials), and DodoHub lists them. The automated tests cover the MK.2 and the +. The other models were not checked one by one.
 
 On the + XL, the strip and the six dials take the first six columns of the editor, which does not match where they sit on the device. The Stream Deck Studio is not supported: its keys are not square and its dials have no strip. The Pedal has nothing to draw on and was not looked at.
 
-DashHub drives one Stream Deck at a time, the first one it finds.
+DodoHub drives one Stream Deck at a time, the first one it finds.
 
 On Linux, the `.deb` and `.rpm` packages install a udev rule that gives the logged-in user access to Elgato devices. On macOS, nothing extra should be needed. Neither system was tested.
 
 ## What the library can do
 
-DashHub drives the device with the Python `streamdeck` library (version 0.10.0), over its own HID transport.
+DodoHub drives the device with the Python `streamdeck` library (version 0.10.0), over its own HID transport.
 
-| Model | Keys | Dials | Touch strip or screen | Lights | In DashHub |
+| Model | Keys | Dials | Touch strip or screen | Lights | In DodoHub |
 |---|---|---|---|---|---|
 | Original, MK.2, 15-key module | 15 (5 × 3), 72 px | | | | Yes |
 | Mini, Mini MK.2, 6-key module | 6 (3 × 2), 80 px | | | | Yes |
@@ -151,7 +151,7 @@ DashHub drives the device with the Python `streamdeck` library (version 0.10.0),
 
 What the library gives: a picture per key, part or all of the touch strip, the Neo screen, brightness, the Elgato logo, serial and firmware numbers, and events for keys, dials and touches. A touch on the strip is reported once it ends: there is no live finger tracking.
 
-What the hardware also does, per Elgato's protocol pages, and DashHub could add later: a plain colour on a key without sending a picture, one picture across the whole panel gaps included, the sleep timer, and the LED ring of the Studio's dials, which would make a natural level meter. Elgato documents nothing that lets two programs share a device or one take it from the other.
+What the hardware also does, per Elgato's protocol pages, and DodoHub could add later: a plain colour on a key without sending a picture, one picture across the whole panel gaps included, the sleep timer, and the LED ring of the Studio's dials, which would make a natural level meter. Elgato documents nothing that lets two programs share a device or one take it from the other.
 
 ## Test without a Stream Deck
 
@@ -166,13 +166,13 @@ While the simulation is on, a real Stream Deck is ignored. Switch it off before 
 
 ## The Elgato plugin SDK
 
-Elgato also offers a plugin SDK (<https://docs.elgato.com/streamdeck/sdk/guides/devices/>). A plugin runs inside the Elgato app, in Node.js, and adds actions the user places on keys. DashHub does not need one, and this version does not ship one. Here is what a plugin would add and where it stops.
+Elgato also offers a plugin SDK (<https://docs.elgato.com/streamdeck/sdk/guides/devices/>). A plugin runs inside the Elgato app, in Node.js, and adds actions the user places on keys. DodoHub does not need one, and this version does not ship one. Here is what a plugin would add and where it stops.
 
 What it would bring:
 
-- DashHub actions on keys without quitting the Elgato app. The Elgato profiles, folders and other plugins keep working beside them. This is the only way to use both at once.
-- Reliable detection. The plugin is told when a device connects or disconnects, with its name, its type and its grid size. DashHub could stop guessing whether the Elgato app is the one holding the device.
-- Live state on a key. A plugin can set a key's picture and title when DashHub's state changes, and it receives key down and key up.
+- DodoHub actions on keys without quitting the Elgato app. The Elgato profiles, folders and other plugins keep working beside them. This is the only way to use both at once.
+- Reliable detection. The plugin is told when a device connects or disconnects, with its name, its type and its grid size. DodoHub could stop guessing whether the Elgato app is the one holding the device.
+- Live state on a key. A plugin can set a key's picture and title when DodoHub's state changes, and it receives key down and key up.
 - Dials. An action can be placed on a dial of a Stream Deck +. The plugin then receives its turns, its pushes and the touches on its part of the strip, and draws that part with a layout (a title, an icon, a value and a bar).
 
 Where it stops:
@@ -184,17 +184,17 @@ Where it stops:
 - Windows and macOS only, with Stream Deck 7.1 or later. There is no Elgato app on Linux.
 - One more thing to install and keep up to date, written in Node.js.
 
-Recommendation: keep direct USB as the way to drive the device, because it gives DashHub's editor, widgets across keys, and dials set per page. Direct USB already covers the dials and the strip, so a plugin is not needed for them.
+Recommendation: keep direct USB as the way to drive the device, because it gives DodoHub's editor, widgets across keys, and dials set per page. Direct USB already covers the dials and the strip, so a plugin is not needed for them.
 
-A bridge plugin is still worth building later for people who want to keep the Elgato app. It would be small: the plugin connects to DashHub on the same PC and offers two actions, a "DashHub button" for a key and a "DashHub dial" for a dial. Each one mirrors a DashHub button or dial job, with its live picture, and sends presses and turns back to DashHub. The layout would then be made in the Elgato app, and DashHub would leave the USB device alone, as it already does while the Elgato app runs. It would be an option beside USB. It is not built.
+A bridge plugin is still worth building later for people who want to keep the Elgato app. It would be small: the plugin connects to DodoHub on the same PC and offers two actions, a "DodoHub button" for a key and a "DodoHub dial" for a dial. Each one mirrors a DodoHub button or dial job, with its live picture, and sends presses and turns back to DodoHub. The layout would then be made in the Elgato app, and DodoHub would leave the USB device alone, as it already does while the Elgato app runs. It would be an option beside USB. It is not built.
 
 ## What was tested
 
-Everything below ran against the simulated MK.2 and the simulated Stream Deck +, in automated tests (`server/test_streamdeck.py`) and by hand in the editor. DashHub has since been tried on a real Stream Deck and works. The last column lists what is worth checking on each model.
+Everything below ran against the simulated MK.2 and the simulated Stream Deck +, in automated tests (`server/test_streamdeck.py`) and by hand in the editor. DodoHub has since been tried on a real Stream Deck and works. The last column lists what is worth checking on each model.
 
 | Area | With the simulated device | Worth checking on your model |
 | --- | --- | --- |
-| Detection | Model, grid, serial and firmware are read. The editor shows them | That Windows lets DashHub open the device, and that the MK.2 answers as the simulation does |
+| Detection | Model, grid, serial and firmware are read. The editor shows them | That Windows lets DodoHub open the device, and that the MK.2 answers as the simulation does |
 | Key pictures | 72 px pictures are sent for every key, rotated the way the MK.2 expects | Orientation, colours, sharpness and brightness on the real keys |
 | First-run assistant | Picking Stream Deck shows the detection and the conflict choices, creates the profile and opens the editor on the keys | The same with a real device |
 | Button with live state | A press runs the action, the key changes with the state. Long press and page change work | Press feel and timing, long press and double tap on real keys |
@@ -204,8 +204,8 @@ Everything below ran against the simulated MK.2 and the simulated Stream Deck +,
 | Touch strip (Stream Deck +) | An 800 × 100 picture is sent. Touches on each half, a long touch and a swipe reach the right item | Orientation and colours of the strip, where touches land, and whether a swipe is reported the same way |
 | Ready-made pages | Laid out without overlap on 5 × 3, 3 × 2, 8 × 4 and 4 × 2 with dials. Added from the editor on the simulated + | How they look on real keys |
 | Neo touch keys and screen, + XL | Not tested, written from the library's description of these models | Everything |
-| Elgato conflict | With the app flagged as running, DashHub writes nothing. Keep and retry both work | That the real Elgato app is detected by its process name, and what Windows answers when both want the device |
-| Unplug and plug back | DashHub lets go, then repaints all keys | The same with a real cable, and after the PC sleeps |
+| Elgato conflict | With the app flagged as running, DodoHub writes nothing. Keep and retry both work | That the real Elgato app is detected by its process name, and what Windows answers when both want the device |
+| Unplug and plug back | DodoHub lets go, then repaints all keys | The same with a real cable, and after the PC sleeps |
 | Other models, Linux, macOS | Not tested | Everything |
 
 Known limits of this version: one Stream Deck at a time, no Stream Deck Studio, a timer on the strip does not react to its dial being turned, and the Stream Deck texts of the editor exist in English, French and Norwegian only (other languages show them in English).

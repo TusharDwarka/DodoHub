@@ -4,7 +4,7 @@
   "jellyfin.address": "サーバーのアドレス",
   "jellyfin.address_help": "ブラウザーで Jellyfin を開くときのアドレスです。例: http://192.168.1.10:8096 や https://jellyfin.example.com。自宅の外にあるサーバーには、https で始まるアドレスを使ってください。途中でキーを読み取られないようにするためです。",
   "jellyfin.api_key": "API キー",
-  "jellyfin.api_key_help": "Jellyfin で [ダッシュボード] > [API キー] を開き、DashHub という名前のキーを追加します。このキーを持つ人は誰でもサーバー全体を操作できるため、パスワードと同じように大切に保管してください。キーはこの PC の中に保存され、あなたのサーバーにだけ送られます。",
+  "jellyfin.api_key_help": "Jellyfin で [ダッシュボード] > [API キー] を開き、DodoHub という名前のキーを追加します。このキーを持つ人は誰でもサーバー全体を操作できるため、パスワードと同じように大切に保管してください。キーはこの PC の中に保存され、あなたのサーバーにだけ送られます。",
   "jellyfin.user": "ユーザー",
   "jellyfin.user_help": "「続きを見る」と「最近追加されたもの」を表示するユーザーです。リストから選ぶには先にアドレスとキーを保存するか、名前を入力してください。",
   "jellyfin.banner_when_playback_starts": "誰かが視聴を始めたらバナーを表示",

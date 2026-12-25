@@ -1,5 +1,5 @@
 """Games installed outside Steam's own library: non-Steam games added to Steam, Epic Games, GOG, Xbox (PC Game Pass and the
-Microsoft Store) and the games the user lists in DashHub. Everything is read from files on this PC, nothing from the internet."""
+Microsoft Store) and the games the user lists in DodoHub. Everything is read from files on this PC, nothing from the internet."""
 
 import hashlib
 import json
@@ -1064,7 +1064,7 @@ MAX_LIBRARIES, MAX_PROGRAMS, MAX_HIDDEN = 50, 200, 2000
 
 
 def clean_libraries(raw):
-    """The libraries as the editor sends them, kept in the one shape DashHub reads back: a name, the launchers whose games
+    """The libraries as the editor sends them, kept in the one shape DodoHub reads back: a name, the launchers whose games
     it holds, the programs added to it and the games hidden from it."""
     out, ids, pids = [], set(), set()
     for lib in raw if isinstance(raw, list) else []:

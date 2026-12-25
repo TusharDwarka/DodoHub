@@ -35,7 +35,7 @@
 	"logic.keep_your_finger_down_for_the": "Lass den Finger so lange aufliegen, wie unten unter „Dauer für langes Drücken“ eingestellt.",
 	"logic.two_quick_taps_when_this_list": "Zweimal schnell tippen. Wenn diese Liste nicht leer ist, wartet ein einfaches Tippen eine Viertelsekunde, ob ein zweites folgt.",
 	"logic.actions": "Aktionen",
-	"logic.when_dashhub_starts": "Wenn DashHub startet",
+	"logic.when_dashhub_starts": "Wenn DodoHub startet",
 	"logic.no_automations": "Keine Automatisierungen",
 	"logic.automation_on": "Automatisierung an",
 	"logic.condition_to_pick_2": "Bedingung auswählen",

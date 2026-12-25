@@ -291,7 +291,7 @@ class Backend:
                 await asyncio.to_thread(media_key, operation)
             except PermissionError:
                 raise RuntimeError("No compatible media player is available. Install nowplaying-cli (Homebrew) "
-                                   "or allow Accessibility so DashHub can send media keys") from None
+                                   "or allow Accessibility so DodoHub can send media keys") from None
             self.reset()
             return
         raise RuntimeError("No compatible media player is available")

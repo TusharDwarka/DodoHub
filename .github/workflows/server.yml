@@ -1,4 +1,4 @@
-# DashHub Server: the headless mode for a home lab. Tests the server path end to end, builds the Docker image
+# DodoHub Server: the headless mode for a home lab. Tests the server path end to end, builds the Docker image
 # and checks it starts without a screen.
 # The server has its own version (server/VERSION), released apart from the desktop apps: push a tag server-vX.Y.Z
 # matching that file and this publishes ghcr.io/<owner>/dashhub-server:X.Y.Z, X.Y and latest, then a GitHub release
@@ -152,9 +152,9 @@ jobs:
                   context: .
                   platforms: linux/${{ matrix.arch }}
                   labels: |
-                      org.opencontainers.image.title=DashHub Server
+                      org.opencontainers.image.title=DodoHub Server
                       org.opencontainers.image.version=${{ steps.version.outputs.version }}
-                      org.opencontainers.image.description=DashHub without a screen, for a home lab that runs day and night
+                      org.opencontainers.image.description=DodoHub without a screen, for a home lab that runs day and night
                   outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
                   cache-from: type=gha,scope=publish-${{ matrix.arch }}
             - name: Export digest
@@ -223,4 +223,4 @@ jobs:
               run: |
                   previous=$(git tag --list 'server-v*' --sort=-v:refname | grep -vx "$GITHUB_REF_NAME" | head -n1 || true)
                   gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --latest=false --generate-notes \
-                    --title "DashHub Server ${{ steps.version.outputs.version }}" ${previous:+--notes-start-tag "$previous"}
+                    --title "DodoHub Server ${{ steps.version.outputs.version }}" ${previous:+--notes-start-tag "$previous"}

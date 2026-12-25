@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "Wähle die Adresse von {app} oder gib sie ein.",
   "torrents.check_the_address": "Prüfe die Adresse. Sie sieht aus wie http://192.168.1.20:8080.",
   "torrents.use_https": "Nutze https:// oder eine IP-Adresse in deinem Heimnetz, damit niemand das Passwort unterwegs mitlesen kann.",
-  "torrents.password_refused": "{app} hat Benutzername oder Passwort abgelehnt. DashHub versucht es erst wieder, wenn du die Einstellungen speicherst, denn zu viele Versuche können zu einer Sperre führen.",
+  "torrents.password_refused": "{app} hat Benutzername oder Passwort abgelehnt. DodoHub versucht es erst wieder, wenn du die Einstellungen speicherst, denn zu viele Versuche können zu einer Sperre führen.",
   "torrents.key_refused": "{app} hat den API-Schlüssel abgelehnt. Erzeuge unter Tools, Options, WebUI einen neuen und speichere ihn hier. Vor Version 5.2 nutze Benutzername und Passwort.",
   "torrents.needs_a_login": "{app} verlangt eine Anmeldung. Gib Benutzername und Passwort ein.",
   "torrents.banned": "{app} sperrt diesen Computer nach zu vielen falschen Passwörtern aus. Warte eine Stunde oder starte {app} neu, prüfe das Passwort und speichere dann die Einstellungen.",

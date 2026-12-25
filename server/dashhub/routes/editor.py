@@ -571,7 +571,7 @@ async def upload_photo(req):
     return web.json_response({"name": name})
 
 
-# One copy is made at a time, away from the threads the rest of DashHub shares: a wall asks for many at once.
+# One copy is made at a time, away from the threads the rest of DodoHub shares: a wall asks for many at once.
 _resizer = ThreadPoolExecutor(1, thread_name_prefix="photos")
 
 

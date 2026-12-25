@@ -391,7 +391,7 @@ class Grafana(Plugin):
             raise RuntimeError(self.t("grafana.no_rule"))
         now = datetime.now(timezone.utc)
         await self._write("/api/alertmanager/grafana/api/v2/silences", {
-            "matchers": [{"name": "__alert_rule_uid__", "value": str(rule), "isRegex": False, "isEqual": True}], "createdBy": "DashHub", "comment": "DashHub",
+            "matchers": [{"name": "__alert_rule_uid__", "value": str(rule), "isRegex": False, "isEqual": True}], "createdBy": "DodoHub", "comment": "DodoHub",
             "startsAt": now.isoformat(), "endsAt": (now + timedelta(minutes=length)).isoformat()})
         self.refresh()
 

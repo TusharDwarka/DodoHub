@@ -1,20 +1,20 @@
-﻿# Installs DashHub for this Windows account from the installer built in this repository,
+﻿# Installs DodoHub for this Windows account from the installer built in this repository,
 # and carries over the development configuration (data/) if the app has none yet.
 # Run it in a normal Windows session (right click, Run with PowerShell), not from a Microsoft Store
 # app: Windows redirects AppData there and the install would be invisible everywhere else.
 
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
-$setup = Get-ChildItem (Join-Path $repo "desktop\src-tauri\target\release\bundle\nsis") -Filter "DashHub_*_x64-setup.exe" |
+$setup = Get-ChildItem (Join-Path $repo "desktop\src-tauri\target\release\bundle\nsis") -Filter "DodoHub_*_x64-setup.exe" |
     Sort-Object LastWriteTime | Select-Object -Last 1
 if (-not $setup) { throw "Installer not found. Build the app first (see docs\BUILD.md)." }
-$data = Join-Path $env:APPDATA "com.dashhub.desktop"
+$data = Join-Path $env:APPDATA "com.dodohub.desktop"
 $dev = Join-Path $repo "data"
 
 Write-Host "1. Stopping the old launch from the repository"
-if (Get-ScheduledTask -TaskName "DashHub" -ErrorAction SilentlyContinue) {
-    Stop-ScheduledTask -TaskName "DashHub"
-    Disable-ScheduledTask -TaskName "DashHub" | Out-Null
+if (Get-ScheduledTask -TaskName "DodoHub" -ErrorAction SilentlyContinue) {
+    Stop-ScheduledTask -TaskName "DodoHub"
+    Disable-ScheduledTask -TaskName "DodoHub" | Out-Null
 }
 Get-CimInstance Win32_Process -Filter "Name like 'python%'" |
     Where-Object { $_.CommandLine -match "-m dashhub" } |
@@ -42,8 +42,8 @@ Start-Process $setup.FullName -ArgumentList "/S" -Wait
 
 Write-Host "4. Waiting for the installer to finish"
 # The installer returns while its copy of the old uninstaller still removes and replaces files.
-# Starting DashHub before that locks dashhub.exe, and the install ends up without its server folder.
-$server = Join-Path $env:LOCALAPPDATA "DashHub\server\dashhub-server.exe"
+# Starting DodoHub before that locks dodohub.exe, and the install ends up without its server folder.
+$server = Join-Path $env:LOCALAPPDATA "DodoHub\server\dashhub-server.exe"
 $bundled = Join-Path $repo "desktop\src-tauri\resources\server\dashhub-server.exe"
 $built = if (Test-Path $bundled) { (Get-Item $bundled).LastWriteTime } else { $null }
 foreach ($wait in 1..90) {
@@ -55,14 +55,14 @@ foreach ($wait in 1..90) {
 if (-not (Test-Path $server)) { throw "The installer did not finish: $server is missing. Run this script again." }
 
 Write-Host "5. Starting"
-$exe = Join-Path $env:LOCALAPPDATA "DashHub\dashhub.exe"
+$exe = Join-Path $env:LOCALAPPDATA "DodoHub\dodohub.exe"
 foreach ($try in 1..3) {
     if (-not (Get-Process -Name "dashhub" -ErrorAction SilentlyContinue)) { Start-Process $exe }
     Start-Sleep -Seconds 5
 }
 if (Get-Process -Name "dashhub" -ErrorAction SilentlyContinue) {
-    Write-Host "DashHub is installed and running. It will also start when you sign in."
+    Write-Host "DodoHub is installed and running. It will also start when you sign in."
 } else {
-    Write-Host "DashHub is installed but did not start. Start it from the Start menu."
+    Write-Host "DodoHub is installed but did not start. Start it from the Start menu."
 }
 Start-Sleep -Seconds 4

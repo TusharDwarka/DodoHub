@@ -9,7 +9,7 @@
   "markets.assets": "要关注的资产",
   "markets.assets_help": "输入加密货币名称；填写 Twelve Data 密钥后也可以搜索股票。加密货币价格来自 CoinGecko，它只会收到你选择的资产。",
   "markets.crypto_prices": "加密货币价格",
-  "markets.slow_down": "价格服务要求 DashHub 降低请求频率，几分钟后价格会恢复。",
+  "markets.slow_down": "价格服务要求 DodoHub 降低请求频率，几分钟后价格会恢复。",
   "markets.key_refused": "Twelve Data 拒绝了 API 密钥。请在扩展设置中检查。",
   "markets.unreachable": "{name} 没有响应。一旦恢复，价格就会回来。",
   "markets.crypto": "加密货币",

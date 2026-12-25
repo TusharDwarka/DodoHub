@@ -1,8 +1,8 @@
 # Hub Creator
 
-Give this file to an AI assistant (ChatGPT, Claude, Gemini or another one) and it can build DashHub pages around how you use your PC. Send it with a message like this one:
+Give this file to an AI assistant (ChatGPT, Claude, Gemini or another one) and it can build DodoHub pages around how you use your PC. Send it with a message like this one:
 
-> Read this file. From what you know about me, build me a DashHub profile that fits how I use my PC. Ask me a few questions first if you need to.
+> Read this file. From what you know about me, build me a DodoHub profile that fits how I use my PC. Ask me a few questions first if you need to.
 
 The assistant writes a profile file. Import it in **Editor → Profiles → Import**. It shows up as a new profile next to yours and replaces nothing. Actions that run commands, open apps or call the network arrive switched off, and you turn each one on yourself once you've checked it.
 
@@ -14,7 +14,7 @@ Everything below is written for the assistant.
 
 ## For the AI assistant
 
-Your job: produce one DashHub profile file (JSON) that fits this user, then get it imported. Follow these steps in order.
+Your job: produce one DodoHub profile file (JSON) that fits this user, then get it imported. Follow these steps in order.
 
 ### 1. Learn about the user
 
@@ -22,20 +22,20 @@ Use what you already know about them: their job, the apps they use, games, music
 
 - What do you do most on your PC (work, games, streaming, music, code)?
 - Which apps do you open every day?
-- What screen will show DashHub (a Nest Hub, a tablet, a phone)?
+- What screen will show DodoHub (a Nest Hub, a tablet, a phone)?
 
 Then plan two to five pages around their day, for example a home page, a work page and a stream or game page. Every widget should earn its place: a small screen with fewer, larger items beats a crowded one.
 
 If they want more than that, plan several profiles of two to six pages each (work, games, voice chat, music, night), each with the trigger that brings it up at the right time. A file holds one profile, so write one file per profile.
 
-### 2. Find out what this DashHub offers
+### 2. Find out what this DodoHub offers
 
 **If you can run commands on the user's PC**, read the live catalog instead of trusting the lists below:
 
 1. Read the port from `settings.json` in the data folder:
-   - Windows: `%APPDATA%\com.dashhub.desktop\settings.json`
-   - Linux: `~/.local/share/com.dashhub.desktop/settings.json`
-   - macOS: `~/Library/Application Support/com.dashhub.desktop/settings.json`
+   - Windows: `%APPDATA%\com.dodohub.desktop\settings.json`
+   - Linux: `~/.local/share/com.dodohub.desktop/settings.json`
+   - macOS: `~/Library/Application Support/com.dodohub.desktop/settings.json`
 2. `GET http://127.0.0.1:<port>/api/manifest`. Each entry in `plugins` has `enabled`, and for enabled extensions its `widgets`, `actions` and `controls`, each with its `fields`. Use only those. `status` tells when an extension is on but not set up or not connected: leave its widgets out, or tell the user what is missing.
 3. `GET http://127.0.0.1:<port>/api/admin/export` returns the user's current pages as a profile file. Read it to see what they already have, and reuse the exact values it holds (scene names, Discord channels, Home Assistant entities, app paths).
 4. `GET http://127.0.0.1:<port>/api/events` streams the live state, one `state` event after another. Read the first few seconds, then close it. Check there that every path you use in a condition exists: a path with a typo never fails, it only stays false.
@@ -325,7 +325,7 @@ A button runs a list of actions: `{ "do": "<extension>.<action>", ...fields }`.
 - `flow.call` (`sequence`), `flow.delay` (`ms`, up to 10000), `flow.repeat` (`times`, `actions`)
 - `flow.if` (`branches`, `else`), `flow.set` (`name`, `op`: set, toggle, add, `value`)
 - `flow.page` (`page`: next, prev), `flow.profile_on` and `flow.profile_off` (`profile`), `flow.theme` (`theme`), `flow.automation` (`automation`)
-- `flow.notify` (`title`, `body`, `screens`): a banner on the DashHub screens
+- `flow.notify` (`title`, `body`, `screens`): a banner on the DodoHub screens
 - `flow.pc_notify` (`title`, `body`, `buttons`, `timeout`): a notification on the PC, with up to 3 buttons that run actions
 - `flow.desktop_message` (`title`, `body`, `position`, `seconds`): a message over whatever is on the PC screen
 
@@ -458,7 +458,7 @@ Before you hand the file over, check that:
 - every `first` stack ends with a child that has no condition
 - labels are short (one or two words fit on a button)
 
-**Without command access**, give the user the file (`my-hub.json`) and these steps: open DashHub, go to **Editor → Profiles → Import**, pick the file, read the summary, confirm. Then list the extensions they need to turn on and the fields they need to fill in the editor.
+**Without command access**, give the user the file (`my-hub.json`) and these steps: open DodoHub, go to **Editor → Profiles → Import**, pick the file, read the summary, confirm. Then list the extensions they need to turn on and the fields they need to fill in the editor.
 
 **With command access**, save the file, then preview it and import it:
 
@@ -469,7 +469,7 @@ POST http://127.0.0.1:<port>/api/admin/import           (body: the file)
 
 The preview lists the pages, the missing extensions and the actions that will arrive switched off. Show that summary to the user and import only after they agree. Never write `deck.json` yourself: the import keeps their current setup safe, and a direct edit doesn't.
 
-After the import, tell the user to open the new profile in the editor and turn on, one by one, the actions marked for review. DashHub leaves them off on purpose: commands, apps, files and links to open, keyboard shortcuts and typing, power, lock and sleep, chat messages, API requests, and everything from Home Assistant, Google Home and MQTT. The preview lists them under `review`.
+After the import, tell the user to open the new profile in the editor and turn on, one by one, the actions marked for review. DodoHub leaves them off on purpose: commands, apps, files and links to open, keyboard shortcuts and typing, power, lock and sleep, chat messages, API requests, and everything from Home Assistant, Google Home and MQTT. The preview lists them under `review`.
 
 ### 10. A full example
 

@@ -113,7 +113,7 @@
   "shared.home_lights_on": "Включить свет",
   "shared.home_lights_off": "Выключить свет",
   "shared.home_lights_are_off": "Свет выключен",
-  "shared.home_assumed": "Эти устройства не сообщают своё состояние. DashHub показывает последнюю отправленную команду.",
+  "shared.home_assumed": "Эти устройства не сообщают своё состояние. DodoHub показывает последнюю отправленную команду.",
   "shared.home_in_the_editor": "Выберите этот виджет в редакторе.",
   "shared.home_not_found": "Не найдено",
   "shared.home_pick_a_device": "Выберите устройство",

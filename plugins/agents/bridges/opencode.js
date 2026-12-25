@@ -51,7 +51,7 @@ const calls = new Map();
 const parents = new Map();
 const asked = new Set();
 
-export const DashHubPlugin = async ({ directory = "", serverUrl } = {}) => {
+export const DodoHubPlugin = async ({ directory = "", serverUrl } = {}) => {
   const base = serverUrl ? String(serverUrl).replace(/\/$/, "") : "";
   const post = async (paths, body) => {
     for (const path of paths) {
@@ -145,7 +145,7 @@ export const DashHubPlugin = async ({ directory = "", serverUrl } = {}) => {
     "tool.execute.before": async (input, output) => {
       if (input?.callID) calls.set(input.callID, output?.args ?? {});
       const payload = { hook_event_name: "PreToolUse", ...tool(input, { tool_input: output?.args ?? {}, tool_use_id: input?.callID }) };
-      // DashHub reads the file before the tool changes it.
+      // DodoHub reads the file before the tool changes it.
       if (WRITES.test(input?.tool ?? "")) await ask(payload, 1000);
       else run(payload);
     },
@@ -168,4 +168,4 @@ export const DashHubPlugin = async ({ directory = "", serverUrl } = {}) => {
   };
 };
 
-export default DashHubPlugin;
+export default DodoHubPlugin;

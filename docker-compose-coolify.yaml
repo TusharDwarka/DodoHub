@@ -1,7 +1,7 @@
-# DashHub Server from source, for Coolify or any remote Docker host.
+# DodoHub Server from source, for Coolify or any remote Docker host.
 # Set DASHHUB_ADDRESS to the host's private IPv4 address (e.g. Tailscale).
 # DASHHUB_SECOND_ADDRESS is optional: a second private address, such as the host's WireGuard address on your home network.
-# Do not configure an HTTP reverse proxy: linked PCs use DashHub's native TLS.
+# Do not configure an HTTP reverse proxy: linked PCs use DodoHub's native TLS.
 services:
   dashhub:
     build:

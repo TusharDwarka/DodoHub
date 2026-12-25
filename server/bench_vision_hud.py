@@ -90,7 +90,7 @@ class Hud:
 
     def __init__(self):
         self.tk = tk.Tk()
-        self.tk.title("DashHub synthetic game HUD — no private data")
+        self.tk.title("DodoHub synthetic game HUD — no private data")
         self.tk.overrideredirect(True)
         self.w, self.h = self.tk.winfo_screenwidth(), self.tk.winfo_screenheight()
         if self.w < 870 or self.h < 450:
@@ -237,13 +237,13 @@ class Server:
         t = self.started
         while time.perf_counter()-t < 20:
             if self.proc.poll() is not None:
-                raise RuntimeError(f"DashHub exited {self.proc.returncode}: {self.data}")
+                raise RuntimeError(f"DodoHub exited {self.proc.returncode}: {self.data}")
             try:
                 await self.get(http,"/api/ping")
                 return round((time.perf_counter()-t)*1000,3)
             except aiohttp.ClientError:
                 await asyncio.sleep(.035)
-        raise TimeoutError("DashHub did not start")
+        raise TimeoutError("DodoHub did not start")
 
     def children(self):
         return self.ps.children(recursive=True)

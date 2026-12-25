@@ -21,11 +21,11 @@ from .companion import digest
 
 SCREEN_PREFIX = "android-usb:"
 COOKIE = "dashhub_usb"
-PACKAGE = "com.dashhub.companion"
+PACKAGE = "com.dodohub.companion"
 ACTIVITY = f"{PACKAGE}/.MainActivity"
 WAKE_ACTIVITY = f"{PACKAGE}/.UsbWake"
-RELEASE = "https://api.github.com/repos/alexistb2904/DashHub/releases/latest"
-DOWNLOADS = "https://github.com/alexistb2904/DashHub/releases/download/"
+RELEASE = "https://api.github.com/repos/TusharDwarka/DodoHub/releases/latest"
+DOWNLOADS = "https://github.com/TusharDwarka/DodoHub/releases/download/"
 APK_LIMIT = 80 * 1024 * 1024
 LAN = tuple(map(ipaddress.ip_network, ("10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16")))
 SERIAL = re.compile(r"[A-Za-z0-9._:\[\]-]{1,150}", re.ASCII)

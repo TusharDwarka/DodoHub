@@ -8,10 +8,10 @@
   "media.s_early": "s eerder",
   "media.s_late": "s later",
   "media.no_offset": "Geen verschuiving",
-  "media.sound_takes_a_moment_to_come": "Geluid heeft even nodig om te klinken, dus DashHub toont de songtekst iets eerder. Lichten woorden op na de stem, verhoog dan de voorsprong. Lichten ze op ervoor, verlaag hem dan.",
+  "media.sound_takes_a_moment_to_come": "Geluid heeft even nodig om te klinken, dus DodoHub toont de songtekst iets eerder. Lichten woorden op na de stem, verhoog dan de voorsprong. Lichten ze op ervoor, verlaag hem dan.",
   "media.word_by_word_lyrics_when_available": "Songtekst per woord als die er is",
   "media.whole_line_without_word_timing": "De hele regel tonen als een nummer geen timing per woord heeft",
-  "media.whole_line_help": "Zonder dit schat DashHub wanneer elk woord wordt gezongen op basis van de lengte van de regel. Met dit aan verschijnt een regel zonder timing per woord in één keer, in elke songtekststijl. Nummers met timing per woord houden hun animatie.",
+  "media.whole_line_help": "Zonder dit schat DodoHub wanneer elk woord wordt gezongen op basis van de lengte van de regel. Met dit aan verschijnt een regel zonder timing per woord in één keer, in elke songtekststijl. Nummers met timing per woord houden hun animatie.",
   "media.only_the_title_and_artist_are": "Alleen de titel en de artiest worden naar LRCLIB, Unison, lrc.red en lrcmux gestuurd, en alleen als een scherm de songtekst toont.",
   "media.now_playing_any_app": "Nu aan het spelen (elke app)",
   "media.lyrics_text": "Songtekst",
@@ -23,5 +23,5 @@
   "media.play_something_on_spotify_or_in_2": "Speel iets af op Spotify of in je browser.",
   "media.look_up_lyrics_online": "Songtekst online opzoeken",
   "media.system_now_playing_helper": "Nu aan het spelen uit elke app lezen",
-  "media.system_now_playing_helper_help": "Toont wat elke app afspeelt, ook browsers en Podcasts, via een kleine helper die draait in de Perl die bij macOS zit. Hij gebruikt een privé-interface van Apple die door een macOS-update kan stukgaan. DashHub gebruikt daarna nowplaying-cli als dat is geïnstalleerd, of Muziek en Spotify."
+  "media.system_now_playing_helper_help": "Toont wat elke app afspeelt, ook browsers en Podcasts, via een kleine helper die draait in de Perl die bij macOS zit. Hij gebruikt een privé-interface van Apple die door een macOS-update kan stukgaan. DodoHub gebruikt daarna nowplaying-cli als dat is geïnstalleerd, of Muziek en Spotify."
 }

@@ -31,7 +31,7 @@ AUX_CONTROL_BUTTONS = 8  # NX_SUBTYPE_AUX_CONTROL_BUTTONS
 
 def require_access():
     if not AXIsProcessTrusted():
-        raise PermissionError("macOS Accessibility permission is required in System Settings > Privacy & Security. Allow DashHub (or its server if listed).")
+        raise PermissionError("macOS Accessibility permission is required in System Settings > Privacy & Security. Allow DodoHub (or its server if listed).")
 
 
 def _post(event):

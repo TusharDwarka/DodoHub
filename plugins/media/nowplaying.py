@@ -2,7 +2,7 @@
 
 `nowplaying-cli` (kirtan-shah/nowplaying-cli, GPL-3.0, installed separately with
 `brew install nowplaying-cli`) reads the system Now Playing session, so browsers,
-Podcasts, VLC... are seen, not only Music and Spotify. DashHub only runs the
+Podcasts, VLC... are seen, not only Music and Spotify. DodoHub only runs the
 executable when the user installed it; nothing is bundled or downloaded. On some
 macOS versions (15.4+) Apple restricted the underlying API and the tool may print
 nothing: the backend then falls back to the AppleScript players.

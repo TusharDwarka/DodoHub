@@ -169,7 +169,7 @@ def fields(action, save, items):
 
 def document(title, main, script=LIVE, style=STYLE + CODE):
     return (f'<!doctype html><html lang="{escape(i18n.current())}"><meta charset="utf-8">'
-            f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} · DashHub</title>'
+            f'<meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} · DodoHub</title>'
             f'<style>{style}</style><main>{main}</main><script>{script}</script></html>')
 
 

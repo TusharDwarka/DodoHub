@@ -65,7 +65,7 @@ _loading = threading.Lock()
 
 
 def chromecast():
-    # pychromecast imports requests, 8 MB, for calls DashHub never makes: it gets a stand-in that loads it if asked, everybody else gets the real one.
+    # pychromecast imports requests, 8 MB, for calls DodoHub never makes: it gets a stand-in that loads it if asked, everybody else gets the real one.
     with _loading:
         if "pychromecast" in sys.modules:
             return

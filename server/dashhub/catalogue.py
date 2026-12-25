@@ -854,7 +854,7 @@ LIVE_PAGES = (
 
 # ---- Development and servers ----
 
-# The fills of the main keys: dark enough for DashHub to keep its light text on them.
+# The fills of the main keys: dark enough for DodoHub to keep its light text on them.
 LINEAR, JIRA, ALARM = "#4a55b8", "#0052cc", "#6b1a22"
 WAITING = [look("agents.waiting_for_your_answer", when("agents.attention", ">", 0), bg=AMBER)]
 

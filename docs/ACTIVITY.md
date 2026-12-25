@@ -1,6 +1,6 @@
 # Activity
 
-Activity tracks what you use on the computer running DashHub. It ships with the app and is **off by default**. You can turn it on in **Extensions → Activity**. No IDE plug-in, game modification, DashHub account or external service is required. Tracking continues with the editor closed, with no browser connected, and with the Nest Hub turned off. It stops when the DashHub server stops.
+Activity tracks what you use on the computer running DodoHub. It ships with the app and is **off by default**. You can turn it on in **Extensions → Activity**. No IDE plug-in, game modification, DodoHub account or external service is required. Tracking continues with the editor closed, with no browser connected, and with the Nest Hub turned off. It stops when the DodoHub server stops.
 
 ## Set it up
 
@@ -25,20 +25,20 @@ Every minute of the day goes into one of these, and together they add up to the 
 |---|---|
 | Time at the PC | You used the keyboard, the mouse or a controller recently, or a video or a call was playing. |
 | Time away | Nothing was touched for longer than **Count as idle after**, the PC was locked, the screen saver was on, another account was in use, or the PC was asleep. |
-| Not tracked | DashHub was closed, Activity was off or paused, or the system could not tell. |
+| Not tracked | DodoHub was closed, Activity was off or paused, or the system could not tell. |
 
 - Once you count as away, the time goes back to your last key press or click. With the limit at five minutes, those five minutes are not counted as time at the PC.
 - A film or a call keeps you at the PC for up to three hours without touching anything. A browser, a video player, a chat app or a game has to be in front, and Windows has to be keeping the screen on for it. You can turn this off with **Count films and calls as time at the PC**. It works on Windows only.
 - **First seen** and **left at** are the first and last moments you were at the PC that day. If you were already there at midnight, the day starts with **Since yesterday**.
 - A break is five minutes or more away between those two moments. A session is the time between two breaks, whatever apps you used.
-- When DashHub restarts, the minutes it was closed show as not tracked. They are never guessed.
+- When DodoHub restarts, the minutes it was closed show as not tracked. They are never guessed.
 - In the year view, days older than your detailed history count each app change as a session, so that number is higher than it should be.
 
 ## Games
 
 Game time is the time a game is in front, not the time it stays open in the background. The overlay of Steam, the Xbox Game Bar or a similar tool does not end it. Switching to another window does.
 
-DashHub recognizes the games of the launchers it knows (Steam, Epic, GOG, Xbox, Battle.net, Riot, EA, Ubisoft, Amazon, itch and Rockstar), the games you added yourself, Minecraft Java and Bedrock, and the games Windows itself has registered. An unknown app is not treated as a game only because it is fullscreen. If a game is missed, add it in App categories, for example `MyGame.exe=gaming`.
+DodoHub recognizes the games of the launchers it knows (Steam, Epic, GOG, Xbox, Battle.net, Riot, EA, Ubisoft, Amazon, itch and Rockstar), the games you added yourself, Minecraft Java and Bedrock, and the games Windows itself has registered. An unknown app is not treated as a game only because it is fullscreen. If a game is missed, add it in App categories, for example `MyGame.exe=gaming`.
 
 Playing with a controller, a wheel or a flight stick counts as being at the PC while a game is in front. This works on Windows. On other systems, a long session without the keyboard or the mouse can count as time away.
 
@@ -53,7 +53,7 @@ These are the lines that your AI agents added and removed in files, edit by edit
 Counted:
 
 - Edits made with the agent's own tools: new files, changes, deleted files and notebooks.
-- Files changed by a command the agent ran, such as a formatter, when DashHub can tell which files changed.
+- Files changed by a command the agent ran, such as a formatter, when DodoHub can tell which files changed.
 - Edits by background agents, sub-agents and agents on another PC that sends its agents to this one.
 
 Not counted:
@@ -63,9 +63,9 @@ Not counted:
 - Files that git moves around: checkout, pull, merge, stash and similar commands.
 - Lock files, minified files, installed packages and files that are not text.
 - Changes to line endings only.
-- Edits made while DashHub was closed or Activity was paused. They are not added later.
+- Edits made while DodoHub was closed or Activity was paused. They are not added later.
 
-When DashHub knows that an agent changed something but not how much, it does not guess. The report shows how many edits were **not measured**, and their lines are not in the total. This happens mostly with commands that end with an error or write files DashHub could not identify, with files over 1 MB, and with agents that say nothing about their edits.
+When DodoHub knows that an agent changed something but not how much, it does not guess. The report shows how many edits were **not measured**, and their lines are not in the total. This happens mostly with commands that end with an error or write files DodoHub could not identify, with files over 1 MB, and with agents that say nothing about their edits.
 
 A command that does not show that it writes files, such as a script of your own, can be missed without appearing as not measured. Claude Code reports what most of its commands changed, so this mainly concerns the other agents.
 
@@ -96,9 +96,9 @@ Websites are recognized from the window title while the browser is in front. If 
 
 ## Widgets and automations
 
-The library shows nine Activity items. All 55 reports stay available from the **Report** setting of a widget. Chart reports reuse DashHub's existing stat, line, bar, pie, ranking, heatmap, goal and gauge components. Activity adds a timeline and a current-activity tile. Widget previews in the editor explicitly label example data. Filters, applicable periods, goals and chart formats live in widget settings. The Activity history panel is part of the existing Extensions UI.
+The library shows nine Activity items. All 55 reports stay available from the **Report** setting of a widget. Chart reports reuse DodoHub's existing stat, line, bar, pie, ranking, heatmap, goal and gauge components. Activity adds a timeline and a current-activity tile. Widget previews in the editor explicitly label example data. Filters, applicable periods, goals and chart formats live in widget settings. The Activity history panel is part of the existing Extensions UI.
 
-Automations use DashHub's **When a condition is true** and **When a value changes** controls. They don't start another tracker. The following variables are available in the editor:
+Automations use DodoHub's **When a condition is true** and **When a value changes** controls. They don't start another tracker. The following variables are available in the editor:
 
 | Path | Example |
 |---|---|
@@ -112,7 +112,7 @@ The condition trigger fires on a false-to-true edge. A threshold reference refre
 
 ## Storage and privacy
 
-No raw window titles, full paths, file contents, keystrokes, screenshots, prompts, commands or agent replies are saved. DashHub reads when the last input happened, never which key was pressed. To count the lines a command changed, the AI Agents extension compares the files before and after in memory, and keeps only the two numbers. What you put in **Don't count** leaves no name in the history. Names of apps, projects and files can still be personal, so treat an exported history as private.
+No raw window titles, full paths, file contents, keystrokes, screenshots, prompts, commands or agent replies are saved. DodoHub reads when the last input happened, never which key was pressed. To count the lines a command changed, the AI Agents extension compares the files before and after in memory, and keeps only the two numbers. What you put in **Don't count** leaves no name in the history. Names of apps, projects and files can still be personal, so treat an exported history as private.
 
 History lives in the extension's private `storage/activity.db`. By default, the screens you paired (the Nest Hub, or a device you added in Access) see what their Activity widgets show. They never get exports or deletion controls. **What your screens see** can limit them to anonymous totals, or to nothing. A device you never added gets no history. Activity's automation state is PC-only. Neither profile exports nor ordinary screen layouts contain Activity history. Saved Activity filters and custom labels are removed from shared profiles. Do not copy Activity values into shared variables or notifications if you want to keep those values private.
 
@@ -125,8 +125,8 @@ Recent timestamps are stored as epochs and split at local calendar boundaries, i
 | Platform | Foreground and idle | Verification |
 |---|---|---|
 | Windows 10 / 11 | WinEvent + existing foreground APIs, native last input, lock screen, screen saver and account switching, apps that keep the screen on, and controllers. No game injection. | Native contracts tested with fixtures. Real foreground windows and last input verified. Real lock, sleep and physical controllers not verified. |
-| Linux X11 | XCB/EWMH foreground window and native XScreenSaver idle. Lock/sleep additionally use existing logind signals when available. | Native focus, title switch and idle reset ran on private Xvfb, full DashHub process, real browser and local test windows verified. |
-| KDE Wayland | DashHub's KWin bridge, window metadata varies. If supported, compositor idle notifications. | Contracts tested, actual desktop permissions/lifecycle not verified. |
+| Linux X11 | XCB/EWMH foreground window and native XScreenSaver idle. Lock/sleep additionally use existing logind signals when available. | Native focus, title switch and idle reset ran on private Xvfb, full DodoHub process, real browser and local test windows verified. |
+| KDE Wayland | DodoHub's KWin bridge, window metadata varies. If supported, compositor idle notifications. | Contracts tested, actual desktop permissions/lifecycle not verified. |
 | Sway / Hyprland | Existing compositor IPC, plus advertised Wayland idle protocol when available. V1 can respect inhibitor policies and may not see idle during games. | No real compositor session in this run. |
 | GNOME Wayland | Needs a compatible Focused Window Shell extension for foreground. Mutter idle is best effort. | No claim of support without Shell integration. No real session in this run. |
 | macOS Intel / Apple Silicon | AppKit frontmost app, Quartz idle, Accessibility for title and fullscreen details where granted. The service doesn't grant itself permission. | Native contracts only, no physical Mac in this run. |
@@ -135,6 +135,6 @@ If the platform only exposes an app name, Activity shows just that. If idle is u
 
 ## Engineering notes
 
-`System` provides one foreground stream to Activity and automatic profiles. `AppWatch` remains responsible for a different question (whether a configured process is running). Activity subscribes only when enabled and unpaused. No system collector is started solely for a disabled extension. Agent state arrives over a narrow in-process adapter, and SQLite uses DashHub's private worker. Report queries are bounded, cached and invalidated on writes. The renderer shares inflight requests across visible tiles. The SSE path restricts Activity automation data to loopback.
+`System` provides one foreground stream to Activity and automatic profiles. `AppWatch` remains responsible for a different question (whether a configured process is running). Activity subscribes only when enabled and unpaused. No system collector is started solely for a disabled extension. Agent state arrives over a narrow in-process adapter, and SQLite uses DodoHub's private worker. Report queries are bounded, cached and invalidated on writes. The renderer shares inflight requests across visible tiles. The SSE path restricts Activity automation data to loopback.
 
-Design references: [ActivityWatch's event model](https://docs.activitywatch.net/en/latest/buckets-and-events.html), [WakaTime plug-in guide](https://wakatime.com/help/creating-plugin), and [Code Time for VS Code](https://github.com/swdotcom/swdc-vscode). Activity uses consolidated intervals like an event tracker but cannot get editor-level observations the WakaTime and Code Time editor hooks provide. Its implementation depends on DashHub's existing extension runtime, not on any of those trackers.
+Design references: [ActivityWatch's event model](https://docs.activitywatch.net/en/latest/buckets-and-events.html), [WakaTime plug-in guide](https://wakatime.com/help/creating-plugin), and [Code Time for VS Code](https://github.com/swdotcom/swdc-vscode). Activity uses consolidated intervals like an event tracker but cannot get editor-level observations the WakaTime and Code Time editor hooks provide. Its implementation depends on DodoHub's existing extension runtime, not on any of those trackers.

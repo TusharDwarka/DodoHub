@@ -1,6 +1,6 @@
 {
   "meetings.name": "Videochiamate",
-  "meetings.description": "Microfono, videocamera, mano alzata e uscita in Microsoft Teams, Zoom e Google Meet. DashHub invia la scorciatoia da tastiera di ogni app alla sua finestra e riconosce una chiamata dalle app che usano microfono e videocamera.",
+  "meetings.description": "Microfono, videocamera, mano alzata e uscita in Microsoft Teams, Zoom e Google Meet. DodoHub invia la scorciatoia da tastiera di ogni app alla sua finestra e riconosce una chiamata dalle app che usano microfono e videocamera.",
   "meetings.app": "App",
   "meetings.the_current_call": "La chiamata in corso",
   "meetings.teams": "Microsoft Teams",

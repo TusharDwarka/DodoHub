@@ -113,7 +113,7 @@
   "shared.home_lights_on": "Encender las luces",
   "shared.home_lights_off": "Apagar las luces",
   "shared.home_lights_are_off": "Luces apagadas",
-  "shared.home_assumed": "Estos dispositivos no informan de su estado. DashHub muestra el último comando que envió.",
+  "shared.home_assumed": "Estos dispositivos no informan de su estado. DodoHub muestra el último comando que envió.",
   "shared.home_in_the_editor": "En el editor, selecciona este widget.",
   "shared.home_not_found": "No encontrado",
   "shared.home_pick_a_device": "Elige un dispositivo",

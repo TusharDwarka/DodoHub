@@ -4,7 +4,7 @@
   "arr.setup_help": "Sonarr または Radarr で [Settings]、[General] を開き、API Key をコピーしてここに貼り付けます。両方でも、片方だけでも設定できます。",
   "arr.sonarr_address": "Sonarr のアドレス",
   "arr.radarr_address": "Radarr のアドレス",
-  "arr.address_help": "ブラウザーで開くアドレスを、ポートとその後ろの部分まで入力します。例: http://192.168.1.10:8989、https://example.com/sonarr。一覧には DashHub が見つけたものが表示されます。ホームネットワークの外では https で始まるアドレスを使ってください。",
+  "arr.address_help": "ブラウザーで開くアドレスを、ポートとその後ろの部分まで入力します。例: http://192.168.1.10:8989、https://example.com/sonarr。一覧には DodoHub が見つけたものが表示されます。ホームネットワークの外では https で始まるアドレスを使ってください。",
   "arr.sonarr_key": "Sonarr の API キー",
   "arr.radarr_key": "Radarr の API キー",
   "arr.key_help": "アプリで [Settings]、[General] を開き、API Key をコピーします。このアプリを使わない場合は空欄にしてください。キーはこの PC に保存され、あなたのサーバーにだけ送信されます。",

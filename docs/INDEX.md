@@ -8,7 +8,7 @@ Every file in `docs/` and what it is for. AI agents: start with the `ai/` files,
 | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | [ai/extension.md](ai/extension.md)                   | Build an extension (plugin) with the plugin API: Python backend, `widget.js`, `widget.css`, locales, `dashhub.json`, tests, publishing |
 | [ai/custom-html-widget.md](ai/custom-html-widget.md) | Write a custom HTML widget in the editor: sandbox, manifest, settings, state, actions, sharing                                         |
-| [ai/builtin-widget.md](ai/builtin-widget.md)         | Add a built-in widget to DashHub's own code in `web/src/widgets/`: every file to touch, tests, checks                                  |
+| [ai/builtin-widget.md](ai/builtin-widget.md)         | Add a built-in widget to DodoHub's own code in `web/src/widgets/`: every file to touch, tests, checks                                  |
 
 ## Extensions and widgets (human docs)
 
@@ -23,11 +23,11 @@ Every file in `docs/` and what it is for. AI agents: start with the `ai/` files,
 | [LOGIC.md](LOGIC.md)                             | How buttons, conditions, states and automations are stored and run                                                                  |
 | [../plugins/\_template/](../plugins/_template/)  | Working plugin template to copy                                                                                                     |
 
-## Using DashHub
+## Using DodoHub
 
 | File                                           | For                                                                               |
 | ---------------------------------------------- | --------------------------------------------------------------------------------- |
-| [SETUP.md](SETUP.md)                           | Installing DashHub, the first-run assistant, themes and platform support          |
+| [SETUP.md](SETUP.md)                           | Installing DodoHub, the first-run assistant, themes and platform support          |
 | [SCREENS.md](SCREENS.md)                       | Which screens work: Cast displays, browsers, Echo Show                            |
 | [ANDROID.md](ANDROID.md)                       | The Android Companion app: pairing, dedicated tablet mode, USB and ADB            |
 | [EDITOR.md](EDITOR.md)                         | The editor, profiles, sequences, import and export                                |
@@ -45,9 +45,9 @@ Every file in `docs/` and what it is for. AI agents: start with the `ai/` files,
 | ------------------------------ | ---------------------------------------------------------------------- |
 | [LINUX.md](LINUX.md)           | Installing and running on Linux, and what each integration needs       |
 | [MACOS.md](MACOS.md)           | Permissions, limits and the validation checklist on macOS              |
-| [SERVER.md](SERVER.md)         | DashHub Server: Docker or systemd, linked PCs, rights, Cast networking |
+| [SERVER.md](SERVER.md)         | DodoHub Server: Docker or systemd, linked PCs, rights, Cast networking |
 | [SERVER_FR.md](SERVER_FR.md)   | Server quick start, in French                                          |
-| [SERVER-DEV.md](SERVER-DEV.md) | Releasing and testing DashHub Server                                   |
+| [SERVER-DEV.md](SERVER-DEV.md) | Releasing and testing DodoHub Server                                   |
 
 ## Building and releasing
 

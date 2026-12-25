@@ -8,7 +8,7 @@
   "proxmox.token": "Rahasia token",
   "proxmox.token_help": "Di Proxmox, buka Datacenter, Permissions, API Tokens dan tambahkan token bernama dashhub. Lalu di Permissions, beri token itu peran PVEAuditor di / untuk melihat guest, dan PVEVMUser di /vms untuk tombol. Salin rahasianya, yang hanya ditampilkan sekali. Rahasia tetap di PC ini dan hanya dikirim ke servermu.",
   "proxmox.self_signed": "Terima sertifikat yang ditandatangani sendiri",
-  "proxmox.self_signed_help": "Proxmox memakai sertifikat yang hanya dijamin oleh dirinya sendiri. Centang ini jika alamatnya adalah servermu sendiri di jaringan rumah. DashHub lalu tidak bisa membedakan servermu dari penyamar di jalan, jadi biarkan mati untuk server di luar rumah.",
+  "proxmox.self_signed_help": "Proxmox memakai sertifikat yang hanya dijamin oleh dirinya sendiri. Centang ini jika alamatnya adalah servermu sendiri di jaringan rumah. DodoHub lalu tidak bisa membedakan servermu dari penyamar di jalan, jadi biarkan mati untuk server di luar rumah.",
   "proxmox.guests": "Guest Proxmox",
   "proxmox.only_running": "Hanya guest yang berjalan",
   "proxmox.running": "Berjalan",

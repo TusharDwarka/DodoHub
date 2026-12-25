@@ -38,7 +38,7 @@ TEST_WAIT = 30
 TREND_EVERY = 60
 TREND_KEPT = 60
 TIMEOUT_MINUTES = 10
-# The door for Kick's events listens this far from DashHub's own port and answers nothing else, so a tunnel to it exposes nothing of DashHub.
+# The door for Kick's events listens this far from DodoHub's own port and answers nothing else, so a tunnel to it exposes nothing of DodoHub.
 DOOR = 40
 CLIENT = re.compile(r"[\w-]{8,128}", re.ASCII)
 TAILSCALE = [os.path.join(os.environ.get(v) or "", "Tailscale", "tailscale.exe") for v in ("ProgramFiles", "LOCALAPPDATA")] + [

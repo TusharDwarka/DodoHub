@@ -7,7 +7,7 @@
   "streamerbot.password": "Wachtwoord",
   "streamerbot.password_help": "Alleen als je authenticatie hebt aangezet in de WebSocket-server van Streamer.bot.",
   "streamerbot.events_to_follow": "Te volgen gebeurtenissen",
-  "streamerbot.events_to_follow_help": "Als je er geen kiest, volgt DashHub de gebruikelijke meldingen: follows, subs, cadeausubs, tips, raids en bestellingen. Die van Twitch en YouTube worden weggelaten zolang de eigen Twitch- en YouTube-extensies van DashHub aan staan, zodat niets dubbel verschijnt.",
+  "streamerbot.events_to_follow_help": "Als je er geen kiest, volgt DodoHub de gebruikelijke meldingen: follows, subs, cadeausubs, tips, raids en bestellingen. Die van Twitch en YouTube worden weggelaten zolang de eigen Twitch- en YouTube-extensies van DodoHub aan staan, zodat niets dubbel verschijnt.",
   "streamerbot.show_events_as_banners": "Gebeurtenissen als banners tonen",
   "streamerbot.show_events_as_banners_help": "Elke gebeurtenis gaat nog steeds naar de geschiedenis.",
   "streamerbot.event_history": "Streamer.bot-gebeurtenissen",

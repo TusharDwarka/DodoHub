@@ -7,7 +7,7 @@
   "streamerbot.password": "Пароль",
   "streamerbot.password_help": "Лише якщо ви ввімкнули автентифікацію на сервері WebSocket у Streamer.bot.",
   "streamerbot.events_to_follow": "Події для відстеження",
-  "streamerbot.events_to_follow_help": "Якщо нічого не вибрано, DashHub відстежує звичайні сповіщення: відстеження, підписки, подарунки, донати, рейди й замовлення. Події Twitch і YouTube пропускаються, поки ввімкнено власні розширення DashHub для Twitch і YouTube, щоб нічого не показувалося двічі.",
+  "streamerbot.events_to_follow_help": "Якщо нічого не вибрано, DodoHub відстежує звичайні сповіщення: відстеження, підписки, подарунки, донати, рейди й замовлення. Події Twitch і YouTube пропускаються, поки ввімкнено власні розширення DodoHub для Twitch і YouTube, щоб нічого не показувалося двічі.",
   "streamerbot.show_events_as_banners": "Показувати події банерами",
   "streamerbot.show_events_as_banners_help": "Кожна подія однаково потрапляє в історію.",
   "streamerbot.event_history": "Події Streamer.bot",

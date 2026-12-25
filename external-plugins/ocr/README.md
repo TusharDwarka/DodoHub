@@ -1,6 +1,6 @@
-# DashHub OCR pack
+# DodoHub OCR pack
 
-This first-party optional extension lives in the DashHub repository but is
+This first-party optional extension lives in the DodoHub repository but is
 **not** in the default installer or Python server. Release targets each build a
 native, self-contained worker with PyInstaller. The server invokes one process
 over stdin/stdout only after the user has installed the pack and a plugin with

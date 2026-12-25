@@ -5,7 +5,7 @@
   "obs.address_help": "OBS 在这台电脑上运行时为 127.0.0.1。",
   "obs.port": "端口",
   "obs.password": "密码",
-  "obs.password_help": "在 OBS 中：工具 > WebSocket 服务器设置 > 显示连接信息。OBS 在这台电脑上运行时留空即可：DashHub 会读取 OBS 保存的密码。",
+  "obs.password_help": "在 OBS 中：工具 > WebSocket 服务器设置 > 显示连接信息。OBS 在这台电脑上运行时留空即可：DodoHub 会读取 OBS 保存的密码。",
   "obs.scenes": "OBS 场景",
   "obs.current_scene": "当前场景",
   "obs.scene": "场景",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "OBS 在没有收到停止请求的情况下结束了推流。请检查网络连接。",
   "obs.password_refused": "OBS 拒绝了密码",
   "obs.check_the_password": "请在“扩展 > OBS Studio”中检查。",
-  "obs.setup_help": "在 OBS 中打开“工具 > WebSocket 服务器设置”，勾选“启用 WebSocket 服务器”。OBS 在这台电脑上运行时，DashHub 会自动读取密码。"
+  "obs.setup_help": "在 OBS 中打开“工具 > WebSocket 服务器设置”，勾选“启用 WebSocket 服务器”。OBS 在这台电脑上运行时，DodoHub 会自动读取密码。"
 }

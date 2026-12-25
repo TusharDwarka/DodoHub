@@ -4,7 +4,7 @@
   "uptimekuma.address": "Uptime Kuma 地址",
   "uptimekuma.address_help": "你打开 Uptime Kuma 时使用的地址，例如 http://192.168.1.10:3001。",
   "uptimekuma.slug": "状态页",
-  "uptimekuma.slug_help": "在 Uptime Kuma 中打开 Status Pages，创建一个包含要显示的监控项的页面。输入其地址的末尾部分：对于 http://192.168.1.10:3001/status/home，输入 home。DashHub 只读取这个公开页面。",
+  "uptimekuma.slug_help": "在 Uptime Kuma 中打开 Status Pages，创建一个包含要显示的监控项的页面。输入其地址的末尾部分：对于 http://192.168.1.10:3001/status/home，输入 home。DodoHub 只读取这个公开页面。",
   "uptimekuma.monitors": "Uptime Kuma 监控项",
   "uptimekuma.only_down": "只显示需要查看的监控项",
   "uptimekuma.up_now": "正常的监控项",

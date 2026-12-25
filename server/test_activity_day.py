@@ -38,7 +38,7 @@ class Clock:
 
 
 class Desk:
-    """The PC: what is in front, the last key press, and the parts of DashHub that Activity talks to."""
+    """The PC: what is in front, the last key press, and the parts of DodoHub that Activity talks to."""
 
     def __init__(self, folder, now, config=None):
         self.clock, self.pressed, self.pad, self.locked, self.film = Clock(now), now, None, False, False

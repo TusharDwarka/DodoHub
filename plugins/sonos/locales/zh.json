@@ -4,7 +4,7 @@
   "sonos.description": "在局域网中显示 Sonos 音箱正在播放的内容，附带封面、每个房间的音量和分组。",
   "sonos.setup_help": "同一网络中的音箱会自动找到，无需登录。",
   "sonos.addresses": "音箱地址",
-  "sonos.addresses_help": "如果没有出现音箱，请添加其中一台的 IP 地址，可在 Sonos 应用的“设置”>“系统”>“关于我的系统”中查看。DashHub 会通过它找到其他音箱。",
+  "sonos.addresses_help": "如果没有出现音箱，请添加其中一台的 IP 地址，可在 Sonos 应用的“设置”>“系统”>“关于我的系统”中查看。DodoHub 会通过它找到其他音箱。",
   "sonos.player": "Sonos 播放器",
   "sonos.rooms": "Sonos 房间",
   "sonos.rooms_shown": "显示的房间",

@@ -5,6 +5,7 @@ import { Setup } from "./setup/Setup";
 import "./styles/deck.css";
 import "./styles/edit.css";
 import "./styles/setup.css";
+import "./styles/glass.css";
 
 // Set before the first paint, so the editor does not fade in from the default red.
 applyAccent(editorColor());

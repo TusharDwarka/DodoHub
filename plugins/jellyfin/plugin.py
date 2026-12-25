@@ -1,6 +1,6 @@
 """Jellyfin: what plays on a Jellyfin server, what to continue and what was added last.
 
-DashHub asks the server for its sessions, and for one chosen user's Continue watching and Latest additions. Posters go
+DodoHub asks the server for its sessions, and for one chosen user's Continue watching and Latest additions. Posters go
 through the poster route, so the screens never get the server's address or the API key.
 """
 
@@ -211,7 +211,7 @@ class Jellyfin(Plugin):
 
     async def _call(self, method, path, params=None, raw=False):
         base, key = self._base()
-        headers = {"Authorization": f'MediaBrowser Client="DashHub", Device="DashHub", DeviceId="dashhub", Version="1", Token="{key}"',
+        headers = {"Authorization": f'MediaBrowser Client="DodoHub", Device="DodoHub", DeviceId="dashhub", Version="1", Token="{key}"',
                    "Accept": "image/*" if raw else "application/json"}
         try:
             # never follow a redirect: it could carry the key to another server
@@ -331,7 +331,7 @@ class Jellyfin(Plugin):
         self.sessions, self.devices = sessions[:8], devices[:12]
 
     def _announce(self, sessions):
-        # a banner for what starts playing, not for a pause that ends nor for what played before DashHub looked
+        # a banner for what starts playing, not for a pause that ends nor for what played before DodoHub looked
         current = {(s["id"], s["item"]["id"]) for s in sessions}
         if self.seen is not None and self.config.get("notify"):
             for s in sessions:

@@ -8,7 +8,7 @@
   "docker.running": "Berjalan",
   "docker.restart_a_container": "Mulai ulang kontainer",
   "docker.check_the_host": "Periksa host Docker: diawali unix://, npipe://, tcp://, http://, atau https://.",
-  "docker.cant_open_the_socket": "DashHub tidak diizinkan membuka soket Docker. Tambahkan penggunanya ke grup docker, atau pakai proxy soket.",
+  "docker.cant_open_the_socket": "DodoHub tidak diizinkan membuka soket Docker. Tambahkan penggunanya ke grup docker, atau pakai proxy soket.",
   "docker.not_docker": "Alamat ini tidak menjawab seperti Docker. Periksa host Docker.",
   "docker.server_error": "Docker mengalami galat. Coba lagi sebentar lagi.",
   "docker.isnt_answering": "Docker tidak menjawab. Pastikan Docker berjalan dan host Docker sudah benar.",

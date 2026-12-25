@@ -468,7 +468,7 @@ class Spotify(Plugin):
         if now < self.due:
             return None
         if not self._looked_at(now):
-            # one look when DashHub starts, so widgets get a state to show, then only for the media and lyrics players
+            # one look when DodoHub starts, so widgets get a state to show, then only for the media and lyrics players
             if not self.desktop_mode or now < self.glance or self.glance and not self.wanted():
                 return None
             self.glance = now + GLANCE
@@ -687,7 +687,7 @@ class Spotify(Plugin):
         return web.json_response({"error": str(e), "problem": e.problem}, status=503)
 
     def _page(self, text, status=200, body=""):
-        return web.Response(text=f'<!doctype html><meta charset="utf-8"><title>DashHub</title>'
+        return web.Response(text=f'<!doctype html><meta charset="utf-8"><title>DodoHub</title>'
                                  f'<p style="font:16px system-ui">{html.escape(text)}</p>{body}',
                             content_type="text/html", status=status)
 

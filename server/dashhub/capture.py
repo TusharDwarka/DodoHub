@@ -23,7 +23,7 @@ def save(everything=False):
 
     target = folder()
     target.mkdir(parents=True, exist_ok=True)
-    path = target / time.strftime("DashHub %Y-%m-%d %H-%M-%S.png")
+    path = target / time.strftime("DodoHub %Y-%m-%d %H-%M-%S.png")
     ImageGrab.grab(all_screens=everything).save(path)
     return path
 

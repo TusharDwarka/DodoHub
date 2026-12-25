@@ -131,7 +131,7 @@ class YouTube(Plugin):
             self._setup()
 
     def _page_url(self):
-        # The page only answers on the PC itself, so a DashHub Server shows the plain text instead.
+        # The page only answers on the PC itself, so a DodoHub Server shows the plain text instead.
         return None if getattr(self.host, "hub", None) else self._url("setup")
 
     def _url(self, name):

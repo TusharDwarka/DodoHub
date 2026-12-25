@@ -234,7 +234,7 @@ class SimRacing(Plugin):
 
     @property
     def shares(self):
-        """The games set up to feed another program too: {id: {"to": its port, "at": the one of DashHub then}}."""
+        """The games set up to feed another program too: {id: {"to": its port, "at": the one of DodoHub then}}."""
         return self.config.get("share") or {}
 
     @property

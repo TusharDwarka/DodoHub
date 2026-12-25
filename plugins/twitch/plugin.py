@@ -155,7 +155,7 @@ class Twitch(Plugin):
             self._begin()
 
     def _page_url(self):
-        # The page only answers on the PC itself, so a DashHub Server shows the plain text instead.
+        # The page only answers on the PC itself, so a DodoHub Server shows the plain text instead.
         return None if getattr(self.host, "hub", None) else f"http://localhost:{self.host.settings['port']}/p/twitch/setup"
 
     def status(self):

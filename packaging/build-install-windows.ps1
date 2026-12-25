@@ -1,4 +1,4 @@
-# Builds DashHub from the current repository (web, bundled server, installer), then installs it
+# Builds DodoHub from the current repository (web, bundled server, installer), then installs it
 # with install-windows.ps1. To install the last build without rebuilding, run install-windows.ps1 alone.
 # Needs Python, Node with pnpm, and Rust (see docs\BUILD.md).
 

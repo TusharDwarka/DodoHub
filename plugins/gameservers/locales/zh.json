@@ -2,7 +2,7 @@
   "gameservers.name": "游戏服务器",
   "gameservers.description": "显示谁在你的 Minecraft 和 Steam 服务器上游玩，以及地图和延迟。",
   "gameservers.servers": "要监视的服务器",
-  "gameservers.servers_help": "每行一个：地址，或 \"名称 | 地址\"。默认为 Minecraft Java。Steam 服务器（Counter-Strike、Team Fortress、Garry's Mod、Rust、Valheim 等）请在末尾加上 \"| source\" 并填写其查询端口。端口不是常用端口时（Minecraft 为 25565，Steam 为 27015）请写明端口，因为不会解析 SRV 记录。DashHub 只从这台电脑查询各服务器，不发送其他任何内容。",
+  "gameservers.servers_help": "每行一个：地址，或 \"名称 | 地址\"。默认为 Minecraft Java。Steam 服务器（Counter-Strike、Team Fortress、Garry's Mod、Rust、Valheim 等）请在末尾加上 \"| source\" 并填写其查询端口。端口不是常用端口时（Minecraft 为 25565，Steam 为 27015）请写明端口，因为不会解析 SRV 记录。DodoHub 只从这台电脑查询各服务器，不发送其他任何内容。",
   "gameservers.status": "游戏服务器状态",
   "gameservers.server": "服务器",
   "gameservers.every_server": "所有服务器",

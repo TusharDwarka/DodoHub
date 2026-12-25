@@ -435,7 +435,7 @@ def check_widget_code(page, base):
         add = dialog.get_by_role("button", name="Trust and add")
         expect(add).to_be_enabled(timeout=15000)
         add.click()
-        expect(dialog.get_by_role("alert")).to_contain_text("DashHub isn't responsible", timeout=10000)
+        expect(dialog.get_by_role("alert")).to_contain_text("DodoHub isn't responsible", timeout=10000)
         dialog.get_by_role("button", name="Add anyway").click()
         page.wait_for_function("""() => window.DashHub.deck.value.pages[0].widgets.some((w) => w.type === "html" && w.shared === true
           && [...w.allow].sort().join(" ") === "https://hidden-884213.invalid https://later-884213.invalid https://reversed-884213.invalid wss://codes-884213.invalid")""", timeout=10000)
@@ -444,7 +444,7 @@ def check_widget_code(page, base):
         big = page.request.post(f"{base}/api/admin/widget-code/check", data={"code": json.dumps({"dashhub_widget": 1, "widget": {"type": "text", "text": "y" * 300_000}})})
         assert big.status == 400 and "too big" in big.text(), big.text()
         newer = page.request.post(f"{base}/api/admin/widget-code/check", data={"code": {"dashhub_widget": 9, "widget": {"type": "text"}}})
-        assert newer.status == 400 and "newer DashHub" in newer.text(), newer.text()
+        assert newer.status == 400 and "newer DodoHub" in newer.text(), newer.text()
         shared = page.request.post(f"{base}/api/admin/widget-code/check", data={"code": {"dashhub_widget": 1, "widget": {"type": "html", "html": "<b>shared 270431</b>"}}}).json()
         assert shared["html"] and shared["widget"]["shared"] is True, shared
         assert page.request.put(writes, data={**fixture, "pages": [{**fixture["pages"][0], "widgets": [{**shared["widget"], "x": 0, "y": 0}]}]}).ok

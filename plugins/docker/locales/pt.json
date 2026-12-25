@@ -8,7 +8,7 @@
   "docker.running": "Em execução",
   "docker.restart_a_container": "Reiniciar um contêiner",
   "docker.check_the_host": "Confira o host do Docker: ele começa com unix://, npipe://, tcp://, http:// ou https://.",
-  "docker.cant_open_the_socket": "O DashHub não tem permissão para abrir o socket do Docker. Adicione o usuário dele ao grupo docker ou use um proxy do socket.",
+  "docker.cant_open_the_socket": "O DodoHub não tem permissão para abrir o socket do Docker. Adicione o usuário dele ao grupo docker ou use um proxy do socket.",
   "docker.not_docker": "Este endereço não responde como o Docker. Confira o host do Docker.",
   "docker.server_error": "O Docker teve um erro. Tente de novo em instantes.",
   "docker.isnt_answering": "O Docker não responde. Confira se ele está rodando e se o host do Docker está certo.",

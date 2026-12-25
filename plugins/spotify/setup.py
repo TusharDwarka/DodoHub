@@ -27,7 +27,7 @@ def page(plugin, error=""):
     one = (f'<p>{escape(t("spotify.setup_step1_text"))}</p>'
            f'<div class="row"><a class="btn primary" href="{DASHBOARD}" target="_blank" rel="noopener noreferrer">'
            f'{escape(t("spotify.open_the_dashboard"))}</a></div>'
-           + copy(t("spotify.app_name"), "DashHub")
+           + copy(t("spotify.app_name"), "DodoHub")
            + copy(t("spotify.app_description"), t("spotify.app_description_value"))
            + copy(t("spotify.redirect_uri"), redirect)
            + f'<p>{escape(t("spotify.setup_step1_end"))}</p>')

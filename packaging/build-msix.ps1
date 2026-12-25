@@ -59,13 +59,13 @@ $real = Test-Path -LiteralPath $identityFile
 if ($real) {
     $identity = Get-Content -Raw -Encoding UTF8 $identityFile | ConvertFrom-Json
 } else {
-    $identity = [pscustomobject]@{ name = "DashHub.LocalTest"; publisher = "CN=DashHub Local Test"; publisherDisplayName = "DashHub local test"; displayName = "DashHub" }
+    $identity = [pscustomobject]@{ name = "DodoHub.LocalTest"; publisher = "CN=DodoHub Local Test"; publisherDisplayName = "DodoHub local test"; displayName = "DodoHub" }
 }
 foreach ($key in "name", "publisher", "publisherDisplayName", "displayName") {
     if (-not $identity.$key) { throw "packaging\msix\identity.json: $key is missing." }
 }
 
-$exe = Join-Path $tauri "target\release\dashhub.exe"
+$exe = Join-Path $tauri "target\release\dodohub.exe"
 $server = Join-Path $tauri "resources\server"
 foreach ($needed in $exe, (Join-Path $server "dashhub-server.exe")) {
     if (-not (Test-Path -LiteralPath $needed)) { throw "$needed is missing: run without -SkipBuild." }
@@ -92,20 +92,20 @@ $manifest = $manifest.Replace("{resources}", $resources)
 [IO.File]::WriteAllText((Join-Path $stage "AppxManifest.xml"), $manifest, (New-Object Text.UTF8Encoding $false))
 
 $label = if ($real) { "" } else { "_test-identity" }
-$package = Join-Path $out "DashHub_$($Version)_x64$label.msix"
+$package = Join-Path $out "DodoHub_$($Version)_x64$label.msix"
 Invoke-Step (Find-SdkTool "makeappx.exe") @("pack", "/o", "/h", "SHA256", "/d", $stage, "/p", $package) $repo
 
 if ($TestSign) {
     $cert = Get-ChildItem Cert:\CurrentUser\My | Where-Object { $_.Subject -eq $identity.publisher -and $_.HasPrivateKey -and $_.NotAfter -gt (Get-Date) } | Select-Object -First 1
     if (-not $cert) {
-        $cert = New-SelfSignedCertificate -Type Custom -Subject $identity.publisher -FriendlyName "DashHub MSIX local test" -KeyUsage DigitalSignature `
+        $cert = New-SelfSignedCertificate -Type Custom -Subject $identity.publisher -FriendlyName "DodoHub MSIX local test" -KeyUsage DigitalSignature `
             -CertStoreLocation Cert:\CurrentUser\My -TextExtension @("2.5.29.37={text}1.3.6.1.5.5.7.3.3", "2.5.29.19={text}")
     }
     $signed = $package -replace "\.msix$", "_test-signed.msix"
     Copy-Item -LiteralPath $package -Destination $signed -Force
     $signtool = Find-SdkTool "signtool.exe"
     Invoke-Step $signtool @("sign", "/fd", "SHA256", "/sha1", $cert.Thumbprint, $signed) $repo
-    $cer = Join-Path $out "DashHub-local-test.cer"
+    $cer = Join-Path $out "DodoHub-local-test.cer"
     Export-Certificate -Cert $cert -FilePath $cer | Out-Null
     Write-Host ""
     Write-Host "Test package: $signed"

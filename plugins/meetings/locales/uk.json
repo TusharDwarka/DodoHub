@@ -1,6 +1,6 @@
 {
   "meetings.name": "Відеодзвінки",
-  "meetings.description": "Мікрофон, камера, піднята рука й вихід у Microsoft Teams, Zoom і Google Meet. DashHub надсилає сполучення клавіш кожного застосунку в його вікно й розпізнає дзвінок за застосунками, що використовують мікрофон і камеру.",
+  "meetings.description": "Мікрофон, камера, піднята рука й вихід у Microsoft Teams, Zoom і Google Meet. DodoHub надсилає сполучення клавіш кожного застосунку в його вікно й розпізнає дзвінок за застосунками, що використовують мікрофон і камеру.",
   "meetings.app": "Застосунок",
   "meetings.the_current_call": "Поточний дзвінок",
   "meetings.teams": "Microsoft Teams",

@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "Auch abspielen auf",
   "soundboard.also_play_on_help": "Eine zweite Ausgabe, die ebenfalls jeden Sound abspielt. Standardmäßig die Audioausgabe des PCs (dein Headset), damit du hörst, was die anderen hören.",
   "soundboard.folder": "Sound-Ordner",
-  "soundboard.folder_help": "Leer lassen, um den eigenen Ordner von DashHub zu verwenden. Die Taste „Sound-Ordner“ öffnet ihn, leg deine Dateien dort ab: MP3, WAV, OGG, FLAC, M4A.",
+  "soundboard.folder_help": "Leer lassen, um den eigenen Ordner von DodoHub zu verwenden. Die Taste „Sound-Ordner“ öffnet ihn, leg deine Dateien dort ab: MP3, WAV, OGG, FLAC, M4A.",
   "soundboard.the_pcs_microphone": "Standardmikrofon des PCs",
   "soundboard.the_pcs_sound_output": "Audioausgabe des PCs",
   "soundboard.nowhere_else": "Nirgendwo sonst",

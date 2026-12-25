@@ -35,7 +35,7 @@
   "logic.keep_your_finger_down_for_the": "Parmağını aşağıda \"Uzun basma süresi\"nde ayarlanan süre boyunca basılı tut.",
   "logic.two_quick_taps_when_this_list": "Art arda iki hızlı dokunuş. Bu liste boş değilken tek dokunuş, ikinci bir dokunuş gelip gelmediğini görmek için çeyrek saniye bekler.",
   "logic.actions": "Eylemler",
-  "logic.when_dashhub_starts": "DashHub başladığında",
+  "logic.when_dashhub_starts": "DodoHub başladığında",
   "logic.no_automations": "Otomasyon yok",
   "logic.automation_on": "Otomasyon açık",
   "logic.condition_to_pick_2": "Seçilecek koşul",

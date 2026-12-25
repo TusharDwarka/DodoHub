@@ -7,7 +7,7 @@
   "streamerbot.password": "密码",
   "streamerbot.password_help": "仅当你在 Streamer.bot 的 WebSocket 服务器中开启了身份验证时填写。",
   "streamerbot.events_to_follow": "要关注的事件",
-  "streamerbot.events_to_follow_help": "未选择时，DashHub 会关注常见提醒：关注、订阅、赠送、打赏、突袭和订单。当 DashHub 自己的 Twitch 和 YouTube 扩展开启时，会排除 Twitch 和 YouTube 的事件，以免重复显示。",
+  "streamerbot.events_to_follow_help": "未选择时，DodoHub 会关注常见提醒：关注、订阅、赠送、打赏、突袭和订单。当 DodoHub 自己的 Twitch 和 YouTube 扩展开启时，会排除 Twitch 和 YouTube 的事件，以免重复显示。",
   "streamerbot.show_events_as_banners": "以横幅显示事件",
   "streamerbot.show_events_as_banners_help": "所有事件仍会记入历史。",
   "streamerbot.event_history": "Streamer.bot 事件",

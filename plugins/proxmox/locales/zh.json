@@ -8,7 +8,7 @@
   "proxmox.token": "令牌密钥",
   "proxmox.token_help": "在 Proxmox 中打开 Datacenter、Permissions、API Tokens，添加一个名为 dashhub 的令牌。然后在 Permissions 中为它在 / 上授予 PVEAuditor 角色以查看虚拟机和容器，并在 /vms 上授予 PVEVMUser 角色以使用按钮。复制只显示一次的密钥。它只保存在这台电脑上，只会发送给你的服务器。",
   "proxmox.self_signed": "接受自签名证书",
-  "proxmox.self_signed_help": "Proxmox 自带一个只有它自己担保的证书。如果这个地址是你家庭网络中自己的服务器，请勾选。勾选后 DashHub 无法分辨你的服务器和中途的冒充者，因此对于不在家中的服务器请不要勾选。",
+  "proxmox.self_signed_help": "Proxmox 自带一个只有它自己担保的证书。如果这个地址是你家庭网络中自己的服务器，请勾选。勾选后 DodoHub 无法分辨你的服务器和中途的冒充者，因此对于不在家中的服务器请不要勾选。",
   "proxmox.guests": "Proxmox 虚拟机和容器",
   "proxmox.only_running": "只显示运行中的",
   "proxmox.running": "运行中",

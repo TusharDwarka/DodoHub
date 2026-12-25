@@ -3,17 +3,13 @@ import { useId, useLayoutEffect, useRef, useState } from "preact/hooks";
 import { t } from "../core/i18n";
 import { Icon } from "../core/icons";
 import { deck, light, say } from "../core/store";
-import { asLook, contrast, fontFace, fontOf, FONTS, LOOK_BYTES, readLook, slug, type Look, type Palette, type Theme } from "../core/theme";
+import { asLook, BASE, fontFace, fontOf, FONTS, LOOK_BYTES, readLook, sceneImage, SCENES, slug, textContrast, type Look, type Palette, type Theme } from "../core/theme";
 import { setEditorAccent } from "../core/server";
 import { dialog, fetchShare, fontFor, mutate, packLook, systemFonts, uploadFont, useFont } from "./model";
 import { CssField } from "./Code";
 import { ColorPop, Modal, Select, Track } from "./ui";
 
 const DEFAULT_ACCENT = "#6b1a22";
-const BASE: Record<"dark" | "light", Palette> = {
-	dark: { ground: "#0a0607", tile: "#1a1314", text: "#d8d0cd" },
-	light: { ground: "#dcd5d1", tile: "#ebe6e3", text: "#26211f" },
-};
 
 export const builtinLooks = signal<Look[] | null>(null);
 export const themesWanted = signal(false);
@@ -37,7 +33,7 @@ const builtinIds = () => new Set((builtinLooks.value ?? []).map((l) => l.id));
 export const savedLooks = () => (deck.value?.themes ?? []).map(asLook).filter((l): l is Look => !!l && !builtinIds().has(l.id));
 const currentLook = () => asLook(deck.value?.theme.look);
 const isSaved = (look?: Look) => !!look && (deck.value?.themes ?? []).some((l) => l?.id === look.id) && !builtinIds().has(look.id);
-const BUILTIN_NAMES: Record<string, string> = { ink: "Ink", moss: "Moss", paper: "Paper", terminal: "Terminal", glass: "Glass" };
+const BUILTIN_NAMES: Record<string, string> = { lagoon: "Lagoon", lemorne: "Le Morne", chamarel: "Chamarel", pieterboth: "Pieter Both", ink: "Ink", moss: "Moss", paper: "Paper", terminal: "Terminal", glass: "Glass" };
 export const lookName = (look?: Look) =>
 	!look ? t("settings.theme_default") : BUILTIN_NAMES[look.id] === look.name && builtinIds().has(look.id) ? t(`settings.theme_name_${look.id}`) : look.name;
 
@@ -237,7 +233,7 @@ function CssAsk() {
 	);
 }
 
-// Shared themes come through the DashHub server, which keeps the list a few minutes: the store opens without waiting on the market.
+// Shared themes come through the DodoHub server, which keeps the list a few minutes: the store opens without waiting on the market.
 const community = signal<Look[] | "failed" | null>(null);
 let communityAsked = 0;
 function loadCommunity() {
@@ -378,6 +374,8 @@ export function LookThumb({ look, mode, big }: { look?: Look; mode?: "dark" | "l
 				"--la": look?.accent ?? DEFAULT_ACCENT,
 				"--lr": `${big ? Math.round(r * 0.6) : Math.max(r ? 1 : 0, Math.round(r / 3))}px`,
 				"--lo": look?.opacity ?? 1,
+				"--lgloss": look?.gloss ?? 0,
+				...(look?.scene ? { "--lscene": sceneImage(look, at, p) } : {}),
 				fontFamily: fontOf(look) || undefined,
 			}}>
 			{face && <style>{face}</style>}
@@ -815,6 +813,24 @@ function FontField({ look, set }: { look: Look; set: (patch: Partial<Look>) => v
 	);
 }
 
+// What the glass sits over. A background photo, when there is one, takes its place.
+function ScenePick({ look, mode, set }: { look: Look; mode: "dark" | "light"; set: (patch: Partial<Look>) => void }) {
+	return (
+		<div class="look-scenes" role="group" aria-label={t("settings.theme_scene")}>
+			{["", ...Object.keys(SCENES)].map((id) => {
+				const on = (look.scene ?? "") === id;
+				const p = look[mode] ?? BASE[mode];
+				return (
+					<button type="button" key={id} class={`look-scene${on ? " on" : ""}`} aria-pressed={on} onClick={() => set({ scene: id || undefined })}>
+						<span aria-hidden="true" style={{ background: `${id ? `${sceneImage({ ...look, scene: id }, mode, p)} center / cover, ` : ""}${p.ground}` }} />
+						{t(id ? `settings.theme_scene_${id}` : "settings.theme_scene_none")}
+					</button>
+				);
+			})}
+		</div>
+	);
+}
+
 function Slider({ label, text, ...rest }: { label: string; text: string; value: number; min: number; max: number; step: number; onChange: (v: number) => void }) {
 	return (
 		<div class="look-slider">
@@ -843,7 +859,7 @@ function LookDialog({ look }: { look: Look }) {
 	const set = (patch: Partial<Look>) => updateLook(look.id, (l) => ({ ...l, ...patch }));
 	const p = look[mode] ?? BASE[mode];
 	const paint = (key: keyof Palette, c: string) => updateLook(look.id, (l) => ({ ...l, [mode]: { ...(l[mode] ?? BASE[mode]), [key]: c } }));
-	const hard = Math.min(contrast(p.text, p.tile), contrast(p.text, p.ground)) < 4.5;
+	const hard = textContrast(look, mode, p) < 4.5;
 	const close = (e: Event) => (e.currentTarget as HTMLElement).closest("dialog")?.close();
 	return (
 		<Modal
@@ -914,6 +930,11 @@ function LookDialog({ look }: { look: Look }) {
 							))}
 						</div>
 					</div>
+					<div class="look-group">
+						<h4>{t("settings.theme_scene")}</h4>
+						<ScenePick look={look} mode={mode} set={set} />
+						<p class="hint">{t("settings.theme_scene_hint")}</p>
+					</div>
 					<div class="look-group" role="group" aria-label={t("settings.theme_group_text")}>
 						<h4 aria-hidden="true">{t("settings.theme_group_text")}</h4>
 						<FontField look={look} set={set} />
@@ -947,6 +968,15 @@ function LookDialog({ look }: { look: Look }) {
 								max={24}
 								step={1}
 								onChange={(v) => set({ blur: Math.round(v) })}
+							/>
+							<Slider
+								label={t("settings.theme_gloss")}
+								text={look.gloss ? `${Math.round(look.gloss * 100)} %` : t("settings.theme_blur_off")}
+								value={look.gloss ?? 0}
+								min={0}
+								max={1}
+								step={0.05}
+								onChange={(v) => set({ gloss: Math.round(v * 20) / 20 })}
 							/>
 						</div>
 						<p class="hint">{t("settings.theme_blur_hint")}</p>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
-  <title id="title">DashHub</title>
+  <title id="title">DodoHub</title>
   <desc id="desc">Four rounded dashboard widgets, alternating red and slate gray on a charcoal rounded square.</desc>
   <defs>
     <linearGradient id="base" x1="0" y1="0" x2="0.16" y2="1" gradientUnits="objectBoundingBox">

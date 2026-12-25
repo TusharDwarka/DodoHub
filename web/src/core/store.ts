@@ -7,7 +7,7 @@ import { askPin } from "./numpad";
 import type { Cond, State } from "./logic";
 import { activeProfile, landingPage, pagesOf, restoreChoice, START, switchProfile, type Choice, type Profile } from "./profiles";
 import { flat, flatten, RELATIVE, shift } from "./oklch";
-import { asLook, customSheet, lightAt, lookSheet, pickAccent, plainColor, type Look, type Theme } from "./theme";
+import { asLook, customSheet, lightAt, isGlass, lookSheet, pickAccent, plainColor, type Look, type Theme } from "./theme";
 
 export type Action = { do: string; [key: string]: any };
 export type Rule = {
@@ -346,7 +346,7 @@ export async function api<T = any>(method: string, url: string, body?: unknown, 
 	const res = await fetch(url, {
 		method,
 		signal,
-		headers: { ...(body === undefined ? {} : { "Content-Type": "application/json" }), ...(by ? { "X-DashHub-By": by } : {}) },
+		headers: { ...(body === undefined ? {} : { "Content-Type": "application/json" }), ...(by ? { "X-DodoHub-By": by } : {}) },
 		body: body === undefined ? undefined : JSON.stringify(body),
 	}).catch((e) => {
 		// A fetch that never reached the PC: the browser's own wording ("Failed to fetch") says nothing to the owner.
@@ -711,7 +711,7 @@ export function connect(sounds = false) {
 	else tellScreen();
 }
 
-// A proxy whose DashHub is restarting answers with an error page: loaded in place of the Hub, nothing would ever leave it.
+// A proxy whose DodoHub is restarting answers with an error page: loaded in place of the Hub, nothing would ever leave it.
 function resume() {
 	if (!refusedAway) return;
 	refusedAway = false;
@@ -1071,10 +1071,13 @@ export const lookOverride = computed(() => asLook((state.value as any).flow_them
 const lookStyle = document.head.appendChild(document.createElement("style"));
 const customStyle = document.head.appendChild(document.createElement("style"));
 const SAFE = new URLSearchParams(location.search).has("safe");
+// A blur behind every tile is too much for a Nest Hub: it gets the same glass, clear instead of frosted.
+export const CAST = /CrKey|Nest ?Hub|Cast/i.test(navigator.userAgent);
 effect(() => {
 	const look = editing.value ? asLook(deck.value?.theme.look) : (lookOverride.value ?? asLook(deck.value?.theme.look));
 	// ?safe drops the theme too: it is the way back from one that left the page unreadable.
-	const css = SAFE ? "" : lookSheet(look, editing.value);
+	const css = SAFE ? "" : lookSheet(look && CAST ? { ...look, blur: 0 } : look, editing.value);
+	document.documentElement.toggleAttribute("data-glass", !SAFE && isGlass(look));
 	if (lookStyle.textContent !== css) lookStyle.textContent = css;
 });
 effect(() => {

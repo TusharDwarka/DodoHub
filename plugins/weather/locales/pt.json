@@ -27,7 +27,7 @@
   "weather.weather_in_city_open_the_forecast": "Clima em {city}, abrir a previsão",
   "weather.weather_not_set_up": "Clima não configurado",
   "weather.no_forecast": "Ainda sem previsão",
-  "weather.no_forecast_hint": "Não é possível lê-la agora. O DashHub tenta de novo sozinho.",
+  "weather.no_forecast_hint": "Não é possível lê-la agora. O DodoHub tenta de novo sozinho.",
   "weather.feels_like": "Sensação",
   "weather.humidity": "Umidade",
   "weather.wind": "Vento",

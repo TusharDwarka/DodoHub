@@ -1,7 +1,7 @@
 import type { MakeFixture } from "../fixture";
 
 const make: MakeFixture = () => {
-	const cfg = (game: string) => `"DashHub"\n{\n\t"uri" "http://127.0.0.1:8000/p/gamestate/gsi"\n\t"timeout" "5.0"\n\t"auth"\n\t{\n\t\t"token" "${game}-sample-token"\n\t}\n}\n`;
+	const cfg = (game: string) => `"DodoHub"\n{\n\t"uri" "http://127.0.0.1:8000/p/gamestate/gsi"\n\t"timeout" "5.0"\n\t"auth"\n\t{\n\t\t"token" "${game}-sample-token"\n\t}\n}\n`;
 	const cs2 = {
 		game: "cs2",
 		title: "Counter-Strike 2",

@@ -12,7 +12,7 @@
 
 ## Checklist
 
-- [ ] I ran the checks for what I touched ([CONTRIBUTING.md](https://github.com/alexistb2904/DashHub/blob/main/CONTRIBUTING.md#checks)).
+- [ ] I ran the checks for what I touched ([CONTRIBUTING.md](https://github.com/TusharDwarka/DodoHub/blob/main/CONTRIBUTING.md#checks)).
 - [ ] New logic comes with a test.
 - [ ] New text is in every language, or I said below which ones are missing.
 - [ ] A breaking plugin API change is logged in `docs/plugin-api-breaks.json`.

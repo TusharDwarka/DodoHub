@@ -12,7 +12,7 @@ from dashhub.api import Plugin, action, field
 
 DISCOVERY = "https://all.api.radio-browser.info/json/servers"
 SERVER = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)*\.radio-browser\.info")
-HEADERS = {"User-Agent": "DashHub-radio/1.0 (+https://github.com/alexistb2904/DashHub)"}
+HEADERS = {"User-Agent": "DodoHub-radio/1.0 (+https://github.com/TusharDwarka/DodoHub)"}
 STREAM = re.compile(r"https?://\S+")
 TITLE = re.compile(rb"StreamTitle='(.*?)';", re.S)
 MAX_FAVORITES = 60

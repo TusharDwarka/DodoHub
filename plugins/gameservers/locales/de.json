@@ -2,7 +2,7 @@
   "gameservers.name": "Spielserver",
   "gameservers.description": "Zeigt, wer auf deinen Minecraft- und Steam-Servern spielt, mit Karte und Ping.",
   "gameservers.servers": "Zu überwachende Server",
-  "gameservers.servers_help": "Einer pro Zeile: eine Adresse oder \"Name | Adresse\". Standard ist Minecraft Java. Hänge \"| source\" an für einen Steam-Server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) und gib seinen Query-Port an. Gib den Port an, wenn er vom üblichen abweicht (25565 für Minecraft, 27015 für Steam), denn SRV-Einträge werden nicht ausgewertet. DashHub fragt jeden Server von diesem PC aus ab und sendet sonst nichts.",
+  "gameservers.servers_help": "Einer pro Zeile: eine Adresse oder \"Name | Adresse\". Standard ist Minecraft Java. Hänge \"| source\" an für einen Steam-Server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) und gib seinen Query-Port an. Gib den Port an, wenn er vom üblichen abweicht (25565 für Minecraft, 27015 für Steam), denn SRV-Einträge werden nicht ausgewertet. DodoHub fragt jeden Server von diesem PC aus ab und sendet sonst nichts.",
   "gameservers.status": "Spielserver-Status",
   "gameservers.server": "Server",
   "gameservers.every_server": "Alle Server",

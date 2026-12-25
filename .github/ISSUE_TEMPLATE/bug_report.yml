@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. Search the [open issues](https://github.com/alexistb2904/DashHub/issues) first, it may be known already. A security problem goes through [SECURITY.md](https://github.com/alexistb2904/DashHub/blob/main/SECURITY.md) instead.
+        Thanks for taking the time. Search the [open issues](https://github.com/TusharDwarka/DodoHub/issues) first, it may be known already. A security problem goes through [SECURITY.md](https://github.com/TusharDwarka/DodoHub/blob/main/SECURITY.md) instead.
   - type: textarea
     id: what
     attributes:
@@ -37,7 +37,7 @@ body:
         - The Android app (Companion)
         - Casting to a Nest Hub or a TV
         - Stream Deck
-        - DashHub Server
+        - DodoHub Server
         - Install or update
         - Something else
     validations:
@@ -51,7 +51,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: DashHub version
+      label: DodoHub version
       description: In Settings, Updates.
       placeholder: "0.4.8"
     validations:
@@ -66,7 +66,7 @@ body:
         - macOS (Apple silicon)
         - macOS (Intel)
         - Linux
-        - DashHub Server (Docker)
+        - DodoHub Server (Docker)
     validations:
       required: true
   - type: input

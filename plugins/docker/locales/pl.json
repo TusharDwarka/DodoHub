@@ -8,7 +8,7 @@
   "docker.running": "Działające",
   "docker.restart_a_container": "Uruchom ponownie kontener",
   "docker.check_the_host": "Sprawdź host Dockera: zaczyna się od unix://, npipe://, tcp://, http:// lub https://.",
-  "docker.cant_open_the_socket": "DashHub nie może otworzyć gniazda Dockera. Dodaj jego użytkownika do grupy docker albo użyj proxy gniazda.",
+  "docker.cant_open_the_socket": "DodoHub nie może otworzyć gniazda Dockera. Dodaj jego użytkownika do grupy docker albo użyj proxy gniazda.",
   "docker.not_docker": "Ten adres nie odpowiada jak Docker. Sprawdź host Dockera.",
   "docker.server_error": "Docker zgłosił błąd. Spróbuj ponownie za chwilę.",
   "docker.isnt_answering": "Docker nie odpowiada. Sprawdź, czy działa i czy host Dockera jest poprawny.",

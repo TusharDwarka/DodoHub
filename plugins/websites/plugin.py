@@ -20,7 +20,7 @@ FAILS_TO_DOWN = 2     # consecutive failures before a site counts as down, so on
 RETRY = 15            # seconds before the check that confirms a first failure
 CERT_EVERY = 12 * 3600
 BODY_LIMIT = 1_000_000
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DashHub status check)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DodoHub status check)"}
 ACCEPT = {"ok": (200, 400), "strict": (200, 300), "answer": (100, 500)}
 DNS_ERROR = getattr(aiohttp, "ClientConnectorDNSError", ())  # aiohttp 3.11 and later
 

@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 BUILTIN = json.loads(Path(__file__).with_name("themes.json").read_text(encoding="utf-8"))
+DEFAULT = BUILTIN[0]
 _IDS = {t["id"] for t in BUILTIN}
 
 

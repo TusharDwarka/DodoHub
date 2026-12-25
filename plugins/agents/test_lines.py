@@ -319,7 +319,7 @@ async def shells(bench, repo, same, shell_diff, write, path, text):
 
 
 def opencode_waits():
-    """OpenCode must not write before DashHub has read the file."""
+    """OpenCode must not write before DodoHub has read the file."""
     if not shutil.which("node"):
         return
     folder = Path(tempfile.mkdtemp())

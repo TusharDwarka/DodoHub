@@ -454,7 +454,7 @@ export function removePage(index: number) {
 	const gone = deck.value?.pages[index];
 	if (!gone) return;
 	const kind = gone.target;
-	// The screens always keep one page. A Stream Deck can lose its last one: that takes DashHub off its keys.
+	// The screens always keep one page. A Stream Deck can lose its last one: that takes DodoHub off its keys.
 	if (!kind && deck.value!.pages.filter((p) => !p.target).length < 2) return say(t("editor.you_need_to_keep_at_least"));
 	mutate((d) => {
 		d.pages.splice(index, 1);
@@ -557,7 +557,7 @@ async function fontAnswer(res: Response | null, fallback: string): Promise<FontA
 	return typeof body.name === "string" && FONT_FILE.test(body.name) ? { name: body.name, family: String(body.family || fallback).slice(0, 40) } : { error: "settings.theme_font_error_type" };
 }
 
-// The fonts installed on the PC that runs DashHub, by family name.
+// The fonts installed on the PC that runs DodoHub, by family name.
 export const systemFonts = (): Promise<string[]> =>
 	fetch("/api/admin/fonts")
 		.then((r) => (r.ok ? r.json() : []))

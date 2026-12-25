@@ -539,7 +539,7 @@ class System(Plugin):
                     cards.append((total, luid, card))
             except Exception:
                 pass
-        # Windows gives the temperature by itself. NVIDIA's library holds 20 MB until DashHub closes, so it only loads for the rest.
+        # Windows gives the temperature by itself. NVIDIA's library holds 20 MB until DodoHub closes, so it only loads for the rest.
         if temps and not sensors and cards:
             await self._adapter_temperatures(cards)
         if sensors or temps and (not cards or any("NVIDIA" in card["name"] and luid not in self.gpu_measured for _, luid, card in cards)):

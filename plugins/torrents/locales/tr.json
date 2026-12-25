@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "{app} adresini seç veya yaz.",
   "torrents.check_the_address": "Adresi kontrol et. http://192.168.1.20:8080 gibi görünür.",
   "torrents.use_https": "Parolayı yolda kimse okuyamasın diye https:// veya ev ağındaki bir IP adresini kullan.",
-  "torrents.password_refused": "{app} kullanıcı adını veya parolayı reddetti. Çok fazla deneme engellenmene yol açabileceği için DashHub, sen ayarları kaydedene kadar yeniden denemez.",
+  "torrents.password_refused": "{app} kullanıcı adını veya parolayı reddetti. Çok fazla deneme engellenmene yol açabileceği için DodoHub, sen ayarları kaydedene kadar yeniden denemez.",
   "torrents.key_refused": "{app} API anahtarını reddetti. Araçlar, Seçenekler, Web Arayüzü (WebUI) bölümünde yenisini oluştur ve buraya kaydet. 5.2'den önceki sürümlerde kullanıcı adını ve parolayı kullan.",
   "torrents.needs_a_login": "{app} oturum açmanı istiyor. Kullanıcı adını ve parolayı gir.",
   "torrents.banned": "{app}, çok fazla hatalı paroladan sonra bu bilgisayarı engelliyor. Bir saat bekle veya {app} uygulamasını yeniden başlat, parolayı kontrol et, sonra ayarları kaydet.",

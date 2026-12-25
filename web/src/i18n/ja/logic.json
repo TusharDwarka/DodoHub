@@ -35,7 +35,7 @@
   "logic.keep_your_finger_down_for_the": "下の「長押しの時間」で設定した時間だけ指を離さずに押し続けます。",
   "logic.two_quick_taps_when_this_list": "すばやく 2 回タップします。このリストが空でない場合、1 回のタップでも 2 回目を待つため 0.25 秒遅れます。",
   "logic.actions": "アクション",
-  "logic.when_dashhub_starts": "DashHub の起動時",
+  "logic.when_dashhub_starts": "DodoHub の起動時",
   "logic.no_automations": "オートメーションはありません",
   "logic.automation_on": "オートメーション有効",
   "logic.condition_to_pick_2": "条件を選択",

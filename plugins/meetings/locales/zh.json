@@ -1,6 +1,6 @@
 {
   "meetings.name": "视频通话",
-  "meetings.description": "在 Microsoft Teams、Zoom 和 Google Meet 中静音、开关摄像头、举手和离开。DashHub 会把每个应用的快捷键发送到它的窗口，并根据正在使用麦克风和摄像头的应用判断通话。",
+  "meetings.description": "在 Microsoft Teams、Zoom 和 Google Meet 中静音、开关摄像头、举手和离开。DodoHub 会把每个应用的快捷键发送到它的窗口，并根据正在使用麦克风和摄像头的应用判断通话。",
   "meetings.app": "应用",
   "meetings.the_current_call": "当前通话",
   "meetings.teams": "Microsoft Teams",

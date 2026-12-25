@@ -37,7 +37,7 @@ STARS_EVERY = 1200
 MAX_STARS = 8
 STARS_DAYS = 8
 MAX_TITLE = 200
-LOW = 5  # requests left before DashHub waits for GitHub's reset time
+LOW = 5  # requests left before DodoHub waits for GitHub's reset time
 TOKEN = re.compile(r"[A-Za-z0-9_]{20,255}")
 REPO = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}/[A-Za-z0-9._-]{1,100}")
 PULL_PATH = re.compile(r"/[^/]+/[^/]+/(?:pull|issues)/\d+")
@@ -460,7 +460,7 @@ class GitHub(Plugin):
         return token
 
     def _headers(self, token):
-        headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "DashHub"}
+        headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "DodoHub"}
         if token:
             headers["Authorization"] = f"Bearer {token}"
         return headers
@@ -622,7 +622,7 @@ class GitHub(Plugin):
         asked = {r["id"] for r in reviews}
         red = {b["id"]: b["ci"] for b in branches}
         if self.seen_ci is None:
-            # what is already failing or waiting when DashHub starts gets no banner
+            # what is already failing or waiting when DodoHub starts gets no banner
             self.seen_ci, self.seen_reviews, self.seen_branches = ci, asked, red
             return
         failed = [p for p in prs if p["ci"] == "failure" and self.seen_ci.get(p["id"]) not in (None, "failure")]

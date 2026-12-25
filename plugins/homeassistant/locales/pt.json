@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "Luzes do cômodo",
   "homeassistant.setup_help": "Confira o endereço e crie um token no Home Assistant: clique no seu nome no canto inferior esquerdo, abra a aba Segurança e clique em Criar token, em Tokens de acesso de longa duração.",
   "homeassistant.insecure": "Aceitar um certificado autoassinado",
-  "homeassistant.insecure_help": "Só se você abre o Home Assistant com https:// e o navegador avisa sobre o certificado dele. O DashHub então não consegue mais diferenciar o seu servidor de um impostor no caminho, por isso deixe desativado para um endereço fora da sua casa.",
+  "homeassistant.insecure_help": "Só se você abre o Home Assistant com https:// e o navegador avisa sobre o certificado dele. O DodoHub então não consegue mais diferenciar o seu servidor de um impostor no caminho, por isso deixe desativado para um endereço fora da sua casa.",
   "homeassistant.untrusted_certificate": "O certificado deste Home Assistant não é confiável. Se for o seu próprio servidor, ative Aceitar um certificado autoassinado.",
   "homeassistant.use_http": "O Home Assistant não usa https aqui. Comece o endereço com http://.",
   "homeassistant.use_https": "O Home Assistant usa https aqui. Comece o endereço com https://.",

@@ -1,4 +1,4 @@
-"""The PCs linked to a DashHub server.
+"""The PCs linked to a DodoHub server.
 
 A PC pairs once with a one-time code the owner creates in the server's editor. From then on it keeps a mutually
 authenticated TLS connection open to the server. Each linked PC shows up in the editor as an extension of its own,
@@ -1161,7 +1161,7 @@ class LinkHub:
         pcs.sort(key=lambda p: (p["id"] != viewer, not p["online"], p["name"].lower()))
         screens = [{**d, "sources": self.sources.get(d["id"]), "showing": self.source_of(d["id"]) or "server"} if devices.SCREEN.fullmatch(d["id"]) else d
                    for d in devices.listed(self.app)]
-        out = {"server": {"name": self.app["settings"].get("server_name") or "DashHub Server", "devices": screens},
+        out = {"server": {"name": self.app["settings"].get("server_name") or "DodoHub Server", "devices": screens},
                "pcs": pcs, "denied": self.rules.denied(), "partners": dict(self.partners.map),
                "first_pc": next(iter(self.clients), None)}
         if viewer is not None:
@@ -1174,7 +1174,7 @@ class LinkHub:
         message = {"t": "overview", **self.overview(cid)} if grants["see_devices"] else {"t": "overview", "grants": grants,
                                                                                     "first_pc": next(iter(self.clients), None)}
         if grants["show"] and not grants["see_devices"]:
-            message["server"] = {"name": self.app["settings"].get("server_name") or "DashHub Server"}
+            message["server"] = {"name": self.app["settings"].get("server_name") or "DodoHub Server"}
         if self.overviews.get(cid) != message:
             self.overviews[cid] = message
             self.send(cid, message)

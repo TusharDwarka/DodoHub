@@ -122,7 +122,7 @@ def test_extensions():
     assert ids - {"gog", "xbox", "lutris", "riot", *windows} <= set(host.plugins), "the launchers every system can have"
     assert "steam" in RETIRED, "an update can leave the old plugins/steam behind"
     assert host.plugins["games"].folder.name == "game_launcher" and "games" not in host.extension_errors and not (paths.DATA / "ran").exists(), \
-        "an extension installed under an id DashHub now ships is not run"
+        "an extension installed under an id DodoHub now ships is not run"
     assert "weather_extra" in host.extension_errors, "any other broken extension still shows"
     assert ("xbox" in host.plugins) == (sys.platform == "win32")
     assert ("gog" in host.plugins) == (sys.platform in ("win32", "darwin"))

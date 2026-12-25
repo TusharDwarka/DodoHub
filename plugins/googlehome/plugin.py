@@ -469,7 +469,7 @@ class GoogleHome(Plugin):
         return "fr-FR" if i18n.current() == "fr" else "en-US"
 
     def _page(self, text, status=200):
-        return web.Response(text=f'<!doctype html><meta charset="utf-8"><title>DashHub · Google Home</title>'
+        return web.Response(text=f'<!doctype html><meta charset="utf-8"><title>DodoHub · Google Home</title>'
                                  f'<p style="font:16px/1.5 system-ui;max-width:640px;margin:40px auto">{html.escape(text)}</p>',
                             content_type="text/html", status=status)
 
@@ -839,7 +839,7 @@ class GoogleHome(Plugin):
     async def play_sound(self, speaker, url):
         cc = self._cast(speaker)
         if getattr(cc.status, "app_id", None) == DASHCAST:
-            # Playing through Cast would close DashHub on this screen, so the hub page plays it instead.
+            # Playing through Cast would close DodoHub on this screen, so the hub page plays it instead.
             self.host.publish("sound", {"url": url}, ips=[cc.cast_info.host])
             return
         await self.play_url(speaker, url, "audio/wav" if url.endswith(".wav") else "audio/mpeg")

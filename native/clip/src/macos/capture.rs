@@ -95,7 +95,7 @@ pub struct Feed {
 define_class!(
 	// SAFETY: NSObject has no subclassing requirements and Sink does not implement Drop.
 	#[unsafe(super(NSObject))]
-	#[name = "DashHubClipSink"]
+	#[name = "DodoHubClipSink"]
 	#[ivars = Feed]
 	struct Sink;
 

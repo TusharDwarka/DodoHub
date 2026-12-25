@@ -259,7 +259,7 @@ async def main():
     found = json.loads((await plugin._stations(Req(q="fip"))).text)
     assert [s["value"] for s in found] == ["fip", "jazz"] and found[0]["label"] == "FIP" and not found[0]["favorite"]
     search = [c for c in http.calls if c[0].endswith("/search")][-1]
-    assert search[1]["name"] == "fip" and search[1]["hidebroken"] == "true" and "DashHub" in search[2]["User-Agent"]
+    assert search[1]["name"] == "fip" and search[1]["hidebroken"] == "true" and "DodoHub" in search[2]["User-Agent"]
     assert plugin.servers == ["de1.api.radio-browser.info"]
 
     await plugin.favorite("fip")

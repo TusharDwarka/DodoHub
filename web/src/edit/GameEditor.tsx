@@ -324,7 +324,7 @@ function Reset({ on, clear }: { on: boolean; clear: () => void }) {
 	);
 }
 
-// A picture just uploaded is one of DashHub's photos until the games are saved, a saved one is served by the library.
+// A picture just uploaded is one of DodoHub's photos until the games are saved, a saved one is served by the library.
 function ArtSlot({ base, game, from, kind, name, saved, set }: { base: string; game: Game; from: string; kind: Kind; name?: string; saved: boolean; set: (v: string) => void }) {
 	const { busy, add, picker, pick, dropped } = usePhotoUpload(false, ([n]) => set(n));
 	const v: Record<string, string> = game.art ? { v: game.art } : {};

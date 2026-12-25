@@ -41,7 +41,7 @@ def register(ctx):
         sender = _send({"hook_event_name": "PreToolUse", "session_id": sid(kwargs), "tool_name": kwargs.get("tool_name", ""),
                         "tool_input": kwargs.get("args") or {}})
         if re.search(r"write|edit|patch|terminal|shell|bash", str(kwargs.get("tool_name", "")), re.I):
-            # DashHub reads the file before the tool changes it.
+            # DodoHub reads the file before the tool changes it.
             sender.join(1)
 
     def post_tool_call(**kwargs):

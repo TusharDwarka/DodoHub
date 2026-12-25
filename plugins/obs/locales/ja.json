@@ -5,7 +5,7 @@
   "obs.address_help": "OBS がこの PC で動いている場合は 127.0.0.1 です。",
   "obs.port": "ポート",
   "obs.password": "パスワード",
-  "obs.password_help": "OBS の [ツール] > [WebSocket サーバー設定] > [接続情報を表示] で確認できます。OBS がこの PC で動いている場合は空欄のままにしてください。DashHub が OBS の保存したパスワードを読み取ります。",
+  "obs.password_help": "OBS の [ツール] > [WebSocket サーバー設定] > [接続情報を表示] で確認できます。OBS がこの PC で動いている場合は空欄のままにしてください。DodoHub が OBS の保存したパスワードを読み取ります。",
   "obs.scenes": "OBS のシーン",
   "obs.current_scene": "現在のシーン",
   "obs.scene": "シーン",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "停止のリクエストなしに OBS が配信を終了しました。接続を確認してください。",
   "obs.password_refused": "OBS がパスワードを拒否しました",
   "obs.check_the_password": "[拡張機能] の [OBS Studio] で確認してください。",
-  "obs.setup_help": "OBS の [ツール] > [WebSocket サーバー設定] を開き、[WebSocket サーバーを有効にする] にチェックを入れてください。OBS がこの PC で動いている場合、DashHub がパスワードを自動で読み取ります。"
+  "obs.setup_help": "OBS の [ツール] > [WebSocket サーバー設定] を開き、[WebSocket サーバーを有効にする] にチェックを入れてください。OBS がこの PC で動いている場合、DodoHub がパスワードを自動で読み取ります。"
 }

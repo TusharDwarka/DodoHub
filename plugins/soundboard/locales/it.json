@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "Riproduci anche su",
   "soundboard.also_play_on_help": "Una seconda uscita che riproduce anche ogni suono. Di default l'uscita audio del PC (le tue cuffie), così senti quello che sentono gli altri.",
   "soundboard.folder": "Cartella dei suoni",
-  "soundboard.folder_help": "Lasciala vuota per usare la cartella di DashHub. Il pulsante Cartella dei suoni la apre: trascina lì i tuoi file MP3, WAV, OGG, FLAC, M4A.",
+  "soundboard.folder_help": "Lasciala vuota per usare la cartella di DodoHub. Il pulsante Cartella dei suoni la apre: trascina lì i tuoi file MP3, WAV, OGG, FLAC, M4A.",
   "soundboard.the_pcs_microphone": "Il microfono predefinito del PC",
   "soundboard.the_pcs_sound_output": "L'uscita audio del PC",
   "soundboard.nowhere_else": "Da nessun'altra parte",

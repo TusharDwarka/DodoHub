@@ -8,7 +8,7 @@
   "docker.running": "Lancés",
   "docker.restart_a_container": "Redémarrer un conteneur",
   "docker.check_the_host": "Vérifie l'hôte Docker. Il commence par unix://, npipe://, tcp://, http:// ou https://.",
-  "docker.cant_open_the_socket": "DashHub n'a pas le droit d'ouvrir le socket Docker. Ajoute son utilisateur au groupe docker, ou passe par un proxy de socket.",
+  "docker.cant_open_the_socket": "DodoHub n'a pas le droit d'ouvrir le socket Docker. Ajoute son utilisateur au groupe docker, ou passe par un proxy de socket.",
   "docker.not_docker": "Cette adresse ne répond pas comme Docker. Vérifie l'hôte Docker.",
   "docker.server_error": "Docker a eu une erreur. Réessaie dans un instant.",
   "docker.isnt_answering": "Docker ne répond pas. Vérifie qu'il tourne et que l'hôte Docker est bon.",

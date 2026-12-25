@@ -35,7 +35,7 @@
   "logic.keep_your_finger_down_for_the": "Тримайте палець стільки, скільки задано нижче в «Тривалість довгого натискання».",
   "logic.two_quick_taps_when_this_list": "Два швидкі дотики. Якщо цей список не порожній, одиночний дотик чекає чверть секунди, чи не буде другого.",
   "logic.actions": "Дії",
-  "logic.when_dashhub_starts": "Коли запускається DashHub",
+  "logic.when_dashhub_starts": "Коли запускається DodoHub",
   "logic.no_automations": "Автоматизацій немає",
   "logic.automation_on": "Автоматизацію ввімкнено",
   "logic.condition_to_pick_2": "Виберіть умову",

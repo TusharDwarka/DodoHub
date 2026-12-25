@@ -4,7 +4,7 @@
   "uptimekuma.address": "Uptime Kuma のアドレス",
   "uptimekuma.address_help": "Uptime Kuma を開くときのアドレスです。例: http://192.168.1.10:3001",
   "uptimekuma.slug": "ステータスページ",
-  "uptimekuma.slug_help": "Uptime Kuma で Status Pages を開き、表示したいモニターを入れたページを作成します。アドレスの末尾を入力してください。http://192.168.1.10:3001/status/home なら home です。DashHub はこの公開ページだけを読み取ります。",
+  "uptimekuma.slug_help": "Uptime Kuma で Status Pages を開き、表示したいモニターを入れたページを作成します。アドレスの末尾を入力してください。http://192.168.1.10:3001/status/home なら home です。DodoHub はこの公開ページだけを読み取ります。",
   "uptimekuma.monitors": "Uptime Kuma のモニター",
   "uptimekuma.only_down": "要確認のモニターだけ",
   "uptimekuma.up_now": "稼働中のモニター",

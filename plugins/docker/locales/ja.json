@@ -8,7 +8,7 @@
   "docker.running": "実行中",
   "docker.restart_a_container": "コンテナを再起動",
   "docker.check_the_host": "Docker ホストを確認してください。unix://、npipe://、tcp://、http://、https:// のいずれかで始まります。",
-  "docker.cant_open_the_socket": "DashHub には Docker ソケットを開く権限がありません。ユーザーを docker グループに追加するか、ソケットプロキシを使ってください。",
+  "docker.cant_open_the_socket": "DodoHub には Docker ソケットを開く権限がありません。ユーザーを docker グループに追加するか、ソケットプロキシを使ってください。",
   "docker.not_docker": "このアドレスは Docker として応答しません。Docker ホストを確認してください。",
   "docker.server_error": "Docker でエラーが起きました。少ししてからもう一度お試しください。",
   "docker.isnt_answering": "Docker が応答しません。動いているか、Docker ホストが正しいかを確認してください。",

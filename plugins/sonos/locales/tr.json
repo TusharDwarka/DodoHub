@@ -4,7 +4,7 @@
   "sonos.description": "Sonos hoparlörlerinde çalanlar, kapak görselleri, her odanın ses düzeyi ve gruplarla, yerel ağında.",
   "sonos.setup_help": "Aynı ağdaki hoparlörler kendiliğinden bulunur. Oturum açmak gerekmez.",
   "sonos.addresses": "Hoparlör adresleri",
-  "sonos.addresses_help": "Hiç hoparlör görünmezse birinin IP adresini ekle. Sonos uygulamasında Ayarlar, Sistem, Sistemim Hakkında bölümünde görünür. DashHub diğerlerini ondan bulur.",
+  "sonos.addresses_help": "Hiç hoparlör görünmezse birinin IP adresini ekle. Sonos uygulamasında Ayarlar, Sistem, Sistemim Hakkında bölümünde görünür. DodoHub diğerlerini ondan bulur.",
   "sonos.player": "Sonos oynatıcısı",
   "sonos.rooms": "Sonos odaları",
   "sonos.rooms_shown": "Gösterilen odalar",

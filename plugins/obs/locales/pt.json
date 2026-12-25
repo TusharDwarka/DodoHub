@@ -5,7 +5,7 @@
   "obs.address_help": "127.0.0.1 quando o OBS roda neste PC.",
   "obs.port": "Porta",
   "obs.password": "Senha",
-  "obs.password_help": "No OBS: Ferramentas, Configurações do servidor WebSocket, Mostrar informações de conexão. Deixe vazio quando o OBS roda neste PC: o DashHub lê a senha que o OBS salvou.",
+  "obs.password_help": "No OBS: Ferramentas, Configurações do servidor WebSocket, Mostrar informações de conexão. Deixe vazio quando o OBS roda neste PC: o DodoHub lê a senha que o OBS salvou.",
   "obs.scenes": "Cenas do OBS",
   "obs.current_scene": "Cena atual",
   "obs.scene": "Cena",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "O OBS a encerrou sem um pedido de parada. Verifique sua conexão.",
   "obs.password_refused": "O OBS recusou a senha",
   "obs.check_the_password": "Verifique em Extensões, OBS Studio.",
-  "obs.setup_help": "No OBS, abra Ferramentas, Configurações do servidor WebSocket e marque Ativar servidor WebSocket. Quando o OBS roda neste PC, o DashHub lê a senha sozinho."
+  "obs.setup_help": "No OBS, abra Ferramentas, Configurações do servidor WebSocket e marque Ativar servidor WebSocket. Quando o OBS roda neste PC, o DodoHub lê a senha sozinho."
 }

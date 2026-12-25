@@ -4,7 +4,7 @@
   "sonos.description": "Wat er speelt op je Sonos-speakers, met artwork, het volume van elke ruimte en groepen, op je lokale netwerk.",
   "sonos.setup_help": "Speakers op hetzelfde netwerk worden vanzelf gevonden. Inloggen is niet nodig.",
   "sonos.addresses": "Adressen van speakers",
-  "sonos.addresses_help": "Verschijnt er geen speaker, voeg dan het IP-adres van één ervan toe. Je vindt het in de Sonos-app onder Instellingen, Systeem, Over mijn systeem. DashHub vindt de rest via die speaker.",
+  "sonos.addresses_help": "Verschijnt er geen speaker, voeg dan het IP-adres van één ervan toe. Je vindt het in de Sonos-app onder Instellingen, Systeem, Over mijn systeem. DodoHub vindt de rest via die speaker.",
   "sonos.player": "Sonos-speler",
   "sonos.rooms": "Sonos-ruimtes",
   "sonos.rooms_shown": "Getoonde ruimtes",

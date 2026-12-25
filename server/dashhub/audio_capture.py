@@ -82,7 +82,7 @@ def _mac_output():
     from CoreMedia import (CMAudioFormatDescriptionGetStreamBasicDescription, CMBlockBufferCopyDataBytes,
                            CMSampleBufferGetDataBuffer, CMSampleBufferGetFormatDescription, CMSampleBufferGetNumSamples)
 
-    class DashHubAudioOutput(NSObject, protocols=[objc.protocolNamed("SCStreamOutput")]):
+    class DodoHubAudioOutput(NSObject, protocols=[objc.protocolNamed("SCStreamOutput")]):
         def stream_didOutputSampleBuffer_ofType_(self, stream, sample, kind):
             count = CMSampleBufferGetNumSamples(sample)
             if kind != sc.SCStreamOutputTypeAudio or not count:
@@ -97,7 +97,7 @@ def _mac_output():
                 pair = zip(samples[:count], samples[count:]) if fmt.mFormatFlags & 32 else zip(samples[::2], samples[1::2])
                 self.receive(list(pair))
 
-    return DashHubAudioOutput
+    return DodoHubAudioOutput
 
 async def _mac():
     import Quartz

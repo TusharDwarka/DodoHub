@@ -8,7 +8,7 @@
   "docker.running": "실행 중",
   "docker.restart_a_container": "컨테이너 다시 시작",
   "docker.check_the_host": "Docker 호스트를 확인하세요. unix://, npipe://, tcp://, http://, https:// 중 하나로 시작합니다.",
-  "docker.cant_open_the_socket": "DashHub에 Docker 소켓을 열 권한이 없습니다. 사용자를 docker 그룹에 추가하거나 소켓 프록시를 사용하세요.",
+  "docker.cant_open_the_socket": "DodoHub에 Docker 소켓을 열 권한이 없습니다. 사용자를 docker 그룹에 추가하거나 소켓 프록시를 사용하세요.",
   "docker.not_docker": "이 주소는 Docker처럼 응답하지 않습니다. Docker 호스트를 확인하세요.",
   "docker.server_error": "Docker에서 오류가 났습니다. 잠시 후 다시 시도하세요.",
   "docker.isnt_answering": "Docker가 응답하지 않습니다. 실행 중인지, Docker 호스트가 맞는지 확인하세요.",

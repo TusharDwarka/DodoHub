@@ -1,6 +1,6 @@
-# DashHub Server : démarrage rapide
+# DodoHub Server : démarrage rapide
 
-DashHub Server, c'est DashHub sur une machine qui reste allumée : un Raspberry Pi, un NAS ou un petit serveur Linux. Il garde tes pages, les affiche sur tes écrans, pilote le Cast et lance tes automatisations, même quand tous tes PC sont éteints.
+DodoHub Server, c'est DodoHub sur une machine qui reste allumée : un Raspberry Pi, un NAS ou un petit serveur Linux. Il garde tes pages, les affiche sur tes écrans, pilote le Cast et lance tes automatisations, même quand tous tes PC sont éteints.
 
 Ce guide couvre l'installation à la maison. La référence complète, en anglais, est dans [SERVER.md](SERVER.md).
 
@@ -10,7 +10,7 @@ Il te faut une machine Linux avec Docker sur ton réseau local. L'image tourne s
 
 ```sh
 mkdir dashhub && cd dashhub
-curl -O https://raw.githubusercontent.com/alexistb2904/DashHub/main/packaging/docker/compose.yaml
+curl -O https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/packaging/docker/compose.yaml
 docker compose up -d
 docker compose logs dashhub
 ```
@@ -20,8 +20,8 @@ Avant de lancer, change `TZ: Europe/Paris` dans `compose.yaml` si tu vis ailleur
 Si `curl` renvoie une erreur 404 ou si Docker ne trouve pas l'image, aucune version du serveur n'est encore publiée. Construis l'image toi-même :
 
 ```sh
-git clone https://github.com/alexistb2904/DashHub
-cd DashHub
+git clone https://github.com/TusharDwarka/DodoHub
+cd DodoHub
 docker compose up -d --build
 docker compose logs dashhub
 ```
@@ -31,14 +31,14 @@ docker compose logs dashhub
 Le journal affiche deux adresses et un code de configuration :
 
 ```
-DashHub server is running.
+DodoHub server is running.
   Screens and Cast: http://192.168.1.20:8770/
   Editor:           https://192.168.1.20:8771/edit
-  Root certificate (DashHub server CA) fingerprint, SHA-256: 5c9f2e…
+  Root certificate (DodoHub server CA) fingerprint, SHA-256: 5c9f2e…
   First time: open the editor and enter this setup code: FAM8-2W2N-4QAS
 ```
 
-Ouvre l'adresse de l'éditeur depuis un appareil de ton réseau. La première fois, le navigateur signale le certificat, car c'est le serveur qui l'a signé lui-même. Dans les détails du certificat, choisis celui du haut de la chaîne, nommé DashHub server CA, et vérifie que son empreinte SHA-256 est celle du journal. Continue ensuite.
+Ouvre l'adresse de l'éditeur depuis un appareil de ton réseau. La première fois, le navigateur signale le certificat, car c'est le serveur qui l'a signé lui-même. Dans les détails du certificat, choisis celui du haut de la chaîne, nommé DodoHub server CA, et vérifie que son empreinte SHA-256 est celle du journal. Continue ensuite.
 
 Saisis le code de configuration et choisis un mot de passe admin de 10 caractères ou plus. L'éditeur s'ouvre dans la langue de ton navigateur.
 
@@ -46,7 +46,7 @@ Saisis le code de configuration et choisis un mot de passe admin de 10 caractèr
 
 Dans l'éditeur, Réglages, Serveur affiche trois étapes. Chacune se coche toute seule une fois faite.
 
-1. **Lier un PC et copier ses pages.** Dans Réglages, Serveur, appuie sur Lier un PC, garde le rôle Éditeur proposé pour ce premier PC, puis Créer le lien. Copie le lien en entier. Sur le PC, ouvre DashHub, Réglages, Serveur lié, choisis Serveur DashHub, colle le lien et appuie sur Lier ce PC. Appuie ensuite sur Envoyer mes pages au serveur.
+1. **Lier un PC et copier ses pages.** Dans Réglages, Serveur, appuie sur Lier un PC, garde le rôle Éditeur proposé pour ce premier PC, puis Créer le lien. Copie le lien en entier. Sur le PC, ouvre DodoHub, Réglages, Serveur lié, choisis Serveur DodoHub, colle le lien et appuie sur Lier ce PC. Appuie ensuite sur Envoyer mes pages au serveur.
 2. **Ajouter un écran.** Scanne le code QR ou ouvre l'adresse des écrans sur un téléphone, une tablette ou le navigateur d'une TV. Autorise-le ensuite dans Réglages, Appareils. Sur un serveur, un nouvel écran est proposé en affichage seul : choisis Affiche et commande pour qu'il appuie sur les boutons.
 3. **Vérifier le fuseau horaire.** Le serveur affiche le fuseau qu'il utilise. Appuie sur C'est bon s'il est correct, sinon change `TZ` dans `compose.yaml` et relance `docker compose up -d`.
 

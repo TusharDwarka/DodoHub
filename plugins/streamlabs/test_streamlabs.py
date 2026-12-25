@@ -478,8 +478,8 @@ async def main():
     assert host.banners == ["Loud followed"] and feed()[-2][0] == "Quiet tipped $1.00"
     plugin.test_event("tip")
     plugin.test_event()
-    assert feed()[-2:] == [("DashHub tipped $5.00", "This is a test from DashHub."), ("DashHub followed", "")]
-    assert host.banners == ["Loud followed", "DashHub followed"]
+    assert feed()[-2:] == [("DodoHub tipped $5.00", "This is a test from DodoHub."), ("DodoHub followed", "")]
+    assert host.banners == ["Loud followed", "DodoHub followed"]
 
     await cloud.drop()
     await until(lambda: state()["feed_status"] != "ready")

@@ -4,7 +4,7 @@
   "sonos.description": "O que toca nas suas caixas Sonos, com capas, o volume de cada ambiente e os agrupamentos, na sua rede local.",
   "sonos.setup_help": "As caixas na mesma rede são encontradas sozinhas. Não precisa entrar em nenhuma conta.",
   "sonos.addresses": "Endereços das caixas",
-  "sonos.addresses_help": "Se nenhuma caixa aparecer, adicione o endereço IP de uma delas, mostrado no app Sonos em Configurações, Sistema, Sobre meu sistema. O DashHub encontra as outras a partir dela.",
+  "sonos.addresses_help": "Se nenhuma caixa aparecer, adicione o endereço IP de uma delas, mostrado no app Sonos em Configurações, Sistema, Sobre meu sistema. O DodoHub encontra as outras a partir dela.",
   "sonos.player": "Player do Sonos",
   "sonos.rooms": "Ambientes Sonos",
   "sonos.rooms_shown": "Ambientes mostrados",

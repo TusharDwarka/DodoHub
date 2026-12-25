@@ -122,7 +122,7 @@ class Clips(Plugin):
             ["ultimate", "clips.profile_ultimate"], ["custom", "clips.profile_custom"]]),
         field("seconds", "clips.length", kind="select", default="auto", custom=True, help="clips.length_help", choices=[["auto", "clips.auto"], *LENGTHS]),
         field("shortcut", "clips.shortcut", kind="keys", section="clips.saved_clips", default="", help="clips.shortcut_linux_help" if LINUX else "clips.shortcut_help"),
-        field("folder", "clips.folder", kind="folder", default=str(videos() / "DashHub"), help="clips.folder_help"),
+        field("folder", "clips.folder", kind="folder", default=str(videos() / "DodoHub"), help="clips.folder_help"),
         field("banner", "clips.banner", kind="bool", default=True),
         field("desktop", "clips.desktop", kind="bool", default=True),
         field("resolution", "clips.resolution", kind="select", default="auto", advanced=True, choices=[

@@ -1,4 +1,4 @@
-# Optional DashHub OCR pack
+# Optional DodoHub OCR pack
 
 The same repository contains built-in extensions under **plugins/** and the
 official separately shipped component under **external-plugins/ocr/**. The latter
@@ -9,17 +9,17 @@ over stdio it receives monitor/region specs and returns results, not images.
 
 ## User flow
 
-1. In DashHub, open **Settings → Vision → Check availability**. This explicitly
+1. In DodoHub, open **Settings → Vision → Check availability**. This explicitly
    looks up signed metadata for the exact installed version and architecture
    (for example **v0.3.3**, **windows-x64**), not the latest release.
-2. If available, DashHub shows the size. **Install OCR** downloads the optional
+2. If available, DodoHub shows the size. **Install OCR** downloads the optional
    component without administrator rights or a system Python installation.
 3. Restarting app or worker uses the verified local pack, including offline.
    Merely enabling an OCR-capable extension cannot trigger installation. A
-   newer DashHub release may require its own compatible pack; the old version's
+   newer DodoHub release may require its own compatible pack; the old version's
    files are not automatically deleted, so they can be used after rollback.
 
-Only authenticated GitHub Release assets are accepted. DashHub checks the
+Only authenticated GitHub Release assets are accepted. DodoHub checks the
 Ed25519 signature, version, OS, architecture, expected filenames and both the
 archive hash and individual file hashes; it rejects untrusted entries. Downloads
 and extraction stage in user data, and an interrupted or invalid download

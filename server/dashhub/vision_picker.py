@@ -68,7 +68,7 @@ def _pick_point(cancel, bounds, api, wc, gui):
         return 0
 
     window = gui.WNDCLASS()
-    window.lpszClassName = "DashHubVisionPicker"
+    window.lpszClassName = "DodoHubVisionPicker"
     window.hInstance = api.GetModuleHandle(None)
     window.hCursor = gui.LoadCursor(0, wc.IDC_CROSS)
     window.hbrBackground = gui.GetStockObject(wc.BLACK_BRUSH)

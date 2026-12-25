@@ -35,7 +35,7 @@
   "logic.keep_your_finger_down_for_the": "아래 \"길게 누르기 시간\"에 설정한 시간 동안 손가락을 누르고 있어요.",
   "logic.two_quick_taps_when_this_list": "빠르게 두 번 탭해요. 이 목록이 비어 있지 않으면 한 번 탭했을 때 두 번째 탭이 오는지 0.25초 동안 기다려요.",
   "logic.actions": "동작",
-  "logic.when_dashhub_starts": "DashHub 시작 시",
+  "logic.when_dashhub_starts": "DodoHub 시작 시",
   "logic.no_automations": "자동화 없음",
   "logic.automation_on": "자동화 켜짐",
   "logic.condition_to_pick_2": "조건 선택 필요",

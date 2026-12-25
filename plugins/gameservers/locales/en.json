@@ -2,7 +2,7 @@
   "gameservers.name": "Game servers",
   "gameservers.description": "Shows who plays on your Minecraft and Steam game servers, with the map and the ping.",
   "gameservers.servers": "Servers to watch",
-  "gameservers.servers_help": "One per line: an address, or \"Name | address\". Minecraft Java is the default. Add \"| source\" at the end for a Steam server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) and give its query port. Give the port when it isn't the usual one (25565 for Minecraft, 27015 for Steam), since SRV records aren't followed. DashHub asks each server from this PC and sends nothing else.",
+  "gameservers.servers_help": "One per line: an address, or \"Name | address\". Minecraft Java is the default. Add \"| source\" at the end for a Steam server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) and give its query port. Give the port when it isn't the usual one (25565 for Minecraft, 27015 for Steam), since SRV records aren't followed. DodoHub asks each server from this PC and sends nothing else.",
   "gameservers.status": "Game server status",
   "gameservers.server": "Server",
   "gameservers.every_server": "Every server",

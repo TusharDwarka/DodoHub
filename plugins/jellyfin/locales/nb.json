@@ -4,7 +4,7 @@
   "jellyfin.address": "Serveradresse",
   "jellyfin.address_help": "Adressen du åpner Jellyfin på i en nettleser, som http://192.168.1.10:8096 eller https://jellyfin.example.com. For en server utenfor hjemmet, bruk en adresse som begynner med https, så nøkkelen ikke kan leses underveis.",
   "jellyfin.api_key": "API-nøkkel",
-  "jellyfin.api_key_help": "I Jellyfin åpner du Kontrollpanel, API-nøkler, og legger til en nøkkel som heter DashHub. Alle som har den kan styre hele serveren, så ta vare på den som et passord. Den blir på denne PC-en og går bare til serveren din.",
+  "jellyfin.api_key_help": "I Jellyfin åpner du Kontrollpanel, API-nøkler, og legger til en nøkkel som heter DodoHub. Alle som har den kan styre hele serveren, så ta vare på den som et passord. Den blir på denne PC-en og går bare til serveren din.",
   "jellyfin.user": "Bruker",
   "jellyfin.user_help": "Hvis Fortsett å se og siste tillegg å vise. Lagre adressen og nøkkelen først for å velge fra listen, eller skriv inn et navn.",
   "jellyfin.banner_when_playback_starts": "Banner når noen begynner å se",

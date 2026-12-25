@@ -35,7 +35,7 @@
   "logic.keep_your_finger_down_for_the": "Hold fingeren nede i tiden som er angitt nedenfor, i \"Lang trykkvarighet\".",
   "logic.two_quick_taps_when_this_list": "To raske trykk. Når denne listen ikke er tom, venter et enkelt trykk et kvarter for å se om det kommer et nytt.",
   "logic.actions": "Handlinger",
-  "logic.when_dashhub_starts": "Når DashHub starter",
+  "logic.when_dashhub_starts": "Når DodoHub starter",
   "logic.no_automations": "Ingen automatiseringer",
   "logic.automation_on": "Automatisering på",
   "logic.condition_to_pick_2": "Tilstand å velge",

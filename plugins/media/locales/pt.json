@@ -8,10 +8,10 @@
   "media.s_early": "s adiantado",
   "media.s_late": "s atrasado",
   "media.no_offset": "Sem ajuste",
-  "media.sound_takes_a_moment_to_come": "O som demora um pouco para sair, então o DashHub mostra a letra um pouco antes. Se as palavras acenderem depois da voz, aumente a antecipação. Se acenderem antes, diminua.",
+  "media.sound_takes_a_moment_to_come": "O som demora um pouco para sair, então o DodoHub mostra a letra um pouco antes. Se as palavras acenderem depois da voz, aumente a antecipação. Se acenderem antes, diminua.",
   "media.word_by_word_lyrics_when_available": "Letra palavra por palavra quando disponível",
   "media.whole_line_without_word_timing": "Mostrar a linha inteira quando a música não tem tempo por palavra",
-  "media.whole_line_help": "Sem isso, o DashHub estima quando cada palavra é cantada a partir do tamanho da linha. Com isso, uma linha sem tempo por palavra aparece de uma vez, em todos os estilos de letra. Músicas sincronizadas palavra por palavra mantêm a animação.",
+  "media.whole_line_help": "Sem isso, o DodoHub estima quando cada palavra é cantada a partir do tamanho da linha. Com isso, uma linha sem tempo por palavra aparece de uma vez, em todos os estilos de letra. Músicas sincronizadas palavra por palavra mantêm a animação.",
   "media.only_the_title_and_artist_are": "Só o título e o artista são enviados ao LRCLIB, Unison, lrc.red e lrcmux, e só quando uma tela mostra a letra.",
   "media.now_playing_any_app": "Tocando agora (qualquer app)",
   "media.lyrics_text": "Letra",
@@ -23,5 +23,5 @@
   "media.play_something_on_spotify_or_in_2": "Toque algo no Spotify ou no navegador.",
   "media.look_up_lyrics_online": "Buscar letras online",
   "media.system_now_playing_helper": "Ler o que está tocando em todos os apps",
-  "media.system_now_playing_helper_help": "Mostra o que qualquer app está tocando, incluindo navegadores e Podcasts, por meio de um pequeno auxiliar que roda dentro do Perl que vem com o macOS. Ele depende de uma interface privada da Apple que uma atualização do macOS pode quebrar. O DashHub então usa o nowplaying-cli, se estiver instalado, ou o Música e o Spotify."
+  "media.system_now_playing_helper_help": "Mostra o que qualquer app está tocando, incluindo navegadores e Podcasts, por meio de um pequeno auxiliar que roda dentro do Perl que vem com o macOS. Ele depende de uma interface privada da Apple que uma atualização do macOS pode quebrar. O DodoHub então usa o nowplaying-cli, se estiver instalado, ou o Música e o Spotify."
 }

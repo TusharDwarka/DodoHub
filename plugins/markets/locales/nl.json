@@ -9,7 +9,7 @@
   "markets.assets": "Te volgen waarden",
   "markets.assets_help": "Typ de naam van een crypto, of van een aandeel zodra er een Twelve Data-sleutel is. Cryptoprijzen komen van CoinGecko, dat alleen de gekozen waarden ontvangt.",
   "markets.crypto_prices": "Cryptoprijzen",
-  "markets.slow_down": "De prijsdienst vroeg DashHub het rustiger aan te doen. De prijzen komen over een paar minuten terug.",
+  "markets.slow_down": "De prijsdienst vroeg DodoHub het rustiger aan te doen. De prijzen komen over een paar minuten terug.",
   "markets.key_refused": "Twelve Data weigerde de API-sleutel. Controleer hem in de instellingen van de extensie.",
   "markets.unreachable": "{name} antwoordt niet. De prijzen komen terug zodra het weer antwoordt.",
   "markets.crypto": "Crypto",

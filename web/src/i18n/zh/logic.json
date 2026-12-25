@@ -35,7 +35,7 @@
   "logic.keep_your_finger_down_for_the": "按住手指，时长为下方“长按时长”中设置的时间。",
   "logic.two_quick_taps_when_this_list": "快速点按两次。此列表不为空时，单次点按会等待四分之一秒，看是否有第二次点按。",
   "logic.actions": "操作",
-  "logic.when_dashhub_starts": "DashHub 启动时",
+  "logic.when_dashhub_starts": "DodoHub 启动时",
   "logic.no_automations": "没有自动化",
   "logic.automation_on": "开启时的自动化",
   "logic.condition_to_pick_2": "待选条件",

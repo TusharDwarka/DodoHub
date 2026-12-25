@@ -102,7 +102,7 @@ def aida():
         import mmap
         import os
 
-        mapping = f"Local\\DashHubAidaTest-{os.getpid()}"
+        mapping = f"Local\\DodoHubAidaTest-{os.getpid()}"
         with mmap.mmap(-1, 10240, tagname=mapping) as memory:
             memory.write(raw + b"\0")
             assert sensor_exports.aida_snapshot(mapping) == raw + b"\0"

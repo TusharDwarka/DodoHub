@@ -5,7 +5,7 @@
   "obs.address_help": "127.0.0.1 jika OBS berjalan di PC ini.",
   "obs.port": "Port",
   "obs.password": "Kata sandi",
-  "obs.password_help": "Di OBS: Tools, WebSocket Server Settings, Show Connect Info. Kosongkan jika OBS berjalan di PC ini: DashHub akan membaca kata sandi yang disimpan OBS.",
+  "obs.password_help": "Di OBS: Tools, WebSocket Server Settings, Show Connect Info. Kosongkan jika OBS berjalan di PC ini: DodoHub akan membaca kata sandi yang disimpan OBS.",
   "obs.scenes": "Adegan OBS",
   "obs.current_scene": "Adegan saat ini",
   "obs.scene": "Adegan",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "OBS mengakhirinya tanpa permintaan berhenti. Periksa koneksi Anda.",
   "obs.password_refused": "OBS menolak kata sandi",
   "obs.check_the_password": "Periksa di Ekstensi, OBS Studio.",
-  "obs.setup_help": "Di OBS, buka Tools, WebSocket Server Settings, lalu centang Enable WebSocket server. Jika OBS berjalan di PC ini, DashHub membaca kata sandinya dengan sendirinya."
+  "obs.setup_help": "Di OBS, buka Tools, WebSocket Server Settings, lalu centang Enable WebSocket server. Jika OBS berjalan di PC ini, DodoHub membaca kata sandinya dengan sendirinya."
 }

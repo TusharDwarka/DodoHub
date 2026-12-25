@@ -113,7 +113,7 @@
   "shared.home_lights_on": "开灯",
   "shared.home_lights_off": "关灯",
   "shared.home_lights_are_off": "灯已关",
-  "shared.home_assumed": "这些设备不会报告状态。DashHub 显示的是它发送的上一条命令。",
+  "shared.home_assumed": "这些设备不会报告状态。DodoHub 显示的是它发送的上一条命令。",
   "shared.home_in_the_editor": "请在编辑器中选择此小组件。",
   "shared.home_not_found": "未找到",
   "shared.home_pick_a_device": "选择设备",

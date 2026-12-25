@@ -4,7 +4,7 @@
   "sonos.description": "Det som spilles på Sonos-høyttalerne dine, med bilder, volumet i hvert rom og grupper, på det lokale nettverket.",
   "sonos.setup_help": "Høyttalere på samme nettverk blir funnet av seg selv. Ingen pålogging.",
   "sonos.addresses": "Adresser til høyttalere",
-  "sonos.addresses_help": "Hvis ingen høyttaler dukker opp, legg til IP-adressen til én av dem. Den vises i Sonos-appen under Innstillinger, System, Om systemet mitt. DashHub finner de andre derfra.",
+  "sonos.addresses_help": "Hvis ingen høyttaler dukker opp, legg til IP-adressen til én av dem. Den vises i Sonos-appen under Innstillinger, System, Om systemet mitt. DodoHub finner de andre derfra.",
   "sonos.player": "Sonos-spiller",
   "sonos.rooms": "Sonos-rom",
   "sonos.rooms_shown": "Rom som vises",

@@ -9,6 +9,7 @@ import { NumpadLayer } from "../core/numpad";
 import { activeProfile, eligible, followAll, hidesNav, lingering, pick, watches } from "../core/profiles";
 import { openNotification, PHOTO_DIM, TEXT_SIZES, widgetFor } from "../core/registry";
 import {
+	CAST,
 	accentOf,
 	applyAccent,
 	access,
@@ -64,10 +65,9 @@ const companionScreen = companionQuery.get("companion") === "1";
 const companionHome = companionScreen && companionQuery.get("home") === "1";
 if (companionScreen) document.documentElement.dataset.companion = "";
 
-const castScreen = /CrKey|Nest ?Hub|Cast/i.test(navigator.userAgent);
 const fullWindow = matchMedia("(display-mode: fullscreen)");
 const shortOfScreen = () => outerWidth < screen.width || outerHeight < screen.height;
-const showButton = () => document.fullscreenEnabled && !castScreen && (!!document.fullscreenElement || !fullWindow.matches || shortOfScreen());
+const showButton = () => document.fullscreenEnabled && !CAST && (!!document.fullscreenElement || !fullWindow.matches || shortOfScreen());
 
 function useFullscreen() {
 	const [on, setOn] = useState(!!document.fullscreenElement);
@@ -605,7 +605,7 @@ function useUpdatesBanner() {
 		const names = list.join(", ");
 		banner.value = {
 			id: "extension-updates",
-			app: "DashHub",
+			app: "DodoHub",
 			title: t("hub.ext_updates_title"),
 			body: t(hosting.value === "server" ? "hub.ext_updates_body_server" : "hub.ext_updates_body", { names }),
 			time: Date.now() / 1000,

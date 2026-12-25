@@ -1,4 +1,4 @@
-// DashHub's service worker. Browsers only run one on a secure origin (localhost, or HTTPS), never on http://<PC address>,
+// DodoHub's service worker. Browsers only run one on a secure origin (localhost, or HTTPS), never on http://<PC address>,
 // so the Hub registers it only when window.isSecureContext is true.
 // It changes one thing: when the PC can't be reached, opening the Hub shows offline.html instead of the browser's error page.
 // Everything else, the API and the event stream included, goes to the network as if it weren't there.

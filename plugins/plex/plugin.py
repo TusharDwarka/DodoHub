@@ -127,7 +127,7 @@ class Plex(Plugin):
 
     async def _call(self, path, params=None, target=None, raw=False):
         base, token = self._base()
-        headers = {"X-Plex-Token": token, "X-Plex-Client-Identifier": CLIENT_ID, "X-Plex-Product": "DashHub",
+        headers = {"X-Plex-Token": token, "X-Plex-Client-Identifier": CLIENT_ID, "X-Plex-Product": "DodoHub",
                    "Accept": "image/*" if raw else "application/json"}
         if target:
             headers["X-Plex-Target-Client-Identifier"] = target

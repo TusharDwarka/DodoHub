@@ -504,7 +504,7 @@ async def main():
 
     options = json.loads(await body(plugin._games_route))
     assert options[0] == {"value": "620", "label": "Portal 2", "icon": "gamepad", "group": "Steam"}
-    assert {o["group"] for o in options} == {"Steam", "Added in DashHub", "Added to Steam", "Epic Games", "GOG", "Xbox", "Heroic", "Lutris"}
+    assert {o["group"] for o in options} == {"Steam", "Added in DodoHub", "Added to Steam", "Epic Games", "GOG", "Xbox", "Heroic", "Lutris"}
 
     assert await body(plugin._cover, id=shortcut) == PNG
     assert await body(plugin._cover, id="xbox:" + family) == PNG + b"halo"

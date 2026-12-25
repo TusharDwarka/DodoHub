@@ -1,6 +1,6 @@
 {
   "meetings.name": "Panggilan video",
-  "meetings.description": "Bisukan, kamera, angkat tangan, dan keluar di Microsoft Teams, Zoom, dan Google Meet. DashHub mengirim pintasan keyboard setiap aplikasi ke jendelanya dan mengenali panggilan dari aplikasi yang memakai mikrofon dan kamera.",
+  "meetings.description": "Bisukan, kamera, angkat tangan, dan keluar di Microsoft Teams, Zoom, dan Google Meet. DodoHub mengirim pintasan keyboard setiap aplikasi ke jendelanya dan mengenali panggilan dari aplikasi yang memakai mikrofon dan kamera.",
   "meetings.app": "Aplikasi",
   "meetings.the_current_call": "Panggilan saat ini",
   "meetings.teams": "Microsoft Teams",

@@ -48,7 +48,7 @@ CORE = {
                     "children [widgets without x, y, w, h, each with an optional showWhen {path, op, value} or {conds, join}]"),
 }
 
-GUIDE = """DashHub turns a spare screen into a touch deck for this PC. This server lets you read that deck, use it and rebuild it.
+GUIDE = """DodoHub turns a spare screen into a touch deck for this PC. This server lets you read that deck, use it and rebuild it.
 
 Deck: a list of pages, each one a grid. A page with cols 8 and rows 5 is 16 units wide and 10 tall. Widgets sit on it with x, y (top left corner, from 0), w and h. A classic key is 2x2. Widgets stay inside the page and never overlap. Leave x and y out and the server finds a free spot.
 
@@ -62,7 +62,7 @@ State: what the extensions publish, such as media.title, obs.streaming or vars.<
 
 Icons: names such as play, mic, volume, video, home, music. Reuse the ones list_actions and list_widget_types return.
 
-How to work: get_deck first, then list_actions and get_options for what the request needs, then add_widgets with several widgets at once to build a page. Every change shows on the screens right away, and undo reverts your last change. An extension that is off has no actions: list_extensions shows it and configure_extension turns it on. Labels come in the language DashHub is set to: write your own labels in the user's language.""".replace("OPS", ", ".join(OPS))
+How to work: get_deck first, then list_actions and get_options for what the request needs, then add_widgets with several widgets at once to build a page. Every change shows on the screens right away, and undo reverts your last change. An extension that is off has no actions: list_extensions shows it and configure_extension turns it on. Labels come in the language DodoHub is set to: write your own labels in the user's language.""".replace("OPS", ", ".join(OPS))
 
 
 def tool(level, name, description, properties=None, required=(), **hints):
@@ -100,7 +100,7 @@ TOOLS = [
     tool("use", "set_slider", "Move a slider of the deck.", {"id": WIDGET, "percent": {"type": "number", "minimum": 0, "maximum": 100}}, ["id", "percent"]),
     tool("use", "set_variable", "Set a deck variable. Widgets and automations read it as vars.<name>.",
          {"name": text("The variable name."), "value": {"type": ["string", "number", "boolean"]}}, ["name", "value"]),
-    tool("use", "show_message", "Show a banner on the DashHub screens.",
+    tool("use", "show_message", "Show a banner on the DodoHub screens.",
          {"title": text("Short title."), "body": text("Optional second line."), "sticky": {"type": "boolean", "description": "Stays until dismissed."},
           "page": text("A page id or name: tapping the banner opens it.")}, ["title"]),
     tool("full", "run_actions", "Run actions right now without a button, such as switching an OBS scene or muting the mic.",
@@ -233,7 +233,7 @@ class Mcp(Plugin):
             if level is None:
                 raise LookupError(f"Unknown tool {name}")
             if LEVELS.index(level) > self._level():
-                raise PermissionError("The owner did not allow this. They can change it in DashHub, under Extensions, AI assistants.")
+                raise PermissionError("The owner did not allow this. They can change it in DodoHub, under Extensions, AI assistants.")
             out = await getattr(self, f"tool_{name}")(**arguments)
             out = out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)
             return {"content": [{"type": "text", "text": out if len(out) <= MAX_TEXT else out[:MAX_TEXT] + " (cut: ask for less at once)"}]}
@@ -502,7 +502,7 @@ class Mcp(Plugin):
         if not plugin:
             raise LookupError(f"No extension has the id {id}. Call list_extensions.")
         if plugin is self:
-            raise PermissionError("Only the owner changes this extension, in DashHub.")
+            raise PermissionError("Only the owner changes this extension, in DodoHub.")
         if settings:
             unknown = set(settings) - {f["key"] for f in plugin.settings} if isinstance(settings, dict) else {"settings"}
             if unknown:
@@ -510,7 +510,7 @@ class Mcp(Plugin):
             await self.host.set_config(id, settings)
         if enabled is not None:
             if plugin.id.startswith("pc-"):
-                raise ValueError("This is a linked PC, not an extension: unlink it in DashHub instead.")
+                raise ValueError("This is a linked PC, not an extension: unlink it in DodoHub instead.")
             await self.host.set_enabled(id, bool(enabled))
         on = self.host.enabled(plugin)
         return {"on": on, "status": plugin.status() if on else None}

@@ -8,7 +8,7 @@
   "proxmox.token": "토큰 비밀 값",
   "proxmox.token_help": "Proxmox에서 Datacenter, Permissions, API Tokens를 열고 dashhub라는 토큰을 추가하세요. 그다음 Permissions에서 게스트를 보려면 /에 PVEAuditor 역할을, 버튼을 쓰려면 /vms에 PVEVMUser 역할을 주세요. 한 번만 표시되는 비밀 값을 복사하세요. 이 PC에만 저장되고 서버에만 전송됩니다.",
   "proxmox.self_signed": "자체 서명 인증서 허용",
-  "proxmox.self_signed_help": "Proxmox에는 Proxmox 자신만 보증하는 인증서가 들어 있습니다. 주소가 집 네트워크에 있는 내 서버라면 켜세요. 켜면 DashHub가 중간의 사칭 서버와 구별할 수 없으니, 집 밖의 서버라면 끈 채로 두세요.",
+  "proxmox.self_signed_help": "Proxmox에는 Proxmox 자신만 보증하는 인증서가 들어 있습니다. 주소가 집 네트워크에 있는 내 서버라면 켜세요. 켜면 DodoHub가 중간의 사칭 서버와 구별할 수 없으니, 집 밖의 서버라면 끈 채로 두세요.",
   "proxmox.guests": "Proxmox 게스트",
   "proxmox.only_running": "실행 중인 게스트만",
   "proxmox.running": "실행 중",

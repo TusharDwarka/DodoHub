@@ -1,8 +1,8 @@
-# DashHub Server with Docker Compose. Host networking lets Cast find your TVs and Nest Hubs (mDNS) and lets
+# DodoHub Server with Docker Compose. Host networking lets Cast find your TVs and Nest Hubs (mDNS) and lets
 # them reach the dashboards. See docs/SERVER.md for bridge networking and the other settings.
 services:
   dashhub:
-    image: ghcr.io/alexistb2904/dashhub-server:latest
+    image: ghcr.io/tushardwarka/dashhub-server:latest
     # To build from this checkout instead:  build: ../..
     container_name: dashhub
     network_mode: host

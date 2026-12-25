@@ -1,31 +1,31 @@
 # Tester le mode Stream Deck (build de test)
 
-Merci de tester. Ce build ajoute un mode Stream Deck à DashHub. Il a été développé sans Stream Deck, sur un appareil simulé, donc tout ce qui touche au vrai matériel reste à confirmer. C'est le but de ce test.
+Merci de tester. Ce build ajoute un mode Stream Deck à DodoHub. Il a été développé sans Stream Deck, sur un appareil simulé, donc tout ce qui touche au vrai matériel reste à confirmer. C'est le but de ce test.
 
 Compte 15 à 20 minutes. Il te faut un Stream Deck MK.2 branché en USB et Windows 10 ou 11. Avec un Stream Deck +, fais aussi l'étape 6 sur les molettes.
 
 ## Avant de commencer
 
-1. Installe `DashHub_0.4.0_x64-setup.exe`. Windows peut afficher un avertissement SmartScreen parce que le build de test n'est pas signé : clique sur "Informations complémentaires", puis "Exécuter quand même".
-2. Lance DashHub. Si c'est ta première installation, l'assistant de démarrage s'ouvre : avance jusqu'à l'étape Écran. Si tu avais déjà DashHub, tout se passe dans l'éditeur.
-3. Tes profils Elgato ne risquent rien. DashHub ne les lit pas et ne les modifie pas.
+1. Installe `DodoHub_0.4.0_x64-setup.exe`. Windows peut afficher un avertissement SmartScreen parce que le build de test n'est pas signé : clique sur "Informations complémentaires", puis "Exécuter quand même".
+2. Lance DodoHub. Si c'est ta première installation, l'assistant de démarrage s'ouvre : avance jusqu'à l'étape Écran. Si tu avais déjà DodoHub, tout se passe dans l'éditeur.
+3. Tes profils Elgato ne risquent rien. DodoHub ne les lit pas et ne les modifie pas.
 
-Si tu avais déjà DashHub, tes pages restent en place. Le build de test porte le même numéro que la version publique, donc la prochaine mise à jour automatique le remplacera par une version sans le mode Stream Deck.
+Si tu avais déjà DodoHub, tes pages restent en place. Le build de test porte le même numéro que la version publique, donc la prochaine mise à jour automatique le remplacera par une version sans le mode Stream Deck.
 
 ## 1. Détection
 
 1. Laisse l'application Elgato fermée pour l'instant : clic droit sur son icône près de l'horloge, puis Quitter. Fermer sa fenêtre ne suffit pas.
 2. Branche le Stream Deck.
-3. Dans l'assistant, à l'étape Écran, choisis Stream Deck. Si tu avais déjà DashHub, ouvre l'éditeur et choisis Stream Deck dans le sélecteur en haut, à côté de Écrans.
+3. Dans l'assistant, à l'étape Écran, choisis Stream Deck. Si tu avais déjà DodoHub, ouvre l'éditeur et choisis Stream Deck dans le sélecteur en haut, à côté de Écrans.
 
-Attendu : DashHub affiche "Stream Deck détecté", le modèle MK.2 et une grille de 5 × 3. Deux pastilles indiquent "Application Elgato : fermée" et "Accès USB : DashHub peut l'ouvrir".
+Attendu : DodoHub affiche "Stream Deck détecté", le modèle MK.2 et une grille de 5 × 3. Deux pastilles indiquent "Application Elgato : fermée" et "Accès USB : DodoHub peut l'ouvrir".
 
 À noter : le modèle et la grille affichés, et le temps que met la détection.
 
 ## 2. Bouton avec état en direct
 
 1. Sous la grille, "Première page" propose une page toute prête ("Commandes du PC" par défaut) ou "Page vide". Laisse le choix par défaut.
-2. Dans l'assistant, continue jusqu'au bout et clique sur "Ouvrir l'éditeur" : DashHub crée le profil et ouvre l'éditeur sur les touches. Dans l'éditeur, clique sur "Créer le profil". Dans les deux cas, les 15 touches apparaissent à l'écran et les vraies touches affichent la page.
+2. Dans l'assistant, continue jusqu'au bout et clique sur "Ouvrir l'éditeur" : DodoHub crée le profil et ouvre l'éditeur sur les touches. Dans l'éditeur, clique sur "Créer le profil". Dans les deux cas, les 15 touches apparaissent à l'écran et les vraies touches affichent la page.
 3. La page contient déjà le bouton qui coupe ou rétablit le son du PC. Si tu es parti d'une page vide, cherche "son du PC" dans la bibliothèque et ajoute-le.
 4. Appuie sur la vraie touche.
 
@@ -46,31 +46,31 @@ Si tu as cinq minutes de plus, ajoute aussi une Horloge, un Minuteur (un appui l
 
 ## 4. Conflit avec l'application Elgato
 
-1. Laisse DashHub afficher ses touches, puis lance l'application Elgato.
+1. Laisse DodoHub afficher ses touches, puis lance l'application Elgato.
 
-Attendu : en quelques secondes, DashHub cesse d'écrire sur les touches. L'éditeur affiche que l'application Elgato tourne, avec trois choix : "Garder l'application Elgato", "Fermer l'application Elgato" et "Je l'ai quittée, réessayer". DashHub ne ferme rien tout seul.
+Attendu : en quelques secondes, DodoHub cesse d'écrire sur les touches. L'éditeur affiche que l'application Elgato tourne, avec trois choix : "Garder l'application Elgato", "Fermer l'application Elgato" et "Je l'ai quittée, réessayer". DodoHub ne ferme rien tout seul.
 
 2. Clique sur "Je l'ai quittée, réessayer" sans quitter l'application Elgato.
 
-Attendu : DashHub répond qu'elle tourne encore et ne touche pas aux touches.
+Attendu : DodoHub répond qu'elle tourne encore et ne touche pas aux touches.
 
 3. Quitte vraiment l'application Elgato (clic droit sur son icône, Quitter), puis clique de nouveau sur "Je l'ai quittée, réessayer".
 
-Attendu : les touches DashHub reviennent.
+Attendu : les touches DodoHub reviennent.
 
 4. Relance l'application Elgato, clique sur "Garder l'application Elgato", puis quitte-la.
 
-Attendu : DashHub ne reprend pas les touches tant que tu n'as pas cliqué sur "L'utiliser avec DashHub".
+Attendu : DodoHub ne reprend pas les touches tant que tu n'as pas cliqué sur "L'utiliser avec DodoHub".
 
 5. Relance l'application Elgato, puis clique sur "Fermer l'application Elgato".
 
-Attendu : l'application Elgato se ferme (son icône disparaît près de l'horloge) et les touches DashHub reviennent en quelques secondes. Si elle reste ouverte, DashHub le dit.
+Attendu : l'application Elgato se ferme (son icône disparaît près de l'horloge) et les touches DodoHub reviennent en quelques secondes. Si elle reste ouverte, DodoHub le dit.
 
-À noter : c'est l'étape la plus incertaine. Dis exactement ce que montrent les touches à chaque moment (les images DashHub, celles d'Elgato, un mélange, du noir) et ce qu'affichent les deux pastilles. Vérifie à la fin que tes profils Elgato sont intacts.
+À noter : c'est l'étape la plus incertaine. Dis exactement ce que montrent les touches à chaque moment (les images DodoHub, celles d'Elgato, un mélange, du noir) et ce qu'affichent les deux pastilles. Vérifie à la fin que tes profils Elgato sont intacts.
 
 ## 5. Débranchement et rebranchement
 
-1. Application Elgato fermée et touches DashHub affichées, débranche le câble USB.
+1. Application Elgato fermée et touches DodoHub affichées, débranche le câble USB.
 
 Attendu : l'éditeur indique qu'aucun Stream Deck n'est branché.
 
@@ -112,8 +112,8 @@ Dans le mode Stream Deck, ouvre "Tester sans Stream Deck" et active "Simuler un 
 
 - Pour chaque étape : ça marche, ça marche à moitié, ou ça ne marche pas, avec une phrase sur ce que tu as vu.
 - Une photo des touches avec le bouton, la jauge et, si possible, l'horloge. Avec un Stream Deck +, une photo de la bande et des molettes.
-- Le journal de DashHub si quelque chose a planté : dans DashHub, ouvre Réglages puis les journaux de l'application, et copie les lignes qui commencent par "Stream Deck:".
-- Ta version de l'application Elgato et le numéro de firmware affiché par DashHub.
+- Le journal de DodoHub si quelque chose a planté : dans DodoHub, ouvre Réglages puis les journaux de l'application, et copie les lignes qui commencent par "Stream Deck:".
+- Ta version de l'application Elgato et le numéro de firmware affiché par DodoHub.
 
 ## Ce qui est déjà vérifié, et ce qui ne l'est pas
 

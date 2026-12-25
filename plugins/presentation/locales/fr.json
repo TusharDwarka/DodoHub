@@ -2,7 +2,7 @@
   "presentation.name": "Télécommande de présentation",
   "presentation.description": "Diapo suivante et précédente, écran noir et minuteur pour PowerPoint, Keynote, Google Slides et les PDF. Avec PowerPoint sous Windows ou sur Mac, et avec Keynote, elle affiche aussi le numéro de la diapo et les notes du présentateur.",
   "presentation.app": "App de présentation",
-  "presentation.app_help": "Les touches envoyées en dépendent. Le diaporama doit être la fenêtre au premier plan. Le numéro de diapo et les notes viennent de PowerPoint et de Keynote, et sur Mac, macOS demande une fois de laisser DashHub les lire.",
+  "presentation.app_help": "Les touches envoyées en dépendent. Le diaporama doit être la fenêtre au premier plan. Le numéro de diapo et les notes viennent de PowerPoint et de Keynote, et sur Mac, macOS demande une fois de laisser DodoHub les lire.",
   "presentation.powerpoint": "PowerPoint",
   "presentation.keynote": "Keynote",
   "presentation.google_slides": "Google Slides",

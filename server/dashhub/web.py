@@ -55,7 +55,7 @@ def app_manifest(query):
     icons = [{"src": "/app-icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
              {"src": "/app-icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
              {"src": "/app-icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
-    return {"id": start, "name": "DashHub", "short_name": "DashHub", "lang": i18n.current(), "start_url": start, "scope": "/",
+    return {"id": start, "name": "DodoHub", "short_name": "DodoHub", "lang": i18n.current(), "start_url": start, "scope": "/",
             "display": "fullscreen", "display_override": ["fullscreen", "standalone"], "orientation": "any",
             "theme_color": APP_GROUND, "background_color": APP_GROUND, "icons": icons}
 
@@ -370,7 +370,7 @@ async def _asked(req, op, body=False, **more):
     hub, device = _host(req).hub, devices.for_ip(req.app, req.remote)
     if body:
         more["body"] = await req.json()
-    answer = await hub.screen(cid, device, {"op": op, "wid": req.match_info["wid"], "by": req.headers.get("X-DashHub-By"), **more})
+    answer = await hub.screen(cid, device, {"op": op, "wid": req.match_info["wid"], "by": req.headers.get("X-DodoHub-By"), **more})
     name = (hub.clients.get(cid) or {}).get("name") or "PC"
     if answer is None:
         errors = [i18n.t("core.pc_did_not_answer", name=name)]
@@ -395,7 +395,7 @@ def _acting(req, widget=None):
     if widget is not None:
         host = _host(req)
         devices.pinned.set(host.pinned_of(widget, device))
-        devices.aim.set(devices.pinned.get() or host.auto_of(device, req.headers.get("X-DashHub-By")))
+        devices.aim.set(devices.pinned.get() or host.auto_of(device, req.headers.get("X-DodoHub-By")))
 
 
 @routes.post("/api/screen")
@@ -511,7 +511,7 @@ async def extension_file(req):
     host = _host(req)
     pid, name = req.match_info["pid"], os.path.basename(req.match_info["file"])
     plugin = host.plugins.get(pid)
-    # DashHub's own code can be read while its extension is off: the catalogue draws a page before anything is turned on.
+    # DodoHub's own code can be read while its extension is off: the catalogue draws a page before anything is turned on.
     shown = plugin and (host.enabled(plugin) or (host.mirror and host.mirror.shows(plugin)) or (plugin.folder and plugin.folder.parent == PLUGINS))
     offer = None if shown else host.relayed().get(pid)
     folder = (PLUGINS / "_shared" if pid == "_shared" else plugin.folder if shown
@@ -753,7 +753,7 @@ def make_app(settings, managed=False):
     app[PREVIEW_STATE] = PreviewState()
 
     app["updates"] = ServerUpdates() if settings.get("_server") else Updates(managed, lambda version: app["host"].notify(
-        "DashHub", i18n.t("core.dashhub_version_is_ready", version=version), i18n.t("core.restart_dashhub_to_install_it")))
+        "DodoHub", i18n.t("core.dashhub_version_is_ready", version=version), i18n.t("core.restart_dashhub_to_install_it")))
     app["automations"] = app["host"].automations = Automations(app["host"])
     app["streamdeck"] = app["host"].streamdeck = StreamDecks(app["host"])
     app["known"] = devices.Known(app["host"].data / "known_devices.json")
@@ -816,7 +816,7 @@ async def _run(state):
     except OSError as e:
         await runner.cleanup()
         if settings.get("_server"):
-            print(f"DashHub server can't listen on port {settings['port']} or {settings['_tls_port']}: {e}. "
+            print(f"DodoHub server can't listen on port {settings['port']} or {settings['_tls_port']}: {e}. "
                   "Free the port or set DASHHUB_PORT / DASHHUB_TLS_PORT.", flush=True)
             state["failed"] = True
             return None
@@ -842,7 +842,7 @@ async def _run(state):
         _listen_stdin(state)
     _announce(app, "ready")
     version = app_version(app["updates"].snapshot()) or "dev"
-    print(f"DashHub {version} is listening on port {settings['port']} ({platform.platform()}, Python {platform.python_version()}).", flush=True)
+    print(f"DodoHub {version} is listening on port {settings['port']} ({platform.platform()}, Python {platform.python_version()}).", flush=True)
     if settings.get("_server"):
         from .routes.hosting import server_banner
 

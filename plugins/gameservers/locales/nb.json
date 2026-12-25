@@ -2,7 +2,7 @@
   "gameservers.name": "Spillservere",
   "gameservers.description": "Viser hvem som spiller på Minecraft- og Steam-serverne dine, med kart og ping.",
   "gameservers.servers": "Servere som skal overvåkes",
-  "gameservers.servers_help": "Én per linje: en adresse, eller \"Navn | adresse\". Minecraft Java er standard. Legg til \"| source\" til slutt for en Steam-server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) og oppgi spørreporten. Oppgi porten når den ikke er den vanlige (25565 for Minecraft, 27015 for Steam), for SRV-oppføringer følges ikke. DashHub spør hver server fra denne PC-en og sender ikke noe annet.",
+  "gameservers.servers_help": "Én per linje: en adresse, eller \"Navn | adresse\". Minecraft Java er standard. Legg til \"| source\" til slutt for en Steam-server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) og oppgi spørreporten. Oppgi porten når den ikke er den vanlige (25565 for Minecraft, 27015 for Steam), for SRV-oppføringer følges ikke. DodoHub spør hver server fra denne PC-en og sender ikke noe annet.",
   "gameservers.status": "Status for spillservere",
   "gameservers.server": "Server",
   "gameservers.every_server": "Alle servere",

@@ -43,7 +43,7 @@ async def call(method, params=None, timeout=25):
                 return message.get("result")
 
     async def run():
-        await ask(1, "initialize", {"clientInfo": {"name": "dashhub", "title": "DashHub", "version": "1"}, "capabilities": None})
+        await ask(1, "initialize", {"clientInfo": {"name": "dashhub", "title": "DodoHub", "version": "1"}, "capabilities": None})
         proc.stdin.write(b'{"method":"initialized"}\n')
         return await ask(2, method, params or {})
 

@@ -179,7 +179,7 @@ def test_session():
     s = Session()
     lap_of(s, 1, 100, 0, start=20)
     lap_of(s, 2, 100, 100, last=99.0, end=30)
-    assert s.best is None and s.laps[0][1] == 99.0, "DashHub opened in the middle of a lap: the time counts, the trace does not"
+    assert s.best is None and s.laps[0][1] == 99.0, "DodoHub opened in the middle of a lap: the time counts, the trace does not"
     lap_of(s, 2, 100, 100, last=99.0, start=30)
     s.update({"lap": 3, "spot": 0.01, "time": 1.0, "last": 99.0}, 201)
     assert len(s.laps) == 1, "the time of the lap has not come yet"
@@ -657,7 +657,7 @@ def test_broadcast():
         net = acc.Broadcast(game.getsockname()[1], "asd")
         net.poll(100.0)
         hello, back = game.recvfrom(500)
-        assert hello == bytes([1, 4]) + text("DashHub") + text("asd") + struct.pack("<i", 100) + text(""), hello
+        assert hello == bytes([1, 4]) + text("DodoHub") + text("asd") + struct.pack("<i", 100) + text(""), hello
         for data in (struct.pack("<BiBB", 1, 55, 1, 0) + text(""), struct.pack("<BiH", 4, 55, 1) + struct.pack("<H", 7), entry, car, entry[:12], b"", b"\x06", struct.pack("<BHB", 6, 9, 1) + b"\xff\xff"):
             game.sendto(data, back)
         time.sleep(0.1)

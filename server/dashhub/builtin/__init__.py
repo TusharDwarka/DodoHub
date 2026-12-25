@@ -26,7 +26,7 @@ elif sys.platform == "darwin":
 
     BUILTIN[1:1] = [MacOS, Keyboard, Mouse]
 
-# A DashHub server runs without a desktop session: what needs one stays on the PCs linked to it.
+# A DodoHub server runs without a desktop session: what needs one stays on the PCs linked to it.
 SESSION_ONLY = {"media", "notifications", "clipboard", "battery", "discord", "voicemeeter", "sonar", "soundboard", "agents",
                 "activity", "clips", "game_launcher", "mcp", "hwinfo", "sensors", "simracing"}
 if SERVER:

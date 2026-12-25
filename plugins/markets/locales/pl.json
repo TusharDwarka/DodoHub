@@ -9,7 +9,7 @@
   "markets.assets": "Aktywa do śledzenia",
   "markets.assets_help": "Wpisz nazwę kryptowaluty albo akcji, gdy dodasz klucz Twelve Data. Ceny kryptowalut pochodzą z CoinGecko, który otrzymuje tylko wybrane aktywa.",
   "markets.crypto_prices": "Ceny kryptowalut",
-  "markets.slow_down": "Serwis z cenami poprosił DashHub o zwolnienie. Ceny wrócą za kilka minut.",
+  "markets.slow_down": "Serwis z cenami poprosił DodoHub o zwolnienie. Ceny wrócą za kilka minut.",
   "markets.key_refused": "Twelve Data odrzuciło klucz API. Sprawdź go w ustawieniach rozszerzenia.",
   "markets.unreachable": "{name} nie odpowiada. Ceny wrócą, gdy tylko zacznie odpowiadać.",
   "markets.crypto": "Kryptowaluty",

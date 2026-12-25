@@ -113,7 +113,7 @@
   "shared.home_lights_on": "Işıkları aç",
   "shared.home_lights_off": "Işıkları kapat",
   "shared.home_lights_are_off": "Işıklar kapalı",
-  "shared.home_assumed": "Bu cihazlar durumlarını bildirmez. DashHub gönderdiği son komutu gösterir.",
+  "shared.home_assumed": "Bu cihazlar durumlarını bildirmez. DodoHub gönderdiği son komutu gösterir.",
   "shared.home_in_the_editor": "Düzenleyicide bu widget'ı seç.",
   "shared.home_not_found": "Bulunamadı",
   "shared.home_pick_a_device": "Bir cihaz seç",

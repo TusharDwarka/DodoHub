@@ -34,7 +34,7 @@ CONFIRMS = {"actions": "confirm", "holdActions": "holdConfirm", "doubleActions":
 VARS = DATA / "vars.json"
 STATES = DATA / "states.json"
 
-# Bundled extensions DashHub no longer ships. An update can leave their folder behind.
+# Bundled extensions DodoHub no longer ships. An update can leave their folder behind.
 RETIRED = {"http", "steam"}
 GAME_LAUNCHERS = ("epic", "gog", "xbox", "heroic", "lutris")
 
@@ -90,7 +90,7 @@ class Host:
         self.vision = VisionService()
         self.usage = Usage(self)
         self.mirror = None  # on a PC linked to a server: the server's pages on this PC's screens
-        self.hub = None  # on a DashHub server: its linked PCs
+        self.hub = None  # on a DodoHub server: its linked PCs
         self.pin_fails = 0
         self.pin_locked = 0
 
@@ -119,7 +119,7 @@ class Host:
             if folder.name.startswith(("_", ".")) or not file.exists() or any(p.folder and p.folder.name == folder.name for p in self.plugins.values()):
                 continue
             if folder.parent == USER_PLUGINS and bundled(folder.name).exists():
-                print(f"Extension {folder.name} skipped: DashHub now ships its own. {folder} can be deleted.", flush=True)
+                print(f"Extension {folder.name} skipped: DodoHub now ships its own. {folder} can be deleted.", flush=True)
                 continue
             self._load(folder)
 
@@ -145,7 +145,7 @@ class Host:
             print(f"Extension {folder.name} failed to load:\n{traceback.format_exc()}", flush=True)
 
     async def swap_extension(self, plugin_id, write):
-        """Stops an installed extension, lets `write` change its files and runs what is there then, without restarting DashHub.
+        """Stops an installed extension, lets `write` change its files and runs what is there then, without restarting DodoHub.
         When `write` fails, the files it left run again. False when the new code only loads after a restart, or not at all."""
         folder = USER_PLUGINS / plugin_id
         if plugin_id in self.running:
@@ -169,7 +169,7 @@ class Host:
             from .windows import winrt
 
             if await asyncio.to_thread(winrt.trimmed_for, folder):
-                self.extension_errors[folder.name] = "Restart DashHub to load this extension"
+                self.extension_errors[folder.name] = "Restart DodoHub to load this extension"
                 return
         for name, module in list(sys.modules.items()):
             file = getattr(module, "__file__", None)
@@ -834,7 +834,7 @@ class Host:
                 if not entry:
                     if aimed and self.hub:
                         who = ((self.hub.clients.get(a["do"][3:11]) or {}).get("name") or "PC" if a["do"].startswith("pc-")
-                               else self.hub.app["settings"].get("server_name") or "DashHub Server")
+                               else self.hub.app["settings"].get("server_name") or "DodoHub Server")
                         out["errors"].append(i18n.t("core.pc_lacks_action", name=who))
                     else:
                         out["errors"].append(i18n.t("core.action_unavailable_action", action=a.get("do")))
@@ -992,7 +992,7 @@ class Aimed:
         acts, reads, only_system = machine_use(w, self._bound)
         if (not acts and not reads) or (self.source.get("online") and not reads) or (not acts and only_system and self.target != "server"):
             return None
-        return self.source.get("name") or ("DashHub Server" if self.target == "server" else "PC")
+        return self.source.get("name") or ("DodoHub Server" if self.target == "server" else "PC")
 
     def _relay_blocked(self):
         host = self._host

@@ -9,7 +9,7 @@ from dashhub.api import Plugin, field, preset
 
 COINGECKO = "https://api.coingecko.com/api/v3"
 TWELVE = "https://api.twelvedata.com"
-HEADERS = {"User-Agent": "DashHub markets", "Accept": "application/json"}
+HEADERS = {"User-Agent": "DodoHub markets", "Accept": "application/json"}
 EVERY = {"crypto": 120, "stock": 900}
 CLOSED_EVERY = 3600
 SOURCES = {"crypto": "CoinGecko", "stock": "Twelve Data"}

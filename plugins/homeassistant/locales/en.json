@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "Room lights",
   "homeassistant.setup_help": "Check the address, then create a token in Home Assistant: click your name at the bottom left, open the Security tab and click Create token under Long-lived access tokens.",
   "homeassistant.insecure": "Accept a self-signed certificate",
-  "homeassistant.insecure_help": "Only if you open Home Assistant with https:// and your browser warns about its certificate. DashHub can then no longer tell your server from an impostor on the way, so leave it off for an address outside your home.",
+  "homeassistant.insecure_help": "Only if you open Home Assistant with https:// and your browser warns about its certificate. DodoHub can then no longer tell your server from an impostor on the way, so leave it off for an address outside your home.",
   "homeassistant.untrusted_certificate": "The certificate of this Home Assistant isn't trusted. If it is your own server, turn on Accept a self-signed certificate.",
   "homeassistant.use_http": "Home Assistant doesn't use https here. Start the address with http:// instead.",
   "homeassistant.use_https": "Home Assistant uses https here. Start the address with https:// instead.",

@@ -7,7 +7,7 @@
   "streamerbot.password": "パスワード",
   "streamerbot.password_help": "Streamer.bot の WebSocket サーバーで認証をオンにした場合のみ。",
   "streamerbot.events_to_follow": "追跡するイベント",
-  "streamerbot.events_to_follow_help": "何も選ばない場合は、フォロー、サブスク、ギフト、投げ銭、レイド、注文など通常のアラートを追跡します。DashHub の Twitch と YouTube の拡張機能がオンの間は、重複しないよう Twitch と YouTube のイベントは除外されます。",
+  "streamerbot.events_to_follow_help": "何も選ばない場合は、フォロー、サブスク、ギフト、投げ銭、レイド、注文など通常のアラートを追跡します。DodoHub の Twitch と YouTube の拡張機能がオンの間は、重複しないよう Twitch と YouTube のイベントは除外されます。",
   "streamerbot.show_events_as_banners": "イベントをバナーで表示",
   "streamerbot.show_events_as_banners_help": "すべてのイベントは引き続き履歴に記録されます。",
   "streamerbot.event_history": "Streamer.bot のイベント",

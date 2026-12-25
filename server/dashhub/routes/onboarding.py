@@ -194,7 +194,7 @@ async def get_catalogue(req):
 
 @routes.get("/api/admin/catalogue/widgets")
 async def catalogue_widgets(req):
-    """What draws the widgets of extensions still off. Only DashHub's own: a downloaded one runs no code until it is turned on."""
+    """What draws the widgets of extensions still off. Only DodoHub's own: a downloaded one runs no code until it is turned on."""
     out = {}
     for pid in req.query.get("ids", "").split(","):
         plugin = _host(req).plugins.get(pid)

@@ -104,7 +104,7 @@ def quit_elgato():
     psutil.wait_procs(alive, timeout=2)
 
 
-# ---- The library's devices over the hid module DashHub already ships, so no extra hidapi.dll is needed ----
+# ---- The library's devices over the hid module DodoHub already ships, so no extra hidapi.dll is needed ----
 
 class Hid(Transport):
     class Device(Transport.Device):

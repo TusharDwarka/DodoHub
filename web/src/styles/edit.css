@@ -12128,7 +12128,7 @@ button.sm-key:active {
 	padding: 5px;
 	overflow: hidden;
 	border-radius: calc(8px * var(--round));
-	background: var(--lg);
+	background: var(--lscene, none) center / cover no-repeat, var(--lg);
 	color: var(--lx);
 	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lx) 14%, transparent);
 }
@@ -12143,7 +12143,7 @@ button.sm-key:active {
 	gap: 3px;
 	padding: 3px;
 	border-radius: var(--lr);
-	background: color-mix(in srgb, var(--lt) 55%, var(--lg));
+	background: color-mix(in srgb, transparent calc((1 - var(--lo)) * 100%), color-mix(in srgb, var(--lt) 55%, var(--lg)));
 }
 
 .look-rail b {
@@ -12170,6 +12170,7 @@ button.sm-key:active {
 	padding: 4px 6px;
 	border-radius: var(--lr);
 	background: color-mix(in srgb, transparent calc((1 - var(--lo)) * 100%), var(--lt));
+	box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(0.5 * var(--lgloss, 0)));
 	font-size: 12px;
 	font-weight: 600;
 	line-height: 1;
@@ -12617,6 +12618,49 @@ button.sm-key:active {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
+}
+
+/* Two columns of names, so six backgrounds stay on screen with the preview. */
+.look-scenes {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 8px;
+}
+
+.look-scene {
+	display: grid;
+	gap: 8px;
+	min-height: 44px;
+	padding: 4px 4px 8px;
+	border-radius: calc(12px * var(--round));
+	color: var(--text-2);
+	font-size: 12px;
+	text-align: center;
+	transition:
+		background 140ms var(--ease),
+		color 140ms var(--ease),
+		transform 120ms var(--ease);
+}
+
+.look-scene > span {
+	height: 52px;
+	border-radius: calc(8px * var(--round));
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent);
+}
+
+.look-scene:hover {
+	background: var(--field);
+	color: var(--text);
+}
+
+.look-scene:active {
+	transform: scale(0.97);
+}
+
+.look-scene.on {
+	background: var(--field);
+	color: var(--text);
+	box-shadow: 0 0 0 2px var(--accent-hi);
 }
 
 .look-foot-gap {

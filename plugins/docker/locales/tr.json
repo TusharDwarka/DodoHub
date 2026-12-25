@@ -8,7 +8,7 @@
   "docker.running": "Çalışıyor",
   "docker.restart_a_container": "Kapsayıcıyı yeniden başlat",
   "docker.check_the_host": "Docker sunucusunu kontrol et: unix://, npipe://, tcp://, http:// veya https:// ile başlar.",
-  "docker.cant_open_the_socket": "DashHub'ın Docker soketini açma izni yok. Kullanıcısını docker grubuna ekle veya bir soket proxy'si kullan.",
+  "docker.cant_open_the_socket": "DodoHub'ın Docker soketini açma izni yok. Kullanıcısını docker grubuna ekle veya bir soket proxy'si kullan.",
   "docker.not_docker": "Bu adres Docker gibi yanıt vermiyor. Docker sunucusunu kontrol et.",
   "docker.server_error": "Docker'da bir hata oldu. Birazdan tekrar dene.",
   "docker.isnt_answering": "Docker yanıt vermiyor. Çalıştığını ve Docker sunucusunun doğru olduğunu kontrol et.",

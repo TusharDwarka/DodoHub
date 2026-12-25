@@ -4,7 +4,7 @@
   "sonos.description": "Co gra na twoich głośnikach Sonos, z okładkami, głośnością każdego pomieszczenia i grupami, w sieci lokalnej.",
   "sonos.setup_help": "Głośniki w tej samej sieci są wykrywane same. Nie trzeba się logować.",
   "sonos.addresses": "Adresy głośników",
-  "sonos.addresses_help": "Jeśli żaden głośnik się nie pojawi, dodaj adres IP jednego z nich, widoczny w aplikacji Sonos w Ustawienia, System, O moim systemie. DashHub znajdzie przez niego pozostałe.",
+  "sonos.addresses_help": "Jeśli żaden głośnik się nie pojawi, dodaj adres IP jednego z nich, widoczny w aplikacji Sonos w Ustawienia, System, O moim systemie. DodoHub znajdzie przez niego pozostałe.",
   "sonos.player": "Odtwarzacz Sonos",
   "sonos.rooms": "Pomieszczenia Sonos",
   "sonos.rooms_shown": "Pokazywane pomieszczenia",

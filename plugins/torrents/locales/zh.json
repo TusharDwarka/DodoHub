@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "请选择或输入 {app} 的地址。",
   "torrents.check_the_address": "请检查地址，它应类似 http://192.168.1.20:8080。",
   "torrents.use_https": "请使用 https://，或你家庭网络中的 IP 地址，以免密码在传输途中被读取。",
-  "torrents.password_refused": "{app} 拒绝了用户名或密码。在你保存设置之前，DashHub 不会重试，因为尝试次数过多可能会被封禁。",
+  "torrents.password_refused": "{app} 拒绝了用户名或密码。在你保存设置之前，DodoHub 不会重试，因为尝试次数过多可能会被封禁。",
   "torrents.key_refused": "{app} 拒绝了 API 密钥。请在“工具 > 选项 > WebUI”中生成新密钥并保存到这里。5.2 之前的版本请使用用户名和密码。",
   "torrents.needs_a_login": "{app} 需要登录。请输入用户名和密码。",
   "torrents.banned": "密码错误次数过多，{app} 已拦截这台电脑。请等待一小时或重启 {app}，检查密码，然后保存设置。",

@@ -5,33 +5,33 @@
 On Windows, paste this in a PowerShell window (a normal one, not "Run as administrator"):
 
 ```powershell
-irm https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.ps1 | iex
 ```
 
 On Linux or macOS, paste this in a terminal:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.sh | bash
 ```
 
-The script finds the latest release, checks the download against the release's SHA-256 checksums and installs DashHub for your account:
+The script finds the latest release, checks the download against the release's SHA-256 checksums and installs DodoHub for your account:
 
-- Windows: it runs `DashHub_x.y.z_x64-setup.exe` silently, which installs in `%LOCALAPPDATA%\DashHub` without admin rights.
+- Windows: it runs `DodoHub_x.y.z_x64-setup.exe` silently, which installs in `%LOCALAPPDATA%\DodoHub` without admin rights.
 - macOS: it puts the app for your processor (Apple silicon or Intel) in Applications, or in `~/Applications` if your account can't write to Applications. It removes the download quarantine, so the first launch doesn't stop at Gatekeeper.
-- Linux: it installs the `.deb` with apt, the `.rpm` with dnf or zypper, and the AppImage on other distributions. The AppImage goes in `~/.local/share/DashHub`, with a menu entry and a `dashhub` command in `~/.local/bin`, and the script offers to install the udev rule described in [LINUX.md](LINUX.md). Only x86_64 is built for Linux.
+- Linux: it installs the `.deb` with apt, the `.rpm` with dnf or zypper, and the AppImage on other distributions. The AppImage goes in `~/.local/share/DodoHub`, with a menu entry and a `dashhub` command in `~/.local/bin`, and the script offers to install the udev rule described in [LINUX.md](LINUX.md). Only x86_64 is built for Linux.
 
-Run the same command again to update or repair DashHub. If DashHub is running, the script closes it, installs over it and starts it again. Your settings and pages stay.
+Run the same command again to update or repair DodoHub. If DodoHub is running, the script closes it, installs over it and starts it again. Your settings and pages stay.
 
 Run it as yourself, without sudo and not as administrator. On Linux the script asks for sudo itself when apt, dnf or the udev rule needs it.
 
 Options go after `bash -s --` on Linux and macOS, and after the script block on Windows:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.sh | bash -s -- --version 0.3.6
+curl -fsSL https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.sh | bash -s -- --version 0.3.6
 ```
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.ps1))) -Version 0.3.6
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.ps1))) -Version 0.3.6
 ```
 
 | Linux and macOS | Windows | What it does |
@@ -39,44 +39,44 @@ curl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.s
 | `--version 0.3.6` | `-Version 0.3.6` | Installs that release instead of the latest |
 | `--yes` | `-Yes` | Takes the default answer to every question |
 | `--dry-run` | `-DryRun` | Downloads and checks everything, changes nothing |
-| `--no-start` | `-NoStart` | Doesn't start DashHub at the end |
+| `--no-start` | `-NoStart` | Doesn't start DodoHub at the end |
 | `--format deb`, `rpm` or `appimage` | | Linux only: the package to install. By default the script keeps the one already installed |
-| `--uninstall` | `-Uninstall` | Removes DashHub and its start-at-login entry |
+| `--uninstall` | `-Uninstall` | Removes DodoHub and its start-at-login entry |
 | `--uninstall --purge` | `-Uninstall -Purge` | Also deletes your settings and pages |
 
-Uninstalling leaves the hooks DashHub added to your AI agents' settings (`~/.claude`, `~/.codex` and the others). Remove them first in **Editor → Extensions → AI agents**.
+Uninstalling leaves the hooks DodoHub added to your AI agents' settings (`~/.claude`, `~/.codex` and the others). Remove them first in **Editor → Extensions → AI agents**.
 
-macOS builds are signed ad hoc for now, so macOS treats each update as a new app. If the keyboard and mouse actions stop working after an update, remove DashHub from **System Settings → Privacy & Security → Accessibility** and add it again.
+macOS builds are signed ad hoc for now, so macOS treats each update as a new app. If the keyboard and mouse actions stop working after an update, remove DodoHub from **System Settings → Privacy & Security → Accessibility** and add it again.
 
 ## Download an installer yourself
 
-Download the latest installer from the Releases page: `DashHub_x.y.z_x64-setup.exe` for Windows. It installs for your account only, without admin rights. Linux gets a `.deb`, a `.rpm` and an AppImage, set up as described in [LINUX.md](LINUX.md). A macOS build exists too, with fewer integrations.
+Download the latest installer from the Releases page: `DodoHub_x.y.z_x64-setup.exe` for Windows. It installs for your account only, without admin rights. Linux gets a `.deb`, a `.rpm` and an AppImage, set up as described in [LINUX.md](LINUX.md). A macOS build exists too, with fewer integrations.
 
 On first launch, an assistant walks you through:
 
 1. the language: the same as your system by default, or one you pick
-2. on Linux and macOS, the permissions DashHub needs there
+2. on Linux and macOS, the permissions DodoHub needs there
 3. your screen: an Android phone or tablet, an iPhone or iPad, a Cast device, another browser, or a Stream Deck
 4. what to show: the clock and weather, music, the PC's controls, your home, your agenda, gaming, streaming, Discord or AI agents. Each pick adds a page. Among the extensions, Websites starts ticked, and Discord too when it is on the PC. The few settings a pick needs are asked right there. Skipped, this step still leaves a home page
 5. connecting the screen: a QR code and the address to open, then one button to allow the device when it shows up. If nothing shows up after 20 seconds, the assistant lists what usually stops it: another Wi-Fi, a typo in the address, or the Windows firewall
 
-When the screen doesn't show up, check that Windows allowed DashHub on this network. Windows asks the first time DashHub starts. If you refused, open **Windows Security > Firewall & network protection > Allow an app through firewall** and tick `dashhub-server` for Private. If the network is set to Public, the screens can't reach the PC: set it to Private in **Settings > Network & internet**.
+When the screen doesn't show up, check that Windows allowed DodoHub on this network. Windows asks the first time DodoHub starts. If you refused, open **Windows Security > Firewall & network protection > Allow an app through firewall** and tick `dashhub-server` for Private. If the network is set to Public, the screens can't reach the PC: set it to Private in **Settings > Network & internet**.
 
 A screen needs a recent browser: Chrome or Edge 120, Firefox 121, Safari 17 (iOS or iPadOS 17). The Android app needs Android 5 or later.
 
 The starter pages use the extensions you enabled. You can skip the app steps and connect them later in the editor's **Extensions** panel.
 
-<img src="media/themes.webp" alt="The same DashHub page split in two: dark on the left, light on the right" width="100%">
+<img src="media/themes.webp" alt="The same DodoHub page split in two: dark on the left, light on the right" width="100%">
 
 You can choose Light or Dark mode in **Settings → Appearance**, switch between them at set hours or with sunrise and sunset, or follow your PC's choice.
 
-In **Settings → General**, **Restore default pages and profiles** rebuilds the starter pages for your current extensions, and keeps your connections and credentials. Whenever pages are replaced this way or by the assistant, DashHub keeps the ones you had: **Get my previous pages back** in the same place puts them back. An empty page or a template you never touched is not kept.
+In **Settings → General**, **Restore default pages and profiles** rebuilds the starter pages for your current extensions, and keeps your connections and credentials. Whenever pages are replaced this way or by the assistant, DodoHub keeps the ones you had: **Get my previous pages back** in the same place puts them back. An empty page or a template you never touched is not kept.
 
-DashHub lives in the notification area. Closing the window doesn't stop it, so your screen keeps working. From the tray icon you can reopen the editor, cast the page to your Cast device again, restart the server or quit.
+DodoHub lives in the notification area. Closing the window doesn't stop it, so your screen keeps working. From the tray icon you can reopen the editor, cast the page to your Cast device again, restart the server or quit.
 
-Your settings and pages are stored in `%APPDATA%\com.dashhub.desktop` on Windows, `~/.local/share/com.dashhub.desktop` on Linux and `~/Library/Application Support/com.dashhub.desktop` on macOS.
+Your settings and pages are stored in `%APPDATA%\com.dodohub.desktop` on Windows, `~/.local/share/com.dodohub.desktop` on Linux and `~/Library/Application Support/com.dodohub.desktop` on macOS.
 
-To uninstall DashHub on macOS, first turn off **Start DashHub when you sign in** in Settings, so it stops opening at login. Quit it from its menu bar icon, then drag it from Applications to the Trash. Your settings stay in `~/Library/Application Support/com.dashhub.desktop` until you delete that folder.
+To uninstall DodoHub on macOS, first turn off **Start DodoHub when you sign in** in Settings, so it stops opening at login. Quit it from its menu bar icon, then drag it from Applications to the Trash. Your settings stay in `~/Library/Application Support/com.dodohub.desktop` until you delete that folder.
 
 ## Platforms
 

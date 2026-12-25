@@ -61,7 +61,7 @@ class ServerUpdates:
         try:
             async with aiohttp.ClientSession(timeout=TIMEOUT) as http:
                 url = f"https://api.github.com/repos/{REPO}/releases?per_page=50"
-                async with http.get(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "DashHub"}) as r:
+                async with http.get(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "DodoHub"}) as r:
                     r.raise_for_status()
                     found = newest_server(await r.json())
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):

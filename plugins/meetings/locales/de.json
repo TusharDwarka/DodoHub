@@ -1,6 +1,6 @@
 {
   "meetings.name": "Videoanrufe",
-  "meetings.description": "Stummschalten, Kamera, Hand heben und Verlassen in Microsoft Teams, Zoom und Google Meet. DashHub sendet die Tastenkombination der jeweiligen App an ihr Fenster und erkennt einen Anruf an den Apps, die Mikrofon und Kamera nutzen.",
+  "meetings.description": "Stummschalten, Kamera, Hand heben und Verlassen in Microsoft Teams, Zoom und Google Meet. DodoHub sendet die Tastenkombination der jeweiligen App an ihr Fenster und erkennt einen Anruf an den Apps, die Mikrofon und Kamera nutzen.",
   "meetings.app": "App",
   "meetings.the_current_call": "Der aktuelle Anruf",
   "meetings.teams": "Microsoft Teams",

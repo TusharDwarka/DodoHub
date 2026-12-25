@@ -2,7 +2,7 @@
   "hue.name": "Philips Hue",
   "hue.description": "Philips Hue lyser, rom og scener, gjennom Hue Bridge på nettverket ditt.",
   "hue.bridge_address": "Broadresse",
-  "hue.bridge_address_help": "La feltet stå tomt, så finner DashHub broen selv ved å spørre nettstedet til Philips Hue om adressen. Hvis det ikke virker, skriv inn broens IP-adresse, som vises i broinnstillingene i Hue-appen.",
+  "hue.bridge_address_help": "La feltet stå tomt, så finner DodoHub broen selv ved å spørre nettstedet til Philips Hue om adressen. Hvis det ikke virker, skriv inn broens IP-adresse, som vises i broinnstillingene i Hue-appen.",
   "hue.connecting": "Kobler til Hue Bridge...",
   "hue.looking": "Ser etter Hue Bridge ...",
   "hue.no_bridge_found": "Ingen Hue Bridge funnet. Skriv inn adressen i innstillingene.",
@@ -32,6 +32,6 @@
   "hue.pick_a_color": "Velg en farge, eller skriv inn en kode som #ff8800.",
   "hue.no_colors": "Dette lyset viser bare hvitt. Still inn hvittemperaturen i stedet.",
   "hue.no_white_temperature": "Dette lyset kan ikke endre hvittemperaturen.",
-  "hue.setup_help": "DashHub finner Hue Bridge på nettverket av seg selv. Første gang trykker du på den runde knappen på broen når statuslinjen spør.",
+  "hue.setup_help": "DodoHub finner Hue Bridge på nettverket av seg selv. Første gang trykker du på den runde knappen på broen når statuslinjen spør.",
   "hue.detected": "Oppdagede brigder"
 }

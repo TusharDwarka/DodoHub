@@ -196,11 +196,11 @@ async def setup_pages(plugin, fake, session):
     assert "tailscale funnel test" in text and "https://pc.example.ts.net/kick" in text and "tailscale funnel off" in text
     assert "Nothing from Kick has arrived since" in text and "events reach this PC" not in text and "No chat or event" in plugin.status()[1]
     assert await asks(plugin, do="test") == "/p/kick/setup"
-    assert fake.calls[-1] == ("POST", "/chat", {"broadcaster_user_id": 42, "content": "DashHub test message", "type": "user"})
+    assert fake.calls[-1] == ("POST", "/chat", {"broadcaster_user_id": 42, "content": "DodoHub test message", "type": "user"})
     assert "Waiting for Kick" in (await html({"part": "main"})).text
     door = f"http://127.0.0.1:{port}"
     said = signed("chat.message.sent", {"message_id": "echo", "broadcaster": {"user_id": 42}, "sender": {"username": "me", "user_id": 42},
-                                        "content": "DashHub test message"}, "door-1")
+                                        "content": "DodoHub test message"}, "door-1")
     async with session.post(f"{door}/kick", data=said.body, headers=said.headers) as r:
         assert r.status == 200
     assert "Kick&#x27;s events reach this PC" in (await html()).text

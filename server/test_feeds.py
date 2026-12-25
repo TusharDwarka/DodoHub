@@ -13,11 +13,11 @@ from dashhub import deck  # noqa: E402
 from dashhub.builtin.feeds import Feeds, extract, fill, script, shape  # noqa: E402
 
 RELEASES = [
-    {"tag_name": "v0.3.0", "assets": [{"name": "DashHub_0.3.0_x64-setup.exe", "download_count": 4},
-                                      {"name": "DashHub_0.3.0_x64-setup.exe.sig", "download_count": 9},
+    {"tag_name": "v0.3.0", "assets": [{"name": "DodoHub_0.3.0_x64-setup.exe", "download_count": 4},
+                                      {"name": "DodoHub_0.3.0_x64-setup.exe.sig", "download_count": 9},
                                       {"name": "latest.json", "download_count": 50}]},
-    {"tag_name": "v0.2.9", "assets": [{"name": "DashHub_0.2.9_amd64.AppImage", "download_count": 3},
-                                      {"name": "DashHub_0.2.9_aarch64.dmg", "download_count": 1}]},
+    {"tag_name": "v0.2.9", "assets": [{"name": "DodoHub_0.2.9_amd64.AppImage", "download_count": 3},
+                                      {"name": "DodoHub_0.2.9_aarch64.dmg", "download_count": 1}]},
 ]
 PACKAGES = r"*.assets[name!~\.(sig|json)$].download_count | sum"
 
@@ -26,7 +26,7 @@ assert extract(RELEASES, "-1.tag_name") == "v0.2.9"
 assert extract(RELEASES, "*.tag_name") == ["v0.3.0", "v0.2.9"]
 assert extract(RELEASES, PACKAGES) == 8
 assert extract(RELEASES, r"*.assets[name~\.exe$].download_count") == [4]
-assert extract(RELEASES, "*.assets[download_count>3].name") == ["DashHub_0.3.0_x64-setup.exe", "DashHub_0.3.0_x64-setup.exe.sig", "latest.json"]
+assert extract(RELEASES, "*.assets[download_count>3].name") == ["DodoHub_0.3.0_x64-setup.exe", "DodoHub_0.3.0_x64-setup.exe.sig", "latest.json"]
 assert extract(RELEASES, "*.assets.*.download_count | max") == 50
 assert extract(RELEASES, "* | count") == 2
 assert extract(RELEASES, "*.tag_name | reverse") == ["v0.2.9", "v0.3.0"]

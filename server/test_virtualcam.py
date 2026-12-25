@@ -29,7 +29,7 @@ def fill(queue, *, last=0, state=virtualcam.READY, wide=WIDE, high=HIGH, offsets
 def main():
     if sys.platform != "win32":
         return
-    virtualcam.QUEUE = f"DashHubTestCam{os.getpid()}"
+    virtualcam.QUEUE = f"DodoHubTestCam{os.getpid()}"
     assert virtualcam.frame() is None, "no camera, no picture"
     with mmap.mmap(-1, 3 * (WIDE * HIGH * 3 // 2 + 32) + 96, tagname=virtualcam.QUEUE) as queue:
         fill(queue, last=4)

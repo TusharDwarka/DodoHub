@@ -23,7 +23,7 @@ KWIN_NAME = "dashhub-focus"
 KWIN_SCRIPT = """
 var active = null;
 function publish() {
-  callDBus("com.dashhub.Focus", "/Focus", "com.dashhub.Focus", "Active",
+  callDBus("com.dodohub.Focus", "/Focus", "com.dodohub.Focus", "Active",
     active ? String(active.pid) : "0", active ? String(active.resourceClass) : "",
     active ? Boolean(active.fullScreen) : false);
 }
@@ -389,7 +389,7 @@ async def _kwin():
     if _state["kwin_bus"] is not bus:
         class Focus(ServiceInterface):
             def __init__(self):
-                super().__init__("com.dashhub.Focus")
+                super().__init__("com.dodohub.Focus")
 
             @method()
             def Active(self, pid: "s", app: "s", fullscreen: "b"):  # noqa: F821, N802
@@ -398,7 +398,7 @@ async def _kwin():
                     _state["wake"]()
 
         bus.export("/Focus", Focus())
-        await bus.request_name("com.dashhub.Focus")
+        await bus.request_name("com.dodohub.Focus")
         script = DATA / "focus.kwin.js"
         script.write_text(KWIN_SCRIPT, "utf-8")
         scripting = ("org.kde.KWin", "/Scripting", "org.kde.kwin.Scripting")

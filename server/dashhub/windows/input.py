@@ -155,7 +155,7 @@ def key_name(code, scan=0, flags=0):
 class Watch:
     # Raw Input on a message-only window: Windows queues a copy of each event for this thread,
     # so nothing here sits in the path of the keyboard or the mouse, unlike a low-level hook.
-    # Injected events (no source device) are skipped, so DashHub's own keys and clicks never trigger anything.
+    # Injected events (no source device) are skipped, so DodoHub's own keys and clicks never trigger anything.
 
     def __init__(self, emit, fail, mouse, injected=False):
         self.emit, self.fail, self.mouse, self.injected = emit, fail, mouse, injected

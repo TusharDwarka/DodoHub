@@ -88,7 +88,7 @@ if sys.platform == "win32":
     from ctypes import wintypes
 
     # Exercise the actual Windows mapping and mutex APIs, without touching HWiNFO.
-    key = f"Local\\DashHubHardwareTest-{os.getpid()}"
+    key = f"Local\\DodoHubHardwareTest-{os.getpid()}"
     k = hwinfo.kernel()
     k.CreateMutexW.argtypes = ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR
     k.CreateMutexW.restype = wintypes.HANDLE

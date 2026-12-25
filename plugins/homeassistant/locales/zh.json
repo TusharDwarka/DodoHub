@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "房间灯光",
   "homeassistant.setup_help": "先检查地址，然后在 Home Assistant 中创建令牌：点击左下角你的名字，打开“安全”标签页，在“长期访问令牌”下点击“创建令牌”。",
   "homeassistant.insecure": "接受自签名证书",
-  "homeassistant.insecure_help": "仅当你用 https:// 打开 Home Assistant 且浏览器对证书发出警告时使用。开启后，DashHub 无法分辨你的服务器和中途的冒充者，因此对于不在家中的地址请保持关闭。",
+  "homeassistant.insecure_help": "仅当你用 https:// 打开 Home Assistant 且浏览器对证书发出警告时使用。开启后，DodoHub 无法分辨你的服务器和中途的冒充者，因此对于不在家中的地址请保持关闭。",
   "homeassistant.untrusted_certificate": "此 Home Assistant 的证书不受信任。如果是你自己的服务器，请开启“接受自签名证书”。",
   "homeassistant.use_http": "Home Assistant 在这里不使用 https。请将地址改为以 http:// 开头。",
   "homeassistant.use_https": "Home Assistant 在这里使用 https。请将地址改为以 https:// 开头。",

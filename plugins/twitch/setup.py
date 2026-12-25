@@ -15,7 +15,7 @@ def main(plugin, error=""):
 
     one = (page.text(t("twitch.setup_step1_text"))
            + page.row(page.link(t("twitch.open_the_console"), CONSOLE), page.link(t("twitch.open_security"), SECURITY, False))
-           + copy("twitch.app_name", f"DashHub {plugin.suffix}") + copy("twitch.redirect_url", "http://localhost")
+           + copy("twitch.app_name", f"DodoHub {plugin.suffix}") + copy("twitch.redirect_url", "http://localhost")
            + copy("twitch.app_category", "Application Integration") + copy("twitch.client_type", "Public")
            + page.text(t("twitch.setup_step1_end")))
     wrong = error == "client_id" or problem == "bad_client"

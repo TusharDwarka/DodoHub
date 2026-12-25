@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "{app}의 주소를 고르거나 입력하세요.",
   "torrents.check_the_address": "주소를 확인하세요. http://192.168.1.20:8080 같은 형식이에요.",
   "torrents.use_https": "https://를 쓰거나 집 네트워크의 IP 주소를 쓰세요. 그래야 전송 중에 비밀번호가 노출되지 않아요.",
-  "torrents.password_refused": "{app}이(가) 사용자 이름이나 비밀번호를 거부했어요. 너무 많이 시도하면 차단될 수 있어서, 설정을 저장할 때까지 DashHub는 다시 시도하지 않아요.",
+  "torrents.password_refused": "{app}이(가) 사용자 이름이나 비밀번호를 거부했어요. 너무 많이 시도하면 차단될 수 있어서, 설정을 저장할 때까지 DodoHub는 다시 시도하지 않아요.",
   "torrents.key_refused": "{app}이(가) API 키를 거부했어요. 도구 > 옵션 > WebUI에서 새 키를 만들어 여기에 저장하세요. 5.2 이전 버전이라면 사용자 이름과 비밀번호를 쓰세요.",
   "torrents.needs_a_login": "{app}에 로그인이 필요해요. 사용자 이름과 비밀번호를 입력하세요.",
   "torrents.banned": "비밀번호가 여러 번 틀려서 {app}이(가) 이 컴퓨터를 막고 있어요. 한 시간 기다리거나 {app}을(를) 다시 시작하고, 비밀번호를 확인한 다음 설정을 저장하세요.",

@@ -4,7 +4,7 @@
   "sonos.description": "What plays on your Sonos speakers, with artwork, the volume of each room and grouping, on your local network.",
   "sonos.setup_help": "Speakers on the same network are found by themselves. Nothing to sign in to.",
   "sonos.addresses": "Speaker addresses",
-  "sonos.addresses_help": "If no speaker shows up, add the IP address of one of them, shown in the Sonos app under Settings, System, About my system. DashHub finds the others from it.",
+  "sonos.addresses_help": "If no speaker shows up, add the IP address of one of them, shown in the Sonos app under Settings, System, About my system. DodoHub finds the others from it.",
   "sonos.player": "Sonos player",
   "sonos.rooms": "Sonos rooms",
   "sonos.rooms_shown": "Rooms shown",

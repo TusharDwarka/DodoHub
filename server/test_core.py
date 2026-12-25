@@ -455,14 +455,14 @@ def keeper_on(app, page=None, show="", patient=False):
 
 
 k = keeper_on("SPOTIFY")
-assert k.cast() and k._load.called and k.phase == "showing", "by default DashHub takes the screen back"
+assert k.cast() and k._load.called and k.phase == "showing", "by default DodoHub takes the screen back"
 k = keeper_on("SPOTIFY", patient=True)
 assert k.cast() and not k._load.called and k.phase == "waiting" and k.busy == "Spotify" and k.reason == "busy"
 assert k.cast(force=True) and k._load.call_args.kwargs == {"quit_first": False}, "Cast again always switches"
 k = keeper_on(APP_BACKDROP, patient=True)
 assert k.cast() and k._load.called, "a free Hub gets the page even when patient"
 k = keeper_on(DASHCAST_ID, page="profile:p1", show="profile:p1")
-assert k.cast(force=True) and not k._load.called and k.reason is None, "a working DashHub page is left alone"
+assert k.cast(force=True) and not k._load.called and k.reason is None, "a working DodoHub page is left alone"
 k = keeper_on(DASHCAST_ID, page="profile:old", show="profile:p1")
 assert k.cast() and k._load.call_args.kwargs == {"quit_first": False} and k.reason == "wrong"
 k = keeper_on(DASHCAST_ID, page=None)
@@ -1075,7 +1075,7 @@ assert [slug(n) for n in ("C:", "/", "/mnt/data", "Wi-Fi", "Connexion réseau 2"
 
 from dashhub.whatsnew import highlights  # noqa: E402
 
-NOTES = """DashHub 9.9 adds things. Click **Restart to update**.
+NOTES = """DodoHub 9.9 adds things. Click **Restart to update**.
 
 ## What's new
 
@@ -1089,7 +1089,7 @@ NOTES = """DashHub 9.9 adds things. Click **Restart to update**.
 
 ## Download
 
-- `DashHub_9.9_x64-setup.exe`
+- `DodoHub_9.9_x64-setup.exe`
 """
 assert highlights(NOTES) == [{"title": "Vision (experimental)", "items": [
     "Four ways to read a region.", "Four layouts for the voice channel", "The Download speed preset now comes from Network and ping."]}]

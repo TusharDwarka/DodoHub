@@ -2,7 +2,7 @@
   "hue.name": "Philips Hue",
   "hue.description": "ネットワーク上の Hue ブリッジを通じて、Philips Hue のライト、部屋、シーンを操作します。",
   "hue.bridge_address": "ブリッジのアドレス",
-  "hue.bridge_address_help": "空欄のままにすると、DashHub がブリッジを自動で探します。Philips Hue の Web サイトにブリッジのアドレスを問い合わせる仕組みです。うまくいかない場合は、Hue アプリのブリッジ設定に表示される IP アドレスを入力してください。",
+  "hue.bridge_address_help": "空欄のままにすると、DodoHub がブリッジを自動で探します。Philips Hue の Web サイトにブリッジのアドレスを問い合わせる仕組みです。うまくいかない場合は、Hue アプリのブリッジ設定に表示される IP アドレスを入力してください。",
   "hue.connecting": "Hue ブリッジに接続しています…",
   "hue.looking": "Hue ブリッジを探しています…",
   "hue.no_bridge_found": "Hue ブリッジが見つかりません。設定でアドレスを入力してください。",
@@ -32,6 +32,6 @@
   "hue.pick_a_color": "色を選ぶか、#ff8800 のようなコードを入力してください。",
   "hue.no_colors": "このライトは白のみです。代わりに色温度を設定してください。",
   "hue.no_white_temperature": "このライトは色温度を変更できません。",
-  "hue.setup_help": "DashHub はネットワーク上の Hue ブリッジを自動で見つけます。初回は、ステータス行に表示されたらブリッジの丸いボタンを押してください。",
+  "hue.setup_help": "DodoHub はネットワーク上の Hue ブリッジを自動で見つけます。初回は、ステータス行に表示されたらブリッジの丸いボタンを押してください。",
   "hue.detected": "検出されたブリッジ"
 }

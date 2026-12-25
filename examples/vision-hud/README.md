@@ -3,8 +3,8 @@
 This example publishes three on-screen numbers: kills, grenades remaining, and
 deaths. It does not inspect a game process or send game inputs.
 
-1. Copy this folder into your DashHub data directory under **extensions/**.
-2. Restart DashHub, enable **HUD calibration example**, and turn on local
+1. Copy this folder into your DodoHub data directory under **extensions/**.
+2. Restart DodoHub, enable **HUD calibration example**, and turn on local
    screen capture for it.
 3. Install the optional OCR pack in **Settings → Vision**.
 4. Open **Calibrate zones** in the extension's settings. While the HUD is

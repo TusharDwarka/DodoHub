@@ -1,19 +1,19 @@
 <#
 .SYNOPSIS
-  DashHub installer for Windows: installs or updates DashHub from its latest GitHub release.
+  DodoHub installer for Windows: installs or updates DodoHub from its latest GitHub release.
 
 .DESCRIPTION
   Run it from a normal PowerShell window (not "Run as administrator"):
 
-    irm https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.ps1 | iex
+    irm https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.ps1 | iex
 
   With options:
 
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.ps1))) -Version 0.3.6
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.ps1))) -Version 0.3.6
 
-  It downloads DashHub_<version>_x64-setup.exe, checks its SHA-256 checksum against the release, closes a running
-  DashHub and runs the installer silently. DashHub installs for your account only, in %LOCALAPPDATA%\DashHub.
-  Running it again updates DashHub or repairs it. Your settings and pages in %APPDATA%\com.dashhub.desktop are kept.
+  It downloads DodoHub_<version>_x64-setup.exe, checks its SHA-256 checksum against the release, closes a running
+  DodoHub and runs the installer silently. DodoHub installs for your account only, in %LOCALAPPDATA%\DodoHub.
+  Running it again updates DodoHub or repairs it. Your settings and pages in %APPDATA%\com.dodohub.desktop are kept.
 
   Set DASHHUB_REPO=owner/name to install from another repository's releases (a fork).
 
@@ -24,9 +24,9 @@
 .PARAMETER DryRun
   Download and check everything, show what would happen, change nothing.
 .PARAMETER NoStart
-  Install only; do not start DashHub.
+  Install only; do not start DodoHub.
 .PARAMETER Uninstall
-  Remove DashHub.
+  Remove DodoHub.
 .PARAMETER Purge
   With -Uninstall: also delete your settings and pages.
 .PARAMETER AllowAdministrator
@@ -43,13 +43,13 @@ param(
     [switch]$AllowAdministrator
 )
 
-function Invoke-DashHubInstaller {
+function Invoke-DodoHubInstaller {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'   # the progress bar makes downloads in Windows PowerShell 5.1 many times slower
     [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 
-    $Repo = if ($env:DASHHUB_REPO) { $env:DASHHUB_REPO } else { 'alexistb2904/DashHub' }
-    $AppId = 'com.dashhub.desktop'
+    $Repo = if ($env:DASHHUB_REPO) { $env:DASHHUB_REPO } else { 'TusharDwarka/DodoHub' }
+    $AppId = 'com.dodohub.desktop'
     $Agent = 'dashhub-install'
     $DataDir = Join-Path $env:APPDATA $AppId
     $state = @{ WasRunning = $false }
@@ -159,13 +159,13 @@ function Invoke-DashHubInstaller {
         @{ Sums = $sums; From = "GitHub's file digests" }
     }
 
-    # The per-user entry the DashHub setup writes in Apps > Installed apps, or $null.
+    # The per-user entry the DodoHub setup writes in Apps > Installed apps, or $null.
     function Get-InstallEntry {
-        $keys = @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DashHub') +
+        $keys = @('HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\DodoHub') +
             @(Get-ChildItem 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall' -ErrorAction SilentlyContinue | ForEach-Object { $_.PSPath })
         foreach ($key in $keys) {
             $entry = Get-ItemProperty -LiteralPath $key -ErrorAction SilentlyContinue
-            if (-not $entry -or $entry.DisplayName -ne 'DashHub' -or -not $entry.UninstallString) { continue }
+            if (-not $entry -or $entry.DisplayName -ne 'DodoHub' -or -not $entry.UninstallString) { continue }
             $uninstaller = "$($entry.UninstallString)".Trim().Trim('"')
             return [pscustomobject]@{
                 Version = [string]$entry.DisplayVersion
@@ -178,7 +178,7 @@ function Invoke-DashHubInstaller {
 
     function Get-MachineInstall {
         foreach ($root in 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*', 'HKLM:\Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*') {
-            $found = Get-ItemProperty $root -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq 'DashHub' } | Select-Object -First 1
+            $found = Get-ItemProperty $root -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -eq 'DodoHub' } | Select-Object -First 1
             if ($found) { return $found }
         }
         $null
@@ -186,7 +186,7 @@ function Invoke-DashHubInstaller {
 
     function Wait-SetupProcesses([string]$SetupName, [scriptblock]$Done, [int]$Seconds) {
         # The setup returns while its copy of the old uninstaller (Un_A.exe, Au_.exe) still removes and replaces files.
-        # Starting DashHub before that locks dashhub.exe, and the install ends up without its server folder.
+        # Starting DodoHub before that locks dodohub.exe, and the install ends up without its server folder.
         $deadline = (Get-Date).AddSeconds($Seconds)
         while ((Get-Date) -lt $deadline) {
             $busy = @(Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.ProcessName -match '^(Un_?A|Au_)$' -or ($SetupName -and $_.ProcessName -eq $SetupName) })
@@ -196,11 +196,11 @@ function Invoke-DashHubInstaller {
         $false
     }
 
-    function Stop-DashHub {
+    function Stop-DodoHub {
         $app = @(Get-Process -Name 'dashhub' -ErrorAction SilentlyContinue)
         if ($app.Count) {
             $state.WasRunning = $true
-            Write-Info 'Closing the running DashHub ...'
+            Write-Info 'Closing the running DodoHub ...'
             foreach ($process in $app) { try { $process.Kill(); [void]$process.WaitForExit(10000) } catch { } }
         }
         Start-Sleep -Milliseconds 500
@@ -217,8 +217,8 @@ function Invoke-DashHubInstaller {
         } catch { return 0 }
     }
 
-    function Start-DashHub([string]$Exe) {
-        Write-Step 'Starting DashHub'
+    function Start-DodoHub([string]$Exe) {
+        Write-Step 'Starting DodoHub'
         $arguments = @()
         if ($state.WasRunning) { $arguments = @('--hidden') }   # it was in the notification area: back there
         for ($try = 1; $try -le 3; $try++) {
@@ -234,16 +234,16 @@ function Invoke-DashHubInstaller {
             if ($port) {
                 try {
                     Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$port/api/ping" -TimeoutSec 2 | Out-Null
-                    Write-Ok 'DashHub is running. Its window and tray icon are on your desktop.'
+                    Write-Ok 'DodoHub is running. Its window and tray icon are on your desktop.'
                     return
                 } catch { }
             }
             Start-Sleep -Seconds 1
         }
         if (Get-Process -Name 'dashhub' -ErrorAction SilentlyContinue) {
-            Write-Caution "DashHub was started but its server did not answer yet. Its log: $DataDir\dashhub.log"
+            Write-Caution "DodoHub was started but its server did not answer yet. Its log: $DataDir\dashhub.log"
         } else {
-            Write-Caution 'DashHub did not start. Start it from the Start menu; if Windows blocked it, see Windows Security > App & browser control.'
+            Write-Caution 'DodoHub did not start. Start it from the Start menu; if Windows blocked it, see Windows Security > App & browser control.'
         }
     }
 
@@ -266,46 +266,46 @@ function Invoke-DashHubInstaller {
     function Show-HooksNote {
         $files = @(Get-HookFiles)
         if (-not $files.Count) { return }
-        Write-Caution 'AI agent hooks that DashHub installed are still in:'
+        Write-Caution 'AI agent hooks that DodoHub installed are still in:'
         foreach ($file in $files) { Write-Caution "  $file" }
-        Write-Caution 'The uninstaller leaves these files alone. To remove the hooks, open DashHub first:'
-        Write-Caution "Editor > Extensions > AI agents, then Remove on each agent's card. Without DashHub, those agents"
-        Write-Caution 'report a failing hook until the DashHub entries are removed from the files above.'
-        if ($Purge) { Write-Caution 'With -Purge the hook scripts kept in the DashHub data folder are deleted too.' }
+        Write-Caution 'The uninstaller leaves these files alone. To remove the hooks, open DodoHub first:'
+        Write-Caution "Editor > Extensions > AI agents, then Remove on each agent's card. Without DodoHub, those agents"
+        Write-Caution 'report a failing hook until the DodoHub entries are removed from the files above.'
+        if ($Purge) { Write-Caution 'With -Purge the hook scripts kept in the DodoHub data folder are deleted too.' }
     }
 
     function Invoke-Uninstall {
-        Write-Step 'Uninstalling DashHub'
+        Write-Step 'Uninstalling DodoHub'
         $entry = Get-InstallEntry
         $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-        $runValue = (Get-ItemProperty -LiteralPath $runKey -ErrorAction SilentlyContinue).DashHub
-        $task = (Invoke-Native 'schtasks.exe' @('/Query', '/TN', 'DashHub')).Code -eq 0
+        $runValue = (Get-ItemProperty -LiteralPath $runKey -ErrorAction SilentlyContinue).DodoHub
+        $task = (Invoke-Native 'schtasks.exe' @('/Query', '/TN', 'DodoHub')).Code -eq 0
         $dataFolders = @($DataDir, (Join-Path $env:LOCALAPPDATA $AppId))
-        if ($entry) { Write-Info "Installed: DashHub $($entry.Version) in $($entry.Folder)" }
+        if ($entry) { Write-Info "Installed: DodoHub $($entry.Version) in $($entry.Folder)" }
         if (-not $entry -and -not $runValue -and -not $task -and -not $Purge) {
-            Write-Ok 'DashHub is not installed for this account. Nothing to do.'
+            Write-Ok 'DodoHub is not installed for this account. Nothing to do.'
             return
         }
         Show-HooksNote
         if ($DryRun) {
-            Write-Info 'Dry run: would close DashHub, run its uninstaller and remove its start-at-sign-in entry.'
+            Write-Info 'Dry run: would close DodoHub, run its uninstaller and remove its start-at-sign-in entry.'
             if ($Purge) { foreach ($folder in $dataFolders) { if (Test-Path -LiteralPath $folder) { Write-Info "Would delete $folder" } } }
             Write-Info 'Nothing was changed.'
             return
         }
-        if (-not (Read-YesNo 'Uninstall DashHub?')) { Write-Info 'Nothing was changed.'; return }
-        Stop-DashHub
+        if (-not (Read-YesNo 'Uninstall DodoHub?')) { Write-Info 'Nothing was changed.'; return }
+        Stop-DodoHub
         if ($entry -and (Test-Path -LiteralPath $entry.Uninstaller)) {
             $process = Start-Process -FilePath $entry.Uninstaller -ArgumentList '/S' -PassThru -Wait
             $uninstaller = $entry.Uninstaller
             $gone = Wait-SetupProcesses '' { -not (Test-Path -LiteralPath $uninstaller) } 120
-            if (-not $gone) { throw "The DashHub uninstaller did not finish (exit code $($process.ExitCode)). Uninstall it in Settings > Apps > Installed apps." }
-            if ((Split-Path -Leaf $entry.Folder) -eq 'DashHub') { Remove-Item -LiteralPath $entry.Folder -Recurse -Force -ErrorAction SilentlyContinue }
-            Write-Ok "Removed DashHub from $($entry.Folder)"
+            if (-not $gone) { throw "The DodoHub uninstaller did not finish (exit code $($process.ExitCode)). Uninstall it in Settings > Apps > Installed apps." }
+            if ((Split-Path -Leaf $entry.Folder) -eq 'DodoHub') { Remove-Item -LiteralPath $entry.Folder -Recurse -Force -ErrorAction SilentlyContinue }
+            Write-Ok "Removed DodoHub from $($entry.Folder)"
         }
-        if ($runValue) { Remove-ItemProperty -LiteralPath $runKey -Name 'DashHub' -ErrorAction SilentlyContinue }
-        Remove-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run' -Name 'DashHub' -ErrorAction SilentlyContinue
-        if ($task) { [void](Invoke-Native 'schtasks.exe' @('/Delete', '/TN', 'DashHub', '/F')) }
+        if ($runValue) { Remove-ItemProperty -LiteralPath $runKey -Name 'DodoHub' -ErrorAction SilentlyContinue }
+        Remove-ItemProperty -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run' -Name 'DodoHub' -ErrorAction SilentlyContinue
+        if ($task) { [void](Invoke-Native 'schtasks.exe' @('/Delete', '/TN', 'DodoHub', '/F')) }
         if ($runValue -or $task) { Write-Ok 'Removed the start-at-sign-in entry' }
         if ($Purge) {
             foreach ($folder in $dataFolders) {
@@ -314,7 +314,7 @@ function Invoke-DashHubInstaller {
         } else {
             Write-Info "Your settings and pages stay in $DataDir (uninstall with -Purge to delete them)."
         }
-        Write-Step 'DashHub is uninstalled'
+        Write-Step 'DodoHub is uninstalled'
         Write-Info "Reinstall any time: irm https://raw.githubusercontent.com/$Repo/main/install.ps1 | iex"
     }
 
@@ -323,23 +323,23 @@ function Invoke-DashHubInstaller {
         $architecture = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
         $build = [Environment]::OSVersion.Version.Build
         if ($architecture -eq 'ARM64') {
-            if ($build -lt 22000) { throw 'DashHub is built for x64 Windows. On ARM, it needs Windows 11, which runs x64 programs.' }
-            Write-Caution 'This PC has an ARM processor: DashHub is an x64 program and runs under Windows 11 emulation.'
+            if ($build -lt 22000) { throw 'DodoHub is built for x64 Windows. On ARM, it needs Windows 11, which runs x64 programs.' }
+            Write-Caution 'This PC has an ARM processor: DodoHub is an x64 program and runs under Windows 11 emulation.'
         } elseif ($architecture -ne 'AMD64') {
-            throw "DashHub needs 64-bit Windows (this PC reports $architecture)."
+            throw "DodoHub needs 64-bit Windows (this PC reports $architecture)."
         }
-        if ($build -lt 17763) { Write-Caution "DashHub is built for Windows 10 version 1809 or later; this PC has build $build, so some parts may not work." }
+        if ($build -lt 17763) { Write-Caution "DodoHub is built for Windows 10 version 1809 or later; this PC has build $build, so some parts may not work." }
         $machine = Get-MachineInstall
         if ($machine) {
-            throw 'DashHub is installed for all users with the .msi package. Uninstall it in Settings > Apps > Installed apps first (your settings stay), then run this again: two copies would fight over the same settings.'
+            throw 'DodoHub is installed for all users with the .msi package. Uninstall it in Settings > Apps > Installed apps first (your settings stay), then run this again: two copies would fight over the same settings.'
         }
         $entry = Get-InstallEntry
-        Write-Ok "Windows build $build, $architecture$(if ($entry) { ", DashHub $($entry.Version) installed" })"
+        Write-Ok "Windows build $build, $architecture$(if ($entry) { ", DodoHub $($entry.Version) installed" })"
         # Smart App Control (Windows 11) blocks programs that are neither signed nor known to Microsoft: 1 on, 2 evaluation
         $smartAppControl = 0
         try { $smartAppControl = [int](Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -ErrorAction Stop).VerifiedAndReputablePolicyState } catch { }
         if ($smartAppControl -eq 1) {
-            Write-Caution 'Smart App Control is on. It blocks programs that are not code-signed, and DashHub is not signed yet,'
+            Write-Caution 'Smart App Control is on. It blocks programs that are not code-signed, and DodoHub is not signed yet,'
             Write-Caution 'so Windows will probably refuse to start it. Please keep Smart App Control on: older Windows builds'
             Write-Caution 'cannot turn it back on without a reset.'
         }
@@ -350,15 +350,15 @@ function Invoke-DashHubInstaller {
         if ($ver -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') { throw "Unexpected version '$tag'." }
         $base = "https://github.com/$Repo/releases/download/v$ver"
         $release = Get-ReleaseSums $base $ver $Temp
-        if ($entry -and $entry.Version -eq $ver) { Write-Ok "DashHub $ver (already installed: it is reinstalled to repair it, settings stay)" }
-        elseif ($entry) { Write-Ok "DashHub $ver (updating from $($entry.Version), settings stay)" }
-        else { Write-Ok "DashHub $ver" }
+        if ($entry -and $entry.Version -eq $ver) { Write-Ok "DodoHub $ver (already installed: it is reinstalled to repair it, settings stay)" }
+        elseif ($entry) { Write-Ok "DodoHub $ver (updating from $($entry.Version), settings stay)" }
+        else { Write-Ok "DodoHub $ver" }
 
-        Write-Step "Downloading DashHub $ver"
-        $asset = "DashHub_${ver}_x64-setup.exe"
+        Write-Step "Downloading DodoHub $ver"
+        $asset = "DodoHub_${ver}_x64-setup.exe"
         if (-not $release.Sums.ContainsKey($asset)) {
-            $asset = @($release.Sums.Keys | Where-Object { $_ -like 'DashHub_*_x64-setup.exe' } | Sort-Object) | Select-Object -First 1
-            if (-not $asset) { throw "Release $ver has no Windows installer (DashHub_${ver}_x64-setup.exe)." }
+            $asset = @($release.Sums.Keys | Where-Object { $_ -like 'DodoHub_*_x64-setup.exe' } | Sort-Object) | Select-Object -First 1
+            if (-not $asset) { throw "Release $ver has no Windows installer (DodoHub_${ver}_x64-setup.exe)." }
         }
         $expected = $release.Sums[$asset]
         $setup = Join-Path $Temp $asset
@@ -376,18 +376,18 @@ function Invoke-DashHubInstaller {
 
         if ($DryRun) {
             Write-Step 'Dry run finished'
-            Write-Info 'Would close DashHub if it is running.'
-            Write-Info "Would run $asset /S (installs for this account in $env:LOCALAPPDATA\DashHub; settings stay)."
-            if (-not $NoStart) { Write-Info 'Would start DashHub.' }
+            Write-Info 'Would close DodoHub if it is running.'
+            Write-Info "Would run $asset /S (installs for this account in $env:LOCALAPPDATA\DodoHub; settings stay)."
+            if (-not $NoStart) { Write-Info 'Would start DodoHub.' }
             Write-Info 'Nothing was changed.'
             return
         }
 
-        Write-Step "Installing DashHub $ver"
-        # The setup can't replace its files while DashHub runs.
-        Stop-DashHub
+        Write-Step "Installing DodoHub $ver"
+        # The setup can't replace its files while DodoHub runs.
+        Stop-DodoHub
         $process = Start-Process -FilePath $setup -ArgumentList '/S' -PassThru -Wait
-        if ($process.ExitCode -ne 0) { throw "The DashHub setup stopped with exit code $($process.ExitCode). Nothing else was changed; run this again." }
+        if ($process.ExitCode -ne 0) { throw "The DodoHub setup stopped with exit code $($process.ExitCode). Nothing else was changed; run this again." }
         $setupName = [IO.Path]::GetFileNameWithoutExtension($asset)
         $done = {
             $now = Get-InstallEntry
@@ -396,31 +396,31 @@ function Invoke-DashHubInstaller {
         $finished = Wait-SetupProcesses $setupName $done 180
         $entry = Get-InstallEntry
         if (-not $entry -or -not (Test-Path -LiteralPath (Join-Path $entry.Folder 'server\dashhub-server.exe'))) {
-            throw 'The setup did not finish: the DashHub server folder is missing. Close DashHub (tray icon > Quit) and run this again.'
+            throw 'The setup did not finish: the DodoHub server folder is missing. Close DodoHub (tray icon > Quit) and run this again.'
         }
-        if (-not $finished) { Write-Caution "The setup still reports DashHub $($entry.Version); Settings > Apps may take a moment to show $ver." }
-        $exe = Join-Path $entry.Folder 'dashhub.exe'
-        Write-Ok "DashHub $ver installed in $($entry.Folder)"
+        if (-not $finished) { Write-Caution "The setup still reports DodoHub $($entry.Version); Settings > Apps may take a moment to show $ver." }
+        $exe = Join-Path $entry.Folder 'dodohub.exe'
+        Write-Ok "DodoHub $ver installed in $($entry.Folder)"
 
         if ($NoStart) {
             Write-Step 'Done (not started)'
-            Write-Info 'Start DashHub from the Start menu.'
+            Write-Info 'Start DodoHub from the Start menu.'
         } else {
-            Start-DashHub $exe
+            Start-DodoHub $exe
         }
 
         Write-Step 'Good to know'
         Write-Info 'On first launch, the setup assistant finds your screen and builds your first pages.'
-        Write-Info 'DashHub updates itself (Settings > Restart to update). Run this installer again any time to repair it.'
+        Write-Info 'DodoHub updates itself (Settings > Restart to update). Run this installer again any time to repair it.'
         Write-Info "Settings and pages: $DataDir"
         Write-Info "Uninstall: & ([scriptblock]::Create((irm https://raw.githubusercontent.com/$Repo/main/install.ps1))) -Uninstall [-Purge]"
-        Write-Info '(or Settings > Apps > Installed apps > DashHub)'
+        Write-Info '(or Settings > Apps > Installed apps > DodoHub)'
     }
 
     Write-Host ''
-    Write-Host "DashHub $(if ($Uninstall) { 'uninstaller' } else { 'installer' })" -ForegroundColor Cyan
+    Write-Host "DodoHub $(if ($Uninstall) { 'uninstaller' } else { 'installer' })" -ForegroundColor Cyan
     if ($Repo -notmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') { throw 'DASHHUB_REPO must look like owner/name.' }
-    if ($Repo -ne 'alexistb2904/DashHub') { Write-Caution "Using the releases of $Repo (DASHHUB_REPO)." }
+    if ($Repo -ne 'TusharDwarka/DodoHub') { Write-Caution "Using the releases of $Repo (DASHHUB_REPO)." }
     if ($Purge -and -not $Uninstall) { throw '-Purge goes with -Uninstall.' }
     if ($Version -and "$Version".Trim().TrimStart('v') -notmatch '^\d+\.\d+\.\d+(-[0-9A-Za-z.]+)?$') {
         throw "-Version needs a release number such as 0.3.6 (got '$Version')."
@@ -429,7 +429,7 @@ function Invoke-DashHubInstaller {
     elseif ($DryRun) { Write-Host 'Dry run: downloads and checks everything, changes nothing.' -ForegroundColor Yellow }
     $identity = [Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()
     if ($identity.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator) -and -not $AllowAdministrator -and $env:DASHHUB_ALLOW_ADMINISTRATOR -ne '1') {
-        throw 'Run the installer from a normal PowerShell window, not "Run as administrator". DashHub installs for your own account and needs no administrator rights; as administrator it would install for the administrator account instead of yours.'
+        throw 'Run the installer from a normal PowerShell window, not "Run as administrator". DodoHub installs for your own account and needs no administrator rights; as administrator it would install for the administrator account instead of yours.'
     }
 
     $temp = Join-Path ([IO.Path]::GetTempPath()) ('dashhub-install-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
@@ -443,12 +443,12 @@ function Invoke-DashHubInstaller {
 
 # Everything runs from here, so a download cut off half way cannot run half a script.
 try {
-    Invoke-DashHubInstaller
+    Invoke-DodoHubInstaller
     $global:LASTEXITCODE = 0   # schtasks may have left a non-zero code; the installer succeeded
 } catch {
     Write-Host ''
     Write-Host "$(if ($Uninstall) { 'Uninstall' } else { 'Install' }) stopped: $($_.Exception.Message)" -ForegroundColor Red
-    Write-Host "Help: https://github.com/$(if ($env:DASHHUB_REPO) { $env:DASHHUB_REPO } else { 'alexistb2904/DashHub' })/blob/main/docs/SETUP.md" -ForegroundColor Red
+    Write-Host "Help: https://github.com/$(if ($env:DASHHUB_REPO) { $env:DASHHUB_REPO } else { 'TusharDwarka/DodoHub' })/blob/main/docs/SETUP.md" -ForegroundColor Red
     # unattended runs must fail visibly; in a console window, an error must not close it
     $unattended = $Yes
     try { if (-not [Environment]::UserInteractive -or [Console]::IsInputRedirected) { $unattended = $true } } catch { $unattended = $true }

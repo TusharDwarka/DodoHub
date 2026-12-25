@@ -485,7 +485,7 @@ def kwin_script():
     def run(**request):
         context.eval("(function () {" + linux.KWIN_SCRIPT.replace("REQUEST", json.dumps({**request, "token": "token-8842"}), 1) + "})()")
         sent = json.loads(context.eval("JSON.stringify(sent)"))
-        assert sent[:5] == ["com.dashhub.Windows", "/Windows", "com.dashhub.Windows", "Answer", "token-8842"]
+        assert sent[:5] == ["com.dodohub.Windows", "/Windows", "com.dodohub.Windows", "Answer", "token-8842"]
         return json.loads(sent[5])
 
     monitors, windows = linux._kwin_read(run(do="list", max=60))

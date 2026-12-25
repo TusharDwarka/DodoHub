@@ -4,13 +4,13 @@ What the pages can show, and how to connect each app or device. Discord has [its
 
 ## What the pages show
 
-<img src="media/pages.webp" alt="Six DashHub pages on a Nest Hub: Discord voice and chat, Spotify playlists, a SteelSeries Sonar mixer, OBS with its live view, Home Assistant rooms, and a PC page with power keys and system load" width="100%">
+<img src="media/pages.webp" alt="Six DodoHub pages on a Nest Hub: Discord voice and chat, Spotify playlists, a SteelSeries Sonar mixer, OBS with its live view, Home Assistant rooms, and a PC page with power keys and system load" width="100%">
 
 - **Discord:** see who's in your voice channel and who's talking, mute, deafen or leave, and read a text channel.
 - **Now playing:** cover art, controls and lyrics synced word by word when they're available. Works with Spotify and your browser. Once the Spotify extension is signed in, the same player gets like, shuffle and repeat buttons while Spotify is playing.
 - **Mixing:** SteelSeries Sonar channel volumes and mutes, Windows volume and Discord output, as faders or buttons.
 - **Your PC:** open and close apps, move and snap windows, save a window layout and bring it back (see [Windows and layouts](#windows-and-layouts)), lock, sleep, turn the screen off, run commands, and watch CPU, RAM, GPU, disk and network load. The hardware widgets also show temperatures and fan readings where drivers expose them. On Windows, the GPU temperature uses NVIDIA NVML or the Windows display driver (WDDM). CPU temperature needs a compatible monitor. See [Windows hardware temperatures](#windows-hardware-temperatures).
-- **Notifications:** Windows, Linux or Mac desktop notifications, with a short banner and a list you can filter by app. On a Mac, turn on **Show the Mac's notifications** and give DashHub Full Disk Access.
+- **Notifications:** Windows, Linux or Mac desktop notifications, with a short banner and a list you can filter by app. On a Mac, turn on **Show the Mac's notifications** and give DodoHub Full Disk Access.
 - **Batteries:** Bluetooth devices, Logitech G HUB, Xbox controllers and PS5 controllers.
 - **Weather:** current conditions and an hourly forecast.
 - **Streaming and recording:** OBS Studio and Streamlabs Desktop scenes, sources, an audio mixer, stream and recording timers, dropped frames, bitrate, replay buffer and studio mode. OBS adds a live monitor of the program, filters, transitions, chapter markers and screenshots. A change made in OBS or Streamlabs shows up on the screen too.
@@ -25,29 +25,29 @@ What the pages can show, and how to connect each app or device. Discord has [its
 - **Games and films:** a game library with one-tap launch for Steam, Epic Games, GOG, Xbox and any other game, Steam friends in game, what plays on a Jellyfin or Plex server or on Kodi, and the episodes and films Sonarr and Radarr expect, download and add.
 - **3D printers:** progress, time left and temperatures from Klipper, OctoPrint and Bambu Lab printers, with a banner when a print ends.
 - **Presentations:** next and previous slide, a black screen and a talk timer for PowerPoint, Keynote, Google Slides and PDFs, with the slide number and the speaker notes of a PowerPoint slide show on Windows or a Mac and of a Keynote slide show.
-- **Video calls:** mute, camera, raised hand and leave in Microsoft Teams, Zoom and Google Meet, sent as each app's own keyboard shortcut to its window, and whether you're in a call, read from the apps using the microphone and the camera. Teams removed its local API for outside controls in June 2026, so DashHub can't read whether you're muted.
+- **Video calls:** mute, camera, raised hand and leave in Microsoft Teams, Zoom and Google Meet, sent as each app's own keyboard shortcut to its window, and whether you're in a call, read from the apps using the microphone and the camera. Teams removed its local API for outside controls in June 2026, so DodoHub can't read whether you're muted.
 - **Websites:** whether your sites answer, how fast, and when their certificate expires.
 - **Game servers:** who plays on a Minecraft or Steam server, its map, its message of the day and its ping.
 - **Home lab:** Docker containers and Proxmox VE virtual machines with their CPU and memory, and buttons to restart, stop or start them, your Grafana dashboards and alerts, the monitors of an Uptime Kuma status page, what Pi-hole or AdGuard Home blocks, with a button to pause it, the space, disks and health of a Synology, TrueNAS or Unraid NAS, the downloads of qBittorrent or Transmission, and which Tailscale devices are online.
-- **Your own values:** anything a script, Home Assistant or a CI job sends to DashHub, see [Webhooks](WEBHOOKS.md).
+- **Your own values:** anything a script, Home Assistant or a CI job sends to DodoHub, see [Webhooks](WEBHOOKS.md).
 
 ## Hardware Sensors widget
 
 Add **Sensor reading** from the Computer widget library, then choose a sensor in the tile settings. You can show a default CPU or GPU temperature or pick a specific sensor, such as a GPU hotspot or SSD temperature if your hardware reports it. Fan readings are displayed in RPM where available. To show several sensors side by side, add one tile per sensor. For the default CPU temperature, the library and tile settings list the host’s requirements. The tile shows those sources when no reading is available.
 
-- **Windows:** DashHub uses its existing native GPU readings and can list temperature and fan sensors from LibreHardwareMonitor or OpenHardwareMonitor when either is running. It also reads HWiNFO when its DashHub extension is enabled (see below). For AIDA64, open **Preferences → Hardware Monitoring → External Applications**, enable **Shared Memory**, and select which sensors to share. DashHub never starts these programs or changes their settings.
-- **Linux:** DashHub reads temperature and fan channels from the kernel's [hwmon interface](https://docs.kernel.org/hwmon/sysfs-interface.html), without running `sensors` or requesting root access. If hwmon has no readable temperature, it also checks the kernel thermal zones. Which channels exist depends on the loaded drivers and their permissions.
-- **macOS:** DashHub reuses its native Apple SMC reader to list CPU and GPU temperature keys and fan speeds where the Mac exposes them. It doesn't require a third-party app. See [macOS hardware support](MACOS.md) for model and OS limitations.
+- **Windows:** DodoHub uses its existing native GPU readings and can list temperature and fan sensors from LibreHardwareMonitor or OpenHardwareMonitor when either is running. It also reads HWiNFO when its DodoHub extension is enabled (see below). For AIDA64, open **Preferences → Hardware Monitoring → External Applications**, enable **Shared Memory**, and select which sensors to share. DodoHub never starts these programs or changes their settings.
+- **Linux:** DodoHub reads temperature and fan channels from the kernel's [hwmon interface](https://docs.kernel.org/hwmon/sysfs-interface.html), without running `sensors` or requesting root access. If hwmon has no readable temperature, it also checks the kernel thermal zones. Which channels exist depends on the loaded drivers and their permissions.
+- **macOS:** DodoHub reuses its native Apple SMC reader to list CPU and GPU temperature keys and fan speeds where the Mac exposes them. It doesn't require a third-party app. See [macOS hardware support](MACOS.md) for model and OS limitations.
 
-The data stays on the PC and the DashHub screens you've authorized. Individual readings are also available to automations and other widgets through `sensors.items.<sensor_id>.value`.
+The data stays on the PC and the DodoHub screens you've authorized. Individual readings are also available to automations and other widgets through `sensors.items.<sensor_id>.value`.
 
 ## Windows hardware temperatures
 
-Add **GPU temperature** from the Computer widget library. DashHub reads NVIDIA's driver directly and can also read a GPU's main temperature through Windows WDDM when the driver reports it. If neither source has a reading, the gauge shows a dash instead of 0 °C. For more than one GPU, the hardware bars can show per-card readings when available.
+Add **GPU temperature** from the Computer widget library. DodoHub reads NVIDIA's driver directly and can also read a GPU's main temperature through Windows WDDM when the driver reports it. If neither source has a reading, the gauge shows a dash instead of 0 °C. For more than one GPU, the hardware bars can show per-card readings when available.
 
-For CPU temperature, start [HWiNFO](https://www.hwinfo.com/) in Sensors mode, enable **Shared Memory Support** in its settings and leave it running. In DashHub, turn on **Extensions → HWiNFO**. The CPU and GPU temperature presets with “HWiNFO” in the name use that source only. On Windows, the regular CPU temperature widget tries HWiNFO when enabled, then LibreHardwareMonitor or OpenHardwareMonitor, then AIDA64. For AIDA64, enable [shared memory](https://www.aida64.com/user-manual/hardware-monitoring/external-applications) and share the **CPU Package** or **CPU** sensor. The widget shows **Unavailable** when there is no CPU reading, and its settings explain how to connect a source. The HWiNFO extension also exposes individual temperature sensors as `hwinfo.temperatures.<sensor_id>.value`.
+For CPU temperature, start [HWiNFO](https://www.hwinfo.com/) in Sensors mode, enable **Shared Memory Support** in its settings and leave it running. In DodoHub, turn on **Extensions → HWiNFO**. The CPU and GPU temperature presets with “HWiNFO” in the name use that source only. On Windows, the regular CPU temperature widget tries HWiNFO when enabled, then LibreHardwareMonitor or OpenHardwareMonitor, then AIDA64. For AIDA64, enable [shared memory](https://www.aida64.com/user-manual/hardware-monitoring/external-applications) and share the **CPU Package** or **CPU** sensor. The widget shows **Unavailable** when there is no CPU reading, and its settings explain how to connect a source. The HWiNFO extension also exposes individual temperature sensors as `hwinfo.temperatures.<sensor_id>.value`.
 
-DashHub only reads the local feed. It doesn't install or launch HWiNFO, enable sharing, or reset [its free edition's 12-hour shared-memory limit](https://www.hwinfo.com/licenses/). No DashHub admin elevation is needed to read the feed when HWiNFO permits access.
+DodoHub only reads the local feed. It doesn't install or launch HWiNFO, enable sharing, or reset [its free edition's 12-hour shared-memory limit](https://www.hwinfo.com/licenses/). No DodoHub admin elevation is needed to read the feed when HWiNFO permits access.
 
 ## Connect an extension
 
@@ -58,14 +58,14 @@ Each one is an extension you turn on in **Editor → Extensions**. Its card says
 **OBS Studio** (version 28 or later):
 
 1. In OBS, open **Tools → WebSocket Server Settings**, tick **Enable WebSocket server** and click **OK**.
-2. In DashHub, turn on **OBS Studio** in **Editor → Extensions**.
-3. If OBS runs on this PC, you're done: leave the password empty and DashHub finds it by itself. If OBS runs on another PC, click **Show Connect Info** in the same OBS window and copy the address and the password into DashHub.
+2. In DodoHub, turn on **OBS Studio** in **Editor → Extensions**.
+3. If OBS runs on this PC, you're done: leave the password empty and DodoHub finds it by itself. If OBS runs on another PC, click **Show Connect Info** in the same OBS window and copy the address and the password into DodoHub.
 
 **Streamlabs Desktop:**
 
 1. In Streamlabs Desktop, open **Settings → Remote Control** and click **Show details**.
 2. Turn on the websocket there. It's off until you do.
-3. Copy the **API Token** shown there and paste it in DashHub, under **Editor → Extensions → Streamlabs**.
+3. Copy the **API Token** shown there and paste it in DodoHub, under **Editor → Extensions → Streamlabs**.
 
 Both give you: scenes and a key that goes back to the previous one, showing or hiding a source, mic and audio source mutes, a volume slider per audio source, recording, streaming, the replay buffer (start, stop, save), studio mode with its transition, switching scene collection, changing the text of a text source and refreshing a browser source.
 
@@ -79,30 +79,30 @@ Both also come with five widgets:
 
 OBS adds: pausing a recording, the virtual camera, the preview scene, filters, the transition and its duration, profiles, audio monitoring, media sources (play, pause, restart, stop, next, previous), chapter markers, splitting the recording file, screenshots, OBS hotkeys by name and projectors. Its mixer can show live level meters, off by default.
 
-**The monitor in Streamlabs** reads the picture of its virtual camera, so Streamlabs and DashHub have to run on the same Windows PC. Install the camera once in Streamlabs, under **Settings → Virtual Webcam**. Then tap the widget to start it, or use the **Virtual camera** action. While it's on, other apps can use it as a webcam too.
+**The monitor in Streamlabs** reads the picture of its virtual camera, so Streamlabs and DodoHub have to run on the same Windows PC. Install the camera once in Streamlabs, under **Settings → Virtual Webcam**. Then tap the widget to start it, or use the **Virtual camera** action. While it's on, other apps can use it as a webcam too.
 
 **Stream alerts from Streamlabs.** Follows, subs and tips don't come from the Streamlabs app on your PC but from your Streamlabs account, so they need a second code. On streamlabs.com, open **Settings → API Settings → API Tokens**, copy **Your Socket API Token** and paste it in the extension's settings. You then get follows, subscriptions, gifted subs, bits, tips, raids, hosts, Super Chats and YouTube members. Each one goes to the **Streamlabs alerts** widget, and the kinds you tick in the settings also show as a banner on every screen. The **Send a test event** action adds a made-up one, so you can see how it looks before going live.
 
 - The ready-made keys switch scenes, mute the mic, toggle recording, save a replay and show the timers and dropped frames. None of them starts a stream: add a **Stream** action yourself if you want one.
-- DashHub warns you when dropped frames go above the threshold you set (2% by default). OBS also warns when the stream reconnects or stops by itself. You get one warning a minute at most for each kind, and you can turn the banners off and keep the history.
+- DodoHub warns you when dropped frames go above the threshold you set (2% by default). OBS also warns when the stream reconnects or stops by itself. You get one warning a minute at most for each kind, and you can turn the banners off and keep the history.
 - Switching profile or scene collection is refused while you stream or record.
 - In OBS, chapter markers need the **Hybrid MP4** recording format, and splitting needs **Automatic File Splitting**.
 - Streamlabs Desktop doesn't let other apps use filters, hotkeys, profiles, media controls, screenshots or level meters, so those stay OBS only.
-- Banners use the **Notifications** extension. The history holds the last 30 events and empties when DashHub restarts.
-- When OBS or Streamlabs closes, the keys show nothing instead of a wrong state, and DashHub reconnects by itself when the app comes back.
-- Streamlabs only has toggles for recording, streaming and the replay buffer. DashHub checks the current state first, so **Start** never stops a recording. Streamlabs can't pause a recording.
+- Banners use the **Notifications** extension. The history holds the last 30 events and empties when DodoHub restarts.
+- When OBS or Streamlabs closes, the keys show nothing instead of a wrong state, and DodoHub reconnects by itself when the app comes back.
+- Streamlabs only has toggles for recording, streaming and the replay buffer. DodoHub checks the current state first, so **Start** never stops a recording. Streamlabs can't pause a recording.
 - In OBS, the replay buffer and the virtual camera have to be set up in OBS first. Until then their keys say so.
 
 ## Twitch
 
-Twitch only lets apps you register yourself use your channel, so you make a small one for DashHub. It's free and takes about two minutes.
+Twitch only lets apps you register yourself use your channel, so you make a small one for DodoHub. It's free and takes about two minutes.
 
-1. In **Editor → Extensions**, turn on **Twitch** and open the setup page linked on its card, on the PC that runs DashHub.
+1. In **Editor → Extensions**, turn on **Twitch** and open the setup page linked on its card, on the PC that runs DodoHub.
 2. Click **Open the Twitch console**. The page gives you each value to put in Twitch's form, with a **Copy** button. Twitch asks for two-factor authentication before it lets you register an app: the **Security settings** button takes you there if it's off.
 3. Copy the app's **Client ID** back into the setup page and click **Save**.
-4. The page shows a code. Click **Open Twitch**, check that Twitch shows the same code and allow DashHub. The last step turns to **Connected** by itself.
+4. The page shows a code. Click **Open Twitch**, check that Twitch shows the same code and allow DodoHub. The last step turns to **Connected** by itself.
 
-On a [DashHub Server](SERVER.md), which has no setup page, register the app at [dev.twitch.tv/console](https://dev.twitch.tv/console) with `http://localhost` under **OAuth Redirect URLs** and **Public** as the **Client Type**. Paste its Client ID in the extension's settings, and the card shows the code.
+On a [DodoHub Server](SERVER.md), which has no setup page, register the app at [dev.twitch.tv/console](https://dev.twitch.tv/console) with `http://localhost` under **OAuth Redirect URLs** and **Public** as the **Client Type**. Paste its Client ID in the extension's settings, and the card shows the code.
 
 You get three widgets:
 
@@ -125,27 +125,27 @@ Kick also wants an app of your own. Three steps give you the live card and the a
 2. Click **Open Kick's Developer tab**, create an app and copy the values the page gives you. Tick the permissions for the channel, the chat, the rewards, moderation and events. The tab only opens with two-factor authentication turned on in your Kick account.
 3. Copy the **Client ID** and the **Client Secret** back into the setup page and click **Save and sign in**. Allow your app, and Kick brings you back to the page.
 
-You get the **Kick live card** (viewers, time live, title, category, subscribers) and actions for a chat message, the title, the category, and channel rewards, which you can create and turn on or off. Kick only lets DashHub change the rewards DashHub created.
+You get the **Kick live card** (viewers, time live, title, category, subscribers) and actions for a chat message, the title, the category, and channel rewards, which you can create and turn on or off. Kick only lets DodoHub change the rewards DodoHub created.
 
 **To get the chat and the events on your screens,** go on to the last step of the page. Kick only sends them to an address on the internet, so the PC needs a tunnel, a small program that gives it one.
 
-1. Click **Turn it on**. DashHub opens a separate entrance for the tunnel that only accepts messages signed by Kick. Your pages and settings can't be reached through it.
+1. Click **Turn it on**. DodoHub opens a separate entrance for the tunnel that only accepts messages signed by Kick. Your pages and settings can't be reached through it.
 2. If the PC has no tunnel yet, install [Tailscale](https://tailscale.com/download) (free, and the address never changes) or cloudflared (no account, but a new address at every start), then come back to the page.
 3. Copy the command the page shows and run it in a terminal.
 4. In your Kick app, turn on **Enable Webhooks**, paste the address and save. The page gives you the address with Tailscale. cloudflared prints it in the terminal.
-5. Click **Test it**. DashHub writes a short message in your chat and waits for Kick to send it back. When it arrives, the page says so.
+5. Click **Test it**. DodoHub writes a short message in your chat and waits for Kick to send it back. When it arrives, the page says so.
 
 The **Kick chat** and **Kick events** widgets then work like the Twitch ones: follows, subs, gifted subs, Kicks, channel rewards and the start and end of the stream.
 
-- If the PC is off for a day, Kick stops sending. DashHub asks for them again at every start, then checks once an hour.
+- If the PC is off for a day, Kick stops sending. DodoHub asks for them again at every start, then checks once an hour.
 - With cloudflared, paste the new address in your Kick app each time you start the tunnel.
 - An address you already set up to `/p/kick/webhook` keeps working.
 - If you signed in with an earlier version, writing in the chat, changing the title and moderating ask you to tick those permissions in your Kick app, then to sign in again.
-- The page needs a browser on the PC itself, so Kick doesn't run on a DashHub Server.
+- The page needs a browser on the PC itself, so Kick doesn't run on a DodoHub Server.
 
 ## YouTube
 
-Google only lets DashHub read your channel through a small project in your own Google account. It's free, Google asks for no card, and it takes about three minutes.
+Google only lets DodoHub read your channel through a small project in your own Google account. It's free, Google asks for no card, and it takes about three minutes.
 
 1. In **Editor → Extensions**, turn on **YouTube Live** and open the setup page linked on its card.
 2. Click **Open Google Cloud** and sign in with the account that owns your channel. Google's page creates the project for you. Choose **Desktop app** as the application type, accept the terms and click **Continue**.
@@ -155,7 +155,7 @@ Google only lets DashHub read your channel through a small project in your own G
 
 If the page says the YouTube API is off, wait a minute after enabling it and click **Check again**.
 
-On a [DashHub Server](SERVER.md), which has no setup page, create an OAuth client of type **TVs and Limited Input devices** in a Google Cloud project where YouTube Data API v3 is on. Paste its client ID and secret in the extension's settings, and the card shows a code to type at Google.
+On a [DodoHub Server](SERVER.md), which has no setup page, create an OAuth client of type **TVs and Limited Input devices** in a Google Cloud project where YouTube Data API v3 is on. Paste its client ID and secret in the extension's settings, and the card shows a code to type at Google.
 
 You get two widgets:
 
@@ -175,20 +175,20 @@ There are also actions to post in the live chat and to change the stream's title
 
 ## Spotify
 
-On Windows and macOS, DashHub uses the Spotify app on the same computer. Turn Spotify on in **Editor → Extensions**. You don't need a developer app or a separate sign-in, as long as the Spotify app is open and signed in. All the Spotify widgets work this way, and two of them only work this way: **Jam**, where friends scan a code to join your session, and **Your taste**. On Linux, or if you prefer the Web API, pick **Spotify Web API** under **Connection** and follow the steps below.
+On Windows and macOS, DodoHub uses the Spotify app on the same computer. Turn Spotify on in **Editor → Extensions**. You don't need a developer app or a separate sign-in, as long as the Spotify app is open and signed in. All the Spotify widgets work this way, and two of them only work this way: **Jam**, where friends scan a code to join your session, and **Your taste**. On Linux, or if you prefer the Web API, pick **Spotify Web API** under **Connection** and follow the steps below.
 
 If the card in Extensions says Spotify's command-line tool is missing, update the Spotify app.
 
 ### Spotify Web API
 
-You make a small Spotify developer app for DashHub. It's free and takes about two minutes, once. The account that owns the app needs Spotify Premium.
+You make a small Spotify developer app for DodoHub. It's free and takes about two minutes, once. The account that owns the app needs Spotify Premium.
 
-1. In DashHub, turn on **Spotify** in **Editor → Extensions**, then open the link on its card. A guided page opens on this PC.
+1. In DodoHub, turn on **Spotify** in **Editor → Extensions**, then open the link on its card. A guided page opens on this PC.
 2. Click **Open Spotify for Developers**, sign in and click **Create app**. The guided page shows the name, the description and the redirect URI to paste, each with a **Copy** button. Tick **Web API**, accept the terms and click **Save**.
 3. On your app's page, copy the **Client ID** and paste it in the guided page. It saves and sends you to Spotify on its own.
 4. Click **Agree**. The tab closes and every screen picks up your account.
 
-A screen that isn't the PC shows **Connect on the PC** instead: tap it and the guided page opens on the PC. To sign out or sign in again later, open the same page from the extension's card. Signing out deletes the saved sign-in and everything DashHub kept about your account.
+A screen that isn't the PC shows **Connect on the PC** instead: tap it and the guided page opens on the PC. To sign out or sign in again later, open the same page from the extension's card. Signing out deletes the saved sign-in and everything DodoHub kept about your account.
 
 Up to five other Spotify accounts can use your app: add their email under **User Management** on your app's page.
 
@@ -203,20 +203,20 @@ Up to five other Spotify accounts can use your app: add their email under **User
 - **Your taste** (Spotify app only): how Spotify describes what you listen to, with the artists you play most. Tap an artist to play them.
 - **About this song** (Spotify app only): the tempo in BPM, the key with its Camelot code, how many times the song was played, the year, whether it's lossless, and the artist's monthly listeners and bio. Tap the song or the artist to open them in Spotify on the PC.
 
-For buttons, sequences and automations: play anything (a song inside its album or playlist, an album, an artist, a playlist, your liked songs), add to the queue, like, save an album, follow an artist, add to playlists, remove from a playlist, create a playlist, shuffle, repeat, move to a device, set or step the volume, jump 15 s back or 30 s forward, change the playback speed, start or end a Jam, show a song, album, artist or playlist in Spotify on the PC. You can paste a Spotify link wherever DashHub asks for a song, an album or a playlist. The state is under `spotify.`: `spotify.track`, `spotify.liked`, `spotify.saved`, `spotify.following`, `spotify.context.name`, `spotify.device`, `spotify.volume`, `spotify.smart` (smart shuffle, Web API only)…
+For buttons, sequences and automations: play anything (a song inside its album or playlist, an album, an artist, a playlist, your liked songs), add to the queue, like, save an album, follow an artist, add to playlists, remove from a playlist, create a playlist, shuffle, repeat, move to a device, set or step the volume, jump 15 s back or 30 s forward, change the playback speed, start or end a Jam, show a song, album, artist or playlist in Spotify on the PC. You can paste a Spotify link wherever DodoHub asks for a song, an album or a playlist. The state is under `spotify.`: `spotify.track`, `spotify.liked`, `spotify.saved`, `spotify.following`, `spotify.context.name`, `spotify.device`, `spotify.volume`, `spotify.smart` (smart shuffle, Web API only)…
 
 The **Now playing** widget already plays, pauses and shows the cover without any of this. Once Spotify is connected, it also gets like, shuffle and repeat buttons whenever the music comes from Spotify on this PC.
 
-With the Spotify app, DashHub checks what plays every few seconds while a Spotify widget is in view, and there is no quota. It also looks once when it starts, and every 30 seconds while a **Now playing** or lyrics widget is on a page, so those widgets get Spotify's buttons as soon as the app opens. With the Web API, DashHub asks Spotify for as little as it can, because Spotify counts every request of all the apps on your developer account together. It checks what plays only while a Spotify widget is in view on a screen: every 15 seconds while music plays (the progress bar moves on its own in between, and DashHub checks again right when the song ends), every 30 seconds while paused and every 45 seconds when nothing plays. Lists load only when they're on screen and every screen shares the same answers. If Spotify says the quota is used up, DashHub stops asking until the time Spotify gives. The widgets keep showing the last songs and lists they got, with a small **Out of quota until 18:13** badge, and the card in Extensions says the same. Playback commands need Spotify Premium.
+With the Spotify app, DodoHub checks what plays every few seconds while a Spotify widget is in view, and there is no quota. It also looks once when it starts, and every 30 seconds while a **Now playing** or lyrics widget is on a page, so those widgets get Spotify's buttons as soon as the app opens. With the Web API, DodoHub asks Spotify for as little as it can, because Spotify counts every request of all the apps on your developer account together. It checks what plays only while a Spotify widget is in view on a screen: every 15 seconds while music plays (the progress bar moves on its own in between, and DodoHub checks again right when the song ends), every 30 seconds while paused and every 45 seconds when nothing plays. Lists load only when they're on screen and every screen shares the same answers. If Spotify says the quota is used up, DodoHub stops asking until the time Spotify gives. The widgets keep showing the last songs and lists they got, with a small **Out of quota until 18:13** badge, and the card in Extensions says the same. Playback commands need Spotify Premium.
 
 When Spotify has nothing to show (you're signed out, out of quota or nothing plays on Spotify), the Spotify player shows what this PC plays instead, like the **Now playing** widget, with its play, pause and skip buttons.
 
 ## Home Assistant
 
-1. In DashHub, turn on **Home Assistant** in **Editor → Extensions**.
-2. Click the address field. DashHub looks for Home Assistant on your network for about two seconds, then lists what it found. Pick yours. If the list stays empty, type the address you open Home Assistant at, like `http://homeassistant.local:8123`.
-3. In Home Assistant, click your name at the bottom left, open the **Security** tab and scroll to **Long-lived access tokens**. Click **Create token**, name it DashHub and copy it. Home Assistant shows it only once.
-4. Paste it in DashHub and save. After a few seconds the message at the top of the extension goes away. Add a **Device or sensor** widget: its list shows your lights, plugs and sensors.
+1. In DodoHub, turn on **Home Assistant** in **Editor → Extensions**.
+2. Click the address field. DodoHub looks for Home Assistant on your network for about two seconds, then lists what it found. Pick yours. If the list stays empty, type the address you open Home Assistant at, like `http://homeassistant.local:8123`.
+3. In Home Assistant, click your name at the bottom left, open the **Security** tab and scroll to **Long-lived access tokens**. Click **Create token**, name it DodoHub and copy it. Home Assistant shows it only once.
+4. Paste it in DodoHub and save. After a few seconds the message at the top of the extension goes away. Add a **Device or sensor** widget: its list shows your lights, plugs and sensors.
 
 Widgets:
 
@@ -229,7 +229,7 @@ Widgets:
 - **Scenes**, **Remote** (power, volume, playback, channels and inputs of a TV or a speaker), **Alarm** (arm in any mode or disarm in one tap) and **Power use** (what each meter draws right now, biggest first).
 - **Thermostat:** for a thermostat, an air conditioner or a water heater.
 - **Camera:** a picture refreshed every few seconds. A tap opens the camera large, live when it can.
-- **Speaker or TV player:** the DashHub player for a Home Assistant media player, with cover, controls, seeking and lyrics.
+- **Speaker or TV player:** the DodoHub player for a Home Assistant media player, with cover, controls, seeking and lyrics.
 - **To-do list:** tick items off and add new ones. Dates show next to the items that have one, in color once they are late.
 - **Home Assistant messages:** the banners your automations sent and the answers from Assist.
 
@@ -256,23 +256,23 @@ Actions:
 
 The `camera` line is optional. With it, a tap on the banner opens that camera live. Replace `camera.front_door` with the name of yours, which you find in Home Assistant in **Settings → Devices & services → Entities**.
 
-Banners only work when the token comes from an administrator account. You can change the event name in the extension's settings. DashHub can also show the notifications Home Assistant adds to its own panel.
+Banners only work when the token comes from an administrator account. You can change the event name in the extension's settings. DodoHub can also show the notifications Home Assistant adds to its own panel.
 
 **If it doesn't connect,** the extension says why:
 
 | Message                                    | What to do                                                                                                                                                                     |
 | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Home Assistant refused the access token    | Create a new token (step 3) and paste it. DashHub tries a wrong token only once, because Home Assistant can block a PC that insists.                                           |
-| Home Assistant isn't answering             | Open the address in a browser on the PC that runs DashHub. If the page doesn't open there either, try the address with numbers from the list, like `http://192.168.1.20:8123`. |
+| Home Assistant refused the access token    | Create a new token (step 3) and paste it. DodoHub tries a wrong token only once, because Home Assistant can block a PC that insists.                                           |
+| Home Assistant isn't answering             | Open the address in a browser on the PC that runs DodoHub. If the page doesn't open there either, try the address with numbers from the list, like `http://192.168.1.20:8123`. |
 | Start the address with http:// or https:// | Change the start of the address as the message says.                                                                                                                           |
 | The certificate isn't trusted              | If it is your own server at home, turn on **Accept a self-signed certificate** in the advanced settings.                                                                       |
 | Home Assistant blocks this PC              | Open the file `ip_bans.yaml` in Home Assistant's configuration folder, remove the lines with this PC's address, then restart Home Assistant.                                   |
 
 **Good to know**
 
-- DashHub only follows the devices your pages use, and the lights it counts, so a big installation doesn't slow the screens down. The **Whole home** card, and the lights, blinds, sensors and scenes cards when no area is picked, follow the devices of every area.
+- DodoHub only follows the devices your pages use, and the lights it counts, so a big installation doesn't slow the screens down. The **Whole home** card, and the lights, blinds, sensors and scenes cards when no area is picked, follow the devices of every area.
 - Lights react right away. Sensors refresh every 2 seconds at most, and a history curve every 5 minutes.
-- Four live cameras can be open at the same time. On a screen that reaches your PC through a DashHub server, a camera shows pictures instead of live video.
+- Four live cameras can be open at the same time. On a screen that reaches your PC through a DodoHub server, a camera shows pictures instead of live video.
 - The weather tile shows the current weather, without the forecast. **Power use** shows what is drawn now, without the totals of the day.
 
 Locks, alarms, doors and gates work like the rest: what goes on your screens is your call. Keep in mind that anyone who can touch a screen with control access can press the key. When you import a profile from someone else, keys that act on any device, send a command, set a level or call a service arrive switched off until you check them.
@@ -285,7 +285,7 @@ Shows and controls anything that talks to your own MQTT broker (such as the Mosq
 2. For an encrypted broker, turn on **Encrypted connection (TLS)**. If its certificate is one you made yourself, also turn on **Accept a self-signed certificate**, for a broker on your home network only.
 3. Save. The extension's page says **Connected** and how many devices it found.
 
-**Devices that announce themselves** show up on their own: sensors, switches, lights with their brightness, buttons, numbers, lists and blinds. In Zigbee2MQTT, turn on the **Home Assistant** integration in its settings for this, even without Home Assistant. Add the **MQTT device list** widget for all of them, or one room or device, and **MQTT device** for a single key. A tap switches it, and a long press opens its controls. Light colors aren't supported, and neither are lights announced with their own templates. DashHub follows up to 2,000 of these entities, and the extension's page says when there are more.
+**Devices that announce themselves** show up on their own: sensors, switches, lights with their brightness, buttons, numbers, lists and blinds. In Zigbee2MQTT, turn on the **Home Assistant** integration in its settings for this, even without Home Assistant. Add the **MQTT device list** widget for all of them, or one room or device, and **MQTT device** for a single key. A tap switches it, and a long press opens its controls. Light colors aren't supported, and neither are lights announced with their own templates. DodoHub follows up to 2,000 of these entities, and the extension's page says when there are more.
 
 **Anything else** you can follow by its topic. Add the **MQTT value** widget and pick the topic in **What to show**. The list holds the topics your broker has kept or that arrive while you look, and you can also type one. If the message is JSON, **Value in the JSON** picks one part of it.
 
@@ -298,7 +298,7 @@ Actions for buttons, sliders and automations:
 - **Slider that publishes to a topic**, between the minimum and maximum you set.
 - **Switch an MQTT device**, set its level, move a blind or pick one of its options.
 
-A message only shows when it arrives, or when the broker kept it. "Last update" counts from the moment DashHub received it. When you import a profile from someone else, its MQTT keys arrive switched off until you check them.
+A message only shows when it arrives, or when the broker kept it. "Last update" counts from the moment DodoHub received it. When you import a profile from someone else, its MQTT keys arrive switched off until you check them.
 
 ## What the PC is doing
 
@@ -311,7 +311,7 @@ The built-in **Computer** extension also tells automations what the PC is doing,
 
 It also adds actions: turn the screens back on, switch Wi-Fi or Bluetooth, and set or mute the volume of one app, also as a slider (Windows and Linux). The **App mixer** widget shows a slider and a mute button for each app playing sound, with its icon.
 
-In its settings, **Show this PC in Home Assistant** publishes the sensors you pick to an MQTT broker, often the Mosquitto add-on, with Home Assistant's discovery, so the PC shows up as a device with its sensors and buttons. The buttons can lock the PC, put it to sleep, turn the screens off or on, or run the sequences you pick. Anyone who can publish on the broker can press them, so only pick what you would run from your phone. Taking a sensor or a button off the list removes it from Home Assistant, and the device reads as unavailable while DashHub is closed.
+In its settings, **Show this PC in Home Assistant** publishes the sensors you pick to an MQTT broker, often the Mosquitto add-on, with Home Assistant's discovery, so the PC shows up as a device with its sensors and buttons. The buttons can lock the PC, put it to sleep, turn the screens off or on, or run the sequences you pick. Anyone who can publish on the broker can press them, so only pick what you would run from your phone. Taking a sensor or a button off the list removes it from Home Assistant, and the device reads as unavailable while DodoHub is closed.
 
 ## Windows and layouts
 
@@ -335,12 +335,12 @@ The **Open windows** widget lists what's open, with the icon of each app. Tap a 
 2. Run **Save the window layout** with a name, like `Work`.
 3. Add a button with **Restore a window layout** and pick that name.
 
-Turn on **Open the apps that are closed** to have DashHub start the missing apps first. Each one gets up to 25 seconds to show its window. If a screen is unplugged, its windows go to the main one, at the same place. A layout holds the apps and the positions of their windows. Titles aren't saved, only a scrambled fingerprint that tells two windows of the same app apart. You can keep 30 layouts.
+Turn on **Open the apps that are closed** to have DodoHub start the missing apps first. Each one gets up to 25 seconds to show its window. If a screen is unplugged, its windows go to the main one, at the same place. A layout holds the apps and the positions of their windows. Titles aren't saved, only a scrambled fingerprint that tells two windows of the same app apart. You can keep 30 layouts.
 
 ### What each system allows
 
-- **Windows**: a window that runs as administrator can't be moved unless DashHub runs as administrator too. Windows on another virtual desktop are left alone.
-- **macOS**: allow DashHub in **System Settings → Privacy & Security → Accessibility**. macOS doesn't let an app keep another app's window on top.
+- **Windows**: a window that runs as administrator can't be moved unless DodoHub runs as administrator too. Windows on another virtual desktop are left alone.
+- **macOS**: allow DodoHub in **System Settings → Privacy & Security → Accessibility**. macOS doesn't let an app keep another app's window on top.
 - **Linux with X11, or KDE Plasma on Wayland**: everything works.
 - **GNOME on Wayland**: GNOME hides windows from other apps. Install the [Window Calls](https://extensions.gnome.org/extension/4724/window-calls/) extension, then log out and back in.
 - **Sway and Hyprland**: a window you place becomes a floating window. There's no minimize and no always on top.
@@ -350,18 +350,18 @@ Turn on **Open the apps that are closed** to have DashHub start the missing apps
 
 Google doesn't let other apps read your Google Home devices, so the extension works in three parts. Turn it on and use whichever you need.
 
-**Speakers and screens.** Nest speakers, Nest Hubs, Chromecasts, Google TVs and speaker groups on your network show up by themselves, with no account. The **Google speakers** widget lists them with what's playing, play and pause, mute and a volume slider. The **Google speaker player** is the DashHub player for one of them, with cover, controls, seeking and lyrics. There's also a volume slider preset and an action that plays a link to a song, a video or a picture.
+**Speakers and screens.** Nest speakers, Nest Hubs, Chromecasts, Google TVs and speaker groups on your network show up by themselves, with no account. The **Google speakers** widget lists them with what's playing, play and pause, mute and a volume slider. The **Google speaker player** is the DodoHub player for one of them, with cover, controls, seeking and lyrics. There's also a volume slider preset and an action that plays a link to a song, a video or a picture.
 
 **Everything else, through Google Assistant.** Lights, plugs, blinds, locks, vacuums, TVs and thermostats get their commands the way you would say them, like "turn on Living room lamp" or "set Bedroom to 19 degrees". Google only allows this through a project you create in your own Google account. It's free and takes about ten minutes:
 
-1. Open [console.cloud.google.com](https://console.cloud.google.com) and sign in. In the project menu at the top, click **New project**, name it DashHub and click **Create**.
+1. Open [console.cloud.google.com](https://console.cloud.google.com) and sign in. In the project menu at the top, click **New project**, name it DodoHub and click **Create**.
 2. In the search bar at the top, type **Google Assistant API**, open it and click **Enable**.
-3. Open the menu, then **APIs & Services → OAuth consent screen**. Fill in an app name (DashHub) and your email, choose **External**, and add your own Google account as a test user. While the project is private, Google only lets the accounts on that list sign in.
-4. In DashHub, turn on **Google Home** in **Editor → Extensions**. Its card shows an address that ends with `/p/googlehome/callback`.
+3. Open the menu, then **APIs & Services → OAuth consent screen**. Fill in an app name (DodoHub) and your email, choose **External**, and add your own Google account as a test user. While the project is private, Google only lets the accounts on that list sign in.
+4. In DodoHub, turn on **Google Home** in **Editor → Extensions**. Its card shows an address that ends with `/p/googlehome/callback`.
 5. Back in Google Cloud, go to **Credentials → Create credentials → OAuth client ID** and choose **Web application**. Under **Authorized redirect URIs**, click **Add URI**, paste the address from step 4 and click **Create**.
-6. Copy the **Client ID** and the **Client secret** into DashHub and save. Then open the sign-in link the card shows, on this PC, and allow access. Google warns that it hasn't verified the app: that's expected, since you made it yourself. Click **Continue**.
+6. Copy the **Client ID** and the **Client secret** into DodoHub and save. Then open the sign-in link the card shows, on this PC, and allow access. Google warns that it hasn't verified the app: that's expected, since you made it yourself. Click **Continue**.
 
-Name devices and rooms in DashHub exactly as they're named in the Google Home app, and pick the Assistant language they're named in.
+Name devices and rooms in DodoHub exactly as they're named in the Google Home app, and pick the Assistant language they're named in.
 
 **Rooms and devices.** In the extension settings, list your devices one per line: the room, the device, then its kind, like `Living room / Ceiling light / light`. You can leave the kind out when the name already says it (a lamp, a blind, a TV). Your rooms then fill the whole home, lights, blinds and room cards on their own, and Nest thermostats join the room they're in. A TV or a speaker that's also on your network gets its real volume and what's playing.
 
@@ -371,13 +371,13 @@ Widgets:
 - **Whole home**, **Room**, **Lights**, **Blinds and doors**, **Scenes** and **Remote:** the same cards as Home Assistant, so both look alike on a page. The room card still takes its own list of devices if you'd rather not fill in the settings.
 - **Google Home thermostat** and **Google Assistant:** type or tap a command, broadcast a message on every speaker, and read Google's answers.
 
-Google doesn't tell DashHub the state of these devices, so the tiles show the last command DashHub sent. A change made by voice or in the Google Home app doesn't show up. Routines don't run from typed commands, which is a Google limit.
+Google doesn't tell DodoHub the state of these devices, so the tiles show the last command DodoHub sent. A change made by voice or in the Google Home app doesn't show up. Routines don't run from typed commands, which is a Google limit.
 
 **Nest thermostats with their real state.** If you have a Device Access project (Google charges a one-time fee to open one), enter its project ID in the advanced settings and sign in again. The thermostat widget then shows the real temperature, humidity, mode and whether it's heating, and changes the target and the mode directly.
 
 ## Philips Hue and Elgato lights
 
-**Philips Hue** works without a Hue account. Turn the extension on, then press the round button on top of your Hue bridge when DashHub asks. Lights and rooms get on and off, a brightness slider, color, white temperature and scenes.
+**Philips Hue** works without a Hue account. Turn the extension on, then press the round button on top of your Hue bridge when DodoHub asks. Lights and rooms get on and off, a brightness slider, color, white temperature and scenes.
 
 **Elgato** Key Light, Key Light Air, Ring Light and Light Strip are found by themselves. If yours doesn't show up, enter its IP address in the settings (the Elgato Control Center app shows it). You get on and off, brightness, white temperature, and color on the Light Strip.
 
@@ -389,7 +389,7 @@ The **Lights** extension drives these brands on your local network, without any 
 
 - **Govee:** turn on **LAN Control** for each light in the Govee Home app. Lights without it can't be reached this way.
 - **WiZ** and **LIFX** are found by themselves.
-- **Nanoleaf:** when the status line asks, hold the power button of the panels for 5 to 7 seconds, until they flash. DashHub keeps the key it gets and never asks again.
+- **Nanoleaf:** when the status line asks, hold the power button of the panels for 5 to 7 seconds, until they flash. DodoHub keeps the key it gets and never asks again.
 - **OpenRGB:** turn on the SDK server in OpenRGB (**SDK Server → Start Server**). Each device (keyboard, mouse, RAM…) shows up as one light with one color. If OpenRGB runs on another computer, enter its address in the settings.
 
 If a light is missing, add its IP address in the settings. TP-Link Tapo lights aren't supported: they only answer with your TP-Link account.
@@ -409,13 +409,13 @@ Buttons and automations can switch a light, set its brightness, color or white, 
 
 A few things to know:
 
-- Save your presets in WLED first. DashHub plays them but doesn't create or change them. It lists the first 60 of each light.
+- Save your presets in WLED first. DodoHub plays them but doesn't create or change them. It lists the first 60 of each light.
 - While an effect runs, the strip shows a fresh picture of the LEDs every 2 seconds. WLED only sends this picture to one screen at a time, so the **Peek** preview on its own page stops. Turn off **Moving colors** in the widget to leave it alone.
 - With **sync** on, your other WLED lights copy this one if they're set to receive in WLED.
 - The night light fades out over the time you pick, then turns the light off.
-- DashHub follows up to 32 lights. It connects to them only while a screen or an automation uses them.
+- DodoHub follows up to 32 lights. It connects to them only while a screen or an automation uses them.
 
-DashHub talks straight to your lights. Nothing goes through the internet.
+DodoHub talks straight to your lights. Nothing goes through the internet.
 
 ## Sonos
 
@@ -428,7 +428,7 @@ The **Network** extension is off until you turn it on. List what to watch, one p
 
 Automations can react to `network.targets.<name>.up`, for example to warn you when the internet drops.
 
-**Wake-on-LAN** turns on a device that's asleep or off, if the device allows it. Under **Devices to wake**, write one line per device: a name without spaces and its MAC address (the device's settings or your router's device list show it), like `NAS AA:BB:CC:DD:EE:FF`. To also see when it's awake, add the usual wake-up settings and the device's IP address, like `NAS AA:BB:CC:DD:EE:FF 192.168.1.255 9 192.168.1.20`. In `192.168.1.255`, keep the first three numbers of your device's address. The key first says the wake-up signal left, then waits for the device to answer before saying it's awake. DashHub can't wake the PC it runs on, since it sleeps with it: for that, use something that stays on, like your router, a NAS, a Raspberry Pi or a phone app.
+**Wake-on-LAN** turns on a device that's asleep or off, if the device allows it. Under **Devices to wake**, write one line per device: a name without spaces and its MAC address (the device's settings or your router's device list show it), like `NAS AA:BB:CC:DD:EE:FF`. To also see when it's awake, add the usual wake-up settings and the device's IP address, like `NAS AA:BB:CC:DD:EE:FF 192.168.1.255 9 192.168.1.20`. In `192.168.1.255`, keep the first three numbers of your device's address. The key first says the wake-up signal left, then waits for the device to answer before saying it's awake. DodoHub can't wake the PC it runs on, since it sleeps with it: for that, use something that stays on, like your router, a NAS, a Raspberry Pi or a phone app.
 
 ## Clipboard
 
@@ -440,7 +440,7 @@ The **Clipboard** extension copies text (variables included), an image or files 
 
 1. Turn on **Clips** in **Editor → Extensions**. A line under its name says what it records.
 2. Add **Save clip** to a page, from the **Clips** part of the library.
-3. Press it after something worth keeping. The video lands in the **Clips folder** you see in the settings, named after the game when DashHub knows it.
+3. Press it after something worth keeping. The video lands in the **Clips folder** you see in the settings, named after the game when DodoHub knows it.
 4. Tap the notification, on your screen or on the PC, to open the folder with the clip selected.
 
 ### Settings
@@ -479,7 +479,7 @@ The **Web page** widget shows a site inside a tile, with a zoom and an optional 
 
 ## Calendar
 
-Shows your agenda from Google Calendar, Outlook or iCloud. DashHub reads each calendar through its private link, so there's nothing to sign in to and it can't change your calendar.
+Shows your agenda from Google Calendar, Outlook or iCloud. DodoHub reads each calendar through its private link, so there's nothing to sign in to and it can't change your calendar.
 
 1. Copy the calendar's private link:
     - **Google Calendar:** Settings, click the calendar on the left, then **Integrate calendar**, and copy **Secret address in iCal format**.
@@ -488,7 +488,7 @@ Shows your agenda from Google Calendar, Outlook or iCloud. DashHub reads each ca
 2. In **Editor → Extensions → Calendar**, turn it on and add one line per calendar: the link, or a name, a `|` and the link, like `Work | https://…`. A calendar file saved on the PC works too.
 3. Add the **Agenda**, **Next up** or **Month** widget from the library.
 
-DashHub checks each calendar every 15 minutes (you can change this). Anyone with one of these links can read that calendar, so keep them to yourself. If one leaks, make a new one in the calendar's settings. The links stay on the PC and never reach the screens. A banner shows 10 minutes before an event (set 0 to turn it off). `calendar.now`, `calendar.minutes_to_next` and `calendar.today_count` can drive buttons and automations.
+DodoHub checks each calendar every 15 minutes (you can change this). Anyone with one of these links can read that calendar, so keep them to yourself. If one leaks, make a new one in the calendar's settings. The links stay on the PC and never reach the screens. A banner shows 10 minutes before an event (set 0 to turn it off). `calendar.now`, `calendar.minutes_to_next` and `calendar.today_count` can drive buttons and automations.
 
 ## Reminders
 
@@ -510,17 +510,17 @@ Add **Screen brightness** from **Computer** in the widget library. In the slider
 - **Linux:** install `brightnessctl` (for a laptop screen) and `ddcutil` (for external monitors) from your software center or package manager. For external monitors, some distributions also need your account in the `i2c` group: run `sudo usermod -aG i2c $USER`, then sign out and back in.
 - **macOS:** the built-in screen and Apple displays work as is. On a Mac with Apple silicon, external monitors work over **DDC/CI** too, so turn it on in the monitor's own menu if it has that option. On an Intel Mac, install the `brightness` tool with `brew install brightness` for external monitors.
 
-When DashHub can't adjust a display, the display list says why.
+When DodoHub can't adjust a display, the display list says why.
 
 ## GitHub
 
-Shows your open pull requests with their checks and reviews, the reviews asked of you, the issues assigned to you, the CI of your repositories, your unread notifications and your contributions. Buttons can also re-run a failed CI, start a workflow and mark notifications as read. DashHub changes nothing on GitHub until you press one of those buttons.
+Shows your open pull requests with their checks and reviews, the reviews asked of you, the issues assigned to you, the CI of your repositories, your unread notifications and your contributions. Buttons can also re-run a failed CI, start a workflow and mark notifications as read. DodoHub changes nothing on GitHub until you press one of those buttons.
 
 1. Turn on **GitHub** in **Editor → Extensions**.
 2. Sign in one of three ways:
-    - **With GitHub CLI** (simplest, everything works): install it from https://cli.github.com, open a terminal, type `gh auth login` and answer its questions. Leave the token field empty in DashHub: it uses that sign-in.
-    - **With a classic token** (everything works): open https://github.com/settings/tokens/new, name it DashHub, tick **repo**, pick an expiry and click **Generate token**. Copy it and paste it in the **Personal access token** field.
-    - **With a fine-grained token** (only the repositories you pick, no notifications): open https://github.com/settings/personal-access-tokens and click **Generate new token**. Name it DashHub and pick the repositories. Under **Permissions**, set **Metadata**, **Contents**, **Pull requests**, **Issues** and **Commit statuses** to **Read-only**, and **Actions** to **Read and write** if you want the re-run and workflow buttons. Click **Generate token**, copy it and paste it in DashHub. This kind of token can't see notifications, so that list and its count stay empty.
+    - **With GitHub CLI** (simplest, everything works): install it from https://cli.github.com, open a terminal, type `gh auth login` and answer its questions. Leave the token field empty in DodoHub: it uses that sign-in.
+    - **With a classic token** (everything works): open https://github.com/settings/tokens/new, name it DodoHub, tick **repo**, pick an expiry and click **Generate token**. Copy it and paste it in the **Personal access token** field.
+    - **With a fine-grained token** (only the repositories you pick, no notifications): open https://github.com/settings/personal-access-tokens and click **Generate new token**. Name it DodoHub and pick the repositories. Under **Permissions**, set **Metadata**, **Contents**, **Pull requests**, **Issues** and **Commit statuses** to **Read-only**, and **Actions** to **Read and write** if you want the re-run and workflow buttons. Click **Generate token**, copy it and paste it in DodoHub. This kind of token can't see notifications, so that list and its count stay empty.
 3. Add the widgets you want:
     - **GitHub pull requests**: yours, the ones waiting for your review and the issues assigned to you. At one button it shows the counts and opens the full list.
     - **GitHub CI**: the state of the main branch of the repositories you pushed to last, or of the ones you pick. A red one gets a button that re-runs its failed jobs.
@@ -530,15 +530,15 @@ Shows your open pull requests with their checks and reviews, the reviews asked o
     - **GitHub stars**: pick a public repository.
 4. For keys, pick these actions: **Open a GitHub page on the PC** (notifications, pull requests, reviews, issues or a repository), **Re-run failed CI** (a repository and a branch, the main one if you leave it empty), **Run a GitHub workflow** (a repository and one of its workflows) and **Mark all GitHub notifications as read**. A workflow can only be started this way when its file lists `workflow_dispatch` under `on:`.
 
-A tap on a row opens it in the PC's browser. DashHub checks GitHub every 3 minutes (you can change this under Advanced) and star counts every 20 minutes. The token stays on this PC. For GitHub Enterprise, enter your server's address under Advanced, like `https://your-server/api/v3`. Banners for failing checks or a new review request can be turned off. Screens that can only view get no links.
+A tap on a row opens it in the PC's browser. DodoHub checks GitHub every 3 minutes (you can change this under Advanced) and star counts every 20 minutes. The token stays on this PC. For GitHub Enterprise, enter your server's address under Advanced, like `https://your-server/api/v3`. Banners for failing checks or a new review request can be turned off. Screens that can only view get no links.
 
 ## GitLab
 
 Shows the pipelines of your projects with the stage and the job that failed, the merge requests waiting for your review, your own ones, your to-dos and the issues assigned to you. It works with GitLab.com and with your own GitLab server.
 
-1. Create a token. Open https://gitlab.com/-/user_settings/personal_access_tokens?name=DashHub&scopes=read_api. The name and the **read_api** box are already filled in. With your own server, replace `gitlab.com` with its address.
+1. Create a token. Open https://gitlab.com/-/user_settings/personal_access_tokens?name=DodoHub&scopes=read_api. The name and the **read_api** box are already filled in. With your own server, replace `gitlab.com` with its address.
     - If GitLab asks which kind of token you want, pick **Legacy token**.
-    - **read_api** is enough to see everything, and DashHub can't change anything with it.
+    - **read_api** is enough to see everything, and DodoHub can't change anything with it.
     - Tick **api** instead if you want the buttons that retry, cancel or run a pipeline and mark to-dos as done.
 2. Click **Generate token** and copy it. GitLab shows it only once.
 3. In **Editor → Extensions → GitLab**, turn it on and paste the token. For your own server, also enter its address, like `https://gitlab.example.com`.
@@ -553,7 +553,7 @@ Tap a line to open it in the PC's browser. On the smallest tile, each widget sho
 
 A banner tells you when a pipeline fails on the main branch of a project, when the pipeline of one of your merge requests fails, and when someone asks you for a review. You can turn banners off in the settings.
 
-DashHub checks GitLab every 2 minutes, every 30 seconds while a pipeline runs, and every 5 minutes when only the banners need it. A project whose main branch has no pipeline is checked every 10 minutes.
+DodoHub checks GitLab every 2 minutes, every 30 seconds while a pipeline runs, and every 5 minutes when only the banners need it. A project whose main branch has no pipeline is checked every 10 minutes.
 
 **In your automations.** `gitlab.red` is the number of projects whose pipeline failed, `gitlab.running` the number of pipelines running, `gitlab.to_review` the reviews you owe, `gitlab.todos` your to-dos and `gitlab.failing` your merge requests with a failed pipeline.
 
@@ -564,37 +564,37 @@ DashHub checks GitLab every 2 minutes, every 30 seconds while a pipeline runs, a
 - An address in plain `http` only works on your own network.
 - GitLab 17.6 or newer is best. Before that, reviews you have already done stay in the list. Before GitLab 16, the extension may not work.
 
-The token stays in DashHub and only goes to your GitLab.
+The token stays in DodoHub and only goes to your GitLab.
 
 ## Slack
 
 Shows your unread Slack mentions and direct messages, through a small Slack app you create in your own workspace. It only reads, it's free and it takes about three minutes.
 
 1. Open https://api.slack.com/apps and click **Create New App**, then **From a manifest**. Pick your workspace and choose **JSON**.
-2. In DashHub, under **Editor → Extensions → Slack**, copy the text shown under **User OAuth Token** and paste it in Slack. This text tells Slack which permissions the app needs, all read-only, so you don't have to tick them one by one. Click **Next**, then **Create**.
+2. In DodoHub, under **Editor → Extensions → Slack**, copy the text shown under **User OAuth Token** and paste it in Slack. This text tells Slack which permissions the app needs, all read-only, so you don't have to tick them one by one. Click **Next**, then **Create**.
 3. Click **Install to Workspace**, then **Allow**. Some workspaces need an admin to approve the app first.
-4. Copy the **User OAuth Token**, the one that starts with `xoxp-` (not the bot token that starts with `xoxb-`), and paste it in DashHub. Save.
+4. Copy the **User OAuth Token**, the one that starts with `xoxp-` (not the bot token that starts with `xoxb-`), and paste it in DodoHub. Save.
 5. Add the **Slack mentions** widget. Tapping a message opens it on the PC.
 
-DashHub checks Slack every minute. The token stays on this PC. Screens that can only view see who wrote and where, never the text or links, and banners never show message text. The token can read every message you can see, so delete the app in Slack when you stop using it.
+DodoHub checks Slack every minute. The token stays on this PC. Screens that can only view see who wrote and where, never the text or links, and banners never show message text. The token can read every message you can see, so delete the app in Slack when you stop using it.
 
 ## Trello
 
 Shows your Trello cards by due date (overdue, today, this week, later). It only reads.
 
 1. Open https://trello.com/power-ups/admin and click **New**. Give it any name, pick your workspace, fill in the contact fields it asks for, leave **Iframe connector URL** empty and click **Create**. Trello only hands out keys this way, even if you never use it as a Power-Up.
-2. Open **API key** and click **Generate a new API key**. Copy the **API key** (not the secret) into DashHub, under **Editor → Extensions → Trello**, and save.
+2. Open **API key** and click **Generate a new API key**. Copy the **API key** (not the secret) into DodoHub, under **Editor → Extensions → Trello**, and save.
 3. The Trello card now shows a link. Open it, click **Allow**, and paste the code Trello shows in the **Token** field. Save.
 4. If you like, pick boards, "only cards assigned to me" and how many days ahead. Then add the **Trello cards** widget. Tapping a card opens it on the PC.
 
-DashHub checks your boards every 5 minutes. The key and the token stay on this PC. Screens that can only view get no card links.
+DodoHub checks your boards every 5 minutes. The key and the token stay on this PC. Screens that can only view get no card links.
 
 ## Todoist
 
 Your Todoist tasks on your screens. Tick them off with a tap, add new ones in plain words, and see what comes next.
 
 1. Open Todoist in a browser or on your computer. Click your picture, then **Settings → Integrations → Developer**, and click **Copy API token**. The phone app doesn't show the token.
-2. In DashHub, under **Editor → Extensions → Todoist**, turn it on, paste the token and save.
+2. In DodoHub, under **Editor → Extensions → Todoist**, turn it on, paste the token and save.
 3. Add the **Todoist tasks** widget to a page. Choose what it shows: today and overdue, the next 7 days, one project, or a filter. The projects and the filters you saved in Todoist are in the lists. You can also type a filter yourself, like `p1 & today`.
 4. For one big key, add **Next Todoist task**. For a number, add the value tiles: today, overdue, done today.
 
@@ -607,7 +607,7 @@ What you can do:
 
 The circles use the Todoist colors: red for priority 1, orange for 2, blue for 3. When a task with a time is due, a banner shows up, as long as a Todoist widget is on one of your pages. Tap the banner to tick the task.
 
-DashHub asks Todoist once a minute for what changed, and only while a screen uses it. A list shows 50 tasks at most. In today and the next 7 days, tasks given to someone else in a shared project are left out. The token stays on this PC, but it opens your whole Todoist account, so don't share it. **Issue a new API token** in Todoist cancels the old one, and also signs you out of Todoist everywhere. This extension is not created by, affiliated with, or supported by Todoist.
+DodoHub asks Todoist once a minute for what changed, and only while a screen uses it. A list shows 50 tasks at most. In today and the next 7 days, tasks given to someone else in a shared project are left out. The token stays on this PC, but it opens your whole Todoist account, so don't share it. **Issue a new API token** in Todoist cancels the old one, and also signs you out of Todoist everywhere. This extension is not created by, affiliated with, or supported by Todoist.
 
 ## Jira
 
@@ -623,7 +623,7 @@ For a company server:
 
 1. In Jira, click your picture, open **Profile**, then **Personal access tokens**, and click **Create token**.
 2. In **Editor → Extensions → Jira**, set **Where your Jira runs** to **A company server**, enter its address and the token. Save.
-3. If DashHub says it doesn't know the server's certificate, turn on **Accept a self-signed certificate**, only if the server is your company's.
+3. If DodoHub says it doesn't know the server's certificate, turn on **Accept a self-signed certificate**, only if the server is your company's.
 
 **Jira issues** shows one list: your open issues, what is due within 7 days, what you reported, watch or finished this week, or one of your saved filters. You can also type a JQL search. **Jira sprint or board** shows how much is done, the days left and the issues. The small upright mark on the bar is today: if it's ahead of the filled part, the sprint is running late. A Kanban board shows its issues without days.
 
@@ -633,7 +633,7 @@ You can also add a button that moves the issue you're working on (your first iss
 
 A banner shows up when an issue is assigned to you. In the settings, choose whether that works only while Jira is on one of your pages, always, or never. It needs a connected screen.
 
-DashHub reads your issues every 2 minutes and a sprint every 5 minutes, and nothing while no page uses Jira. A list shows its first 40 issues and counts up to 100, a sprint counts up to 1,000. When a board has several sprints running, the first one is shown. The token stays on this PC and is only sent to your Jira, or to Atlassian's own address if you made a token with scopes. Screens that can only view see the titles but can't change anything.
+DodoHub reads your issues every 2 minutes and a sprint every 5 minutes, and nothing while no page uses Jira. A list shows its first 40 issues and counts up to 100, a sprint counts up to 1,000. When a board has several sprints running, the first one is shown. The token stays on this PC and is only sent to your Jira, or to Atlassian's own address if you made a token with scopes. Screens that can only view see the titles but can't change anything.
 
 ## Linear
 
@@ -649,7 +649,7 @@ Tap an issue to change its status or its priority, assign it to yourself or open
 
 A banner shows up when someone assigns you an issue or mentions you. It follows your Linear inbox, so a notification you turned off in Linear gives no banner. In the settings, choose whether that works only while Linear is on one of your pages, always, or never. It needs a connected screen.
 
-DashHub reads everything in one request every 2 minutes, and nothing while no page uses Linear. Lists show their first 40 issues. A list of yours counts up to 100, a team or view up to 50, a cycle up to 750. The key stays on this PC and is only sent to Linear. Screens that can only view see the titles but can't change anything.
+DodoHub reads everything in one request every 2 minutes, and nothing while no page uses Linear. Lists show their first 40 issues. A list of yours counts up to 100, a team or view up to 50, a cycle up to 750. The key stays on this PC and is only sent to Linear. Screens that can only view see the titles but can't change anything.
 
 ## Websites
 
@@ -659,7 +659,7 @@ Shows whether your websites answer, how fast, and warns you when one goes down.
 2. In **Sites to watch**, add one site per line: `https://example.com`, `Shop | shop.example.com`, or `Shop | shop.example.com | Add to cart` to also check that a word appears on the page.
 3. Add the **Website status** widget (or **Websites up** for one button, or **Website alert**, which only appears while a site is down).
 
-DashHub opens each site from your PC, like a browser would, and checks its security certificate twice a day so it can warn you before it expires. A site counts as down after two failed checks in a row. Only the site's name shows on the screens.
+DodoHub opens each site from your PC, like a browser would, and checks its security certificate twice a day so it can warn you before it expires. A site counts as down after two failed checks in a row. Only the site's name shows on the screens.
 
 ## RSS feeds
 
@@ -674,24 +674,24 @@ Shows how many people play on your Minecraft Java and Steam game servers.
 1. Open **Game** in **Editor → Extensions** and turn on **Game servers**.
 2. In **Servers to watch**, add one server per line: `mc.example.com`, `Survival | play.example.com:25566`, or `Retakes | 203.0.113.5:27015 | source` for a Steam server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim and other games that answer Steam's server queries). For a Steam server, give the query port, which some games keep apart from the game port.
 3. Add the **Game server status** widget, or **Players online** for one button. Tap the widget for each server's details, hold it to check again.
-   DashHub asks each server every 30 seconds from your PC, the same way the game's server list does. Give the port when it isn't 25565 for Minecraft or 27015 for Steam: DashHub doesn't follow the SRV records some Minecraft addresses rely on.
+   DodoHub asks each server every 30 seconds from your PC, the same way the game's server list does. Give the port when it isn't 25565 for Minecraft or 27015 for Steam: DodoHub doesn't follow the SRV records some Minecraft addresses rely on.
 
 ## Game state
 
 Shows what happens in your match while you play Counter-Strike 2, Dota 2 or League of Legends on this PC.
 
 1. Open **Game** in **Editor → Extensions** and turn on **Game state**.
-2. Add the **Game state** widget and tap it on the PC. For Counter-Strike 2 and Dota 2, tap **Set up**: DashHub writes a small file named `gamestate_integration_dashhub.cfg` in the game's `cfg` folder, which it finds through your Steam libraries. It never replaces a file it didn't write. If the game isn't found, the same screen shows the file's text to save there yourself.
+2. Add the **Game state** widget and tap it on the PC. For Counter-Strike 2 and Dota 2, tap **Set up**: DodoHub writes a small file named `gamestate_integration_dashhub.cfg` in the game's `cfg` folder, which it finds through your Steam libraries. It never replaces a file it didn't write. If the game isn't found, the same screen shows the file's text to save there yourself.
 3. For Dota 2, add `-gamestateintegration` to its launch options in Steam. Restart the game.
-   League of Legends needs no setup: during a match, DashHub reads the game's own data at `127.0.0.1:2999`. Nothing leaves the PC for any of the three games.
+   League of Legends needs no setup: during a match, DodoHub reads the game's own data at `127.0.0.1:2999`. Nothing leaves the PC for any of the three games.
    The values are in the `gamestate` state, for the **Value**, **Gauge** and **Stat** widgets and for automations: `game`, `live`, `health`, `health_percent`, `armor`, `money` (CS2), `gold` (Dota 2, League), `kills`, `deaths`, `assists`, `kda`, `level`, `alive`, `respawn`, `map`, `phase`, and per game `round_phase`, `bomb`, `weapon`, `ammo` (CS2), `mana`, `last_hits`, `gpm`, `clock` (Dota 2, League). The library also has a health gauge and keys for K/D/A, money and gold.
 
 ## Sim racing
 
-Turns a phone or tablet into a racing dash: gear, revs, shift lights, the gap to your best lap, tyres, fuel, flags, a track map and the cars around you. DashHub finds the running game by itself.
+Turns a phone or tablet into a racing dash: gear, revs, shift lights, the gap to your best lap, tyres, fuel, flags, a track map and the cars around you. DodoHub finds the running game by itself.
 
 1. Turn on **Sim racing** in **Editor → Extensions**.
-2. Under **Games on this PC**, press the button next to your game. DashHub finds Assetto Corsa, Competizione, F1 23 to F1 25, DiRT Rally 2.0 and BeamNG.drive by itself and sets them up. For the other games, follow the list below, or tap an empty dash to read the same steps on the screen.
+2. Under **Games on this PC**, press the button next to your game. DodoHub finds Assetto Corsa, Competizione, F1 23 to F1 25, DiRT Rally 2.0 and BeamNG.drive by itself and sets them up. For the other games, follow the list below, or tap an empty dash to read the same steps on the screen.
 3. Add the **Racing dash** widget. For a phone on a wheel stand, give it a page of its own and make it fill the page. It works upright and on its side.
 4. No game at hand? Set **Demo drive** to a GT race, a formula race or a rally stage, and place your widgets while it runs. A real game takes over as soon as it starts.
 
@@ -712,30 +712,30 @@ Turns a phone or tablet into a racing dash: gear, revs, shift lights, the gap to
 | DiRT Rally 2.0                               | Close the game, open `Documents\My Games\DiRT Rally 2.0\hardwaresettings\hardware_settings_config.xml`, and make the `udp` line read `enabled="true" extradata="3" ip="127.0.0.1" port="20777"`.                                                                  |
 | BeamNG.drive                                 | In **Options → Protocols**, turn on the **OutGauge UDP protocol**, then enter `127.0.0.1` and `20777`.                                                                                                                                                            |
 
-F1, Forza, DiRT Rally 2.0 and BeamNG.drive send their data to an address, so they can run on another machine. The other games only share it inside the Windows PC they run on, so DashHub has to run there too.
+F1, Forza, DiRT Rally 2.0 and BeamNG.drive send their data to an address, so they can run on another machine. The other games only share it inside the Windows PC they run on, so DodoHub has to run there too.
 
-**The game runs on a console or another PC?** Set **The game runs on** to **A console or another PC**, and enter this PC's address in the game instead of `127.0.0.1`. The setup screen of the widget shows it. Your firewall may ask you to let DashHub receive data.
+**The game runs on a console or another PC?** Set **The game runs on** to **A console or another PC**, and enter this PC's address in the game instead of `127.0.0.1`. The setup screen of the widget shows it. Your firewall may ask you to let DodoHub receive data.
 
-**You also use SimHub?** The games that need no address can feed both programs at once. The others (F1, Forza, DiRT Rally 2.0 and BeamNG.drive) send to one port, which only one program can listen on. For F1, DiRT Rally 2.0 and BeamNG.drive, press **Share** under **Games on this PC**: the game then sends to DashHub, which passes everything on to the port SimHub listens on, even with no screen on. If both used the same port, DashHub moves to another one by itself, and a game you set by hand must then send to that new port. Keep DashHub running while you play, and decline if SimHub offers to change the game's settings. **Stop sharing** sends the game back to SimHub.
+**You also use SimHub?** The games that need no address can feed both programs at once. The others (F1, Forza, DiRT Rally 2.0 and BeamNG.drive) send to one port, which only one program can listen on. For F1, DiRT Rally 2.0 and BeamNG.drive, press **Share** under **Games on this PC**: the game then sends to DodoHub, which passes everything on to the port SimHub listens on, even with no screen on. If both used the same port, DodoHub moves to another one by itself, and a game you set by hand must then send to that new port. Keep DodoHub running while you play, and decline if SimHub offers to change the game's settings. **Stop sharing** sends the game back to SimHub.
 
-For Forza, or if you prefer SimHub to receive the data first, add DashHub's **Telemetry port** as a target in [SimHub's UDP forwarding](https://github.com/SHWotever/SimHub/wiki/Sharing-UDP-data-with-other-applications). The two programs need different ports. You can also let DashHub listen and enter SimHub's port in **Also send it to port**.
+For Forza, or if you prefer SimHub to receive the data first, add DodoHub's **Telemetry port** as a target in [SimHub's UDP forwarding](https://github.com/SHWotever/SimHub/wiki/Sharing-UDP-data-with-other-applications). The two programs need different ports. You can also let DodoHub listen and enter SimHub's port in **Also send it to port**.
 
-### What DashHub changes in your games
+### What DodoHub changes in your games
 
-DashHub writes nothing in a game until you press its button, and it asks you to close a game that rewrites its settings when it closes.
+DodoHub writes nothing in a game until you press its button, and it asks you to close a game that rewrites its settings when it closes.
 
-- **Assetto Corsa:** the game only shares your own car. DashHub adds a small Lua app in `apps\lua\DashHub` that shares the position, name and lap times of every car with DashHub on this PC. It needs [Custom Shaders Patch](https://acstuff.club/patch/). DashHub looks for the game in your Steam libraries, and the folder button lets you choose it yourself. **Remove** deletes the app.
-- **Competizione, F1, DiRT Rally 2.0 and BeamNG.drive:** DashHub changes the few values listed above in the game's settings file. The file as it was stays next to it, with `.dashhub-backup` at the end of its name. If the game already sends its data to another program on this PC, DashHub offers to share it. If it sends to another device, DashHub says so before you replace it.
+- **Assetto Corsa:** the game only shares your own car. DodoHub adds a small Lua app in `apps\lua\DodoHub` that shares the position, name and lap times of every car with DodoHub on this PC. It needs [Custom Shaders Patch](https://acstuff.club/patch/). DodoHub looks for the game in your Steam libraries, and the folder button lets you choose it yourself. **Remove** deletes the app.
+- **Competizione, F1, DiRT Rally 2.0 and BeamNG.drive:** DodoHub changes the few values listed above in the game's settings file. The file as it was stays next to it, with `.dashhub-backup` at the end of its name. If the game already sends its data to another program on this PC, DodoHub offers to share it. If it sends to another device, DodoHub says so before you replace it.
 
 Forza, Le Mans Ultimate and Automobilista 2 are set up in their own menus.
 
 ### What each game shares
 
-DashHub leaves out what a game doesn't send, and it clears the live values when you pause or watch a replay. Your lap times and your fuel use stay if you're back within half an hour.
+DodoHub leaves out what a game doesn't send, and it clears the live values when you pause or watch a replay. Your lap times and your fuel use stay if you're back within half an hour.
 
 | Game                            | Car                                | Track                                                | Other cars                  | Tyres                                                                     |
 | ------------------------------- | ---------------------------------- | ---------------------------------------------------- | --------------------------- | ------------------------------------------------------------------------- |
-| Assetto Corsa                   | name, class                        | name, map from the game's files                      | yes, with the DashHub app   | temperatures in three places, pressures, wear                             |
+| Assetto Corsa                   | name, class                        | name, map from the game's files                      | yes, with the DodoHub app   | temperatures in three places, pressures, wear                             |
 | Assetto Corsa Competizione      | name, class                        | name                                                 | yes, with the setting above | temperature, pressures, brakes                                            |
 | Assetto Corsa EVO               | name                               | name, layout                                         | positions on track only     | temperatures in three places, pressures, brakes                           |
 | Assetto Corsa Rally             | name                               | name                                                 | no                          | temperature, pressures, brakes                                            |
@@ -757,9 +757,9 @@ DashHub leaves out what a game doesn't send, and it clears the live values when 
 - **Flags and pit limiter:** fills its tile with the colour of the flag.
 - **Tyres**, **Fuel and battery**, **Timing and sectors**, **Lap times** and **Stints**.
 
-**Track map:** in Assetto Corsa, the drawing comes from the game's own files. Everywhere else, DashHub draws the track during your first clean lap, then keeps it on this PC for next time. A lap that the game invalidates, or with a trip to the pits or a jump, doesn't count. Forza Horizon doesn't say which track you're on, so its map isn't kept for next time. BeamNG.drive has no map.
+**Track map:** in Assetto Corsa, the drawing comes from the game's own files. Everywhere else, DodoHub draws the track during your first clean lap, then keeps it on this PC for next time. A lap that the game invalidates, or with a trip to the pits or a jump, doesn't count. Forza Horizon doesn't say which track you're on, so its map isn't kept for next time. BeamNG.drive has no map.
 
-**Fuel:** the use per lap is the average of your last five full laps. Out laps, in laps, laps that don't count and laps behind the safety car are left out. **Laps of fuel to keep** is added to the fuel to put in. In a timed race, the number of laps left is worked out from your own pace, so it can be one lap off. If you are a lap down, your race ends sooner than DashHub thinks and the fuel to add is too high by that lap. F1 cars can't refuel, so nothing to add shows there. In a car with virtual energy, the laps left follow whichever runs out first.
+**Fuel:** the use per lap is the average of your last five full laps. Out laps, in laps, laps that don't count and laps behind the safety car are left out. **Laps of fuel to keep** is added to the fuel to put in. In a timed race, the number of laps left is worked out from your own pace, so it can be one lap off. If you are a lap down, your race ends sooner than DodoHub thinks and the fuel to add is too high by that lap. F1 cars can't refuel, so nothing to add shows there. In a car with virtual energy, the laps left follow whichever runs out first.
 
 **Gap to your best lap:** the usual one compares you with your best valid lap since you got on track, at the same place on the track. It appears after your first full lap. On a rally stage, it compares you with your best run on that stage with the same car, as long as you keep playing. When the game has a delta of its own, you can pick it too, as **Game's delta**.
 
@@ -769,7 +769,7 @@ DashHub leaves out what a game doesn't send, and it clears the live values when 
 
 **Updates** sets how often the needles, the speed and the rev lights move: 10, 20, 30 or 60 times a second. 20 is the default and moves smoothly, because the screen fills in between two updates. 60 is quicker to react and uses more battery. Tyres, fuel and times keep their own slower pace, and a screen only receives what its page shows.
 
-DashHub listens to the game only while a screen shows one of these widgets, or while an automation or another part of your setup uses its values. If you filled in **Also send it to port**, it keeps listening so the other program gets everything. Nothing leaves this PC, except to your own screens.
+DodoHub listens to the game only while a screen shows one of these widgets, or while an automation or another part of your setup uses its values. If you filled in **Also send it to port**, it keeps listening so the other program gets everything. Nothing leaves this PC, except to your own screens.
 
 ### Pages that follow the car or the track
 
@@ -813,7 +813,7 @@ View-only screens don't see the names of the drivers.
 
 ### A custom HTML dash
 
-Paste this in an **HTML** widget. It shows the gear, the speed, the delta and the track with every car on it, takes the colour of your car or class, and flashes blue at the shift point. `dashhub.on` runs again each time one of the values you name changes, up to 60 times a second, and nothing is drawn twice. Write each name in full and between quotes, since that's how DashHub knows which values to send.
+Paste this in an **HTML** widget. It shows the gear, the speed, the delta and the track with every car on it, takes the colour of your car or class, and flashes blue at the shift point. `dashhub.on` runs again each time one of the values you name changes, up to 60 times a second, and nothing is drawn twice. Write each name in full and between quotes, since that's how DodoHub knows which values to send.
 
 ```html
 <style>
@@ -918,7 +918,7 @@ Set **Demo drive** to a GT race to try it without a game.
 
 ## Mail
 
-Shows how many unread emails wait in up to three accounts. Counts only: DashHub never opens a message and never marks anything as read.
+Shows how many unread emails wait in up to three accounts. Counts only: DodoHub never opens a message and never marks anything as read.
 
 1. Turn on **Mail** in **Editor → Extensions**.
 2. Pick your mail service (Gmail, Outlook/Hotmail, iCloud, Yahoo, Fastmail or Other) and enter your address.
@@ -927,21 +927,21 @@ Shows how many unread emails wait in up to three accounts. Counts only: DashHub 
     - **iCloud:** account.apple.com, **Sign-In and Security**, **App-Specific Passwords**.
     - **Yahoo:** **Account security**, **Generate app password**.
     - **Fastmail:** **Settings**, **Privacy & Security**, **App passwords**.
-    - **Outlook and Hotmail:** Microsoft has turned this off for most accounts and DashHub can't use Microsoft's own sign-in, so it may not work.
+    - **Outlook and Hotmail:** Microsoft has turned this off for most accounts and DodoHub can't use Microsoft's own sign-in, so it may not work.
 4. Add the **Unread mail** widget (or **Mail by account** for one count per account). To open your mailbox from a button, add the **Open a file, folder or website** action with your webmail address.
 
-The password stays on this PC, and the connection to your mail service is encrypted. Screens only show the account's name and its counts, never your address. If the password is refused, DashHub stops trying until you save the settings again.
+The password stays on this PC, and the connection to your mail service is encrypted. Screens only show the account's name and its counts, never your address. If the password is refused, DodoHub stops trying until you save the settings again.
 
 ## Jellyfin
 
 Shows what plays on a Jellyfin server, with play/pause/next for players that allow it, and posters of one user's Continue watching and Latest additions.
 
-1. In Jellyfin, open **Dashboard → API Keys** and add a key named DashHub. Anyone with this key can control the server, so keep it like a password.
+1. In Jellyfin, open **Dashboard → API Keys** and add a key named DodoHub. Anyone with this key can control the server, so keep it like a password.
 2. In **Editor → Extensions → Jellyfin**, turn it on, enter the address you open Jellyfin at (like `http://192.168.1.10:8096` or `https://jellyfin.example.com`) and the key, then save.
 3. Pick the **User** whose lists to show (or type a name).
 4. Add the **Playing on Jellyfin**, **Continue watching** or **Latest additions** widget.
 
-DashHub only talks to your Jellyfin server, and the key stays on this PC. For a server outside your home, use an address that starts with `https`, so the key can't be read on the way. Screens never see the address or the key, and view-only screens don't see who watches or on which device.
+DodoHub only talks to your Jellyfin server, and the key stays on this PC. For a server outside your home, use an address that starts with `https`, so the key can't be read on the way. Screens never see the address or the key, and view-only screens don't see who watches or on which device.
 
 ## Plex
 
@@ -961,14 +961,14 @@ Shows what plays on Kodi, with its artwork, and play/pause, next, previous and s
 2. In **Editor → Extensions → Kodi**, turn it on, enter the address with its port (like `http://192.168.1.20:8080`), the username and the password, then save.
 3. Add the **Kodi player** widget.
 
-DashHub needs Kodi 18 or later.
+DodoHub needs Kodi 18 or later.
 
 ## Sonarr and Radarr
 
 Follows your library of series (Sonarr) and films (Radarr): what comes out soon, what is on the way, what was just added and what is missing. You can connect both apps or only one.
 
 1. In Sonarr, open **Settings → General** and copy the **API Key**. Anyone with this key can control the app, so keep it like a password.
-2. In **Editor → Extensions → Sonarr and Radarr**, turn it on and pick the address in the list. The list shows the app if DashHub finds it on this PC or on the server you already entered for the other app. Otherwise, type the address you open in your browser, like `http://192.168.1.10:8989`, or `http://192.168.1.10/sonarr` if it has something after the port.
+2. In **Editor → Extensions → Sonarr and Radarr**, turn it on and pick the address in the list. The list shows the app if DodoHub finds it on this PC or on the server you already entered for the other app. Otherwise, type the address you open in your browser, like `http://192.168.1.10:8989`, or `http://192.168.1.10/sonarr` if it has something after the port.
 3. Paste the key and save. Do the same for Radarr, which usually answers on port 7878.
 4. Add a widget:
     - **Coming up** shows the episodes of the next two weeks and the films of the next two months, as posters, a list or a week calendar. A check mark means it's already in your library.
@@ -982,12 +982,12 @@ Turn on **Banner when something is added** to be told when an episode or a film 
 A few things to know:
 
 - The app only looks at its downloads once a minute, so the progress moves in steps.
-- DashHub reads the queue every 30 seconds and the other lists every 10 minutes, or as soon as something is added.
+- DodoHub reads the queue every 30 seconds and the other lists every 10 minutes, or as soon as something is added.
 - Radarr counts films that aren't out yet as missing. They come last in the list, marked **Not out yet**.
 - After you remove a stuck download, the app only searches for another one if **Redownload Failed** is on in its **Settings → Download Clients**.
 - If your server uses a certificate you made yourself, turn on **Accept a self-signed certificate** in the advanced settings.
 
-DashHub only talks to your own Sonarr and Radarr, and the keys stay on this PC. Posters go through DashHub, so screens never see the address or the keys. View-only screens don't see the reasons and warnings, which can name folders.
+DodoHub only talks to your own Sonarr and Radarr, and the keys stay on this PC. Posters go through DodoHub, so screens never see the address or the keys. View-only screens don't see the reasons and warnings, which can name folders.
 
 ## Games and Steam
 
@@ -995,7 +995,7 @@ Lists the games installed on this PC and starts them in one tap: Steam's, the no
 
 In **Editor → Extensions**, **Game** holds the library, and each launcher is an extension of its own: **Steam**, **Epic Games**, **GOG**, **Xbox**, **Heroic**, **Lutris**, **Riot Client**, **Battle.net**, **EA app**, **Ubisoft Connect**, **Amazon Games**, **itch.io** and **Rockstar Games**. While a launcher is on, its games are in the library. Turn it off to leave them out. GOG and the Riot Client are listed on Windows and macOS. Xbox (PC Game Pass and the Microsoft Store), Battle.net, the EA app, Ubisoft Connect, Amazon Games and Rockstar Games are on Windows only, and Lutris on Linux only. itch.io is read on every system. Epic Games is read on Windows and macOS, and also on Linux with Epic's rebuilt launcher. Heroic (its Epic, GOG and added games) is read on every system.
 
-1. Turn on **Game** and the launchers you use. DashHub finds Steam by itself (if it doesn't, set **Steam folder** under Steam's advanced settings).
+1. Turn on **Game** and the launchers you use. DodoHub finds Steam by itself (if it doesn't, set **Steam folder** under Steam's advanced settings).
 2. Add the **Game library** widget, or a ready-made button for a recently played game. The widget shows every game.
     - **Launcher** keeps the games of one launcher. Each launcher also has its own tab in the widget library, with a library that holds only its games.
     - **Show the games added to Steam**, in Steam's settings, covers the non-Steam games you added to Steam.
@@ -1004,16 +1004,16 @@ In **Editor → Extensions**, **Game** holds the library, and each launcher is a
 3. The **Program library** widget, in **Essentials**, shows only the programs of the libraries you pick, or of every library.
 4. To change how a game looks, click its pencil in **Manage libraries**, or **Edit games** in **Game**'s settings.
     - Give it another name, your own cover, wide picture, logo and icon, a description, tags, a star rating and a note. The arrow next to a field puts it back to automatic.
-    - If DashHub took the game for another one, pick the right one under **Steam game**: search by name, paste a Steam store link, or say it isn't on Steam.
+    - If DodoHub took the game for another one, pick the right one under **Steam game**: search by name, paste a Steam store link, or say it isn't on Steam.
     - Your rating and your note show on the game's page, on every screen that can see your games.
     - For games no store sells, you can add a free **SteamGridDB** key in **Game**'s settings to get covers from there.
 5. For friends:
-    1. Open steamcommunity.com/dev/apikey, type `localhost` as the domain name, agree to the terms and click **Register**. Copy the key into DashHub.
-    2. Enter your Steam profile link (or your custom name) in Steam's settings in DashHub.
+    1. Open steamcommunity.com/dev/apikey, type `localhost` as the domain name, agree to the terms and click **Register**. Copy the key into DodoHub.
+    2. Enter your Steam profile link (or your custom name) in Steam's settings in DodoHub.
     3. In Steam, set your friends list to **Public** in your profile's privacy settings.
     4. Add the **Steam friends** widget.
 
-Your library is read from this PC, and nothing about it is sent. Only the editor on this PC can see a program's path or change a library. With a key, DashHub asks Steam about once a minute, while a Steam widget is on screen, for your friends and what they play. Covers and game pages missing on this PC come from Steam's, GOG's or Microsoft's store only if **Get missing covers and game details online** is on in **Game**'s settings: then a game from Epic, GOG, Xbox, Heroic, Lutris or one you added gets a page like Steam's, with its cover, description and screenshots, matched by name on Steam's store when no other store knows it. What they send is kept on this PC, so the pages still show offline. Epic's descriptions come from the catalog Epic's launcher or Heroic keeps on this PC. If you rename a game, the new name is the one searched, and SteamGridDB is asked only with your key.
+Your library is read from this PC, and nothing about it is sent. Only the editor on this PC can see a program's path or change a library. With a key, DodoHub asks Steam about once a minute, while a Steam widget is on screen, for your friends and what they play. Covers and game pages missing on this PC come from Steam's, GOG's or Microsoft's store only if **Get missing covers and game details online** is on in **Game**'s settings: then a game from Epic, GOG, Xbox, Heroic, Lutris or one you added gets a page like Steam's, with its cover, description and screenshots, matched by name on Steam's store when no other store knows it. What they send is kept on this PC, so the pages still show offline. Epic's descriptions come from the catalog Epic's launcher or Heroic keeps on this PC. If you rename a game, the new name is the one searched, and SteamGridDB is asked only with your key.
 
 ## 3D printers (Klipper, OctoPrint, Bambu Lab)
 
@@ -1022,11 +1022,11 @@ Shows up to three printers: state, progress, time left and finish time, layer, f
 1. Turn on **3D printers** in **Editor → Extensions**.
 2. For **Printer 1**, pick the type and enter a name and the printer's IP address (your printer's screen or your router's device list shows it). Printers 2 and 3 are under **Advanced options**.
     - **Klipper:** the address of the printer or of the small computer running Klipper. You only need a key if Moonraker asks for one.
-    - **OctoPrint:** in OctoPrint, open **Settings → Application Keys**, create a key and paste it in DashHub. On OctoPi the address alone works. On another setup, add `:5000` after it, like `192.168.1.35:5000`.
+    - **OctoPrint:** in OctoPrint, open **Settings → Application Keys**, create a key and paste it in DodoHub. On OctoPi the address alone works. On another setup, add `:5000` after it, like `192.168.1.35:5000`.
     - **Bambu Lab:** enter the printer's serial number and its **LAN access code**, both shown in the printer's network settings.
 3. Add the **3D printers** widget (or **One 3D printer**) to a page.
 
-DashHub only talks to your printers on your home network, and nothing goes to the internet. Keys and access codes stay on this PC, and screens only get the printer's name and job. Bambu Lab printers can't prove who they are, so DashHub only connects to one at an address on your home network.
+DodoHub only talks to your printers on your home network, and nothing goes to the internet. Keys and access codes stay on this PC, and screens only get the printer's name and job. Bambu Lab printers can't prove who they are, so DodoHub only connects to one at an address on your home network.
 
 A banner shows when a print finishes or fails (switch **Tell me when a print ends** off to stop it). For buttons and automations: `printers.printing`, `printers.any_printing`, `printers.list.0.state`, `printers.list.0.progress`…
 
@@ -1035,14 +1035,14 @@ A banner shows when a print finishes or fails (switch **Tell me when a print end
 Lists your Docker containers with their state, health, CPU and memory, and restarts, stops or starts them.
 
 1. Turn on **Docker** in **Editor → Extensions**.
-2. Leave **Docker host** empty for Docker on the machine that runs DashHub: Docker Desktop on Windows and macOS, or Docker Engine on Linux. On Linux, DashHub's user must be allowed to open `/var/run/docker.sock`, usually by joining the `docker` group. That group is as powerful as root, so prefer a socket proxy (below) on a shared machine.
+2. Leave **Docker host** empty for Docker on the machine that runs DodoHub: Docker Desktop on Windows and macOS, or Docker Engine on Linux. On Linux, DodoHub's user must be allowed to open `/var/run/docker.sock`, usually by joining the `docker` group. That group is as powerful as root, so prefer a socket proxy (below) on a shared machine.
 3. Add the **Docker containers** widget. Tap it to see every container, with **Restart**, **Stop** and **Start**. Restart and Stop ask for a second tap.
 
 For Docker on another machine, enter its address, like `tcp://192.168.1.10:2375`. Docker on a TCP port has no password: anyone who can reach that port controls the machine, so only use it on your home network, ideally through a socket proxy. TLS client certificates aren't supported.
 
 Restarting, stopping and starting are marked as sensitive: on a page you import, these buttons stay off until you approve them.
 
-### DashHub Server in Docker
+### DodoHub Server in Docker
 
 The server's container sees the host's Docker only if you give it the socket. Add to the `dashhub` service in your compose file:
 
@@ -1054,7 +1054,7 @@ group_add:
     - "999" # the docker group's id on the host: getent group docker | cut -d: -f3
 ```
 
-The container runs as user 1000, which is why it needs the docker group. `:ro` keeps the socket file from being replaced, but it does **not** make Docker read-only: whoever opens the socket can still restart, stop or create containers. To really limit what DashHub can do, put a socket proxy between them, such as [tecnativa/docker-socket-proxy](https://github.com/Tecnativa/docker-socket-proxy), and set **Docker host** to the proxy's address:
+The container runs as user 1000, which is why it needs the docker group. `:ro` keeps the socket file from being replaced, but it does **not** make Docker read-only: whoever opens the socket can still restart, stop or create containers. To really limit what DodoHub can do, put a socket proxy between them, such as [tecnativa/docker-socket-proxy](https://github.com/Tecnativa/docker-socket-proxy), and set **Docker host** to the proxy's address:
 
 ```yaml
 docker-proxy:
@@ -1068,7 +1068,7 @@ docker-proxy:
         - 127.0.0.1:2375:2375
 ```
 
-With the root `docker-compose.yaml` (host networking), **Docker host** is then `tcp://127.0.0.1:2375`. This proxy only lets DashHub read the containers. For the Restart, Stop and Start buttons, also set `POST: 1`, `ALLOW_RESTARTS: 1`, `ALLOW_STOP: 1` and `ALLOW_START: 1`. DashHub then shows "Docker refused it" for anything the proxy blocks.
+With the root `docker-compose.yaml` (host networking), **Docker host** is then `tcp://127.0.0.1:2375`. This proxy only lets DodoHub read the containers. For the Restart, Stop and Start buttons, also set `POST: 1`, `ALLOW_RESTARTS: 1`, `ALLOW_STOP: 1` and `ALLOW_START: 1`. DodoHub then shows "Docker refused it" for anything the proxy blocks.
 
 ## Uptime Kuma
 
@@ -1078,7 +1078,7 @@ Shows the monitors of one Uptime Kuma status page: which are up, how fast they a
 2. Turn on **Uptime Kuma** in **Editor → Extensions**, enter the address you open Uptime Kuma at (like `http://192.168.1.10:3001`) and the end of the status page's address (`home` for `http://192.168.1.10:3001/status/home`).
 3. Add the **Uptime Kuma monitors** widget, or **Uptime Kuma alert**, which only appears while a monitor is down.
 
-DashHub reads the status page once a minute, the same public page anyone with its address can open, so it needs no password.
+DodoHub reads the status page once a minute, the same public page anyone with its address can open, so it needs no password.
 
 ## Pi-hole and AdGuard Home
 
@@ -1099,9 +1099,9 @@ Shows what your download client is doing, on your PC or NAS: total speed, time l
 
 1. Turn on remote access in your client:
     - **qBittorrent**: open **Tools → Options → WebUI** and tick **Web User Interface (Remote control)**. Note the port (8080 unless you changed it) and set a user name and password. With qBittorrent 5.2 or later, you can also click **Generate API key** under **Authentication** and copy the key.
-    - **Transmission**: open **Preferences → Remote** and tick **Allow remote access**. The port is 9091 unless you changed it. If you set a user name and password there, note them. From another PC, also allow the address of the PC DashHub runs on.
+    - **Transmission**: open **Preferences → Remote** and tick **Allow remote access**. The port is 9091 unless you changed it. If you set a user name and password there, note them. From another PC, also allow the address of the PC DodoHub runs on.
 2. In **Editor → Extensions → Downloads (qBittorrent and Transmission)**, turn it on and pick your **Download client**.
-3. Open the **Address** list. A client running on the same computer as DashHub is already in it. For a NAS or another PC, type the address you open its web page at, like `http://192.168.1.20:8080`.
+3. Open the **Address** list. A client running on the same computer as DodoHub is already in it. For a NAS or another PC, type the address you open its web page at, like `http://192.168.1.20:8080`.
 4. Paste the **API key**, or enter the **User name** and **Password**. Leave them all empty if the web page opens without asking.
 5. Add the **Downloads** widget. On a large tile, each download is a bar that fills up, with **Pause all** and **Slow mode** below. On a small tile, the whole tile fills up. Tap it for the full list, where you can pause or remove one torrent and paste a magnet link.
 
@@ -1114,9 +1114,9 @@ There are also four actions for buttons and automations:
 
 By default, the banner at the end of a download appears while a page or an automation uses the extension. Set **Tell me when a download ends** to **Always** to get it without a widget. A banner needs a screen that is connected.
 
-qBittorrent and Transmission can lock out a computer that sends too many wrong passwords. DashHub tries a refused password once, then waits until you save the settings again. If qBittorrent says you are banned, wait an hour or restart it.
+qBittorrent and Transmission can lock out a computer that sends too many wrong passwords. DodoHub tries a refused password once, then waits until you save the settings again. If qBittorrent says you are banned, wait an hour or restart it.
 
-The password and the key stay on this PC and only go to your client. Names of downloads are hidden on view-only screens. If your client is outside your home, use an address that starts with `https`. If your own client has a certificate that browsers warn about, turn on **Accept a self-signed certificate**. DashHub shows up to 40 downloads and the 12 latest finished ones, works with qBittorrent 4.1 or later and Transmission 3.00 or later, and only adds magnet links, not `.torrent` files.
+The password and the key stay on this PC and only go to your client. Names of downloads are hidden on view-only screens. If your client is outside your home, use an address that starts with `https`. If your own client has a certificate that browsers warn about, turn on **Accept a self-signed certificate**. DodoHub shows up to 40 downloads and the 12 latest finished ones, works with qBittorrent 4.1 or later and Transmission 3.00 or later, and only adds magnet links, not `.torrent` files.
 
 ## Proxmox VE
 
@@ -1134,13 +1134,13 @@ The token stays on this PC and only goes to your server. Starting and stopping a
 
 Shows up to four NAS: free space, state of each volume, temperature and health of each disk, processor, memory, network speed and alerts. It can also restart or shut down a Synology or a TrueNAS.
 
-First prepare an account or a key on the NAS, made only for DashHub:
+First prepare an account or a key on the NAS, made only for DodoHub:
 
-- **Synology (DSM 7).** In DSM, open **Control Panel → User & Group → Create** and make an account named `dashhub` with a long password. Put it in the **administrators** group, because DSM shows its disks to nobody else. On the next pages, choose **No access** for every shared folder and **Deny** for every application. DashHub can't type a 2-step code, so leave 2-step sign-in off for this account. If DSM asks every administrator for one, take this account out of that rule under **Control Panel → Security → Account**.
+- **Synology (DSM 7).** In DSM, open **Control Panel → User & Group → Create** and make an account named `dashhub` with a long password. Put it in the **administrators** group, because DSM shows its disks to nobody else. On the next pages, choose **No access** for every shared folder and **Deny** for every application. DodoHub can't type a 2-step code, so leave 2-step sign-in off for this account. If DSM asks every administrator for one, take this account out of that rule under **Control Panel → Security → Account**.
 - **TrueNAS (25.04 or newer).** Open **Credentials → Users** and add a user with the **Readonly Admin** role. Sign in as that user, open the menu at the top right, then **My API Keys → Add**, and copy the key: TrueNAS shows it only once. The **Restart** and **Shut down** buttons need the **Full Admin** role instead.
 - **Unraid (7.2 or newer).** Open **Settings → Management Access → API Keys**, create a key with the **Viewer** role and copy it.
 
-Then, in DashHub:
+Then, in DodoHub:
 
 1. Turn on **NAS** in **Editor → Extensions** and choose the brand for **NAS 1**.
 2. Pick the NAS in the **Address** list, or type its address, like `192.168.1.20`. If you open it with another port in your browser, paste the whole address, like `https://192.168.1.20:5051`.
@@ -1150,17 +1150,17 @@ Then, in DashHub:
 
 There are three widgets. **NAS overview** shows one NAS, or all of them in a list, with the front of the machine and one light per disk. **NAS volumes** shows how full each volume or pool is. **NAS disks** shows each disk with its temperature. When there isn't room for everything, the ones that need a look come first. Tap a widget for the details, the apps and the two power buttons, which ask for a second tap. **Restart or shut down a NAS** is also an action for buttons, and it is marked as sensitive: on a page you import, it stays off until you approve it.
 
-A banner shows once for a damaged volume, a failing or hot disk, or a volume that is almost full. The limits (90 % and 55 °C, 15 °C more for an SSD) are under **Advanced options**. DashHub only looks while a screen shows a NAS. To be told the rest of the time, turn on **Keep checking when no widget shows a NAS**: it then looks every half hour while a screen is on.
+A banner shows once for a damaged volume, a failing or hot disk, or a volume that is almost full. The limits (90 % and 55 °C, 15 °C more for an SSD) are under **Advanced options**. DodoHub only looks while a screen shows a NAS. To be told the rest of the time, turn on **Keep checking when no widget shows a NAS**: it then looks every half hour while a screen is on.
 
 Good to know:
 
-- While a widget is shown, DashHub reads the disks every minute, which can keep them from going to sleep. Leave the widget off a page that stays on all night if you want your disks to rest.
+- While a widget is shown, DodoHub reads the disks every minute, which can keep them from going to sleep. Leave the widget off a page that stays on all night if you want your disks to rest.
 - Unraid has no way to let another app restart it or shut it down, so it has no power buttons.
 - Apps and containers are listed for TrueNAS and Unraid, not for Synology.
 - A NAS that refuses the password is asked again after half an hour, so that it doesn't block your PC. Save the settings to try at once.
 - If a Synology did block it, open **Control Panel → Security → Protection** in DSM and remove your PC from the block list.
 
-The password and the keys stay on this PC and only go to your NAS. DashHub signs out of DSM two minutes after the last look. Nothing goes to an online service, and the serial numbers never reach your screens.
+The password and the keys stay on this PC and only go to your NAS. DodoHub signs out of DSM two minutes after the last look. Nothing goes to an online service, and the serial numbers never reach your screens.
 
 For buttons and automations: `nas.ok`, `nas.trouble` (how many NAS have a problem), `nas.online`, `nas.list.0.pct` (space used), `nas.list.0.temp`, `nas.list.0.health`…
 
@@ -1193,7 +1193,7 @@ Turn on **Show a banner when an alert fires** in the extension's settings to see
 
 Automations and buttons can also **check Grafana now**, **add a note to a Grafana dashboard** and **silence a Grafana alert**. The last two write to Grafana, so they need a service account with the **Editor** role instead of Viewer.
 
-DashHub draws the panels itself, so a few differ from Grafana. Maps, canvases and node graphs don't show, and a note in full screen names the data changes DashHub left out. If a panel says that its data can't be read, open it in Grafana to see whether it works there.
+DodoHub draws the panels itself, so a few differ from Grafana. Maps, canvases and node graphs don't show, and a note in full screen names the data changes DodoHub left out. If a panel says that its data can't be read, open it in Grafana to see whether it works there.
 
 The token stays on this PC and only goes to your Grafana. A view-only screen can only read the panels that are on your pages. For a Grafana outside your home, use an address that starts with `https`.
 
@@ -1202,12 +1202,12 @@ The token stays on this PC and only goes to your Grafana. A view-only screen can
 Lists the devices of your tailnet, which are online, and when the others were last seen.
 
 1. Turn on **Tailscale** in **Editor → Extensions**.
-2. Pick where DashHub reads the devices:
-    - **Tailscale on this machine** needs nothing else. DashHub asks the Tailscale client running on the same machine, through its local socket, and nothing leaves the machine. It works with Tailscale on Linux and Windows, and on a Mac with the open source `tailscaled` (Homebrew). The Mac app from the App Store or from Tailscale's site doesn't open this socket to other apps: use the API there.
-    - **Tailscale API** works anywhere. In the Tailscale admin console, open **Settings → Keys**, generate an **API access token** and paste it. DashHub then asks `api.tailscale.com` once a minute. The token expires after 90 days at most, so set a reminder to replace it.
+2. Pick where DodoHub reads the devices:
+    - **Tailscale on this machine** needs nothing else. DodoHub asks the Tailscale client running on the same machine, through its local socket, and nothing leaves the machine. It works with Tailscale on Linux and Windows, and on a Mac with the open source `tailscaled` (Homebrew). The Mac app from the App Store or from Tailscale's site doesn't open this socket to other apps: use the API there.
+    - **Tailscale API** works anywhere. In the Tailscale admin console, open **Settings → Keys**, generate an **API access token** and paste it. DodoHub then asks `api.tailscale.com` once a minute. The token expires after 90 days at most, so set a reminder to replace it.
 3. Add the **Tailscale devices** widget.
 
-View-only screens see the devices but not their Tailscale addresses. For a DashHub Server in Docker, mount the host's socket and point **Tailscale socket** (under the advanced settings) at it, for example `- /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock`.
+View-only screens see the devices but not their Tailscale addresses. For a DodoHub Server in Docker, mount the host's socket and point **Tailscale socket** (under the advanced settings) at it, for example `- /var/run/tailscale/tailscaled.sock:/var/run/tailscale/tailscaled.sock`.
 
 ## Webhooks
 
@@ -1215,7 +1215,7 @@ Scripts, Home Assistant, a CI job or any program that can send a web request can
 
 ## What stays on the PC
 
-The passwords, codes and keys you paste in DashHub stay on the PC. They never reach a screen, an exported profile or the log.
+The passwords, codes and keys you paste in DodoHub stay on the PC. They never reach a screen, an exported profile or the log.
 
 ## Batteries
 

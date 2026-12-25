@@ -58,10 +58,10 @@ async def linux():
     fake = Bus()
     with mock.patch.object(sys, "platform", "linux"), mock.patch.multiple(dbus, bus=fake.bus, on_signal=fake.on_signal, call=fake.call):
         assert (await host.run([{"do": "flow.pc_notify", "title": "Hello", "body": "there"}]))["errors"] == []
-        assert fake.calls[-1][-1] == ["DashHub", 0, "", "Hello", "there", [], {}, -1] and not fake.rules, "no buttons, the call of old"
+        assert fake.calls[-1][-1] == ["DodoHub", 0, "", "Hello", "there", [], {}, -1] and not fake.rules, "no buttons, the call of old"
 
         assert (await host.run([backup]))["errors"] == []
-        assert fake.calls[-1][-1] == ["DashHub", 0, "", "Run the backup?", "", ["0", "Yes", "1", "Later"], {}, 30000]
+        assert fake.calls[-1][-1] == ["DodoHub", 0, "", "Run the backup?", "", ["0", "Yes", "1", "Later"], {}, 30000]
         assert len(fake.rules) == 1 and "ActionInvoked" in fake.rules[0]
         await host.run([backup])
         assert len(fake.rules) == 1, "one listener for every notification"

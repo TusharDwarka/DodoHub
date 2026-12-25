@@ -107,7 +107,7 @@ When a request fails, `api.run` reports an action error and the next actions sti
 
 ### Decks from before 0.3.1
 
-DashHub 0.3.1 removed the HTTP extension. When DashHub loads a deck or imports a profile, each `http.request` and `http.get_json` action becomes a manual API request sent by `api.run`, and the variables follow:
+DodoHub 0.3.1 removed the HTTP extension. When DodoHub loads a deck or imports a profile, each `http.request` and `http.get_json` action becomes a manual API request sent by `api.run`, and the variables follow:
 
 | Before | After |
 |---|---|
@@ -155,7 +155,7 @@ A button shows up to 4 texts at once. Each one has its own variables, position, 
 
 ## Conditional display
 
-`showWhen` (a condition, or several with `conds` and `join` as above) hides the item on the Hub while it's false. Its space doesn't stay empty: a visible neighbour that shares a whole edge with it takes it over. DashHub looks left then right first (same row, same height), then above then below (same column, same width). `giveTo` (`left`, `right`, `above` or `below`) tries that side first, and the editor offers it as "Its space goes to". A stack whose widgets are all hidden counts as hidden too. With no such neighbour, the space stays empty. The saved deck doesn't change: only the display adapts.
+`showWhen` (a condition, or several with `conds` and `join` as above) hides the item on the Hub while it's false. Its space doesn't stay empty: a visible neighbour that shares a whole edge with it takes it over. DodoHub looks left then right first (same row, same height), then above then below (same column, same width). `giveTo` (`left`, `right`, `above` or `below`) tries that side first, and the editor offers it as "Its space goes to". A stack whose widgets are all hidden counts as hidden too. With no such neighbour, the space stays empty. The saved deck doesn't change: only the display adapts.
 
 An example from the default pages: the Leave key only shows during a voice call (`discord.channel` is true). Outside a call, the Headset key on its left widens.
 
@@ -176,13 +176,13 @@ Chains that run without a button, in `deck.json`:
 Triggers (`trigger.kind`):
 
 - `time`: every day at `at` (the PC's time, 24-hour clock), only on the days in `days` (1 is Monday, 7 is Sunday, empty for every day).
-- `interval`: every `every` minutes (1 to 1440), counted from when DashHub starts or the automation is turned on.
+- `interval`: every `every` minutes (1 to 1440), counted from when DodoHub starts or the automation is turned on.
 - `when`: when its conditions (`conds`, `join`) become true. They have to have been false before: staying true doesn't run it again. With `hold` (seconds), they must stay true that long first.
 - `change`: each time the value at `path` changes, for example `media.title` or `system.focus`. The first value seen after startup doesn't count.
-- `timer`: when a countdown timer reaches zero, or a timer set to **Until a date** reaches its date. `timer` is the widget id, empty for any timer. The PC keeps each timer's end time, so it fires even when no screen shows it. A timer that ended while DashHub was off does not fire later.
+- `timer`: when a countdown timer reaches zero, or a timer set to **Until a date** reaches its date. `timer` is the widget id, empty for any timer. The PC keeps each timer's end time, so it fires even when no screen shows it. A timer that ended while DodoHub was off does not fire later.
 - `keys`: when a shortcut is pressed, in any app. `keys` is one key, alone or with modifiers (`ctrl+f1`, `ctrl+shift+m`, `f8`), written like the Keyboard action writes them. `count` (1 to 9) asks for that many presses in a row, each within 0.4 s of the one before.
 - `click`: when a mouse button is clicked, in any app. `button` is `left`, `right`, `middle`, `back` or `forward` (the two side buttons of a five-button mouse), or `button6` to `button16` on Linux and macOS. `count` works as for `keys`, and `keys` can hold modifiers to keep down (`ctrl+alt`).
-- `start`: when DashHub starts, once the plugins are ready.
+- `start`: when DodoHub starts, once the plugins are ready.
 
 Optional fields, for every trigger:
 
@@ -208,17 +208,17 @@ The Hardware extension only reads what a widget, an automation or the open edito
 
 ### Keyboard and mouse triggers
 
-With `keys` and `click`, DashHub works as a macro tool: three clicks on the wheel or Ctrl + F1 can run any list of actions. Add an `only` condition on `system.focus` to keep a macro to one app.
+With `keys` and `click`, DodoHub works as a macro tool: three clicks on the wheel or Ctrl + F1 can run any list of actions. Add an `only` condition on `system.focus` to keep a macro to one app.
 
-- DashHub listens without taking anything: the key or the click still reaches the app in front. Pick a shortcut that app doesn't use.
-- Letter shortcuts follow the focused app’s layout on Windows, the active input source on macOS, and the active XKB group on X11. KDE Wayland updates shortly after KWin reports a switch. On other Wayland desktops, DashHub uses the configured default layout.
+- DodoHub listens without taking anything: the key or the click still reaches the app in front. Pick a shortcut that app doesn't use.
+- Letter shortcuts follow the focused app’s layout on Windows, the active input source on macOS, and the active XKB group on X11. KDE Wayland updates shortly after KWin reports a switch. On other Wayland desktops, DodoHub uses the configured default layout.
 - Modifiers must match exactly. `ctrl+f1` does not run on Ctrl + Shift + F1.
 - When two automations use the same press with different counts (one press and two presses, say), the shorter one waits 0.4 s to see whether the press goes on. A press used by one automation only runs at once.
 - Holding a key down counts as one press.
-- Keys and clicks sent by DashHub itself (the Keyboard and Mouse actions) never trigger an automation. On Windows this covers every program that injects input, such as a remapping tool.
-- Pointer movement never triggers anything. Linux and macOS do not even report it to DashHub. Windows has no way to send clicks without it, so while the mouse moves DashHub wakes about 30 times a second, checks what piled up in one read, and a click is seen at most 30 ms late.
+- Keys and clicks sent by DodoHub itself (the Keyboard and Mouse actions) never trigger an automation. On Windows this covers every program that injects input, such as a remapping tool.
+- Pointer movement never triggers anything. Linux and macOS do not even report it to DodoHub. Windows has no way to send clicks without it, so while the mouse moves DodoHub wakes about 30 times a second, checks what piled up in one read, and a click is seen at most 30 ms late.
 - Windows reports five mouse buttons. A mouse with more (DPI or thumb buttons) handles the others itself or through its own software: give them a key there, F13 to F24 are free on most keyboards, and use a `keys` trigger.
-- DashHub compares each press with the ones your automations wait for and keeps nothing else. No key is stored or sent anywhere.
+- DodoHub compares each press with the ones your automations wait for and keeps nothing else. No key is stored or sent anywhere.
 
 The listener only runs while an enabled automation has one of these triggers, and the mouse is only listened to while one of them is a `click`.
 
@@ -228,7 +228,7 @@ The listener only runs while an enabled automation has one of these triggers, an
 | Linux   | the event devices, read without grabbing them               | pointer motion is filtered by the kernel (4.4+). KDE Wayland also checks the active layout while the listener is enabled. |
 | macOS   | a listen-only event tap for key presses and button presses  | nothing while idle. macOS never calls it for pointer movement                                                               |
 
-`python server/bench_input_watch.py` repeats the Windows measurement. Linux needs a permission, see [LINUX.md](LINUX.md). macOS needs Accessibility, see [MACOS.md](MACOS.md). When DashHub cannot listen, the automation shows it as a failed run.
+`python server/bench_input_watch.py` repeats the Windows measurement. Linux needs a permission, see [LINUX.md](LINUX.md). macOS needs Accessibility, see [MACOS.md](MACOS.md). When DodoHub cannot listen, the automation shows it as a failed run.
 
 `POST /api/admin/automation/<id>/run` runs an automation right away (the editor's Run button). It skips `only` and `cooldown`. `GET /api/admin/automations/activity` returns the last 60 runs since startup (`id`, `name`, `at`, `ms`, `source` as `trigger` or `manual`, `errors`) and the ids of the ones running now.
 
@@ -243,7 +243,7 @@ The listener only runs while an enabled automation has one of these triggers, an
 }
 ```
 
-A click runs that button's actions, as if they came after the notification in its list, and sets `flow.answer` (the button's text), `flow.question` (the title) and `flow.at` (when). An automation on `change` of `flow.at` sees every answer. After `timeout` seconds (5 to 600, 60 by default) a click no longer counts. Windows shows the buttons in its toast, Linux through the desktop's notification server, macOS in a small window of the DashHub app. A DashHub server can't send buttons that carry actions to a linked PC.
+A click runs that button's actions, as if they came after the notification in its list, and sets `flow.answer` (the button's text), `flow.question` (the title) and `flow.at` (when). An automation on `change` of `flow.at` sees every answer. After `timeout` seconds (5 to 600, 60 by default) a click no longer counts. Windows shows the buttons in its toast, Linux through the desktop's notification server, macOS in a small window of the DodoHub app. A DodoHub server can't send buttons that carry actions to a linked PC.
 
 The editor opens automations as a page of their own (`/edit#automations`), with sequences, a template gallery and the activity log. Templates live in `web/src/edit/templates.ts`. An automation made from one starts paused with `"review": true`.
 
@@ -257,7 +257,7 @@ A sequence is a named action list that any button, gesture or automation can cal
 ]
 ```
 
-`flow.call` runs one: `{ "do": "flow.call", "sequence": "s1" }`. It goes through the same engine as any action, so Wait, If and Repeat work inside, and the usual depth limit applies. A sequence can call another one, but not itself, directly or through others: DashHub refuses to save a deck with such a loop. A call to a sequence that was deleted does nothing and reports that the sequence no longer exists.
+`flow.call` runs one: `{ "do": "flow.call", "sequence": "s1" }`. It goes through the same engine as any action, so Wait, If and Repeat work inside, and the usual depth limit applies. A sequence can call another one, but not itself, directly or through others: DodoHub refuses to save a deck with such a loop. A call to a sequence that was deleted does nothing and reports that the sequence no longer exists.
 
 In the editor, **Save as sequence** under an action list turns it into a sequence and replaces it with a call. The **Sequences** tab of the automations page lists them, with how many places call each one.
 
@@ -275,14 +275,14 @@ A profile groups pages. Screens on a profile show only its pages, and **All page
 
 - **Foreground** (`foreground`) switches while a listed app is in front, then returns to the previous selection.
 - **Fullscreen** (`fullscreen`) requires the app to be in front and fullscreen. It takes precedence if the app also matches a foreground profile.
-- **On launch** (`launch`) selects the profile when a listed app starts and keeps the selection after it closes. Apps already running when DashHub starts watching establish the initial state.
+- **On launch** (`launch`) selects the profile when a listed app starts and keeps the selection after it closes. Apps already running when DodoHub starts watching establish the initial state.
 - **Manual** (`manual`) leaves selection to the screen.
 
 Automatic switching is on by default. Each screen can disable it or lock its current profile from the profile button in the side rail. A switch waits for five seconds after a touch and while a sheet or agent approval is active. Foreground changes must appear in two consecutive checks of the screen (every 0.4 seconds at the default reaction speed, from 0.25 to 3 seconds depending on the speed chosen in Settings). When the foreground is temporarily unknown, the screen keeps its current profile.
 
-DashHub uses process or app names. The foreground name is available as `system.focus` and the fullscreen state as `system.fullscreen` when the desktop reports it. App names match with or without `.exe` and `.app`. The timer keeps counting when a profile hides its page during the current dashboard session.
+DodoHub uses process or app names. The foreground name is available as `system.focus` and the fullscreen state as `system.fullscreen` when the desktop reports it. App names match with or without `.exe` and `.app`. The timer keeps counting when a profile hides its page during the current dashboard session.
 
-| Desktop | How DashHub finds the app in front |
+| Desktop | How DodoHub finds the app in front |
 |---|---|
 | Windows | The Win32 foreground window and its monitor bounds. Windows reports each new window in front as it happens. |
 | macOS | `lsappinfo` identifies the front app. Fullscreen uses the window's Accessibility attribute and requires the applicable System Events and Accessibility permissions. |

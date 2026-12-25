@@ -1,4 +1,4 @@
-# DashHub Custom HTML widget: agent reference
+# DodoHub Custom HTML widget: agent reference
 
 Covers: writing the code of a `html` widget (sandboxed page on a tile), its manifest, bridge API, theming, limits, sharing.
 Human guide: https://dashhub.alexistb.com/docs/custom-html. Source of truth: `web/src/widgets/core.tsx` (`CustomHtml`, `bridge`), `web/src/widgets/htmlManifest.ts`.
@@ -6,11 +6,11 @@ Human guide: https://dashhub.alexistb.com/docs/custom-html. Source of truth: `we
 ## Runtime
 
 - Widget type `html`. Default size `w:4 h:4` grid cells (1 to 24 each). Fields: `html` (code), `settings` (values by key), `paths` (extra shared variables), `denied` (unshared ones), `actions`, `transparent` (bool).
-- Code is a page BODY: tags, `<style>`, `<script>`, any order. DashHub wraps it in `<!doctype html><html><head>` with `meta charset=utf-8`, `meta viewport width=device-width`, the bridge script, and `html,body{margin:0;height:100%;background:transparent;color:var(--text);font-family:system-ui,sans-serif}`.
+- Code is a page BODY: tags, `<style>`, `<script>`, any order. DodoHub wraps it in `<!doctype html><html><head>` with `meta charset=utf-8`, `meta viewport width=device-width`, the bridge script, and `html,body{margin:0;height:100%;background:transparent;color:var(--text);font-family:system-ui,sans-serif}`.
 - NEVER write `<html>`, `<head>`, `<body>`, `<!doctype>`.
-- Rendered in `<iframe srcdoc sandbox="allow-scripts">`: opaque origin. Blocked: `localStorage`/`sessionStorage`/`indexedDB`/cookies (access throws), `alert`/`confirm`/`prompt`, form submission, popups/`window.open`, top navigation, access to `parent` DOM, DashHub API, other widgets.
+- Rendered in `<iframe srcdoc sandbox="allow-scripts">`: opaque origin. Blocked: `localStorage`/`sessionStorage`/`indexedDB`/cookies (access throws), `alert`/`confirm`/`prompt`, form submission, popups/`window.open`, top navigation, access to `parent` DOM, DodoHub API, other widgets.
 - Own code (typed or pasted in the field): no CSP. Network, CDN scripts, web fonts, images, WebRTC all allowed. `fetch` works only if the API answers CORS `Access-Control-Allow-Origin: *` (origin is `null`).
-- Shared code (from market or pasted widget code, `shared:true`): runs one frame deeper under CSP `default-src 'none'`. Only origins in `allow` (owner approved, empty at first) are reachable for script, style, img, font, media, connect. `img`/`media` also allow `data:` `blob:`, `font` allows `data:`. DashHub's own server is NEVER reachable. Blocked URLs are reported to the editor (`Allow them`). Unless `permissions:["webrtc"]` is granted by the owner: no `RTCPeerConnection`, no nested `iframe/frame/object/embed`, no declarative shadow roots, `javascript:` URLs dead, `worker-src 'none'`, only inline `<script>` and `on*=` attributes plus origins in `allow`.
+- Shared code (from market or pasted widget code, `shared:true`): runs one frame deeper under CSP `default-src 'none'`. Only origins in `allow` (owner approved, empty at first) are reachable for script, style, img, font, media, connect. `img`/`media` also allow `data:` `blob:`, `font` allows `data:`. DodoHub's own server is NEVER reachable. Blocked URLs are reported to the editor (`Allow them`). Unless `permissions:["webrtc"]` is granted by the owner: no `RTCPeerConnection`, no nested `iframe/frame/object/embed`, no declarative shadow roots, `javascript:` URLs dead, `worker-src 'none'`, only inline `<script>` and `on*=` attributes plus origins in `allow`.
 - MUST write code that works as shared code: inline everything (SVG inline, images as `data:`), no external fonts, no `fetch` unless the user is told which origin to allow.
 
 ## Bridge: global `dashhub` (exists before user code runs)
@@ -58,7 +58,7 @@ First `<script type="application/json" id="dashhub">` in the code. Parsed as JSO
 }
 ```
 
-- `actions`: max 32. Each `{do, ...options, note?}` in DashHub's stored action format. `do` matches `^[\w-]+(\.[\w-]+)+$`, max 80 chars. `note` max 200. `off`/`review` stripped. Get exact option fields by copying a configured button as code. The owner MUST click `Add these actions` (or `Use these actions`) in the editor. Risky actions (commands, power, keys, open app, `clipboard.read`...) arrive switched off in shared code.
+- `actions`: max 32. Each `{do, ...options, note?}` in DodoHub's stored action format. `do` matches `^[\w-]+(\.[\w-]+)+$`, max 80 chars. `note` max 200. `off`/`review` stripped. Get exact option fields by copying a configured button as code. The owner MUST click `Add these actions` (or `Use these actions`) in the editor. Risky actions (commands, power, keys, open app, `clipboard.read`...) arrive switched off in shared code.
 - `settings`: max 24. `key` matches `^[a-z][a-z0-9_]{0,31}$` (case insensitive), unique ignoring case. `label` max 60 (empty: shows key).
 - `permissions`: only `"webrtc"`, others ignored. Only matters for shared code. Owner picks Allow or Not now.
 

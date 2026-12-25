@@ -2,7 +2,7 @@
   "gameservers.name": "게임 서버",
   "gameservers.description": "Minecraft와 Steam 서버에서 누가 플레이 중인지 맵, 핑과 함께 보여 줍니다.",
   "gameservers.servers": "감시할 서버",
-  "gameservers.servers_help": "한 줄에 하나씩 주소 또는 \"이름 | 주소\"를 입력하세요. 기본값은 Minecraft Java입니다. Steam 서버(Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim 등)는 끝에 \"| source\"를 붙이고 쿼리 포트를 입력하세요. 포트가 일반적이지 않으면(Minecraft 25565, Steam 27015) 포트를 적으세요. SRV 레코드는 따르지 않습니다. DashHub는 이 PC에서 각 서버에 질의만 하고 다른 것은 보내지 않습니다.",
+  "gameservers.servers_help": "한 줄에 하나씩 주소 또는 \"이름 | 주소\"를 입력하세요. 기본값은 Minecraft Java입니다. Steam 서버(Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim 등)는 끝에 \"| source\"를 붙이고 쿼리 포트를 입력하세요. 포트가 일반적이지 않으면(Minecraft 25565, Steam 27015) 포트를 적으세요. SRV 레코드는 따르지 않습니다. DodoHub는 이 PC에서 각 서버에 질의만 하고 다른 것은 보내지 않습니다.",
   "gameservers.status": "게임 서버 상태",
   "gameservers.server": "서버",
   "gameservers.every_server": "모든 서버",

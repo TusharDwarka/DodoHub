@@ -1,8 +1,8 @@
-# DashHub documentation
+# DodoHub documentation
 
 | Document                           | For                                                                            |
 | ---------------------------------- | ------------------------------------------------------------------------------ |
-| [SETUP.md](SETUP.md)               | Installing DashHub, the first-run assistant, themes and platform support       |
+| [SETUP.md](SETUP.md)               | Installing DodoHub, the first-run assistant, themes and platform support       |
 | [SCREENS.md](SCREENS.md)           | Which screens work: Cast displays, browsers, Echo Show                         |
 | [ANDROID.md](ANDROID.md)           | The Android Companion app: pairing, dedicated tablet mode, USB and ADB         |
 | [AI_AGENTS.md](AI_AGENTS.md)       | Following AI coding agents from the Hub and installing their hooks             |
@@ -11,9 +11,9 @@
 | [EDITOR.md](EDITOR.md)             | The editor, profiles, sequences, import and export                             |
 | [STREAMDECK.md](STREAMDECK.md)     | Elgato Stream Deck keys: setup, the Elgato app, what was tested                |
 | [PRIVACY.md](PRIVACY.md)           | Who can connect, and what data leaves the PC                                   |
-| [LINUX.md](LINUX.md)               | Installing and running DashHub on Linux, and what each integration needs       |
+| [LINUX.md](LINUX.md)               | Installing and running DodoHub on Linux, and what each integration needs       |
 | [MACOS.md](MACOS.md)               | Permissions, limits and the validation checklist on macOS                      |
-| [SERVER.md](SERVER.md)             | DashHub Server: Docker or systemd, linked PCs, rights, Cast networking         |
+| [SERVER.md](SERVER.md)             | DodoHub Server: Docker or systemd, linked PCs, rights, Cast networking         |
 | [SERVER_FR.md](SERVER_FR.md)       | Démarrage rapide du serveur, en français                                       |
 | [ACTIVITY.md](ACTIVITY.md)         | Set up local activity tracking, widgets, privacy, and automations              |
 | [PLUGINS.md](PLUGINS.md)           | Writing a plugin: a guided tour, from the template to your own widget          |

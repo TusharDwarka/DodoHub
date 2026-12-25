@@ -70,7 +70,7 @@ VIBE_EVENTS = {"session_start": "SessionStart", "session_end": "SessionEnd", "pr
 CLINE_EVENTS = {"TaskStart": "SessionStart", "TaskResume": "SessionStart", "TaskCancel": "Interrupt", "TaskComplete": "Stop",
                 "PreToolUse": "PreToolUse", "PostToolUse": "PostToolUse", "UserPromptSubmit": "UserPromptSubmit", "PreCompact": "PreCompact"}
 APPROVAL_TIMEOUT = 610
-BEGIN, END = "# >>> dashhub hooks (managed by DashHub, edits here are replaced)", "# <<< dashhub hooks"
+BEGIN, END = "# >>> dashhub hooks (managed by DodoHub, edits here are replaced)", "# <<< dashhub hooks"
 
 
 def t(text, **values):
@@ -298,7 +298,7 @@ def kiro_hooks(port):
     run = runner("kiro", port)
     tools = {"PreToolUse", "PostToolUse", "PermissionRequest"}
     return {"version": "v1", "hooks": [
-        {"name": f"DashHub {event}", "description": "Sends this session to DashHub", "trigger": event,
+        {"name": f"DodoHub {event}", "description": "Sends this session to DodoHub", "trigger": event,
          **({"matcher": "*"} if event in tools else {}), "action": {"type": "command", "command": run("cmd", event)},
          "timeout": APPROVAL_TIMEOUT if event == "PermissionRequest" else 10, "enabled": True}
         for event in KIRO_EVENTS]}
@@ -326,7 +326,7 @@ def desired_files(agent, port):
     source = {"opencode": "opencode.js", "amp": "amp.ts", "hermes": "hermes.py", "pi": "pi.ts"}[agent]
     files = {path: (BRIDGES / source).read_text("utf-8").replace("{RELAY}", json.dumps(relay(port, agent)))}
     if agent == "hermes":
-        files[path.with_name("plugin.yaml")] = 'name: dashhub\nversion: "1.0"\ndescription: Sends Hermes sessions to DashHub\n'
+        files[path.with_name("plugin.yaml")] = 'name: dashhub\nversion: "1.0"\ndescription: Sends Hermes sessions to DodoHub\n'
     return files
 
 
@@ -510,7 +510,7 @@ def prune_backups(path):
     pattern = re.compile(re.escape(path.name) + r"\.avant-dashhub-([0-9]+)")
     with suppress(OSError):
         found = [(int(match[1]), file) for file in path.parent.iterdir() if (match := pattern.fullmatch(file.name))]
-        # The oldest backup is the user's file before DashHub touched it.
+        # The oldest backup is the user's file before DodoHub touched it.
         for _, file in sorted(found)[1:-RECENT_BACKUPS]:
             with suppress(OSError):
                 file.unlink()
@@ -728,7 +728,7 @@ def linux_path(path, mount="/mnt/"):
 
 
 def wsl_make(distro, mount="/mnt/"):
-    """Hooks inside WSL start this PC's DashHub through Windows interop, so they reach it on 127.0.0.1 whatever the network mode."""
+    """Hooks inside WSL start this PC's DodoHub through Windows interop, so they reach it on 127.0.0.1 whatever the network mode."""
     machine = shlex.quote(f"--machine=wsl:{distro}")
 
     def build(shell, script, args):

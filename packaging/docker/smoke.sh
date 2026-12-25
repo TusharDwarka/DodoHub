@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Starts the DashHub Server image with no screen and checks what a home lab relies on: it comes up healthy,
+# Starts the DodoHub Server image with no screen and checks what a home lab relies on: it comes up healthy,
 # prints its setup code, keeps the editor behind HTTPS and a password, and keeps its data across a restart.
 # Usage: packaging/docker/smoke.sh [image]   (default dashhub-server:ci)
 set -euo pipefail
@@ -32,7 +32,7 @@ for _ in $(seq 1 20); do [ "$(health)" = "healthy" ] && break; sleep 1; done
 [ "$(health)" = "healthy" ] || fail "the health check of the image fails on a server that answers"
 # The banner comes just after the port opens, a moment later on a slow arm64 runner. grep reads the whole log: with -q it
 # stops at the banner, docker logs dies writing the lines after it, and pipefail calls that a failure.
-banner() { docker logs "$NAME" 2>&1 | grep "DashHub server is running" >/dev/null; }
+banner() { docker logs "$NAME" 2>&1 | grep "DodoHub server is running" >/dev/null; }
 for _ in $(seq 1 30); do banner && break; sleep 1; done
 banner || fail "no start banner"
 code=$(docker exec "$NAME" cat /data/server/setup-code.txt) || fail "no setup code file"
@@ -57,4 +57,4 @@ wait_healthy
 [ "$(web -k -b "$jar" "https://127.0.0.1:$TLS/api/admin/hosting")" = "200" ] || fail "the session was lost after a restart"
 [ "$(curl -fsk --noproxy '*' "https://127.0.0.1:$TLS/link/ca" | openssl x509 -noout -fingerprint -sha256)" = "$fingerprint" ] || fail "the certificate changed after a restart"
 docker exec "$NAME" test ! -e /data/server/setup-code.txt || fail "the setup code is still on disk after setup"
-echo "DashHub Server image: all smoke checks passed."
+echo "DodoHub Server image: all smoke checks passed."

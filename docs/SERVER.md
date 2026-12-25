@@ -1,6 +1,6 @@
-# DashHub Server
+# DodoHub Server
 
-DashHub Server is the same DashHub, running on a machine that stays on: a Raspberry Pi, a NAS, a home lab box or a small Linux server. It keeps your profiles, serves the dashboards to your screens, drives Cast and runs your automations, even when every PC is off.
+DodoHub Server is the same DodoHub, running on a machine that stays on: a Raspberry Pi, a NAS, a home lab box or a small Linux server. It keeps your profiles, serves the dashboards to your screens, drives Cast and runs your automations, even when every PC is off.
 
 It is a mode of the existing server, not a second app. The editor, the profiles, the automations, screen pairing and Cast are the ones you already know. On a PC nothing changes: "This computer" stays the default.
 
@@ -20,7 +20,7 @@ You need a Linux machine with Docker on your home network. The published image r
 
    ```sh
    mkdir dashhub && cd dashhub
-   curl -O https://raw.githubusercontent.com/alexistb2904/DashHub/main/packaging/docker/compose.yaml
+   curl -O https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/packaging/docker/compose.yaml
    docker compose up -d
    docker compose logs dashhub
    ```
@@ -32,14 +32,14 @@ You need a Linux machine with Docker on your home network. The published image r
 2. The log shows the two addresses and a setup code:
 
    ```
-   DashHub server is running.
+   DodoHub server is running.
      Screens and Cast: http://192.168.1.20:8770/
      Editor:           https://192.168.1.20:8771/edit
-     Root certificate (DashHub server CA) fingerprint, SHA-256: 5c9f2e…
+     Root certificate (DodoHub server CA) fingerprint, SHA-256: 5c9f2e…
      First time: open the editor and enter this setup code: FAM8-2W2N-4QAS
    ```
 
-3. Open the editor address from any device on your network. The browser warns about the certificate the first time, because it comes from the server's own authority. In the certificate details, choose the top certificate of the chain, named "DashHub server CA", and check that its SHA-256 fingerprint matches the one in the log. Then continue. Enter the setup code and choose a password of 10 characters or more. The editor starts in your browser's language.
+3. Open the editor address from any device on your network. The browser warns about the certificate the first time, because it comes from the server's own authority. In the certificate details, choose the top certificate of the chain, named "DodoHub server CA", and check that its SHA-256 fingerprint matches the one in the log. Then continue. Enter the setup code and choose a password of 10 characters or more. The editor starts in your browser's language.
 
 4. In the editor, Settings, Server shows three first steps. Each one ticks itself once it is done, and the list stays until all three are done or you hide it:
    1. **Link a PC and copy its pages.** See [Move my pages to the server](#move-my-pages-to-the-server).
@@ -55,8 +55,8 @@ Data lives in the `dashhub-data` volume (`/data` in the container): settings, pr
 To build the image from the source instead of pulling it, for example to test a branch:
 
 ```sh
-git clone https://github.com/alexistb2904/DashHub
-cd DashHub
+git clone https://github.com/TusharDwarka/DodoHub
+cd DodoHub
 docker compose up -d --build
 docker compose logs dashhub
 ```
@@ -74,7 +74,7 @@ Use `docker-compose-coolify.yaml`. It builds from source, uses bridge networking
 - **Coolify.** Choose Docker Compose, use `/` as the base directory and `/docker-compose-coolify.yaml` as the Compose location, set `DASHHUB_ADDRESS`, and `DASHHUB_SECOND_ADDRESS` if needed, then deploy.
 - **Any other remote Docker host.** Set the same variable in `.env` and run `docker compose -f docker-compose-coolify.yaml up -d --build`.
 
-Do not add a public HTTP reverse proxy or a generated domain: the editor and the linked PCs use DashHub's own TLS, and a request that went through a proxy never opens the editor. Clients must reach the private address. Keep both ports private and check the host's firewall and VPN rules.
+Do not add a public HTTP reverse proxy or a generated domain: the editor and the linked PCs use DodoHub's own TLS, and a request that went through a proxy never opens the editor. Clients must reach the private address. Keep both ports private and check the host's firewall and VPN rules.
 
 On such a host, Settings, Devices marks the shared address (for example `10.0.13.1`): allowing it would allow every device that reaches the server, so per-device rights would mean nothing. A screen opened through it is told the same thing. Linked PCs are not affected: they prove who they are with their certificate.
 
@@ -84,7 +84,7 @@ On such a host, Settings, Devices marks the shared address (for example `10.0.13
 
 These are two separate choices.
 
-- **Where to host.** This computer (DashHub runs while the PC is on) or a DashHub server (it runs day and night).
+- **Where to host.** This computer (DodoHub runs while the PC is on) or a DodoHub server (it runs day and night).
 - **Where to show.** Cast to a TV or a Nest Hub, the Android app on a phone or a tablet, any browser, or a Stream Deck. Each screen is paired either to the server or to a linked PC.
 
 A screen paired to the server stays on day and night. A screen paired to a PC turns off with that PC. Settings, Server and Settings, Linked server say it for each screen ("Stays on", "Turns off with Office PC").
@@ -102,14 +102,14 @@ When a linked PC is offline, the editor says so, the action fails at once with "
 ### Link a PC
 
 1. In the server's editor, open Settings, Server, then "Link a PC". Choose what this PC may do with the server, then "Create the link" and copy it.
-2. On the PC, open DashHub, Settings, Linked server. Choose "DashHub server", paste the link, give the PC a name, choose what the server may do there ("Recommended" is selected) and press "Link this PC".
-3. DashHub then asks what the PC's screens show. If the server is empty, they keep the PC's pages and DashHub offers to copy them to the server. If the server already has pages, you choose between keeping the PC's pages and showing the server's.
+2. On the PC, open DodoHub, Settings, Linked server. Choose "DodoHub server", paste the link, give the PC a name, choose what the server may do there ("Recommended" is selected) and press "Link this PC".
+3. DodoHub then asks what the PC's screens show. If the server is empty, they keep the PC's pages and DodoHub offers to copy them to the server. If the server already has pages, you choose between keeping the PC's pages and showing the server's.
 
 Both sides have their rights from the first second, and both can change them later. The server's name, shown on every linked PC, can be changed in Settings, Server.
 
 ### Screens of a linked PC and the relay
 
-In DashHub on the PC, Settings, Linked server, "Pages on this PC's screens" chooses what its screens show: once for every screen ("By default", which also applies to DashHub's own window on the PC), then for each screen on its own, so a tablet can show the server's pages while the Stream Deck keeps the PC's.
+In DodoHub on the PC, Settings, Linked server, "Pages on this PC's screens" chooses what its screens show: once for every screen ("By default", which also applies to DodoHub's own window on the PC), then for each screen on its own, so a tablet can show the server's pages while the Stream Deck keeps the PC's.
 
 - **The server's pages.** The PC is the relay. A press runs on the server, except what only this PC can do (its media keys, volume, apps, its own extensions), which runs on the PC. Going to a page, notifications on the screens, pauses and the logic of a sequence stay on the screen as usual. The server sends its readings, so the widgets show the server's lights, timers and linked PCs. The PC keeps the server's pages while it is away from it and shows them again at the next start.
 - **This PC's pages.** The pages made on the PC, as before linking it. They are kept untouched while the server's pages show, and come back as they were.
@@ -120,7 +120,7 @@ A PC only works for its server while someone looks. It shares its readings while
 
 ### Edit the server's pages from a PC
 
-When the server gives the PC "Edit the server's pages", the editor on the PC shows a switch next to the DashHub name: "This PC" or the server's name. Picking the server opens its pages in the same editor, with a note that says so. Each change is saved on the server and reaches every screen that shows its pages. An action only this PC can run (its volume, its apps) is saved under the PC's name, so the server's screens run it on this PC too.
+When the server gives the PC "Edit the server's pages", the editor on the PC shows a switch next to the DodoHub name: "This PC" or the server's name. Picking the server opens its pages in the same editor, with a note that says so. Each change is saved on the server and reaches every screen that shows its pages. An action only this PC can run (its volume, its apps) is saved under the PC's name, so the server's screens run it on this PC too.
 
 Every open editor, on the server or on a PC, shows the changes saved elsewhere as soon as it has nothing left to save. When two editors save over each other, the second one is told the pages changed elsewhere and chooses between reloading and keeping its own version.
 
@@ -156,7 +156,7 @@ Triggers that need a keyboard, a mouse or a screen (keys, clicks, screen reading
 
 ## Move my pages to the server
 
-**Pages.** On the linked PC, open Settings, Linked server and press "Send my pages to the server". DashHub copies each profile of the PC with its pages and the sequences they use, the same way a profile import does:
+**Pages.** On the linked PC, open Settings, Linked server and press "Send my pages to the server". DodoHub copies each profile of the PC with its pages and the sequences they use, the same way a profile import does:
 
 - An action that could act on its own (a command, a keyboard shortcut, an extension the server lacks) is turned off and marked for review. Check it in the server's editor and turn it back on.
 - An action only the PC can run (its volume, its apps) is saved under the PC's name, so the server's screens run it on that PC.
@@ -165,9 +165,9 @@ Triggers that need a keyboard, a mouse or a screen (keys, clicks, screen reading
 - On a fresh server, the copy replaces its single empty page, so the screens open on your pages. When the PC's pages are not all in profiles, they arrive in one profile named after the PC ("Pages from Office PC").
 - The message after the copy says how many actions wait for review, with a button that opens them.
 
-The button needs the "Edit the server's pages" right. Right after linking, DashHub offers the same copy when the server is empty.
+The button needs the "Edit the server's pages" right. Right after linking, DodoHub offers the same copy when the server is empty.
 
-**Screens.** DashHub cannot move a screen from a PC to the server by itself yet. To keep a screen on when the PC is off, pair it to the server:
+**Screens.** DodoHub cannot move a screen from a PC to the server by itself yet. To keep a screen on when the PC is off, pair it to the server:
 
 - **Phone, tablet or browser.** Open the server's screens address on it (or scan the QR code in Settings, Server), then allow it in the server's Settings, Devices.
 - **Android app.** Add the server's address in the app.
@@ -218,13 +218,13 @@ A PC that may not edit the server's pages gets them without the URL, headers and
 
 #### Link a PC again
 
-A reinstalled PC, or one whose certificate changed, keeps its place with "Link again" on its row in Settings, Server. On the PC, unlink it if it is still linked, choose "DashHub server" and paste the new link. It comes back under the same id, so the pages aimed at it keep working, and it keeps its rights, its rules and the screens paired with it. Each row also shows the PC's DashHub version and flags a PC older than the server.
+A reinstalled PC, or one whose certificate changed, keeps its place with "Link again" on its row in Settings, Server. On the PC, unlink it if it is still linked, choose "DodoHub server" and paste the new link. It comes back under the same id, so the pages aimed at it keep working, and it keeps its rights, its rules and the screens paired with it. Each row also shows the PC's DodoHub version and flags a PC older than the server.
 
 A PC always decides which PCs its own screens may control. The server's editor shows those rules read-only ("May control, set by Office PC"), and neither the server nor another PC can change them.
 
 ### Rights on each PC
 
-In DashHub on the PC, Settings, Linked server shows three presets with a summary of what they allow:
+In DodoHub on the PC, Settings, Linked server shows three presets with a summary of what they allow:
 
 | Right | Recommended | Refuse everything | Allow everything |
 | --- | --- | --- | --- |
@@ -246,7 +246,7 @@ Shutdown and restart are never forced. The PC waits for the delay set on it (60 
 Settings, Server on the server and Settings, Linked server on each PC show every screen of the setup, grouped by where it is paired: the server, this PC and the other linked PCs. For each screen the list shows its name, what it may do ("Display only" or "Display and control"), whether it stays on, and which PCs it may control.
 
 - A new screen of the server, a browser or a Cast device, starts as "Display only", because it could reach every linked PC. Choose "Display and control" when you allow it.
-- A screen of the server can be renamed there. A screen of a PC is renamed in that PC's Devices tab. A name is proposed from what DashHub knows: the TV's Cast name, the phone's model.
+- A screen of the server can be renamed there. A screen of a PC is renamed in that PC's Devices tab. A name is proposed from what DodoHub knows: the TV's Cast name, the phone's model.
 - A phone paired with the Android app and allowed as a browser shows as one screen while it checks in from that address.
 - A screen may control every linked PC until a rule says otherwise. Select a PC under a screen to refuse or allow it. A refused press fails at once with "Tablet may not control Office PC." and the server's history shows "Device not allowed".
 - On a PC, the list needs the "See every device" right. Changing the server's screens needs "Manage the devices".
@@ -281,7 +281,7 @@ Without host networking, use `packaging/docker/compose.bridge.yaml`:
 - Browsers, phones, the Android app, the editor and linked PCs all work.
 - Cast discovery by mDNS doesn't work. The editor also looks for Cast devices at every address in the /24 around `DASHHUB_ADDRESS`, so it still finds the TVs on that network. A macvlan network gives the container its own address on your LAN and brings mDNS back.
 
-On a bridge, a device on your LAN usually keeps its own address as seen by DashHub. Requests sent from the Docker host itself appear to come from the bridge gateway. When every device appears at the gateway, see [VPS and Coolify](#vps-and-coolify).
+On a bridge, a device on your LAN usually keeps its own address as seen by DodoHub. Requests sent from the Docker host itself appear to come from the bridge gateway. When every device appears at the gateway, see [VPS and Coolify](#vps-and-coolify).
 
 ### Stream Deck on the server
 
@@ -320,7 +320,7 @@ From a checkout on a Linux machine with Python 3.11 or newer and Node 22:
 
 ```sh
 sudo useradd --system --home /var/lib/dashhub dashhub
-sudo git clone https://github.com/alexistb2904/DashHub /opt/dashhub
+sudo git clone https://github.com/TusharDwarka/DodoHub /opt/dashhub
 cd /opt/dashhub
 sudo python3 -m venv .venv
 sudo .venv/bin/pip install -r server/requirements.txt
@@ -335,7 +335,7 @@ The service runs as the `dashhub` user with its data in `/var/lib/dashhub`, rest
 
 ### Update
 
-The server has its own version, released apart from the desktop apps. Its editor shows it in Settings, Updates ("DashHub Server 0.1.0"), checks for a new one at start and then every day, and shows its notes. It never updates itself: the host does.
+The server has its own version, released apart from the desktop apps. Its editor shows it in Settings, Updates ("DodoHub Server 0.1.0"), checks for a new one at start and then every day, and shows its notes. It never updates itself: the host does.
 
 With the published image:
 

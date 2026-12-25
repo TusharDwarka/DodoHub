@@ -113,7 +113,7 @@
   "shared.home_lights_on": "조명 켜기",
   "shared.home_lights_off": "조명 끄기",
   "shared.home_lights_are_off": "조명 꺼짐",
-  "shared.home_assumed": "이 기기는 상태를 알려 주지 않아요. DashHub가 마지막으로 보낸 명령을 표시해요.",
+  "shared.home_assumed": "이 기기는 상태를 알려 주지 않아요. DodoHub가 마지막으로 보낸 명령을 표시해요.",
   "shared.home_in_the_editor": "편집기에서 이 위젯을 선택하세요.",
   "shared.home_not_found": "찾을 수 없음",
   "shared.home_pick_a_device": "기기 선택",

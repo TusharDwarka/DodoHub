@@ -9,7 +9,7 @@
   "markets.assets": "Verdier å følge",
   "markets.assets_help": "Skriv navnet på en kryptovaluta, eller en aksje når en Twelve Data-nøkkel er lagt inn. Kryptoprisene kommer fra CoinGecko, som bare får verdiene du velger.",
   "markets.crypto_prices": "Kryptopriser",
-  "markets.slow_down": "Pristjenesten ba DashHub om å senke farten. Prisene kommer tilbake om noen minutter.",
+  "markets.slow_down": "Pristjenesten ba DodoHub om å senke farten. Prisene kommer tilbake om noen minutter.",
   "markets.key_refused": "Twelve Data avviste API-nøkkelen. Sjekk den i innstillingene for utvidelsen.",
   "markets.unreachable": "{name} svarer ikke. Prisene kommer tilbake så snart den svarer.",
   "markets.crypto": "Krypto",

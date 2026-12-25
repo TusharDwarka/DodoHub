@@ -7,7 +7,7 @@
   "streamerbot.password": "Kata sandi",
   "streamerbot.password_help": "Hanya jika Anda mengaktifkan autentikasi di server WebSocket Streamer.bot.",
   "streamerbot.events_to_follow": "Event yang diikuti",
-  "streamerbot.events_to_follow_help": "Jika tidak ada yang dipilih, DashHub mengikuti peringatan biasa: follow, sub, hadiah, donasi, raid, dan pesanan. Event Twitch dan YouTube tidak disertakan selama ekstensi Twitch dan YouTube milik DashHub aktif, agar tidak ada yang tampil dua kali.",
+  "streamerbot.events_to_follow_help": "Jika tidak ada yang dipilih, DodoHub mengikuti peringatan biasa: follow, sub, hadiah, donasi, raid, dan pesanan. Event Twitch dan YouTube tidak disertakan selama ekstensi Twitch dan YouTube milik DodoHub aktif, agar tidak ada yang tampil dua kali.",
   "streamerbot.show_events_as_banners": "Tampilkan event sebagai banner",
   "streamerbot.show_events_as_banners_help": "Setiap event tetap masuk ke riwayat.",
   "streamerbot.event_history": "Event Streamer.bot",

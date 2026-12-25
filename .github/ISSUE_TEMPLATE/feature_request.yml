@@ -1,11 +1,11 @@
 name: Idea or feature request
-description: Something DashHub could do, a widget, an extension or an app it could work with.
+description: Something DodoHub could do, a widget, an extension or an app it could work with.
 labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        Search the [open issues](https://github.com/alexistb2904/DashHub/issues?q=is%3Aissue+label%3Aenhancement) first. If someone asked already, a 👍 on their issue helps more than a new one.
+        Search the [open issues](https://github.com/TusharDwarka/DodoHub/issues?q=is%3Aissue+label%3Aenhancement) first. If someone asked already, a 👍 on their issue helps more than a new one.
   - type: textarea
     id: need
     attributes:
@@ -28,7 +28,7 @@ body:
         - The editor
         - The Android app (Companion)
         - Screens, casting or Stream Deck
-        - DashHub Server
+        - DodoHub Server
         - Something else
     validations:
       required: true

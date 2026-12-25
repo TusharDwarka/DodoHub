@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "Oda ışıkları",
   "homeassistant.setup_help": "Adresi kontrol et, sonra Home Assistant'ta bir token oluştur: sol alttaki adına tıkla, Güvenlik sekmesini aç ve Uzun ömürlü erişim token'ları altındaki Token oluştur'a tıkla.",
   "homeassistant.insecure": "Kendinden imzalı sertifikayı kabul et",
-  "homeassistant.insecure_help": "Yalnızca Home Assistant'ı https:// ile açıyorsan ve tarayıcın sertifikası için uyarı veriyorsa. DashHub bu durumda sunucunu yoldaki bir sahtekârdan ayırt edemez, bu yüzden evinin dışındaki bir adres için kapalı bırak.",
+  "homeassistant.insecure_help": "Yalnızca Home Assistant'ı https:// ile açıyorsan ve tarayıcın sertifikası için uyarı veriyorsa. DodoHub bu durumda sunucunu yoldaki bir sahtekârdan ayırt edemez, bu yüzden evinin dışındaki bir adres için kapalı bırak.",
   "homeassistant.untrusted_certificate": "Bu Home Assistant'ın sertifikasına güvenilmiyor. Kendi sunucunsa Kendinden imzalı sertifikayı kabul et seçeneğini aç.",
   "homeassistant.use_http": "Home Assistant burada https kullanmıyor. Adresi http:// ile başlat.",
   "homeassistant.use_https": "Home Assistant burada https kullanıyor. Adresi https:// ile başlat.",

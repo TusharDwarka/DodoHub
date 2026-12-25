@@ -1,28 +1,28 @@
 #!/usr/bin/env bash
-# DashHub installer for Linux and macOS: installs or updates DashHub from its latest GitHub release.
+# DodoHub installer for Linux and macOS: installs or updates DodoHub from its latest GitHub release.
 #
-#   curl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/alexistb2904/DashHub/main/install.sh | bash -s -- --version 0.3.6
+#   curl -fsSL https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/TusharDwarka/DodoHub/main/install.sh | bash -s -- --version 0.3.6
 #
 # Run it as yourself, not with sudo: it asks for sudo itself when a package or the udev rule needs it.
-# Running it again updates DashHub or repairs it. Your settings and pages are kept.
+# Running it again updates DodoHub or repairs it. Your settings and pages are kept.
 #
 # Options:
 #   --yes                    answer every question with its default (unattended)
 #   --version <x.y.z>        install this release instead of the latest
 #   --format deb|rpm|appimage  Linux: the package to install (default: the one already installed, else
 #                            .deb with apt, .rpm with dnf or zypper, the AppImage otherwise)
-#   --no-start               install only; do not start DashHub
+#   --no-start               install only; do not start DodoHub
 #   --dry-run                download and check everything, show what would happen, change nothing
-#   --uninstall [--purge]    remove DashHub; --purge also deletes your settings and pages
+#   --uninstall [--purge]    remove DodoHub; --purge also deletes your settings and pages
 #
 # DASHHUB_REPO=owner/name installs from another repository's releases (a fork).
 
 dashhub_install() {
   set -euo pipefail
 
-  local repo="${DASHHUB_REPO:-alexistb2904/DashHub}"
-  local app_id="com.dashhub.desktop"
+  local repo="${DASHHUB_REPO:-TusharDwarka/DodoHub}"
+  local app_id="com.dodohub.desktop"
   local yes=0 version="" dry=0 start=1 uninstall=0 purge=0 format=""
   local os="" arch="" tty_ok=0 tmp="" sums="" sums_from="" ver="" base=""
   local c_step="" c_ok="" c_warn="" c_err="" c_off=""
@@ -42,7 +42,7 @@ dashhub_install() {
 
   usage() {
     cat <<EOF
-DashHub installer for Linux and macOS.
+DodoHub installer for Linux and macOS.
 
   curl -fsSL https://raw.githubusercontent.com/$repo/main/install.sh | bash
   curl -fsSL https://raw.githubusercontent.com/$repo/main/install.sh | bash -s -- [options]
@@ -51,9 +51,9 @@ Options:
   --yes                      answer every question with its default (unattended)
   --version <x.y.z>          install this release instead of the latest
   --format deb|rpm|appimage  Linux: the package to install
-  --no-start                 install only; do not start DashHub
+  --no-start                 install only; do not start DodoHub
   --dry-run                  download and check everything, change nothing
-  --uninstall [--purge]      remove DashHub; --purge also deletes your settings and pages
+  --uninstall [--purge]      remove DodoHub; --purge also deletes your settings and pages
 EOF
   }
 
@@ -184,7 +184,7 @@ EOF
     [[ $ver =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || die "unexpected version '$tag'."
     base="https://github.com/$repo/releases/download/v$ver"
     load_sums
-    ok "DashHub $ver"
+    ok "DodoHub $ver"
   }
 
   # ---- agent hooks and data -----------------------------------------------------------------------------------------
@@ -201,7 +201,7 @@ EOF
 
   main_data_dir() { data_dirs | head -n1; }
 
-  hook_files() { # agent settings files that mention DashHub (see plugins/agents/install.py)
+  hook_files() { # agent settings files that mention DodoHub (see plugins/agents/install.py)
     local f
     for f in "${CLAUDE_CONFIG_DIR:-$HOME/.claude}/settings.json" "${CODEX_HOME:-$HOME/.codex}/hooks.json" \
       "$HOME/.copilot/hooks/dashhub.json" "$HOME/.gemini/settings.json" "$HOME/.cursor/hooks.json" \
@@ -215,12 +215,12 @@ EOF
     local files
     files="$(hook_files)"
     [ -n "$files" ] || return 0
-    caution 'AI agent hooks that DashHub installed are still in:'
+    caution 'AI agent hooks that DodoHub installed are still in:'
     printf '%s\n' "$files" | while IFS= read -r f; do caution "  ${f/#$HOME/\~}"; done
-    caution 'The uninstaller leaves these files alone. To remove the hooks, open DashHub first:'
-    caution 'Editor > Extensions > AI agents, then Remove on each agent'"'"'s card. Without DashHub, those agents'
-    caution 'report a failing hook until the DashHub entries are removed from the files above.'
-    if [ "$purge" = 1 ]; then caution 'With --purge the hook scripts kept in the DashHub data folder are deleted too.'; fi
+    caution 'The uninstaller leaves these files alone. To remove the hooks, open DodoHub first:'
+    caution 'Editor > Extensions > AI agents, then Remove on each agent'"'"'s card. Without DodoHub, those agents'
+    caution 'report a failing hook until the DodoHub entries are removed from the files above.'
+    if [ "$purge" = 1 ]; then caution 'With --purge the hook scripts kept in the DodoHub data folder are deleted too.'; fi
   }
 
   # ---- sudo ---------------------------------------------------------------------------------------------------------
@@ -243,22 +243,22 @@ EOF
 
   # ---- Linux --------------------------------------------------------------------------------------------------------
   local appimage_dir appimage bin_link desktop_file icon_file autostart_file
-  appimage_dir="${XDG_DATA_HOME:-$HOME/.local/share}/DashHub"
-  appimage="$appimage_dir/DashHub.AppImage"
-  bin_link="$HOME/.local/bin/dashhub"
+  appimage_dir="${XDG_DATA_HOME:-$HOME/.local/share}/DodoHub"
+  appimage="$appimage_dir/DodoHub.AppImage"
+  bin_link="$HOME/.local/bin/dodohub"
   desktop_file="${XDG_DATA_HOME:-$HOME/.local/share}/applications/dashhub.desktop"
   icon_file="${XDG_DATA_HOME:-$HOME/.local/share}/icons/hicolor/128x128/apps/dashhub.png"
-  autostart_file="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/DashHub.desktop"
-  local source_lib="$HOME/.local/lib/DashHub"   # packaging/install-linux.sh
+  autostart_file="${XDG_CONFIG_HOME:-$HOME/.config}/autostart/DodoHub.desktop"
+  local source_lib="$HOME/.local/lib/DodoHub"   # packaging/install-linux.sh
   local udev_rule="/etc/udev/rules.d/70-dashhub.rules"
   local installed_format="" installed_pkg="" installed_ver="" installed_appimage="" was_running=0
 
   linux_detect() {
     local out pid
-    if have dpkg-query && out="$(dpkg -S /usr/bin/dashhub 2>/dev/null)"; then
+    if have dpkg-query && out="$(dpkg -S /usr/bin/dodohub 2>/dev/null)"; then
       installed_format=deb; installed_pkg="${out%%:*}"
       installed_ver="$(dpkg-query -W -f='${Version}' "$installed_pkg" 2>/dev/null)" || installed_ver=""
-    elif have rpm && out="$(rpm -qf /usr/bin/dashhub --qf '%{NAME}\n' 2>/dev/null)" && [ -n "$out" ]; then
+    elif have rpm && out="$(rpm -qf /usr/bin/dodohub --qf '%{NAME}\n' 2>/dev/null)" && [ -n "$out" ]; then
       installed_format=rpm; installed_pkg="$(printf '%s\n' "$out" | head -n1)"
       installed_ver="$(rpm -q --qf '%{VERSION}\n' "$installed_pkg" 2>/dev/null | head -n1)" || installed_ver=""
     fi
@@ -284,7 +284,7 @@ EOF
     local i=0
     pgrep -u "$(id -u)" -x dashhub >/dev/null 2>&1 || { pkill -u "$(id -u)" -x dashhub-server 2>/dev/null || true; return 0; }
     was_running=1
-    info 'Closing the running DashHub ...'
+    info 'Closing the running DodoHub ...'
     pkill -u "$(id -u)" -x dashhub 2>/dev/null || true
     while pgrep -u "$(id -u)" -x dashhub >/dev/null 2>&1 && [ "$i" -lt 40 ]; do sleep 0.25; i=$((i + 1)); done
     pkill -9 -u "$(id -u)" -x dashhub 2>/dev/null || true
@@ -335,7 +335,7 @@ EOF
       fi
     fi
     caution 'Install libfuse2 with your package manager (Debian/Ubuntu: libfuse2t64 or libfuse2, Fedora: fuse-libs,'
-    caution 'Arch: fuse2, openSUSE: libfuse2). Until then, start DashHub with APPIMAGE_EXTRACT_AND_RUN=1 dashhub'
+    caution 'Arch: fuse2, openSUSE: libfuse2). Until then, start DodoHub with APPIMAGE_EXTRACT_AND_RUN=1 dashhub'
   }
 
   egl_package() {
@@ -368,7 +368,7 @@ EOF
     done
     have udevadm || { info 'No udevadm here, so the udev rule is skipped.'; return 0; }
     step 'Keyboard, mouse and headset permissions (udev rule)'
-    info 'DashHub presses keys and moves the mouse through /dev/uinput, and reads SteelSeries headsets over hidraw.'
+    info 'DodoHub presses keys and moves the mouse through /dev/uinput, and reads SteelSeries headsets over hidraw.'
     info 'A udev rule gives these two devices to the user at the computer, as Steam'"'"'s rules do for controllers.'
     if ! download_text "https://raw.githubusercontent.com/$repo/v$ver/packaging/linux/70-dashhub.rules" >"$rule" 2>/dev/null \
       || ! grep -q 'uinput' "$rule"; then
@@ -426,7 +426,7 @@ EOF
     cat >"$desktop_file" <<EOF
 [Desktop Entry]
 Type=Application
-Name=DashHub
+Name=DodoHub
 Comment=A touch control deck for your PC, on a Nest Hub or in any browser
 Comment[fr]=Un Stream Deck tactile pour le PC, sur un Nest Hub ou dans un navigateur
 Exec="$exec_path"
@@ -444,19 +444,19 @@ EOF
     step 'Checking this computer'
     case "$(uname -m)" in
       x86_64|amd64) arch=x64 ;;
-      aarch64|arm64) die "DashHub has no Linux build for ARM (aarch64) yet; only x86_64 is released. See https://github.com/$repo/blob/main/docs/BUILD.md to build it yourself." ;;
-      *) die "DashHub has no Linux build for this processor ($(uname -m)); only x86_64 is released." ;;
+      aarch64|arm64) die "DodoHub has no Linux build for ARM (aarch64) yet; only x86_64 is released. See https://github.com/$repo/blob/main/docs/BUILD.md to build it yourself." ;;
+      *) die "DodoHub has no Linux build for this processor ($(uname -m)); only x86_64 is released." ;;
     esac
     if [ -f /etc/alpine-release ] || case "$(ldd --version 2>&1 || true)" in *musl*) true ;; *) false ;; esac; then
-      die "DashHub's Linux builds need glibc; musl systems such as Alpine are not supported."
+      die "DodoHub's Linux builds need glibc; musl systems such as Alpine are not supported."
     fi
     local pm
     pm="$(linux_pm)"
     linux_detect
     ok "Linux $(uname -r), x86_64${pm:+, package manager: $pm}"
     case "$installed_format" in
-      deb|rpm) ok "DashHub ${installed_ver:+$installed_ver }is installed ($installed_format package $installed_pkg)" ;;
-      appimage) ok "DashHub is installed (AppImage: $installed_appimage)" ;;
+      deb|rpm) ok "DodoHub ${installed_ver:+$installed_ver }is installed ($installed_format package $installed_pkg)" ;;
+      appimage) ok "DodoHub is installed (AppImage: $installed_appimage)" ;;
     esac
     if [ -d "$source_lib" ]; then info "Found a copy built from source in $source_lib."; fi
 
@@ -475,15 +475,15 @@ EOF
 
     find_release
     if [ -n "$switching" ]; then info "Switching from the $switching install to the $fmt. Settings stay."
-    elif [ -n "$installed_ver" ] && [ "$installed_ver" = "$ver" ]; then info "DashHub $ver is already installed: it is reinstalled (repair). Settings stay."
+    elif [ -n "$installed_ver" ] && [ "$installed_ver" = "$ver" ]; then info "DodoHub $ver is already installed: it is reinstalled (repair). Settings stay."
     elif [ -n "$installed_ver" ]; then info "Updating from $installed_ver. Settings stay."; fi
 
-    step "Downloading DashHub $ver ($fmt)"
+    step "Downloading DodoHub $ver ($fmt)"
     local asset
     case "$fmt" in
-      deb) asset="$(pick_asset "DashHub_${ver}_amd64.deb" 'DashHub_*_amd64.deb')" || die "release $ver has no .deb. Try --format appimage." ;;
-      rpm) asset="$(pick_asset "DashHub-${ver}-1.x86_64.rpm" 'DashHub-*.x86_64.rpm')" || die "release $ver has no .rpm. Try --format appimage." ;;
-      appimage) asset="$(pick_asset "DashHub_${ver}_amd64.AppImage" 'DashHub_*_amd64.AppImage')" || die "release $ver has no AppImage." ;;
+      deb) asset="$(pick_asset "DodoHub_${ver}_amd64.deb" 'DodoHub_*_amd64.deb')" || die "release $ver has no .deb. Try --format appimage." ;;
+      rpm) asset="$(pick_asset "DodoHub-${ver}-1.x86_64.rpm" 'DodoHub-*.x86_64.rpm')" || die "release $ver has no .rpm. Try --format appimage." ;;
+      appimage) asset="$(pick_asset "DodoHub_${ver}_amd64.AppImage" 'DodoHub_*_amd64.AppImage')" || die "release $ver has no AppImage." ;;
     esac
     fetch_verified "$asset"
 
@@ -492,24 +492,24 @@ EOF
     if [ "$dry" = 1 ]; then
       if [ "$fmt" = appimage ]; then offer_udev; fi
       step 'Dry run finished'
-      [ -z "$switching" ] || info "Would remove the $switching install of DashHub (settings stay)."
-      info 'Would close DashHub if it is running.'
+      [ -z "$switching" ] || info "Would remove the $switching install of DodoHub (settings stay)."
+      info 'Would close DodoHub if it is running.'
       case "$fmt" in
         deb) info "Would run: sudo apt-get install ./$asset" ;;
         rpm) info "Would install $asset with sudo ($(linux_pm))" ;;
         appimage) info "Would install $appimage, link it as $bin_link and add a menu entry." ;;
       esac
-      [ "$start" = 0 ] || info 'Would start DashHub.'
+      [ "$start" = 0 ] || info 'Would start DodoHub.'
       info 'Nothing was changed.'
       return 0
     fi
 
     if [ -n "$switching" ]; then
-      caution "DashHub is installed as $switching; two copies would fight over the same settings and port."
-      ask "Remove the $switching install first (settings stay)?" y || die "two installs of DashHub would conflict. Run again without --format to update the $switching install."
+      caution "DodoHub is installed as $switching; two copies would fight over the same settings and port."
+      ask "Remove the $switching install first (settings stay)?" y || die "two installs of DodoHub would conflict. Run again without --format to update the $switching install."
     fi
 
-    step "Installing DashHub $ver"
+    step "Installing DodoHub $ver"
     stop_app_linux
     if [ "$switching" = deb ] || [ "$switching" = rpm ]; then remove_linux_package "$switching"; fi
     if [ "$switching" = appimage ]; then remove_appimage; fi
@@ -518,7 +518,7 @@ EOF
       deb)
         need_sudo 'Installing the .deb'
         chmod 755 "$tmp"; chmod 644 "$tmp/$asset"   # apt reads local files as its _apt user
-        info "Installing $asset with apt. The first time, apt also installs the libraries DashHub needs (WebKitGTK ...),"
+        info "Installing $asset with apt. The first time, apt also installs the libraries DodoHub needs (WebKitGTK ...),"
         info 'which can take a few minutes.'
         if ! apt_install_file "$tmp/$asset"; then
           # stale package lists can name dependency versions the mirrors no longer have
@@ -526,7 +526,7 @@ EOF
           quietly sudo env DEBIAN_FRONTEND=noninteractive apt-get update -q </dev/null || true
           apt_install_file "$tmp/$asset" || die "apt could not install $asset (see the messages above)."
         fi
-        bin=/usr/bin/dashhub ;;
+        bin=/usr/bin/dodohub ;;
       rpm)
         need_sudo 'Installing the .rpm'
         local rpm_ver action=install
@@ -535,7 +535,7 @@ EOF
           if [ "$installed_ver" = "$rpm_ver" ]; then action=reinstall
           elif version_lt "$rpm_ver" "$installed_ver"; then action=downgrade; fi
         fi
-        info "Installing $asset ($action). The first time, the libraries DashHub needs are installed too."
+        info "Installing $asset ($action). The first time, the libraries DodoHub needs are installed too."
         if have dnf; then sudo dnf "$action" -y "$tmp/$asset" </dev/null || die "dnf could not install $asset (see the messages above)."
         elif have zypper; then
           sudo zypper --non-interactive install --allow-unsigned-rpm --oldpackage --force "$tmp/$asset" </dev/null \
@@ -543,7 +543,7 @@ EOF
         else
           sudo rpm -U --replacepkgs --oldpackage "$tmp/$asset" </dev/null || die "rpm could not install $asset (see the messages above)."
         fi
-        bin=/usr/bin/dashhub ;;
+        bin=/usr/bin/dodohub ;;
       appimage)
         mkdir -p "$(dirname "$appimage")" "$(dirname "$bin_link")"
         rm -f "$appimage.new"
@@ -558,7 +558,7 @@ EOF
         case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) caution "$HOME/.local/bin is not in your PATH, so the dashhub command needs its full path (the menu entry works)." ;; esac
         bin="$appimage" ;;
     esac
-    ok "DashHub $ver installed"
+    ok "DodoHub $ver installed"
     if [ "$fmt" != appimage ] && [ -d "$source_lib" ]; then
       caution "A copy built from source is still in $source_lib: remove it with sh packaging/install-linux.sh --uninstall"
     fi
@@ -568,7 +568,7 @@ EOF
     good_to_know
   }
 
-  wait_for_server() { # wait_for_server -> 0 when the DashHub server answers on this computer
+  wait_for_server() { # wait_for_server -> 0 when the DodoHub server answers on this computer
     local settings port i=0
     settings="$(main_data_dir)/settings.json"
     while [ "$i" -lt 60 ]; do
@@ -582,15 +582,15 @@ EOF
   }
 
   report_start() {
-    if wait_for_server; then ok 'DashHub is running. Its window and tray icon are on your desktop.'
-    else caution "DashHub was started but its server did not answer yet. Its log: $(main_data_dir)/dashhub.log"; fi
+    if wait_for_server; then ok 'DodoHub is running. Its window and tray icon are on your desktop.'
+    else caution "DodoHub was started but its server did not answer yet. Its log: $(main_data_dir)/dashhub.log"; fi
   }
 
   start_app_linux() {
-    if [ "$start" = 0 ]; then step 'Done (not started)'; info "Start DashHub from your applications menu, or with: $1"; return 0; fi
-    step 'Starting DashHub'
+    if [ "$start" = 0 ]; then step 'Done (not started)'; info "Start DodoHub from your applications menu, or with: $1"; return 0; fi
+    step 'Starting DodoHub'
     if [ -z "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
-      info 'No graphical session here: start DashHub from your applications menu once you are logged in to your desktop.'
+      info 'No graphical session here: start DodoHub from your applications menu once you are logged in to your desktop.'
       return 0
     fi
     local args=()
@@ -601,7 +601,7 @@ EOF
   }
 
   remove_linux_package() { # remove_linux_package deb|rpm
-    need_sudo "Removing the DashHub package ($installed_pkg)"
+    need_sudo "Removing the DodoHub package ($installed_pkg)"
     if [ "$1" = deb ]; then
       quietly sudo env DEBIAN_FRONTEND=noninteractive apt-get remove -y -q "$installed_pkg" </dev/null \
         || quietly sudo dpkg -r "$installed_pkg" </dev/null || die "the package $installed_pkg could not be removed."
@@ -627,13 +627,13 @@ EOF
     [ -z "$installed_format" ] || found=1
     [ ! -d "$source_lib" ] || found=1
     [ ! -f "$autostart_file" ] || found=1
-    step 'Uninstalling DashHub'
+    step 'Uninstalling DodoHub'
     case "$installed_format" in
       deb|rpm) info "Installed as the $installed_format package $installed_pkg ${installed_ver}" ;;
       appimage) info "Installed as an AppImage: $installed_appimage" ;;
     esac
     [ ! -d "$source_lib" ] || info "A copy built from source: $source_lib"
-    if [ "$found" = 0 ] && [ "$purge" = 0 ]; then ok 'DashHub is not installed for this account. Nothing to do.'; return 0; fi
+    if [ "$found" = 0 ] && [ "$purge" = 0 ]; then ok 'DodoHub is not installed for this account. Nothing to do.'; return 0; fi
     hooks_note
     confirm_uninstall || return 0
     stop_app_linux
@@ -659,10 +659,10 @@ EOF
   }
 
   # ---- macOS --------------------------------------------------------------------------------------------------------
-  local mac_app="" launch_agent="$HOME/Library/LaunchAgents/DashHub.plist"
+  local mac_app="" launch_agent="$HOME/Library/LaunchAgents/DodoHub.plist"
 
-  running_mac_app() { # the DashHub.app this account runs, outside disk images and App Translocation
-    ps -x -o command= 2>/dev/null | sed -n 's#^\(/.*/DashHub\.app\)/Contents/MacOS/.*#\1#p' \
+  running_mac_app() { # the DodoHub.app this account runs, outside disk images and App Translocation
+    ps -x -o command= 2>/dev/null | sed -n 's#^\(/.*/DodoHub\.app\)/Contents/MacOS/.*#\1#p' \
       | grep -v -e '^/Volumes/' -e '/AppTranslocation/' | head -n1 || true
   }
 
@@ -670,8 +670,8 @@ EOF
     local running
     running="$(running_mac_app)"
     if [ -n "$running" ] && [ -d "$running" ]; then printf '%s' "$running"; return; fi
-    if [ -d /Applications/DashHub.app ]; then printf '%s' /Applications/DashHub.app; return; fi
-    if [ -d "$HOME/Applications/DashHub.app" ]; then printf '%s' "$HOME/Applications/DashHub.app"; return; fi
+    if [ -d /Applications/DodoHub.app ]; then printf '%s' /Applications/DodoHub.app; return; fi
+    if [ -d "$HOME/Applications/DodoHub.app" ]; then printf '%s' "$HOME/Applications/DodoHub.app"; return; fi
   }
 
   mac_version_of() { # mac_version_of app -> CFBundleShortVersionString
@@ -681,14 +681,14 @@ EOF
   stop_app_mac() {
     local i=0 me
     me="$(id -u)"
-    pgrep -u "$me" -f 'DashHub\.app/Contents/MacOS/' >/dev/null 2>&1 || return 0
+    pgrep -u "$me" -f 'DodoHub\.app/Contents/MacOS/' >/dev/null 2>&1 || return 0
     was_running=1
-    info 'Quitting the running DashHub ...'
+    info 'Quitting the running DodoHub ...'
     osascript -e "quit app id \"$app_id\"" >/dev/null 2>&1 || true
-    while pgrep -u "$me" -f 'DashHub\.app/Contents/MacOS/' >/dev/null 2>&1 && [ "$i" -lt 40 ]; do sleep 0.25; i=$((i + 1)); done
-    pkill -u "$me" -f 'DashHub\.app/Contents/MacOS/' 2>/dev/null || true
+    while pgrep -u "$me" -f 'DodoHub\.app/Contents/MacOS/' >/dev/null 2>&1 && [ "$i" -lt 40 ]; do sleep 0.25; i=$((i + 1)); done
+    pkill -u "$me" -f 'DodoHub\.app/Contents/MacOS/' 2>/dev/null || true
     sleep 1
-    pkill -u "$me" -f 'DashHub\.app/Contents/Resources/server/dashhub-server' 2>/dev/null || true
+    pkill -u "$me" -f 'DodoHub\.app/Contents/Resources/server/dashhub-server' 2>/dev/null || true
   }
 
   install_macos() {
@@ -699,49 +699,49 @@ EOF
     mac_app="$(find_mac_app)"
     if [ -n "$mac_app" ]; then installed_ver="$(mac_version_of "$mac_app")"; fi
     ok "macOS $(sw_vers -productVersion 2>/dev/null), $([ "$arch" = aarch64 ] && echo 'Apple silicon' || echo Intel)"
-    if [ -n "$mac_app" ]; then ok "DashHub ${installed_ver:+$installed_ver }is installed in $mac_app"; fi
+    if [ -n "$mac_app" ]; then ok "DodoHub ${installed_ver:+$installed_ver }is installed in $mac_app"; fi
 
     local dest="$mac_app"
     if [ -z "$dest" ]; then
-      if [ -w /Applications ]; then dest=/Applications/DashHub.app; else dest="$HOME/Applications/DashHub.app"; fi
+      if [ -w /Applications ]; then dest=/Applications/DodoHub.app; else dest="$HOME/Applications/DodoHub.app"; fi
     fi
     local parent
     parent="$(dirname "$dest")"
     if [ -d "$parent" ] && [ ! -w "$parent" ]; then
-      die "DashHub is in $parent, which this account cannot change. Run the installer from an administrator account, or move DashHub.app to ~/Applications first."
+      die "DodoHub is in $parent, which this account cannot change. Run the installer from an administrator account, or move DodoHub.app to ~/Applications first."
     fi
 
     find_release
-    if [ -n "$installed_ver" ] && [ "$installed_ver" = "$ver" ]; then info "DashHub $ver is already installed: it is reinstalled (repair). Settings stay."
+    if [ -n "$installed_ver" ] && [ "$installed_ver" = "$ver" ]; then info "DodoHub $ver is already installed: it is reinstalled (repair). Settings stay."
     elif [ -n "$installed_ver" ]; then info "Updating from $installed_ver. Settings stay."; fi
 
-    step "Downloading DashHub $ver ($([ "$arch" = aarch64 ] && echo 'Apple silicon' || echo Intel))"
+    step "Downloading DodoHub $ver ($([ "$arch" = aarch64 ] && echo 'Apple silicon' || echo Intel))"
     local asset src
     mkdir -p "$tmp/app"
-    if asset="$(pick_asset "DashHub_${arch}.app.tar.gz" "DashHub_${arch}.app.tar.gz")"; then
+    if asset="$(pick_asset "DodoHub_${arch}.app.tar.gz" "DodoHub_${arch}.app.tar.gz")"; then
       fetch_verified "$asset"
       tar -xzf "$tmp/$asset" -C "$tmp/app" || die "$asset could not be unpacked."
-    elif asset="$(pick_asset "DashHub_${ver}_${arch}.dmg" "DashHub_*_${arch}.dmg")"; then
+    elif asset="$(pick_asset "DodoHub_${ver}_${arch}.dmg" "DodoHub_*_${arch}.dmg")"; then
       fetch_verified "$asset"
       mkdir -p "$tmp/mnt"
       hdiutil attach -nobrowse -readonly -noautoopen -quiet -mountpoint "$tmp/mnt" "$tmp/$asset" \
         || die "$asset could not be opened."
-      ditto "$tmp/mnt/DashHub.app" "$tmp/app/DashHub.app" || { hdiutil detach -quiet "$tmp/mnt" || true; die "DashHub.app could not be copied out of $asset."; }
+      ditto "$tmp/mnt/DodoHub.app" "$tmp/app/DodoHub.app" || { hdiutil detach -quiet "$tmp/mnt" || true; die "DodoHub.app could not be copied out of $asset."; }
       hdiutil detach -quiet "$tmp/mnt" || hdiutil detach -force -quiet "$tmp/mnt" || true
     else
       die "release $ver has no macOS build for this Mac ($arch)."
     fi
-    src="$tmp/app/DashHub.app"
-    [ -d "$src/Contents/MacOS" ] || die "the download does not contain DashHub.app."
+    src="$tmp/app/DodoHub.app"
+    [ -d "$src/Contents/MacOS" ] || die "the download does not contain DodoHub.app."
     xattr -dr com.apple.quarantine "$src" 2>/dev/null || true
     if codesign --verify --deep --strict "$src" >/dev/null 2>&1; then ok 'Its code signature is intact'
     else caution 'codesign could not verify the app'"'"'s signature; macOS may refuse to open it.'; fi
 
     if [ "$dry" = 1 ]; then
       step 'Dry run finished'
-      info 'Would quit DashHub if it is running.'
-      info "Would install DashHub $ver as $dest${mac_app:+ (replacing the current one; settings stay)}."
-      [ "$start" = 0 ] || info 'Would start DashHub.'
+      info 'Would quit DodoHub if it is running.'
+      info "Would install DodoHub $ver as $dest${mac_app:+ (replacing the current one; settings stay)}."
+      [ "$start" = 0 ] || info 'Would start DodoHub.'
       info 'Nothing was changed.'
       return 0
     fi
@@ -751,29 +751,29 @@ EOF
     mkdir -p "$parent" || die "could not create $parent."
     local new="$dest.new" old="$dest.old"
     rm -rf "$new" "$old"
-    ditto "$src" "$new" || { rm -rf "$new"; die "could not copy DashHub to $parent."; }
+    ditto "$src" "$new" || { rm -rf "$new"; die "could not copy DodoHub to $parent."; }
     xattr -dr com.apple.quarantine "$new" 2>/dev/null || true
-    if [ -e "$dest" ]; then mv "$dest" "$old" || { rm -rf "$new"; die "could not move the current DashHub aside; it was left as it was."; }; fi
+    if [ -e "$dest" ]; then mv "$dest" "$old" || { rm -rf "$new"; die "could not move the current DodoHub aside; it was left as it was."; }; fi
     if ! mv "$new" "$dest"; then
       if [ -e "$old" ]; then mv "$old" "$dest" || true; fi
       rm -rf "$new"
       die "installing failed; the previous version was put back."
     fi
     rm -rf "$old"
-    ok "DashHub $ver installed in $dest"
-    info 'DashHub is signed ad hoc, not with an Apple Developer ID; this installer removed the download quarantine,'
+    ok "DodoHub $ver installed in $dest"
+    info 'DodoHub is signed ad hoc, not with an Apple Developer ID; this installer removed the download quarantine,'
     info 'so macOS does not ask you to confirm the first launch.'
     if [ -n "$mac_app" ]; then
       caution 'macOS ties the Accessibility permission to each ad hoc build, so after an update the keyboard and mouse'
-      caution 'actions may stop working. Then, in System Settings > Privacy & Security > Accessibility, remove DashHub'
+      caution 'actions may stop working. Then, in System Settings > Privacy & Security > Accessibility, remove DodoHub'
       caution 'with the minus button and add it again (or switch it off and on).'
     fi
 
-    if [ "$start" = 0 ]; then step 'Done (not started)'; info "Start DashHub from Launchpad or with: open \"$dest\""
+    if [ "$start" = 0 ]; then step 'Done (not started)'; info "Start DodoHub from Launchpad or with: open \"$dest\""
     else
-      step 'Starting DashHub'
-      if [ "$was_running" = 1 ]; then open "$dest" --args --hidden || caution 'DashHub could not be started.'
-      else open "$dest" || caution 'DashHub could not be started.'; fi
+      step 'Starting DodoHub'
+      if [ "$was_running" = 1 ]; then open "$dest" --args --hidden || caution 'DodoHub could not be started.'
+      else open "$dest" || caution 'DodoHub could not be started.'; fi
       report_start
     fi
     good_to_know
@@ -781,13 +781,13 @@ EOF
 
   uninstall_macos() {
     local apps="" a
-    for a in "$(running_mac_app)" /Applications/DashHub.app "$HOME/Applications/DashHub.app"; do
+    for a in "$(running_mac_app)" /Applications/DodoHub.app "$HOME/Applications/DodoHub.app"; do
       if [ -n "$a" ] && [ -d "$a" ]; then
         case "$apps" in *"$a"*) ;; *) apps="${apps}${a}"$'\n' ;; esac
       fi
     done
-    step 'Uninstalling DashHub'
-    if [ -z "$apps" ] && [ ! -f "$launch_agent" ] && [ "$purge" = 0 ]; then ok 'DashHub is not installed for this account. Nothing to do.'; return 0; fi
+    step 'Uninstalling DodoHub'
+    if [ -z "$apps" ] && [ ! -f "$launch_agent" ] && [ "$purge" = 0 ]; then ok 'DodoHub is not installed for this account. Nothing to do.'; return 0; fi
     if [ -n "$apps" ]; then printf '%s' "$apps" | while IFS= read -r a; do info "Installed: $a"; done; fi
     hooks_note
     confirm_uninstall || return 0
@@ -811,12 +811,12 @@ EOF
   # ---- shared -------------------------------------------------------------------------------------------------------
   confirm_uninstall() {
     if [ "$dry" = 1 ]; then
-      info 'Dry run: would quit DashHub and remove it, its menu entry and its start-at-login entry.'
+      info 'Dry run: would quit DodoHub and remove it, its menu entry and its start-at-login entry.'
       if [ "$purge" = 1 ]; then data_dirs | while IFS= read -r d; do [ ! -e "$d" ] || info "Would delete $d"; done; fi
       info 'Nothing was changed.'
       return 1
     fi
-    if ! ask 'Uninstall DashHub?' y; then info 'Nothing was changed.'; return 1; fi
+    if ! ask 'Uninstall DodoHub?' y; then info 'Nothing was changed.'; return 1; fi
   }
 
   purge_data() {
@@ -831,14 +831,14 @@ EOF
   }
 
   uninstall_done() {
-    step 'DashHub is uninstalled'
+    step 'DodoHub is uninstalled'
     info "Reinstall any time: curl -fsSL https://raw.githubusercontent.com/$repo/main/install.sh | bash"
   }
 
   good_to_know() {
     step 'Good to know'
     info 'On first launch, the setup assistant finds your screen and builds your first pages.'
-    info 'DashHub updates itself (Settings > Restart to update). Run this installer again any time to repair it.'
+    info 'DodoHub updates itself (Settings > Restart to update). Run this installer again any time to repair it.'
     info "Settings and pages: $(main_data_dir)"
     info "Uninstall: curl -fsSL https://raw.githubusercontent.com/$repo/main/install.sh | bash -s -- --uninstall [--purge]"
   }
@@ -874,10 +874,10 @@ EOF
     *) die "this installer is for Linux and macOS. On Windows, run in PowerShell: irm https://raw.githubusercontent.com/$repo/main/install.ps1 | iex" ;;
   esac
   [ -z "$format" ] || [ "$os" = linux ] || die "--format is for Linux only."
-  [ "$(id -u)" != 0 ] || die "do not run the installer as root or with sudo. DashHub runs as you (its settings and start-at-login belong to your account); the installer asks for sudo itself when it needs it."
+  [ "$(id -u)" != 0 ] || die "do not run the installer as root or with sudo. DodoHub runs as you (its settings and start-at-login belong to your account); the installer asks for sudo itself when it needs it."
 
-  printf '\n%sDashHub %s%s\n' "$c_step" "$([ "$uninstall" = 1 ] && echo uninstaller || echo installer)" "$c_off"
-  if [ "$repo" != alexistb2904/DashHub ]; then caution "Using the releases of $repo (DASHHUB_REPO)."; fi
+  printf '\n%sDodoHub %s%s\n' "$c_step" "$([ "$uninstall" = 1 ] && echo uninstaller || echo installer)" "$c_off"
+  if [ "$repo" != TusharDwarka/DodoHub ]; then caution "Using the releases of $repo (DASHHUB_REPO)."; fi
   if [ "$dry" = 1 ] && [ "$uninstall" = 1 ]; then printf '%sDry run: shows what would be removed, changes nothing.%s\n' "$c_warn" "$c_off"
   elif [ "$dry" = 1 ]; then printf '%sDry run: downloads and checks everything, changes nothing.%s\n' "$c_warn" "$c_off"; fi
 
@@ -890,7 +890,7 @@ EOF
     return 0
   fi
 
-  have curl || have wget || die "curl or wget is needed to download DashHub."
+  have curl || have wget || die "curl or wget is needed to download DodoHub."
   have sha256sum || have shasum || die "sha256sum (coreutils) or shasum is needed to check the download."
   if [ "$os" = linux ]; then install_linux; else install_macos; fi
 }

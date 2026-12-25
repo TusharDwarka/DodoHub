@@ -1,4 +1,4 @@
-"""Private, local OCR subprocess for DashHub. Its stdin/stdout carry only JSON lines."""
+"""Private, local OCR subprocess for DodoHub. Its stdin/stdout carry only JSON lines."""
 import json
 import math
 import os

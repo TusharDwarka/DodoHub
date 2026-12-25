@@ -1,4 +1,4 @@
-"""DashHub Server: a server without a screen, its editor, its screens and the PCs linked to it.
+"""DodoHub Server: a server without a screen, its editor, its screens and the PCs linked to it.
 
 The first part tests the pieces alone (rights, passwords, certificates, the PC's own checks). The second part starts
 real processes: a server and a PC in two data folders, linked over mutual TLS, and walks the whole path. Nothing
@@ -1341,7 +1341,7 @@ async def test_server_extensions():
     assert fetched == [("/p/tool/rooms?q=a", "admin"), ("/p/tool/detected?refresh=1", "admin")], "the admin role only reads the lists the extension's settings offer"
     assert (await LinkHub._plugins(hub, cid, admin, {"op": "enable", "pid": "tool", "on": True})) == {"ok": True}
     assert (await LinkHub._plugins(hub, cid, admin, {"op": "enable", "pid": "clock", "on": False})) == {"ok": True}
-    assert toggled == [("tool", True), ("clock", False)], "DashHub's own extensions turn off like the others"
+    assert toggled == [("tool", True), ("clock", False)], "DodoHub's own extensions turn off like the others"
     try:
         await LinkHub._plugins(hub, cid, admin, {"op": "config", "pid": "tool", "values": "x"})
         raise AssertionError("accepted values that are not a dict")
@@ -1396,7 +1396,7 @@ async def main():
             await end_to_end(base)
         else:
             print("End-to-end server checks skipped: they run on Linux.")
-    print("DashHub Server: all checks passed.")
+    print("DodoHub Server: all checks passed.")
 
 
 if __name__ == "__main__":

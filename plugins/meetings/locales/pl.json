@@ -1,6 +1,6 @@
 {
   "meetings.name": "Rozmowy wideo",
-  "meetings.description": "Wyciszenie, kamera, podniesiona ręka i wyjście w Microsoft Teams, Zoom i Google Meet. DashHub wysyła skrót klawiszowy każdej aplikacji do jej okna i rozpoznaje rozmowę po aplikacjach, które używają mikrofonu i kamery.",
+  "meetings.description": "Wyciszenie, kamera, podniesiona ręka i wyjście w Microsoft Teams, Zoom i Google Meet. DodoHub wysyła skrót klawiszowy każdej aplikacji do jej okna i rozpoznaje rozmowę po aplikacjach, które używają mikrofonu i kamery.",
   "meetings.app": "Aplikacja",
   "meetings.the_current_call": "Bieżąca rozmowa",
   "meetings.teams": "Microsoft Teams",

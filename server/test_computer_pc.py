@@ -517,7 +517,7 @@ def consent():
     """A throwaway key in the place of the one where Windows notes who uses the microphone."""
     import winreg
 
-    root, kept, reads = rf"Software\DashHubTest{os.getpid()}", sensors.CONSENT, []
+    root, kept, reads = rf"Software\DodoHubTest{os.getpid()}", sensors.CONSENT, []
     app = rf"{root}\microphone\NonPackaged\C:#a#zoom.exe"
 
     def stopped(at):

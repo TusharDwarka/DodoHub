@@ -88,7 +88,7 @@ class Flow(Plugin):
     def notify(self, title="", body="", screens=None):
         state = self.host.state
         ips = [s.get("value") if isinstance(s, dict) else s for s in screens or []]
-        self.host.notify("DashHub", render(title, state) or "DashHub", render(body, state), ips=ips or None)
+        self.host.notify("DodoHub", render(title, state) or "DodoHub", render(body, state), ips=ips or None)
 
     @action("pc_notify", "core.show_a_notification_on_the_pc", icon="monitor", fields=[
         field("title", "core.title", default=""),
@@ -98,7 +98,7 @@ class Flow(Plugin):
     ])
     async def pc_notify(self, title="", body="", buttons=None, timeout=60):
         state = self.host.state
-        title, body = render(title, state) or "DashHub", render(body, state)
+        title, body = render(title, state) or "DodoHub", render(body, state)
         choices = [b for b in buttons or [] if isinstance(b, dict) and str(b.get("label") or "").strip()][:3]
         if not choices:
             return await overlay.notify(title, body)

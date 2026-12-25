@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Creates DashHub's own macOS code-signing certificate: self-signed, valid for 30 years, for code signing only.
+# Creates DodoHub's own macOS code-signing certificate: self-signed, valid for 30 years, for code signing only.
 #
 # macOS ties the Accessibility permission (keyboard and mouse actions) to the app's designated requirement. An ad hoc
 # signature makes that requirement a hash of the build, so every update loses the permission. With one fixed
-# certificate the requirement is "identifier com.dashhub.desktop + this certificate" for every release, and the
+# certificate the requirement is "identifier com.dodohub.desktop + this certificate" for every release, and the
 # permission carries over. This is not an Apple Developer ID: Gatekeeper still asks on the first launch of a download.
 #
 # Run it once, keep the result in a password manager, and do not make a new one without need: a new certificate means
@@ -44,7 +44,7 @@ prompt = no
 distinguished_name = dn
 x509_extensions = ext
 [dn]
-CN = DashHub (self-signed)
+CN = DodoHub (self-signed)
 [ext]
 basicConstraints = critical,CA:FALSE
 keyUsage = critical,digitalSignature
@@ -58,7 +58,7 @@ DASHHUB_P12_PASSWORD="$(openssl rand -base64 24 | tr -d '\r\n')"
 export DASHHUB_P12_PASSWORD
 printf '%s' "$DASHHUB_P12_PASSWORD" > "$pwfile"
 # SHA1-3DES: the format "security import" on macOS accepts (OpenSSL 3's AES default is often refused).
-openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -name "DashHub" \
+openssl pkcs12 -export -inkey "$work/key.pem" -in "$work/cert.pem" -name "DodoHub" \
   -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \
   -passout env:DASHHUB_P12_PASSWORD -out "$p12"
 

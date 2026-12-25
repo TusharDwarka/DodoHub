@@ -77,8 +77,8 @@ jobs:
               run: python server/test_macos_loopback.py
             - name: Now Playing helper builds and answers
               run: |
-                  python plugins/media/mediaremote.py build "$RUNNER_TEMP/libDashHubMedia.dylib"
-                  python plugins/media/mediaremote.py smoke "$RUNNER_TEMP/libDashHubMedia.dylib"
+                  python plugins/media/mediaremote.py build "$RUNNER_TEMP/libDodoHubMedia.dylib"
+                  python plugins/media/mediaremote.py smoke "$RUNNER_TEMP/libDodoHubMedia.dylib"
             - name: Clip engine builds, and records when the runner allows it
               run: |
                   cd native/clip
@@ -133,13 +133,13 @@ jobs:
                   /usr/bin/hdiutil verify "${images[0]}"
                   /usr/bin/hdiutil attach "${images[0]}" -readonly -nobrowse -mountpoint "$mount"
                   trap cleanup EXIT
-                  app="$mount/DashHub.app"
+                  app="$mount/DodoHub.app"
                   test -f "$app/Contents/Info.plist"
                   exe=$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")
                   test -x "$app/Contents/MacOS/$exe"
                   test -x "$app/Contents/Resources/server/dashhub-server"
                   arch="$(uname -m)"
-                  helper=$(find "$app/Contents/Resources/server" -name libDashHubMedia.dylib -path '*plugins/media/native/*' | head -1)
+                  helper=$(find "$app/Contents/Resources/server" -name libDodoHubMedia.dylib -path '*plugins/media/native/*' | head -1)
                   test -n "$helper"
                   for binary in "$app/Contents/MacOS/$exe" "$app/Contents/Resources/server/dashhub-server" "$helper"; do
                     echo "Checking $binary (expected $arch)"
@@ -152,7 +152,7 @@ jobs:
             - name: Upload test installer
               uses: actions/upload-artifact@v6
               with:
-                  name: DashHub-test-${{ matrix.os }}
+                  name: DodoHub-test-${{ matrix.os }}
                   path: desktop/src-tauri/target/release/bundle/dmg/*.dmg
                   if-no-files-found: error
                   retention-days: 7

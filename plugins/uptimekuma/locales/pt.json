@@ -4,7 +4,7 @@
   "uptimekuma.address": "Endereço do Uptime Kuma",
   "uptimekuma.address_help": "O endereço em que você abre o Uptime Kuma, como http://192.168.1.10:3001.",
   "uptimekuma.slug": "Página de status",
-  "uptimekuma.slug_help": "No Uptime Kuma, abra Status Pages e crie uma com os monitores a mostrar. Digite o final do endereço dela: para http://192.168.1.10:3001/status/home, digite home. O DashHub só lê essa página pública.",
+  "uptimekuma.slug_help": "No Uptime Kuma, abra Status Pages e crie uma com os monitores a mostrar. Digite o final do endereço dela: para http://192.168.1.10:3001/status/home, digite home. O DodoHub só lê essa página pública.",
   "uptimekuma.monitors": "Monitores do Uptime Kuma",
   "uptimekuma.only_down": "Só os monitores que precisam de atenção",
   "uptimekuma.up_now": "Monitores no ar",

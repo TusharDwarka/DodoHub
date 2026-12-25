@@ -48,7 +48,7 @@
   "calendar.one_event": "1 arrangement i dag",
   "calendar.n_events": "{n} arrangementer i dag",
   "calendar.free_today": "Ingenting i dag",
-  "calendar.setup_help": "Google Kalender: Åpne Innstillinger, klikk på kalenderen din under «Innstillinger for mine kalendere», deretter «Integrer kalender», og kopier «Hemmelig adresse i iCal-format». Outlook: Innstillinger, Kalender, Delte kalendere, «Publiser en kalender», velg kalenderen din og «Kan se alle detaljer», og kopier deretter ICS-lenken. iCloud: I Kalender klikker du på delingsikonet ved siden av kalenderen, krysser av for «Offentlig kalender» og kopierer lenken. Du logger ikke inn, og DashHub kan ikke endre noe. Alle med lenken kan lese kalenderen din, så hold den for deg selv. Hvis den lekker, lager du en ny i kalenderinnstillingene.",
+  "calendar.setup_help": "Google Kalender: Åpne Innstillinger, klikk på kalenderen din under «Innstillinger for mine kalendere», deretter «Integrer kalender», og kopier «Hemmelig adresse i iCal-format». Outlook: Innstillinger, Kalender, Delte kalendere, «Publiser en kalender», velg kalenderen din og «Kan se alle detaljer», og kopier deretter ICS-lenken. iCloud: I Kalender klikker du på delingsikonet ved siden av kalenderen, krysser av for «Offentlig kalender» og kopierer lenken. Du logger ikke inn, og DodoHub kan ikke endre noe. Alle med lenken kan lese kalenderen din, så hold den for deg selv. Hvis den lekker, lager du en ny i kalenderinnstillingene.",
   "calendar.link": "Lenke",
   "calendar.entry_name": "Navn",
   "calendar.rows_help": "Én rad per kalender: et navn hvis du vil, og den private lenken. En .ics-fil på denne PC-en fungerer også.",

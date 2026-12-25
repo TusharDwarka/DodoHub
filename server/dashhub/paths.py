@@ -10,7 +10,7 @@ FROZEN = getattr(sys, "frozen", False)
 BUNDLE = Path(getattr(sys, "_MEIPASS", "")) if FROZEN else Path(__file__).resolve().parents[2]
 
 
-APP_ID = "com.dashhub.desktop"
+APP_ID = "com.dodohub.desktop"
 
 
 def _arg(name):
@@ -36,7 +36,7 @@ def _server_mode():
     return "--server" in sys.argv or os.environ.get("DASHHUB_MODE", "").strip().lower() == "server"
 
 
-# "Where to host": this computer (the default, nothing changes) or a DashHub server that runs without a screen.
+# "Where to host": this computer (the default, nothing changes) or a DodoHub server that runs without a screen.
 SERVER = _server_mode()
 SERVER_PORT = 8770
 DATA = _data_dir()

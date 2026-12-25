@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "함께 재생할 위치",
   "soundboard.also_play_on_help": "모든 소리를 함께 재생하는 두 번째 출력이에요. 기본값은 PC 사운드 출력(헤드셋)이라서 다른 사람이 듣는 소리를 나도 들을 수 있어요.",
   "soundboard.folder": "소리 폴더",
-  "soundboard.folder_help": "비워 두면 DashHub 자체 폴더를 사용해요. 소리 폴더 버튼으로 열어서 MP3, WAV, OGG, FLAC, M4A 파일을 넣으세요.",
+  "soundboard.folder_help": "비워 두면 DodoHub 자체 폴더를 사용해요. 소리 폴더 버튼으로 열어서 MP3, WAV, OGG, FLAC, M4A 파일을 넣으세요.",
   "soundboard.the_pcs_microphone": "PC 기본 마이크",
   "soundboard.the_pcs_sound_output": "PC 사운드 출력",
   "soundboard.nowhere_else": "다른 곳 없음",

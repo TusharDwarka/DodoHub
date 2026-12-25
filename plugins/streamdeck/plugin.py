@@ -3,7 +3,7 @@ from dashhub.api import Plugin
 
 class StreamDeck(Plugin):
     id = "streamdeck"
-    # Off until wanted: while on, DashHub keeps looking for a Stream Deck over USB.
+    # Off until wanted: while on, DodoHub keeps looking for a Stream Deck over USB.
     opt_in = True
     name = "core.streamdeck"
     icon = "elgato"

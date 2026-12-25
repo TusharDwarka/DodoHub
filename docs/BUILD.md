@@ -58,20 +58,20 @@ cargo tauri build                  # app and installers
 
 What `cargo tauri build` produces, in `desktop/src-tauri/target/release/bundle/`:
 
-- Windows: `nsis/DashHub_0.1.0_x64-setup.exe` (per-user install, no admin rights). `cargo tauri build --bundles nsis` saves you from installing WiX for the `.msi`.
-- macOS: `macos/DashHub.app` and `dmg/DashHub_0.1.0_aarch64.dmg` on Apple Silicon or `dmg/DashHub_0.1.0_x64.dmg` on Intel, ad-hoc signed. The release workflow builds both natively, including the bundled Python executable and architecture-specific updater signatures.
+- Windows: `nsis/DodoHub_0.1.0_x64-setup.exe` (per-user install, no admin rights). `cargo tauri build --bundles nsis` saves you from installing WiX for the `.msi`.
+- macOS: `macos/DodoHub.app` and `dmg/DodoHub_0.1.0_aarch64.dmg` on Apple Silicon or `dmg/DodoHub_0.1.0_x64.dmg` on Intel, ad-hoc signed. The release workflow builds both natively, including the bundled Python executable and architecture-specific updater signatures.
 - Linux: `deb/`, `rpm/` and `appimage/`. The `.deb` and `.rpm` install the udev rule `packaging/linux/70-dashhub.rules` (SteelSeries headsets over hidraw, `/dev/uinput`). `sh packaging/install-linux.sh` installs the local build into `~/.local` instead, without root (see [LINUX.md](LINUX.md)).
 
 ## The clip engine
 
-On Windows and macOS, the **Clips** extension records with `native/clip`, a small Rust program. `packaging/build.py` compiles it and puts it in the server bundle. From a source checkout, build it once and DashHub finds it:
+On Windows and macOS, the **Clips** extension records with `native/clip`, a small Rust program. `packaging/build.py` compiles it and puts it in the server bundle. From a source checkout, build it once and DodoHub finds it:
 
 ```sh
 cd native/clip && cargo build --release
 python smoke.py target/release/dashhub-clip    # .exe on Windows: records this screen for a few seconds and checks the file
 ```
 
-Build it from its own folder, where `.cargo/config.toml` links the Visual C++ runtime into the program. Linux has nothing to build: DashHub drives [GPU Screen Recorder](https://git.dec05eba.com/gpu-screen-recorder/about/), which the user installs, as a separate program.
+Build it from its own folder, where `.cargo/config.toml` links the Visual C++ runtime into the program. Linux has nothing to build: DodoHub drives [GPU Screen Recorder](https://git.dec05eba.com/gpu-screen-recorder/about/), which the user installs, as a separate program.
 
 ## Developing without rebuilding the server
 
@@ -99,9 +99,9 @@ The app starts `dashhub-server --managed --data <folder>`, with standard input a
 
 Settings, pages, plugin configuration, icons and the log are in the app's data folder:
 
-- Windows: `%APPDATA%\com.dashhub.desktop\`
-- macOS: `~/Library/Application Support/com.dashhub.desktop/`
-- Linux: `~/.local/share/com.dashhub.desktop/`
+- Windows: `%APPDATA%\com.dodohub.desktop\`
+- macOS: `~/Library/Application Support/com.dodohub.desktop/`
+- Linux: `~/.local/share/com.dodohub.desktop/`
 
 The Microsoft Store build keeps its data in its package folder and is built by `packaging/build-msix.ps1`: see [MSIX.md](MSIX.md).
 
@@ -115,7 +115,7 @@ The `DASHHUB_DATA` variable replaces it with another folder (handy for testing).
 
 macOS builds are only signed ad hoc (`bundle.macOS.signingIdentity` is `-`) until you add the Apple secrets listed at the top of the workflow. Without that ad hoc signature, an Apple silicon Mac calls a downloaded app "damaged" and only offers to move it to the Trash. With it, macOS blocks the first launch and System Settings → Privacy and Security shows **Open Anyway** (right click, Open no longer works since macOS 15). An ad hoc signature changes with every build, so macOS asks again for its permissions (local network, Accessibility) after each update. The release workflow then runs a smoke test on the macOS build: signature check, Gatekeeper verdict, the bundled server reaching `ready`, and the app starting and stopping its server.
 
-Uninstalling on macOS: turn off start at sign-in in Settings (this removes `~/Library/LaunchAgents/DashHub.plist`), quit, then move `DashHub.app` to the Trash. The data folder (below) stays, along with `~/Library/Caches/com.dashhub.desktop` and `~/Library/WebKit/com.dashhub.desktop`. The Windows installer isn't signed either, and SmartScreen may warn on first launch.
+Uninstalling on macOS: turn off start at sign-in in Settings (this removes `~/Library/LaunchAgents/DodoHub.plist`), quit, then move `DodoHub.app` to the Trash. The data folder (below) stays, along with `~/Library/Caches/com.dodohub.desktop` and `~/Library/WebKit/com.dodohub.desktop`. The Windows installer isn't signed either, and SmartScreen may warn on first launch.
 
 ## Updates
 
@@ -123,13 +123,13 @@ The app updates itself with the [Tauri updater plugin](https://v2.tauri.app/plug
 
 What updates itself:
 
-- Windows: the NSIS installer (`.exe`) and the `.msi`. The installer runs in passive mode, then starts DashHub again.
+- Windows: the NSIS installer (`.exe`) and the `.msi`. The installer runs in passive mode, then starts DodoHub again.
 - Linux: the AppImage, replaced in place. The `.deb` and `.rpm` too, with an administrator password prompt (pkexec).
 - macOS: the `.app`.
 
 An install made with `packaging/install-linux.sh`, or run from the repository, doesn't update itself: Settings says so, and `git pull` updates it.
 
-DashHub Server has its own version and releases (`server/VERSION`, tags `server-v*`): see [SERVER.md, Update](SERVER.md#update).
+DodoHub Server has its own version and releases (`server/VERSION`, tags `server-v*`): see [SERVER.md, Update](SERVER.md#update).
 
 ### Keys and secrets
 
@@ -164,4 +164,4 @@ cd desktop && npx @tauri-apps/cli@2 build --bundles appimage
 
 `packaging/build-install-windows.ps1` prepares `server/.venv` with the server dependencies and PyInstaller, builds the current repository (web, server, NSIS installer), and then runs `install-windows.ps1`. Run `install-windows.ps1` alone to reinstall the last build without rebuilding.
 
-`packaging/install-windows.ps1` stops the old launch from the repository (the "DashHub" scheduled task), carries over the configuration from `data/` if the app has none yet, installs the latest built installer and starts the app. Run it in a normal Windows session (right click, Run with PowerShell). From a Microsoft Store app, Windows redirects AppData to that app's private storage, and the install would be invisible to the rest of the system.
+`packaging/install-windows.ps1` stops the old launch from the repository (the "DodoHub" scheduled task), carries over the configuration from `data/` if the app has none yet, installs the latest built installer and starts the app. Run it in a normal Windows session (right click, Run with PowerShell). From a Microsoft Store app, Windows redirects AppData to that app's private storage, and the install would be invisible to the rest of the system.

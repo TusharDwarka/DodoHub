@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "Jouer aussi sur",
   "soundboard.also_play_on_help": "Une deuxième sortie qui joue aussi chaque son. Par défaut, la sortie audio du PC (ton casque), pour entendre ce que les autres entendent.",
   "soundboard.folder": "Dossier des sons",
-  "soundboard.folder_help": "Laisse vide pour utiliser le dossier de DashHub. Le bouton Dossier des sons l'ouvre, dépose-y tes fichiers : MP3, WAV, OGG, FLAC, M4A.",
+  "soundboard.folder_help": "Laisse vide pour utiliser le dossier de DodoHub. Le bouton Dossier des sons l'ouvre, dépose-y tes fichiers : MP3, WAV, OGG, FLAC, M4A.",
   "soundboard.the_pcs_microphone": "Le micro par défaut du PC",
   "soundboard.the_pcs_sound_output": "La sortie audio du PC",
   "soundboard.nowhere_else": "Nulle part ailleurs",

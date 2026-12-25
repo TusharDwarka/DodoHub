@@ -32,7 +32,7 @@ MODEL_HASH = {
 def version():
     value = json.loads(CONF.read_text(encoding="utf-8"))["version"]
     if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z]+(?:[.-][0-9A-Za-z]+)*)?", value):
-        raise SystemExit("DashHub version must be a GitHub release version without build metadata")
+        raise SystemExit("DodoHub version must be a GitHub release version without build metadata")
     return value
 
 
@@ -52,7 +52,7 @@ def sha(path):
 
 def install():
     # RapidOCR declares the GUI OpenCV wheel; it imports cv2, supplied by headless here.
-    # This interpreter must live in an isolated venv, not the DashHub server venv.
+    # This interpreter must live in an isolated venv, not the DodoHub server venv.
     pyinstaller = ["--no-binary=pyinstaller"] if os.environ.get("PYINSTALLER_COMPILE_BOOTLOADER") else []
     subprocess.run([sys.executable, "-m", "pip", "install", *pyinstaller, "-r", str(HERE / "requirements.txt")], check=True)
     subprocess.run([sys.executable, "-m", "pip", "install", "--no-deps", WHEEL], check=True)
@@ -81,7 +81,7 @@ def runtime_sources():
                 if local.is_file():
                     relative = "/".join(path.parts[1:])
                     licenses[f"licenses/{name}/{relative}"] = local
-    licenses["licenses/DashHub/LICENSE"] = ROOT / "LICENSE"
+    licenses["licenses/DodoHub/LICENSE"] = ROOT / "LICENSE"
     licenses["licenses/RapidOCR/LICENSE"] = HERE / "LICENSE-RapidOCR.txt"
     ort = Path(importlib.util.find_spec("onnxruntime").origin).parent
     for name in ("LICENSE", "ThirdPartyNotices.txt"):
@@ -238,7 +238,7 @@ def sign(directory):
             target.write(private.encode("utf-8"))
         actual = subprocess.check_output(["openssl", "pkey", "-in", str(key), "-pubout", "-outform", "DER"])
         if actual != ED25519_SPKI + wanted:
-            raise SystemExit("The OCR signing key does not match the key embedded in DashHub")
+            raise SystemExit("The OCR signing key does not match the key embedded in DodoHub")
         for manifest in manifests:
             data = json.loads(manifest.read_bytes())
             archive = manifest.with_suffix(".zip")

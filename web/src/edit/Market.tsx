@@ -607,13 +607,13 @@ export function Market({ initial, onInstalled }: { initial?: string; onInstalled
 									{chosen && (
 										<div>
 											<dt>{t("editor.market_built_for")}</dt>
-											<dd>DashHub {chosen.dashhub}</dd>
+											<dd>DodoHub {chosen.dashhub}</dd>
 										</div>
 									)}
 									{info.app_version && (
 										<div>
 											<dt>{t("editor.market_yours")}</dt>
-											<dd>DashHub {info.app_version}</dd>
+											<dd>DodoHub {info.app_version}</dd>
 										</div>
 									)}
 								</dl>

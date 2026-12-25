@@ -1,6 +1,6 @@
 {
   "meetings.name": "Videogesprekken",
-  "meetings.description": "Dempen, camera, hand opsteken en vertrekken in Microsoft Teams, Zoom en Google Meet. DashHub stuurt de sneltoets van elke app naar het venster ervan en herkent een gesprek aan de apps die de microfoon en de camera gebruiken.",
+  "meetings.description": "Dempen, camera, hand opsteken en vertrekken in Microsoft Teams, Zoom en Google Meet. DodoHub stuurt de sneltoets van elke app naar het venster ervan en herkent een gesprek aan de apps die de microfoon en de camera gebruiken.",
   "meetings.app": "App",
   "meetings.the_current_call": "Het huidige gesprek",
   "meetings.teams": "Microsoft Teams",

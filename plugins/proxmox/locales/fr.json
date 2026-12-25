@@ -8,7 +8,7 @@
   "proxmox.token": "Secret du jeton",
   "proxmox.token_help": "Dans Proxmox, ouvre Datacenter, Permissions, API Tokens et ajoute un jeton nommé dashhub. Ensuite, sous Permissions, donne-lui le rôle PVEAuditor sur / pour voir tes invités, et PVEVMUser sur /vms pour les boutons. Copie le secret, affiché une seule fois. Il reste sur ce PC et n'est envoyé qu'à ton serveur.",
   "proxmox.self_signed": "Accepter un certificat auto-signé",
-  "proxmox.self_signed_help": "Proxmox est livré avec un certificat que lui seul garantit. Coche cette case si l'adresse est ton propre serveur sur ton réseau local. DashHub ne peut alors plus distinguer ton serveur d'un imposteur en chemin, alors laisse-la décochée pour un serveur hors de chez toi.",
+  "proxmox.self_signed_help": "Proxmox est livré avec un certificat que lui seul garantit. Coche cette case si l'adresse est ton propre serveur sur ton réseau local. DodoHub ne peut alors plus distinguer ton serveur d'un imposteur en chemin, alors laisse-la décochée pour un serveur hors de chez toi.",
   "proxmox.guests": "Invités Proxmox",
   "proxmox.only_running": "Seulement les invités démarrés",
   "proxmox.running": "Démarrés",

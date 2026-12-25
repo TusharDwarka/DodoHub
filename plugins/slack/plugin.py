@@ -22,7 +22,7 @@ from dashhub.api import Plugin, action, field, preset
 API = "https://slack.com/api/"
 SCOPES = ("search:read", "users:read", "channels:read", "groups:read", "im:read", "mpim:read",
           "channels:history", "groups:history", "im:history", "mpim:history")
-MANIFEST = {"display_information": {"name": "DashHub", "description": "Mentions and unread direct messages on my DashHub screens (read-only)."},
+MANIFEST = {"display_information": {"name": "DodoHub", "description": "Mentions and unread direct messages on my DodoHub screens (read-only)."},
             "oauth_config": {"scopes": {"user": list(SCOPES)}},
             "settings": {"org_deploy_enabled": False, "socket_mode_enabled": False, "token_rotation_enabled": False}}
 INTERVAL = 60

@@ -5,7 +5,7 @@
   "obs.address_help": "OBS bu PC'de çalışıyorsa 127.0.0.1.",
   "obs.port": "Bağlantı noktası",
   "obs.password": "Parola",
-  "obs.password_help": "OBS'te: Araçlar, WebSocket Sunucu Ayarları, Bağlantı Bilgisini Göster. OBS bu PC'de çalışıyorsa boş bırak: DashHub bu durumda OBS'in kaydettiği parolayı okur.",
+  "obs.password_help": "OBS'te: Araçlar, WebSocket Sunucu Ayarları, Bağlantı Bilgisini Göster. OBS bu PC'de çalışıyorsa boş bırak: DodoHub bu durumda OBS'in kaydettiği parolayı okur.",
   "obs.scenes": "OBS sahneleri",
   "obs.current_scene": "Geçerli sahne",
   "obs.scene": "Sahne",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "OBS durdurma isteği olmadan sonlandırdı. Bağlantını kontrol et.",
   "obs.password_refused": "OBS parolayı reddetti",
   "obs.check_the_password": "Eklentiler, OBS Studio bölümünden kontrol et.",
-  "obs.setup_help": "OBS'te Araçlar, WebSocket Sunucu Ayarları'nı aç ve WebSocket sunucusunu etkinleştir seçeneğini işaretle. OBS bu PC'de çalışıyorsa DashHub parolayı kendisi okur."
+  "obs.setup_help": "OBS'te Araçlar, WebSocket Sunucu Ayarları'nı aç ve WebSocket sunucusunu etkinleştir seçeneğini işaretle. OBS bu PC'de çalışıyorsa DodoHub parolayı kendisi okur."
 }

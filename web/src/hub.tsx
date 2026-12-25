@@ -1,6 +1,7 @@
 import "./core/legacy";
 import { render } from "preact";
 import "./styles/deck.css";
+import "./styles/glass.css";
 import "./core/fit";
 import "./widgets/core";
 import "./widgets/Gallery";

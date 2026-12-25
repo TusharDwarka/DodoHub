@@ -62,7 +62,7 @@ def write_json(path, obj):
 class HUD:
     def __init__(self):
         self.root = tk.Tk()
-        self.root.title("DashHub synthetic test HUD")
+        self.root.title("DodoHub synthetic test HUD")
         self.root.geometry("480x260+40+40")
         self.root.overrideredirect(True)
         self.canvas = tk.Canvas(self.root, width=480, height=260, highlightthickness=0)
@@ -119,7 +119,7 @@ async def start(exe, folder, http, env=None, extra=()):
             if not line:
                 log = folder / "dashhub.log"
                 details = log.read_text(encoding="utf-8")[-5000:] if log.exists() else ""
-                raise RuntimeError(f"DashHub exited before it emitted ready: {details}")
+                raise RuntimeError(f"DodoHub exited before it emitted ready: {details}")
             if line.startswith(b"DASHHUB "):
                 event = json.loads(line[8:])
                 if event.get("event") == "ready":

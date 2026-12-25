@@ -128,7 +128,7 @@ async def main():
     assert "32" in plugin.status()
     plugin.config = {**base, "key": KEY}
     assert plugin.status() == plugin.t("trello.status_need_token", url=trello.AUTHORIZE + KEY)
-    assert "scope=read" in plugin.status() and "expiration=never" in plugin.status() and "name=DashHub" in plugin.status()
+    assert "scope=read" in plugin.status() and "expiration=never" in plugin.status() and "name=DodoHub" in plugin.status()
     plugin.config = {**base, "key": KEY, "token": "has spaces, quotes\""}
     await tick(plugin)
     assert "token" in plugin.status() and not fake.calls

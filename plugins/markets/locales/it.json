@@ -9,7 +9,7 @@
   "markets.assets": "Titoli da seguire",
   "markets.assets_help": "Scrivi il nome di una cripto, o di un'azione dopo aver aggiunto una chiave Twelve Data. I prezzi delle cripto arrivano da CoinGecko, che riceve solo i titoli scelti.",
   "markets.crypto_prices": "Prezzi delle cripto",
-  "markets.slow_down": "Il servizio dei prezzi ha chiesto a DashHub di rallentare. I prezzi tornano tra qualche minuto.",
+  "markets.slow_down": "Il servizio dei prezzi ha chiesto a DodoHub di rallentare. I prezzi tornano tra qualche minuto.",
   "markets.key_refused": "Twelve Data ha rifiutato la chiave API. Controllala nelle impostazioni dell'estensione.",
   "markets.unreachable": "{name} non risponde. I prezzi tornano appena risponde.",
   "markets.crypto": "Cripto",

@@ -147,7 +147,7 @@ fn main() {
 
             TrayIconBuilder::with_id("main")
                 .icon(app.default_window_icon().unwrap().clone())
-                .tooltip("DashHub")
+                .tooltip("DodoHub")
                 .menu(&tray_menu(app.handle())?)
                 .show_menu_on_left_click(false)
                 .on_menu_event(|app, event| on_menu(app, event.id().as_ref()))
@@ -173,7 +173,7 @@ fn main() {
             Ok(())
         })
         .build(tauri::generate_context!())
-        .expect("failed to start DashHub")
+        .expect("failed to start DodoHub")
         .run(|app, event| match event {
             RunEvent::ExitRequested { api, code: None, .. } => api.prevent_exit(),
             RunEvent::Exit => stop(app),
@@ -256,7 +256,7 @@ fn show(app: &AppHandle) {
     };
     let (nav, popup) = (app.clone(), app.clone());
     let built = WebviewWindowBuilder::new(app, "main", url)
-        .title("DashHub")
+        .title("DodoHub")
         .inner_size(1280.0, 820.0)
         .min_inner_size(1024.0, 700.0)
         .maximized(true)
@@ -354,7 +354,7 @@ fn tray_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
         MenuItem::with_id(app, id, label, enabled, None::<&str>)
     };
     let menu = Menu::with_items(app, &[
-        &item("open", "Open DashHub", true)?,
+        &item("open", "Open DodoHub", true)?,
         &PredefinedMenuItem::separator(app)?,
         &item("recast", "Show on the Cast device", true)?,
         &item("uncast", "Remove from the Cast device", true)?,
@@ -449,19 +449,19 @@ fn logon_task(wanted: bool) -> bool {
     };
     if !wanted {
         // Deleting fails when there is no task, which is what was asked for.
-        schtasks(&["/Delete", "/TN", "DashHub", "/F"]);
+        schtasks(&["/Delete", "/TN", "DodoHub", "/F"]);
         return true;
     }
     // The Store build lives in a folder that changes with every update, its execution alias does not.
     // shortcut: the task outlives an uninstall of the Store build, move to a manifest StartupTask if certification asks for it.
-    let alias = package_family().and_then(|_| std::env::var_os("LOCALAPPDATA")).map(|local| PathBuf::from(local).join(r"Microsoft\WindowsApps\dashhub.exe"));
+    let alias = package_family().and_then(|_| std::env::var_os("LOCALAPPDATA")).map(|local| PathBuf::from(local).join(r"Microsoft\WindowsApps\dodohub.exe"));
     let Some(exe) = alias.or_else(|| std::env::current_exe().ok()) else { return false };
     let escape = |s: &str| s.replace('&', "&amp;").replace('<', "&lt;").replace('>', "&gt;");
     let user = [std::env::var("USERDOMAIN"), std::env::var("USERNAME")].into_iter().flatten().collect::<Vec<_>>().join("\\");
     let xml = format!(include_str!("../windows/logon-task.xml"), user = escape(&user), exe = escape(&exe.to_string_lossy()));
     let bytes: Vec<u8> = [0xFF, 0xFE].into_iter().chain(xml.encode_utf16().flat_map(u16::to_le_bytes)).collect();
     let path = std::env::temp_dir().join("dashhub-logon-task.xml");
-    let done = std::fs::write(&path, bytes).is_ok() && schtasks(&["/Create", "/TN", "DashHub", "/XML", &path.to_string_lossy(), "/F"]);
+    let done = std::fs::write(&path, bytes).is_ok() && schtasks(&["/Create", "/TN", "DodoHub", "/XML", &path.to_string_lossy(), "/F"]);
     let _ = std::fs::remove_file(&path);
     done
 }
@@ -579,7 +579,7 @@ fn overlay(app: &AppHandle, msg: &Value) {
     let tallest = area.map_or(900.0, |area| area.3 - 2.0 * margin);
     let fit = place.clone();
     let mut builder = WebviewWindowBuilder::new(app, format!("overlay-{}", SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or_default()), WebviewUrl::External(url))
-        .title("DashHub")
+        .title("DodoHub")
         .inner_size(width, height)
         .decorations(false)
         .resizable(false)

@@ -8,7 +8,7 @@
   "docker.running": "运行中",
   "docker.restart_a_container": "重启容器",
   "docker.check_the_host": "请检查 Docker 主机：它以 unix://、npipe://、tcp://、http:// 或 https:// 开头。",
-  "docker.cant_open_the_socket": "DashHub 无权打开 Docker 套接字。请把它的用户加入 docker 组，或使用套接字代理。",
+  "docker.cant_open_the_socket": "DodoHub 无权打开 Docker 套接字。请把它的用户加入 docker 组，或使用套接字代理。",
   "docker.not_docker": "这个地址的响应不像 Docker。请检查 Docker 主机。",
   "docker.server_error": "Docker 出错了。请稍后再试。",
   "docker.isnt_answering": "Docker 没有响应。请检查它是否在运行，以及 Docker 主机是否正确。",

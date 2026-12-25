@@ -2,7 +2,7 @@ import sys
 
 # Each winsdk namespace imports every namespace its types mention: reading the notifications alone brought in Bluetooth,
 # smart cards, e-mail and a hundred more, about 20 MB. winsdk already allows for a missing one, so its own imports only
-# get what DashHub reads. A namespace that DashHub or an extension imports by name always loads.
+# get what DodoHub reads. A namespace that DodoHub or an extension imports by name always loads.
 NEEDED = {f"winsdk.windows.{name}" for name in ("foundation", "foundation.collections", "storage", "storage.streams", "applicationmodel",
                                                 "media", "data.xml.dom", "devices.enumeration")}
 
@@ -31,6 +31,6 @@ def trimmed_for(folder):
 
 
 def trim(extensions):
-    """Skipped when an installed extension uses winsdk itself: it may handle types DashHub never reads."""
+    """Skipped when an installed extension uses winsdk itself: it may handle types DodoHub never reads."""
     if _Trim not in sys.meta_path and not _uses_winsdk(extensions):
         sys.meta_path.insert(0, _Trim)

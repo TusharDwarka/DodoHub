@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "Pick or type the address of {app}.",
   "torrents.check_the_address": "Check the address. It looks like http://192.168.1.20:8080.",
   "torrents.use_https": "Use https://, or an IP address on your home network, so nobody can read the password on the way.",
-  "torrents.password_refused": "{app} refused the user name or password. DashHub won't try again until you save the settings, because too many tries can get it banned.",
+  "torrents.password_refused": "{app} refused the user name or password. DodoHub won't try again until you save the settings, because too many tries can get it banned.",
   "torrents.key_refused": "{app} refused the API key. Generate a new one in Tools, Options, WebUI, and save it here. Before version 5.2, use the user name and password.",
   "torrents.needs_a_login": "{app} asks for a login. Enter the user name and password.",
   "torrents.banned": "{app} is keeping this computer out after too many wrong passwords. Wait an hour or restart {app}, check the password, then save the settings.",

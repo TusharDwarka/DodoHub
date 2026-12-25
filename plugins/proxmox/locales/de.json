@@ -8,7 +8,7 @@
   "proxmox.token": "Token-Geheimnis",
   "proxmox.token_help": "Öffne in Proxmox Datacenter, Permissions, API Tokens und füge ein Token namens dashhub hinzu. Gib ihm dann unter Permissions die Rolle PVEAuditor auf / zum Ansehen deiner Gäste und PVEVMUser auf /vms für die Tasten. Kopiere das Geheimnis, das nur einmal angezeigt wird. Es bleibt auf diesem PC und geht nur an deinen Server.",
   "proxmox.self_signed": "Selbstsigniertes Zertifikat akzeptieren",
-  "proxmox.self_signed_help": "Proxmox bringt ein Zertifikat mit, für das nur es selbst bürgt. Aktiviere das, wenn die Adresse dein eigener Server in deinem Heimnetz ist. DashHub kann deinen Server dann nicht mehr von einem Betrüger unterwegs unterscheiden, also lass es für einen Server außerhalb deines Zuhauses aus.",
+  "proxmox.self_signed_help": "Proxmox bringt ein Zertifikat mit, für das nur es selbst bürgt. Aktiviere das, wenn die Adresse dein eigener Server in deinem Heimnetz ist. DodoHub kann deinen Server dann nicht mehr von einem Betrüger unterwegs unterscheiden, also lass es für einen Server außerhalb deines Zuhauses aus.",
   "proxmox.guests": "Proxmox-Gäste",
   "proxmox.only_running": "Nur laufende Gäste",
   "proxmox.running": "Laufend",

@@ -7,7 +7,7 @@
   "streamerbot.password": "Passord",
   "streamerbot.password_help": "Bare hvis du har slått på autentisering i Streamer.bots WebSocket-server.",
   "streamerbot.events_to_follow": "Begivenheter som følger",
-  "streamerbot.events_to_follow_help": "Med ingen valgt, følger DashHub de vanlige varslene: følger, subs, gaver, tips, raid og bestillinger. Twitch- og YouTube-utvidelsene er utelatt mens DashHubs egne Twitch- og YouTube-utvidelser er på, så ingenting vises to ganger.",
+  "streamerbot.events_to_follow_help": "Med ingen valgt, følger DodoHub de vanlige varslene: følger, subs, gaver, tips, raid og bestillinger. Twitch- og YouTube-utvidelsene er utelatt mens DodoHubs egne Twitch- og YouTube-utvidelser er på, så ingenting vises to ganger.",
   "streamerbot.show_events_as_banners": "Vis arrangementer som bannere",
   "streamerbot.show_events_as_banners_help": "Hver begivenhet går fortsatt til historien.",
   "streamerbot.event_history": "Streamer.bot-hendelser",

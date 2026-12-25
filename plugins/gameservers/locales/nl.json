@@ -2,7 +2,7 @@
   "gameservers.name": "Gameservers",
   "gameservers.description": "Toont wie er speelt op je Minecraft- en Steam-servers, met de map en de ping.",
   "gameservers.servers": "Te bewaken servers",
-  "gameservers.servers_help": "Eén per regel: een adres, of \"Naam | adres\". Minecraft Java is de standaard. Zet \"| source\" aan het eind voor een Steam-server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) en geef de queryport op. Geef de poort op als die afwijkt (25565 voor Minecraft, 27015 voor Steam), want SRV-records worden niet gevolgd. DashHub vraagt elke server op vanaf deze pc en stuurt verder niets.",
+  "gameservers.servers_help": "Eén per regel: een adres, of \"Naam | adres\". Minecraft Java is de standaard. Zet \"| source\" aan het eind voor een Steam-server (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) en geef de queryport op. Geef de poort op als die afwijkt (25565 voor Minecraft, 27015 voor Steam), want SRV-records worden niet gevolgd. DodoHub vraagt elke server op vanaf deze pc en stuurt verder niets.",
   "gameservers.status": "Status van gameservers",
   "gameservers.server": "Server",
   "gameservers.every_server": "Alle servers",

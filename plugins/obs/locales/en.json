@@ -5,7 +5,7 @@
   "obs.address_help": "127.0.0.1 when OBS runs on this PC.",
   "obs.port": "Port",
   "obs.password": "Password",
-  "obs.password_help": "In OBS: Tools, WebSocket Server Settings, Show Connect Info. Leave it empty when OBS runs on this PC: DashHub then reads the password OBS saved.",
+  "obs.password_help": "In OBS: Tools, WebSocket Server Settings, Show Connect Info. Leave it empty when OBS runs on this PC: DodoHub then reads the password OBS saved.",
   "obs.scenes": "OBS scenes",
   "obs.current_scene": "Current scene",
   "obs.scene": "Scene",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "OBS ended it without a stop request. Check your connection.",
   "obs.password_refused": "OBS refused the password",
   "obs.check_the_password": "Check it in Extensions, OBS Studio.",
-  "obs.setup_help": "In OBS, open Tools, WebSocket Server Settings and tick Enable WebSocket server. When OBS runs on this PC, DashHub reads the password by itself."
+  "obs.setup_help": "In OBS, open Tools, WebSocket Server Settings and tick Enable WebSocket server. When OBS runs on this PC, DodoHub reads the password by itself."
 }

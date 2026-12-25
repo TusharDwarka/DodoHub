@@ -7,7 +7,7 @@ import aiohttp
 
 from .paths import FROZEN
 
-REPO = os.getenv("DASHHUB_RELEASES_REPO", "alexistb2904/DashHub")
+REPO = os.getenv("DASHHUB_RELEASES_REPO", "TusharDwarka/DodoHub")
 MAX_FEEDBACK = 1000
 LEAD = re.compile(r"\*\*(.+?)\*\*")
 LINK = re.compile(r"\[([^\]]+)\]\([^)]*\)")
@@ -38,7 +38,7 @@ async def release(tag):
     if tag not in _notes:
         url = f"https://api.github.com/repos/{REPO}/releases/tags/{tag}"
         async with aiohttp.ClientSession(timeout=TIMEOUT) as http:
-            async with http.get(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "DashHub"}) as r:
+            async with http.get(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "DodoHub"}) as r:
                 r.raise_for_status()
                 _notes[tag] = highlights((await r.json()).get("body") or "")
     return _notes[tag]

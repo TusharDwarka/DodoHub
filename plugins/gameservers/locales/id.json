@@ -2,7 +2,7 @@
   "gameservers.name": "Server game",
   "gameservers.description": "Menampilkan siapa yang bermain di server Minecraft dan Steam Anda, beserta peta dan ping.",
   "gameservers.servers": "Server yang dipantau",
-  "gameservers.servers_help": "Satu per baris: alamat, atau \"Nama | alamat\". Bawaannya Minecraft Java. Tambahkan \"| source\" di akhir untuk server Steam (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) dan isi port query-nya. Isi port jika bukan yang biasa (25565 untuk Minecraft, 27015 untuk Steam), karena catatan SRV tidak diikuti. DashHub menanyai setiap server dari PC ini dan tidak mengirim hal lain.",
+  "gameservers.servers_help": "Satu per baris: alamat, atau \"Nama | alamat\". Bawaannya Minecraft Java. Tambahkan \"| source\" di akhir untuk server Steam (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) dan isi port query-nya. Isi port jika bukan yang biasa (25565 untuk Minecraft, 27015 untuk Steam), karena catatan SRV tidak diikuti. DodoHub menanyai setiap server dari PC ini dan tidak mengirim hal lain.",
   "gameservers.status": "Status server game",
   "gameservers.server": "Server",
   "gameservers.every_server": "Semua server",

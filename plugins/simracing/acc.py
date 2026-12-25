@@ -158,7 +158,7 @@ class Broadcast:
             self.sock.connect(("127.0.0.1", self.port))
         if now - self.heard > SILENCE and now - self.asked > RETRY:
             self.asked, self.connection = now, None
-            self._send(bytes([1, VERSION]) + text("DashHub") + text(self.password) + struct.pack("<i", EVERY_MS) + text(""))
+            self._send(bytes([1, VERSION]) + text("DodoHub") + text(self.password) + struct.pack("<i", EVERY_MS) + text(""))
         for _ in range(MAX_DRAIN):
             try:
                 data = self.sock.recv(MAX_PACKET)

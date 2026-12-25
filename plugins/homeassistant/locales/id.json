@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "Lampu ruangan",
   "homeassistant.setup_help": "Periksa alamatnya, lalu buat token di Home Assistant: klik nama Anda di kiri bawah, buka tab Keamanan, dan klik Buat token di bawah Token akses jangka panjang.",
   "homeassistant.insecure": "Terima sertifikat yang ditandatangani sendiri",
-  "homeassistant.insecure_help": "Hanya jika Anda membuka Home Assistant dengan https:// dan browser memperingatkan soal sertifikatnya. DashHub lalu tidak bisa lagi membedakan server Anda dari server palsu di perjalanan, jadi biarkan nonaktif untuk alamat di luar rumah.",
+  "homeassistant.insecure_help": "Hanya jika Anda membuka Home Assistant dengan https:// dan browser memperingatkan soal sertifikatnya. DodoHub lalu tidak bisa lagi membedakan server Anda dari server palsu di perjalanan, jadi biarkan nonaktif untuk alamat di luar rumah.",
   "homeassistant.untrusted_certificate": "Sertifikat Home Assistant ini tidak dipercaya. Jika itu server Anda sendiri, aktifkan Terima sertifikat yang ditandatangani sendiri.",
   "homeassistant.use_http": "Home Assistant tidak memakai https di sini. Awali alamatnya dengan http://.",
   "homeassistant.use_https": "Home Assistant memakai https di sini. Awali alamatnya dengan https://.",

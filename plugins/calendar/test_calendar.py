@@ -27,7 +27,7 @@ def utc(*args):
 
 
 def ics(*events, head=""):
-    return "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DashHub test//EN", *head.split("\n"), *events,
+    return "\r\n".join(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DodoHub test//EN", *head.split("\n"), *events,
                         "END:VCALENDAR", ""]).replace("\r\n\r\n", "\r\n")
 
 

@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "Also play on",
   "soundboard.also_play_on_help": "A second output that plays every sound too. By default, the PC's sound output (your headset), so you hear what the others hear.",
   "soundboard.folder": "Sounds folder",
-  "soundboard.folder_help": "Leave it empty to use DashHub's own folder. The Sounds folder button opens it, drop your files there: MP3, WAV, OGG, FLAC, M4A.",
+  "soundboard.folder_help": "Leave it empty to use DodoHub's own folder. The Sounds folder button opens it, drop your files there: MP3, WAV, OGG, FLAC, M4A.",
   "soundboard.the_pcs_microphone": "The PC's default microphone",
   "soundboard.the_pcs_sound_output": "The PC's sound output",
   "soundboard.nowhere_else": "Nowhere else",

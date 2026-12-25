@@ -77,7 +77,7 @@
   "todoist.status_setup": "请粘贴你的 Todoist API 令牌以查看任务。",
   "todoist.status_bad_token": "这看起来不像 Todoist API 令牌。请从“设置 > 集成 > 开发者”中重新复制。",
   "todoist.status_refused": "Todoist 拒绝了令牌。请从“设置 > 集成 > 开发者”中重新复制。",
-  "todoist.status_rate_limited": "Todoist 要求 DashHub 降低请求频率。DashHub 会在几分钟后重试。",
-  "todoist.status_offline": "无法连接 Todoist。请检查网络连接。DashHub 稍后会重试。",
-  "todoist.status_error": "Todoist 返回了错误（{code}）。DashHub 稍后会重试。"
+  "todoist.status_rate_limited": "Todoist 要求 DodoHub 降低请求频率。DodoHub 会在几分钟后重试。",
+  "todoist.status_offline": "无法连接 Todoist。请检查网络连接。DodoHub 稍后会重试。",
+  "todoist.status_error": "Todoist 返回了错误（{code}）。DodoHub 稍后会重试。"
 }

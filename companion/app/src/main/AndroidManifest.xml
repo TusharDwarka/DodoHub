@@ -28,7 +28,7 @@
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
-        android:theme="@style/Theme.DashHub"
+        android:theme="@style/Theme.DodoHub"
         android:localeConfig="@xml/locales_config"
         android:usesCleartextTraffic="true">
         <provider
@@ -48,7 +48,7 @@
         </service>
         <activity
             android:name=".MainActivity"
-            android:theme="@style/Theme.DashHub.Starting"
+            android:theme="@style/Theme.DodoHub.Starting"
             android:enableOnBackInvokedCallback="true"
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout"
             android:launchMode="singleTask"
@@ -77,7 +77,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity-alias>
-        <!-- INJECT_EVENTS is signature only: the ADB shell holds it, other apps cannot. DashHub reopens a USB screen through here without the prompt. -->
+        <!-- INJECT_EVENTS is signature only: the ADB shell holds it, other apps cannot. DodoHub reopens a USB screen through here without the prompt. -->
         <activity-alias
             android:name=".UsbWake"
             android:exported="true"

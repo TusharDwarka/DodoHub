@@ -158,7 +158,7 @@ jobs:
                   /usr/bin/hdiutil verify "${images[0]}"
                   /usr/bin/hdiutil attach "${images[0]}" -readonly -nobrowse -mountpoint "$mount"
                   trap '/usr/bin/hdiutil detach "$mount" -quiet; rmdir "$mount"' EXIT
-                  app="$mount/DashHub.app"
+                  app="$mount/DodoHub.app"
                   server="$app/Contents/Resources/server/dashhub-server"
                   /usr/bin/lipo "$server" -verify_arch "$(uname -m)"
                   codesign --verify --deep --strict --verbose=2 "$app"

@@ -1,4 +1,4 @@
-# Independent of the base DashHub server and its dependency graph.
+# Independent of the base DodoHub server and its dependency graph.
 from pathlib import Path
 from PyInstaller.utils.hooks import collect_data_files
 

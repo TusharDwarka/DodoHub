@@ -1,4 +1,4 @@
-"""Who may open the editor of a DashHub server from another device.
+"""Who may open the editor of a DodoHub server from another device.
 
 The first time the server starts it prints a one-time setup code in its log. Whoever has the code (so whoever can read
 the server's log) sets the admin password in the browser. After that the password opens a session, kept in an

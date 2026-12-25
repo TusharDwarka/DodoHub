@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "방 조명",
   "homeassistant.setup_help": "주소를 확인한 다음 Home Assistant에서 토큰을 만드세요. 왼쪽 아래에서 내 이름을 클릭하고 보안 탭을 열어 장기 액세스 토큰 아래의 토큰 만들기를 클릭하세요.",
   "homeassistant.insecure": "자체 서명 인증서 허용",
-  "homeassistant.insecure_help": "Home Assistant를 https://로 여는데 브라우저가 인증서를 경고할 때만 켜세요. 켜면 DashHub가 내 서버와 중간에 끼어든 가짜 서버를 구별할 수 없으니, 집 밖의 주소라면 꺼 두세요.",
+  "homeassistant.insecure_help": "Home Assistant를 https://로 여는데 브라우저가 인증서를 경고할 때만 켜세요. 켜면 DodoHub가 내 서버와 중간에 끼어든 가짜 서버를 구별할 수 없으니, 집 밖의 주소라면 꺼 두세요.",
   "homeassistant.untrusted_certificate": "이 Home Assistant의 인증서를 신뢰할 수 없어요. 내 서버라면 자체 서명 인증서 허용을 켜세요.",
   "homeassistant.use_http": "여기서는 Home Assistant가 https를 쓰지 않아요. 주소를 http://로 시작하세요.",
   "homeassistant.use_https": "여기서는 Home Assistant가 https를 써요. 주소를 https://로 시작하세요.",

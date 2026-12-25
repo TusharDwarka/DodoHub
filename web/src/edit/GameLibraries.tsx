@@ -16,7 +16,7 @@ const hex = (n: number) => [...crypto.getRandomValues(new Uint8Array(n))].map((b
 const pid = (p: Program) => `custom:${p.id}`;
 const coverRoute = (id: string, v?: string) => `/p/games/cover?id=${encodeURIComponent(id)}${v ? `&v=${v}` : ""}`;
 
-// A cover just uploaded is one of DashHub's photos; once saved, the library keeps its own copy and serves it.
+// A cover just uploaded is one of DodoHub's photos; once saved, the library keeps its own copy and serves it.
 function useCover(p: Program | undefined, fallback: string) {
 	const [broken, setBroken] = useState<string[]>([]);
 	useEffect(() => setBroken([]), [p?.cover]);

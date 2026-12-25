@@ -232,7 +232,7 @@ async def main():
     host.set_state("lights", state)
     assert json.loads((host.data / "plugins" / "lights.nanoleaf.json").read_text("utf-8")) == {leaf_at: TOKEN}
     assert TOKEN not in json.dumps(state) and TOKEN not in json.dumps(json.loads((await plugin.lights_route(None)).body))
-    assert rgb.names == [b"DashHub\0"], rgb.names
+    assert rgb.names == [b"DodoHub\0"], rgb.names
 
     assert state["names"] == {
         "govee-1f-80-c5-32-32-36-72-4e": "Govee H6159 724E", "govee-aa-bb-cc-dd-ee-ff-00-11": "Govee H6008 0011",

@@ -7,7 +7,7 @@
   "streamerbot.password": "Password",
   "streamerbot.password_help": "Only if you turned on authentication in Streamer.bot's WebSocket server.",
   "streamerbot.events_to_follow": "Events to follow",
-  "streamerbot.events_to_follow_help": "With none picked, DashHub follows the usual alerts: follows, subs, gifts, tips, raids and orders. The Twitch and YouTube ones are left out while DashHub's own Twitch and YouTube extensions are on, so nothing shows twice.",
+  "streamerbot.events_to_follow_help": "With none picked, DodoHub follows the usual alerts: follows, subs, gifts, tips, raids and orders. The Twitch and YouTube ones are left out while DodoHub's own Twitch and YouTube extensions are on, so nothing shows twice.",
   "streamerbot.show_events_as_banners": "Show events as banners",
   "streamerbot.show_events_as_banners_help": "Every event still goes to the history.",
   "streamerbot.event_history": "Streamer.bot events",

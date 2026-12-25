@@ -9,7 +9,7 @@ import { CAN_LABEL, openScreen, ScreenDialog, screenSummary, type ScreenPrefs } 
 import { Group, Modal, Select, Setting, Switch, Track } from "./ui";
 
 const ENDPOINT = "/api/admin/companion";
-const RELEASES = "https://github.com/alexistb2904/DashHub/releases/latest";
+const RELEASES = "https://github.com/TusharDwarka/DodoHub/releases/latest";
 type Ringer = "normal" | "vibrate" | "silent";
 type Preferences = {
 	fullScreen: boolean;

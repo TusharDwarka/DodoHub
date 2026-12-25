@@ -56,7 +56,7 @@ def image_preview(monitor):
     if sys.platform == "darwin":
         from Quartz import CGPreflightScreenCaptureAccess
         if not CGPreflightScreenCaptureAccess():
-            raise PermissionError("Grant DashHub Screen Recording in macOS System Settings")
+            raise PermissionError("Grant DodoHub Screen Recording in macOS System Settings")
     import mss
     from PIL import Image
     with mss.MSS() as cap:

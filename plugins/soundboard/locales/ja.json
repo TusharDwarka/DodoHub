@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "同時に再生する出力",
   "soundboard.also_play_on_help": "すべてのサウンドを再生する 2 つ目の出力です。デフォルトは PC のサウンド出力 (ヘッドセット) で、ほかの人に聞こえている音を自分でも聞けます。",
   "soundboard.folder": "サウンドのフォルダー",
-  "soundboard.folder_help": "空欄にすると DashHub 専用のフォルダーを使います。[サウンドのフォルダー] ボタンで開き、MP3、WAV、OGG、FLAC、M4A ファイルをドロップしてください。",
+  "soundboard.folder_help": "空欄にすると DodoHub 専用のフォルダーを使います。[サウンドのフォルダー] ボタンで開き、MP3、WAV、OGG、FLAC、M4A ファイルをドロップしてください。",
   "soundboard.the_pcs_microphone": "PC の既定のマイク",
   "soundboard.the_pcs_sound_output": "PC のサウンド出力",
   "soundboard.nowhere_else": "ほかには再生しない",

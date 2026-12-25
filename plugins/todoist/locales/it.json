@@ -77,7 +77,7 @@
   "todoist.status_setup": "Incolla il tuo token API di Todoist per vedere le tue attività.",
   "todoist.status_bad_token": "Questo non sembra un token API di Todoist. Copialo di nuovo da Impostazioni, Integrazioni, Sviluppatore.",
   "todoist.status_refused": "Todoist ha rifiutato il token. Copialo di nuovo da Impostazioni, Integrazioni, Sviluppatore.",
-  "todoist.status_rate_limited": "Todoist ha chiesto a DashHub di rallentare. DashHub riprova tra qualche minuto.",
-  "todoist.status_offline": "Impossibile raggiungere Todoist. Controlla la connessione a internet. DashHub riprova a breve.",
-  "todoist.status_error": "Todoist ha risposto con un errore ({code}). DashHub riprova a breve."
+  "todoist.status_rate_limited": "Todoist ha chiesto a DodoHub di rallentare. DodoHub riprova tra qualche minuto.",
+  "todoist.status_offline": "Impossibile raggiungere Todoist. Controlla la connessione a internet. DodoHub riprova a breve.",
+  "todoist.status_error": "Todoist ha risposto con un errore ({code}). DodoHub riprova a breve."
 }

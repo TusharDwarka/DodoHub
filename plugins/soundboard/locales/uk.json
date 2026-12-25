@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "Також відтворювати на",
   "soundboard.also_play_on_help": "Другий вихід, на якому теж відтворюється кожен звук. За замовчуванням — аудіовихід ПК (ваша гарнітура), тож ви чуєте те саме, що й інші.",
   "soundboard.folder": "Папка звуків",
-  "soundboard.folder_help": "Залиште порожнім, щоб використати власну папку DashHub. Кнопка «Папка звуків» відкриває її — перетягніть туди свої файли: MP3, WAV, OGG, FLAC, M4A.",
+  "soundboard.folder_help": "Залиште порожнім, щоб використати власну папку DodoHub. Кнопка «Папка звуків» відкриває її — перетягніть туди свої файли: MP3, WAV, OGG, FLAC, M4A.",
   "soundboard.the_pcs_microphone": "Стандартний мікрофон ПК",
   "soundboard.the_pcs_sound_output": "Аудіовихід ПК",
   "soundboard.nowhere_else": "Більше ніде",

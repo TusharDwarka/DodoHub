@@ -5,7 +5,7 @@
   "obs.address_help": "127.0.0.1 når OBS kjører på denne PCen.",
   "obs.port": "Port",
   "obs.password": "Passord",
-  "obs.password_help": "I OBS: Verktøy, WebSocket-serverinnstillinger, Vis tilkoblingsinfo. La den stå tom når OBS kjører på denne PCen: DashHub leser deretter passordet OBS lagret.",
+  "obs.password_help": "I OBS: Verktøy, WebSocket-serverinnstillinger, Vis tilkoblingsinfo. La den stå tom når OBS kjører på denne PCen: DodoHub leser deretter passordet OBS lagret.",
   "obs.scenes": "OBS-scener",
   "obs.current_scene": "Gjeldende scene",
   "obs.scene": "Scene",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "OBS avsluttet det uten en stoppforespørsel. Sjekk tilkoblingen.",
   "obs.password_refused": "OBS nektet passordet",
   "obs.check_the_password": "Sjekk det i Extensions, OBS Studio.",
-  "obs.setup_help": "I OBS åpner du Verktøy, WebSocket-serverinnstillinger og merker av for Aktiver WebSocket-server. Når OBS kjører på denne PC-en, leser DashHub passordet av seg selv."
+  "obs.setup_help": "I OBS åpner du Verktøy, WebSocket-serverinnstillinger og merker av for Aktiver WebSocket-server. Når OBS kjører på denne PC-en, leser DodoHub passordet av seg selv."
 }

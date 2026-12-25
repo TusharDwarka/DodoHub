@@ -128,7 +128,7 @@ if sys.platform in ("win32", "darwin"):
     engine = Path(shutil.copy2(clip / "target" / "release" / name, CONF["workpath"]))
     if sys.platform == "win32":
         from PyInstaller.utils.win32.versioninfo import write_version_info_to_executable
-        write_version_info_to_executable(str(engine), version_info("DashHub clip recorder", name))
+        write_version_info_to_executable(str(engine), version_info("DodoHub clip recorder", name))
     binaries.append((str(engine), "plugins/clips/native"))
 
 trust_config = Path(CONF["workpath"]) / "vision-release.json"
@@ -137,7 +137,7 @@ ocr_public_key = os.environ.get("DASHHUB_OCR_PUBLIC_KEY", "").strip()
 if ocr_public_key and len(base64.b64decode(ocr_public_key, validate=True)) != 32:
     raise SystemExit("DASHHUB_OCR_PUBLIC_KEY must contain a raw 32-byte Ed25519 key in base64")
 trust_config.write_text(json.dumps({
-    "repo": os.environ.get("DASHHUB_RELEASES_REPO") or "alexistb2904/DashHub",
+    "repo": os.environ.get("DASHHUB_RELEASES_REPO") or "TusharDwarka/DodoHub",
     "app_version": release_conf["version"],
     "public_key": ocr_public_key,
 }), encoding="utf-8")
@@ -167,7 +167,7 @@ for entry, *_ in [*a.datas, *a.binaries, *a.pure]:
             or "opencv" in normalized or "onnxruntime" in normalized
             or "external-plugins/" in normalized or "dashhub-ocr" in normalized):
         raise SystemExit(f"Base server unexpectedly contains an OCR pack component: {entry}")
-version = version_info("DashHub server", "dashhub-server.exe") if sys.platform == "win32" else None
+version = version_info("DodoHub server", "dashhub-server.exe") if sys.platform == "win32" else None
 
 # A running server never reads its docstrings, and they took 1.6 MB of its memory. Its asserts stay: dateutil needs them to refuse a time zone.
 CONF["code_cache"][id(a.pure)] = {name: without_docstrings(path) for name, path, _ in a.pure if path and path.endswith(".py")}

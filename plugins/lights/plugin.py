@@ -424,7 +424,7 @@ class OpenRGB:
         try:
             if not self.stream:
                 self.stream = await asyncio.wait_for(asyncio.open_connection(host, port), 3)
-                self.stream[1].write(struct.pack("<4sIII", b"ORGB", 0, self.NAME, 8) + b"DashHub\0")
+                self.stream[1].write(struct.pack("<4sIII", b"ORGB", 0, self.NAME, 8) + b"DodoHub\0")
             reader, writer = self.stream
             writer.write(struct.pack("<4sIII", b"ORGB", index, kind, len(data)) + data)
             await writer.drain()

@@ -2,7 +2,7 @@
   "gameservers.name": "Oyun sunucuları",
   "gameservers.description": "Minecraft ve Steam sunucularında kimin oynadığını, haritayı ve pingi gösterir.",
   "gameservers.servers": "İzlenecek sunucular",
-  "gameservers.servers_help": "Her satıra bir tane: bir adres ya da \"Ad | adres\". Varsayılan Minecraft Java'dır. Steam sunucusu (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) için sona \"| source\" ekleyin ve sorgu bağlantı noktasını yazın. Bağlantı noktası olağan değilse (Minecraft için 25565, Steam için 27015) belirtin, çünkü SRV kayıtları izlenmez. DashHub her sunucuyu bu bilgisayardan sorgular ve başka bir şey göndermez.",
+  "gameservers.servers_help": "Her satıra bir tane: bir adres ya da \"Ad | adres\". Varsayılan Minecraft Java'dır. Steam sunucusu (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) için sona \"| source\" ekleyin ve sorgu bağlantı noktasını yazın. Bağlantı noktası olağan değilse (Minecraft için 25565, Steam için 27015) belirtin, çünkü SRV kayıtları izlenmez. DodoHub her sunucuyu bu bilgisayardan sorgular ve başka bir şey göndermez.",
   "gameservers.status": "Oyun sunucusu durumu",
   "gameservers.server": "Sunucu",
   "gameservers.every_server": "Tüm sunucular",

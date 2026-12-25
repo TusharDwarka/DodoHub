@@ -2,7 +2,7 @@
   "presentation.name": "Presentasjonsfjernkontroll",
   "presentation.description": "Neste og forrige lysbilde, svart skjerm og foredragstimer for PowerPoint, Keynote, Google Presentasjoner og PDF-er. Med PowerPoint på Windows eller Mac, og med Keynote, viser den også lysbildenummeret og foredragsnotatene.",
   "presentation.app": "Presentasjonsapp",
-  "presentation.app_help": "Tastene som sendes, avhenger av dette. Lysbildefremvisningen må være vinduet foran. Lysbildenumre og notater kommer fra PowerPoint og Keynote, og på Mac spør macOS én gang om DashHub kan lese dem.",
+  "presentation.app_help": "Tastene som sendes, avhenger av dette. Lysbildefremvisningen må være vinduet foran. Lysbildenumre og notater kommer fra PowerPoint og Keynote, og på Mac spør macOS én gang om DodoHub kan lese dem.",
   "presentation.powerpoint": "PowerPoint",
   "presentation.keynote": "Keynote",
   "presentation.google_slides": "Google Slides",

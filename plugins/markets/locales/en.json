@@ -9,7 +9,7 @@
   "markets.assets": "Assets to follow",
   "markets.assets_help": "Type a crypto name, or a stock once a Twelve Data key is set. Crypto prices come from CoinGecko: the assets you pick are sent to it, never anything else.",
   "markets.crypto_prices": "Crypto prices",
-  "markets.slow_down": "The price service asked DashHub to slow down. Prices come back in a few minutes.",
+  "markets.slow_down": "The price service asked DodoHub to slow down. Prices come back in a few minutes.",
   "markets.key_refused": "Twelve Data refused the API key. Check it in the extension settings.",
   "markets.unreachable": "{name} isn't answering. Prices come back as soon as it does.",
   "markets.crypto": "Crypto",

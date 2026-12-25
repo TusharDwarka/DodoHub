@@ -29,7 +29,7 @@ KINDS = ["follow", "subscription", "gift", "bits", "tip", "raid", "host", "super
 SAMPLES = {
     "follow": ("follow", "twitch_account", {}),
     "subscription": ("subscription", "twitch_account", {"months": 3}),
-    "gift": ("subscription", "twitch_account", {"gifter": "DashHub", "name": "Sam"}),
+    "gift": ("subscription", "twitch_account", {"gifter": "DodoHub", "name": "Sam"}),
     "bits": ("bits", "twitch_account", {"amount": "100"}),
     "tip": ("donation", "", {"formatted_amount": "$5.00"}),
     "raid": ("raid", "twitch_account", {"raiders": 42}),
@@ -794,4 +794,4 @@ class Streamlabs(Plugin):
     def test_event(self, kind="follow"):
         kind, where, extra = SAMPLES.get(kind, SAMPLES["follow"])
         text = self.t("streamlabs.this_is_a_test")
-        self._alert({"type": kind, "for": where, "message": [{"name": "DashHub", "message": text, "comment": text, **extra}]})
+        self._alert({"type": kind, "for": where, "message": [{"name": "DodoHub", "message": text, "comment": text, **extra}]})

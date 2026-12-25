@@ -4,7 +4,7 @@
   "uptimekuma.address": "Adresse d'Uptime Kuma",
   "uptimekuma.address_help": "L'adresse que tu ouvres pour aller sur Uptime Kuma, comme http://192.168.1.10:3001.",
   "uptimekuma.slug": "Page de statut",
-  "uptimekuma.slug_help": "Dans Uptime Kuma, ouvre Status Pages et crée une page avec les sondes à afficher. Saisis la fin de son adresse, par exemple home pour http://192.168.1.10:3001/status/home. DashHub ne lit que cette page publique.",
+  "uptimekuma.slug_help": "Dans Uptime Kuma, ouvre Status Pages et crée une page avec les sondes à afficher. Saisis la fin de son adresse, par exemple home pour http://192.168.1.10:3001/status/home. DodoHub ne lit que cette page publique.",
   "uptimekuma.monitors": "Sondes Uptime Kuma",
   "uptimekuma.only_down": "Seulement les sondes à vérifier",
   "uptimekuma.up_now": "Sondes en ligne",

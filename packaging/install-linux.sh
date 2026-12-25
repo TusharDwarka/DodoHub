@@ -1,8 +1,8 @@
 #!/bin/sh
-# Installs DashHub, built from this repository, into ~/.local for the current user, without root.
+# Installs DodoHub, built from this repository, into ~/.local for the current user, without root.
 # Requires: python packaging/build.py, then cargo tauri build (or --bundles deb) in desktop/src-tauri.
 # --udev also installs the udev rule (SteelSeries headsets over hidraw, /dev/uinput), with sudo.
-# --uninstall removes the app (settings stay in ~/.local/share/com.dashhub.desktop).
+# --uninstall removes the app (settings stay in ~/.local/share/com.dodohub.desktop).
 set -eu
 
 repo=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -13,7 +13,7 @@ rules="$repo/packaging/linux/70-dashhub.rules"
 
 stop_running() {
     if pgrep -x dashhub >/dev/null 2>&1; then
-        echo "Stopping the running DashHub"
+        echo "Stopping the running DodoHub"
         pkill -x dashhub || true
         sleep 2
         pkill -x dashhub-server || true
@@ -22,10 +22,10 @@ stop_running() {
 
 if [ "${1:-}" = "--uninstall" ]; then
     stop_running
-    rm -rf "$prefix/lib/DashHub" "$prefix/bin/dashhub" "$prefix/share/applications/dashhub.desktop" \
+    rm -rf "$prefix/lib/DodoHub" "$prefix/bin/dashhub" "$prefix/share/applications/dashhub.desktop" \
         "$prefix/share/icons/hicolor/128x128/apps/dashhub.png" "$prefix/share/icons/hicolor/scalable/apps/dashhub.svg" \
-        "$HOME/.config/autostart/DashHub.desktop"
-    echo "DashHub removed."
+        "$HOME/.config/autostart/DodoHub.desktop"
+    echo "DodoHub removed."
     exit 0
 fi
 
@@ -33,17 +33,17 @@ fi
 [ -x "$server/dashhub-server" ] || { echo "Missing $server: run python packaging/build.py." >&2; exit 1; }
 
 stop_running
-mkdir -p "$prefix/bin" "$prefix/lib/DashHub" "$prefix/share/applications" "$prefix/share/icons/hicolor/128x128/apps" \
+mkdir -p "$prefix/bin" "$prefix/lib/DodoHub" "$prefix/share/applications" "$prefix/share/icons/hicolor/128x128/apps" \
     "$prefix/share/icons/hicolor/scalable/apps"
-rm -rf "$prefix/lib/DashHub/server"
-cp -a "$server" "$prefix/lib/DashHub/server"
+rm -rf "$prefix/lib/DodoHub/server"
+cp -a "$server" "$prefix/lib/DodoHub/server"
 install -m 755 "$binary" "$prefix/bin/dashhub"
 install -m 644 "$repo/desktop/src-tauri/icons/128x128.png" "$prefix/share/icons/hicolor/128x128/apps/dashhub.png"
 install -m 644 "$repo/docs/media/logo.svg" "$prefix/share/icons/hicolor/scalable/apps/dashhub.svg"
 cat > "$prefix/share/applications/dashhub.desktop" <<EOF
 [Desktop Entry]
 Type=Application
-Name=DashHub
+Name=DodoHub
 Comment=A touch control deck for your PC, on a Nest Hub or in any browser
 Comment[fr]=Un Stream Deck tactile pour le PC, sur un Nest Hub ou dans un navigateur
 Exec=$prefix/bin/dashhub
@@ -62,5 +62,5 @@ if [ "${1:-}" = "--udev" ]; then
     echo "udev rule installed."
 fi
 
-echo "DashHub installed in $prefix. Start it from the application menu, or with: $prefix/bin/dashhub"
+echo "DodoHub installed in $prefix. Start it from the application menu, or with: $prefix/bin/dashhub"
 case ":$PATH:" in *":$prefix/bin:"*) ;; *) echo "Note: $prefix/bin is not in your PATH." ;; esac

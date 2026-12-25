@@ -287,7 +287,7 @@ async def test_desktop_mode():
         assert [(d["name"], d["type"], d["volume_ok"]) for d in devices] == [("PC", "computer", True), ("Nest", "castaudio", False)]
 
         plugin.seen, plugin.due = float("-inf"), 0
-        assert (await plugin.poll())["connected"], "DashHub looks once when it starts, so widgets get a state"
+        assert (await plugin.poll())["connected"], "DodoHub looks once when it starts, so widgets get a state"
         plugin.due = 0
         assert not plugin.wanted() and await plugin.poll() is None, "after the first look, no widget in view means no question"
         plugin.glance = 0

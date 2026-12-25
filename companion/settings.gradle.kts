@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "DashHubCompanion"
+rootProject.name = "DodoHubCompanion"
 include(":app")

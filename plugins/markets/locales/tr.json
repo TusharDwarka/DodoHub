@@ -9,7 +9,7 @@
   "markets.assets": "Takip edilecek varlıklar",
   "markets.assets_help": "Bir kripto adı yaz, Twelve Data anahtarı eklediysen bir hisse adı da yazabilirsin. Kripto fiyatları CoinGecko'dan gelir, ona yalnızca seçtiğin varlıklar gönderilir.",
   "markets.crypto_prices": "Kripto fiyatları",
-  "markets.slow_down": "Fiyat servisi DashHub'dan yavaşlamasını istedi. Fiyatlar birkaç dakika içinde geri gelir.",
+  "markets.slow_down": "Fiyat servisi DodoHub'dan yavaşlamasını istedi. Fiyatlar birkaç dakika içinde geri gelir.",
   "markets.key_refused": "Twelve Data API anahtarını reddetti. Eklenti ayarlarından kontrol et.",
   "markets.unreachable": "{name} yanıt vermiyor. Yanıt verir vermez fiyatlar geri gelir.",
   "markets.crypto": "Kripto",

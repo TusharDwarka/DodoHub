@@ -1,6 +1,6 @@
 {
   "meetings.name": "Görüntülü aramalar",
-  "meetings.description": "Microsoft Teams, Zoom ve Google Meet'te sessize alma, kamera, el kaldırma ve ayrılma. DashHub her uygulamanın klavye kısayolunu kendi penceresine gönderir ve mikrofonu ile kamerayı kullanan uygulamalardan aramayı anlar.",
+  "meetings.description": "Microsoft Teams, Zoom ve Google Meet'te sessize alma, kamera, el kaldırma ve ayrılma. DodoHub her uygulamanın klavye kısayolunu kendi penceresine gönderir ve mikrofonu ile kamerayı kullanan uygulamalardan aramayı anlar.",
   "meetings.app": "Uygulama",
   "meetings.the_current_call": "Geçerli arama",
   "meetings.teams": "Microsoft Teams",

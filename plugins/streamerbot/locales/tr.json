@@ -7,7 +7,7 @@
   "streamerbot.password": "Parola",
   "streamerbot.password_help": "Yalnızca Streamer.bot'un WebSocket sunucusunda kimlik doğrulamayı açtıysan.",
   "streamerbot.events_to_follow": "İzlenecek olaylar",
-  "streamerbot.events_to_follow_help": "Hiçbiri seçilmezse DashHub olağan uyarıları izler: takipler, abonelikler, hediyeler, bağışlar, baskınlar ve siparişler. DashHub'ın kendi Twitch ve YouTube eklentileri açıkken Twitch ve YouTube olayları dışarıda bırakılır; böylece hiçbir şey iki kez gösterilmez.",
+  "streamerbot.events_to_follow_help": "Hiçbiri seçilmezse DodoHub olağan uyarıları izler: takipler, abonelikler, hediyeler, bağışlar, baskınlar ve siparişler. DodoHub'ın kendi Twitch ve YouTube eklentileri açıkken Twitch ve YouTube olayları dışarıda bırakılır; böylece hiçbir şey iki kez gösterilmez.",
   "streamerbot.show_events_as_banners": "Olayları afiş olarak göster",
   "streamerbot.show_events_as_banners_help": "Her olay yine de geçmişe kaydedilir.",
   "streamerbot.event_history": "Streamer.bot olayları",

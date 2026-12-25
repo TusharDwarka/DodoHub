@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { asLook, contrast, customSheet, lightAt, lookSheet, mix, pickAccent, plainColor, readLook } from "../src/core/theme.ts";
+import { asLook, contrast, customSheet, isGlass, lightAt, lookSheet, mix, pickAccent, plainColor, readLook, textContrast } from "../src/core/theme.ts";
 
 const at = (h, m = 0) => new Date(2026, 11, 6, h, m);
 assert.equal(lightAt(undefined, at(12)), false);
@@ -124,6 +124,24 @@ for (const raw of builtin) {
 	const editor = lookSheet(look, true);
 	assert.ok(editor.includes(".deck-tint{--ground:#101010") && !editor.includes(":root,.deck-tint{--ground:#101010"), "the editor keeps its own colours under an unreadable palette");
 	assert.ok(editor.includes(":root[data-light],.deck-tint[data-light]{--ground:#dcd5d1"), "and wears the readable one");
+}
+
+{
+	for (const raw of builtin.filter(isGlass))
+		for (const mode of ["dark", "light"]) {
+			const p = raw[mode];
+			for (const text of [p.text, mix(p.text, p.tile, 0.14)]) {
+				const got = textContrast(raw, mode, { ...p, text });
+				assert.ok(got >= 4.5, `${raw.id} ${mode}: ${text} over the scene ${got.toFixed(2)}`);
+			}
+		}
+	const glass = { ...good, gloss: 4, scene: "lagoon" };
+	assert.deepEqual([asLook(glass).gloss, asLook(glass).scene], [1, "lagoon"]);
+	assert.deepEqual([asLook({ ...glass, gloss: 0 }).gloss, asLook({ ...glass, scene: "constructor" }).scene], [undefined, undefined], "only a scene of ours is drawn");
+	const css = lookSheet(asLook(glass));
+	assert.match(css, /--t-gloss:1/);
+	assert.match(css, /:root\[data-light\],\.deck-tint\[data-light\]\{--t-scene:url\("data:image\/svg\+xml,/, "a scene has a light version even without a light palette");
+	assert.ok(!lookSheet(look).includes("--t-scene") && !isGlass(look), "a theme without glass is left as it was");
 }
 
 for (const color of ["#1c5133", "oklch(0.5 0.1 200)", "rgb(0 0 0 / 0.3)", "var(--accent)", "burlywood", "linear-gradient(160deg, #000, #333)"]) assert.equal(plainColor(color), color);

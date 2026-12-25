@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "Kies of typ het adres van {app}.",
   "torrents.check_the_address": "Controleer het adres. Het ziet eruit als http://192.168.1.20:8080.",
   "torrents.use_https": "Gebruik https://, of een IP-adres in je thuisnetwerk, zodat niemand het wachtwoord onderweg kan lezen.",
-  "torrents.password_refused": "{app} heeft de gebruikersnaam of het wachtwoord geweigerd. DashHub probeert het pas opnieuw als je de instellingen opslaat, want na te veel pogingen kan het geblokkeerd worden.",
+  "torrents.password_refused": "{app} heeft de gebruikersnaam of het wachtwoord geweigerd. DodoHub probeert het pas opnieuw als je de instellingen opslaat, want na te veel pogingen kan het geblokkeerd worden.",
   "torrents.key_refused": "{app} heeft de API-sleutel geweigerd. Maak een nieuwe aan in Tools, Options, WebUI en sla hem hier op. Gebruik vóór versie 5.2 de gebruikersnaam en het wachtwoord.",
   "torrents.needs_a_login": "{app} vraagt om een login. Vul de gebruikersnaam en het wachtwoord in.",
   "torrents.banned": "{app} laat deze computer niet toe na te veel verkeerde wachtwoorden. Wacht een uur of herstart {app}, controleer het wachtwoord en sla dan de instellingen op.",

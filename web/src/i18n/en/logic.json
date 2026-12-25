@@ -35,7 +35,7 @@
 	"logic.keep_your_finger_down_for_the": "Keep your finger down for the time set below, in \"Long press duration\".",
 	"logic.two_quick_taps_when_this_list": "Two quick taps. When this list isn't empty, a single tap waits a quarter of a second to see if a second one comes.",
 	"logic.actions": "Actions",
-	"logic.when_dashhub_starts": "When DashHub starts",
+	"logic.when_dashhub_starts": "When DodoHub starts",
 	"logic.no_automations": "No automations",
 	"logic.automation_on": "Automation on",
 	"logic.condition_to_pick_2": "Condition to pick",

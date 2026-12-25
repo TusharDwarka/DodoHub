@@ -2,7 +2,7 @@
   "hue.name": "Philips Hue",
   "hue.description": "通过你网络中的 Hue Bridge 控制 Philips Hue 灯、房间和场景。",
   "hue.bridge_address": "桥接器地址",
-  "hue.bridge_address_help": "留空的话，DashHub 会自己查找桥接器，方法是向 Philips Hue 的网站查询它的地址。如果找不到，请输入桥接器的 IP 地址，可在 Hue 应用的桥接器设置中查看。",
+  "hue.bridge_address_help": "留空的话，DodoHub 会自己查找桥接器，方法是向 Philips Hue 的网站查询它的地址。如果找不到，请输入桥接器的 IP 地址，可在 Hue 应用的桥接器设置中查看。",
   "hue.connecting": "正在连接 Hue Bridge…",
   "hue.looking": "正在查找 Hue Bridge…",
   "hue.no_bridge_found": "未找到 Hue Bridge。请在设置中输入它的地址。",
@@ -32,6 +32,6 @@
   "hue.pick_a_color": "请选择颜色，或输入颜色代码，例如 #ff8800。",
   "hue.no_colors": "这盏灯只能显示白光。请改为设置白光色温。",
   "hue.no_white_temperature": "这盏灯无法调节白光色温。",
-  "hue.setup_help": "DashHub 会自动在你的网络中找到 Hue Bridge。第一次使用时，在状态行提示后按下 Bridge 上的圆形按钮。",
+  "hue.setup_help": "DodoHub 会自动在你的网络中找到 Hue Bridge。第一次使用时，在状态行提示后按下 Bridge 上的圆形按钮。",
   "hue.detected": "检测到的网桥"
 }

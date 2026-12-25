@@ -24,7 +24,7 @@ def _new_capture():
     if sys.platform == "darwin":
         import Quartz
         if not Quartz.CGPreflightScreenCaptureAccess():
-            raise PermissionError("Grant DashHub Screen Recording in macOS System Settings")
+            raise PermissionError("Grant DodoHub Screen Recording in macOS System Settings")
     import mss
     return mss.MSS()
 

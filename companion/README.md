@@ -1,6 +1,6 @@
-# DashHub Companion
+# DodoHub Companion
 
-Turn an Android 5 (API 21) or newer phone or tablet into a dedicated DashHub screen. The PC runs DashHub and serves the dashboard. The companion controls its own display and can reconnect to the same PC. The PC host works on Windows, Linux and macOS.
+Turn an Android 5 (API 21) or newer phone or tablet into a dedicated DodoHub screen. The PC runs DodoHub and serves the dashboard. The companion controls its own display and can reconnect to the same PC. The PC host works on Windows, Linux and macOS.
 
 ## Build a test APK
 
@@ -12,9 +12,9 @@ Install Android Studio or Android SDK Platform 36 and Build Tools 36.0.0, with a
 
 On Windows use `gradlew.bat`. The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. This is a test build, not a Play Store release.
 
-The release workflow builds `DashHub-Companion.apk` with `:app:assembleRelease` and attaches it to each GitHub release. It is signed when `DASHHUB_ANDROID_KEYSTORE` points to the release keystore (alias `dashhub`) and `DASHHUB_ANDROID_KEYSTORE_PASSWORD` holds its password. Without them Gradle writes an unsigned APK that Android refuses to install. When `versionCode` in `app/build.gradle.kts` is the same as in the previous release's APK, the workflow attaches that APK again instead of rebuilding, so bump `versionCode` (and `versionName`) whenever the app changes.
+The release workflow builds `DodoHub-Companion.apk` with `:app:assembleRelease` and attaches it to each GitHub release. It is signed when `DASHHUB_ANDROID_KEYSTORE` points to the release keystore (alias `dashhub`) and `DASHHUB_ANDROID_KEYSTORE_PASSWORD` holds its password. Without them Gradle writes an unsigned APK that Android refuses to install. When `versionCode` in `app/build.gradle.kts` is the same as in the previous release's APK, the workflow attaches that APK again instead of rebuilding, so bump `versionCode` (and `versionName`) whenever the app changes.
 
-To ship a new APK alone, bump both, then push an annotated tag `android-v<versionName>` (`android-v0.3.7` for example), or create that release on GitHub. The companion release workflow builds the APK, attaches it to that release (with the tag's message as notes when it creates it), and replaces the APK, the `android` entry of `latest.json` and `SHA256SUMS.txt` in the latest DashHub release, which is where the app, the download page and the PC look for it.
+To ship a new APK alone, bump both, then push an annotated tag `android-v<versionName>` (`android-v0.3.7` for example), or create that release on GitHub. The companion release workflow builds the APK, attaches it to that release (with the tag's message as notes when it creates it), and replaces the APK, the `android` entry of `latest.json` and `SHA256SUMS.txt` in the latest DodoHub release, which is where the app, the download page and the PC look for it.
 
 Companion checks GitHub Releases while open. In its app settings, you can also check manually and download a newer APK. The shared `latest.json` describes the APK's own `versionCode`, so a desktop release carrying the same Companion version does not trigger an Android download. Android requires permission to install from Companion and confirmation in the system installer.
 
@@ -22,7 +22,7 @@ Companion checks GitHub Releases while open. In its app settings, you can also c
 
 For normal Wi-Fi, open **Settings → Companion Apps** on the PC and show a QR code. On Android, choose **Scan the code**, grant camera permission, scan and confirm the PC address. The camera is used only on the scan screen. You can paste the same one-use pairing link under **Enter a link or address**, or enter the ordinary dashboard address to use it without native device sync. No Android debugging needed.
 
-For USB or wireless debugging, open **Settings → Companion Apps** on the PC. If the app isn't on the device yet, DashHub offers to download the latest APK from GitHub Releases and install it over ADB. Android requires authorizing the PC, and the app asks again before opening the tunnel. Wireless ADB requires Android 11 or later and is separate from ordinary Wi-Fi. USB resumes in the same process while the tunnel is active. Reopen from the PC after restarting either app or losing the tunnel.
+For USB or wireless debugging, open **Settings → Companion Apps** on the PC. If the app isn't on the device yet, DodoHub offers to download the latest APK from GitHub Releases and install it over ADB. Android requires authorizing the PC, and the app asks again before opening the tunnel. Wireless ADB requires Android 11 or later and is separate from ordinary Wi-Fi. USB resumes in the same process while the tunnel is active. Reopen from the PC after restarting either app or losing the tunnel.
 
 ## Device and display settings
 
@@ -32,7 +32,7 @@ For USB or wireless debugging, open **Settings → Companion Apps** on the PC. I
 - Standby reduces the window’s brightness and displays black or a clock. OLED protection (on by default) shifts the panel and clock without changing Android’s global brightness. Tap to restore. The screen is still on, not locked.
 - **Dashboard size** (80% to 200%) makes the dashboard bigger or smaller on this device only, for a screen whose Android density draws everything small.
 - Immersive mode hides the system bars. Android screen pinning can keep the panel in front, with an Android-controlled exit.
-- **Dedicated tablet** is an optional Home app role approved through Android. Press Home to go back to DashHub, or exit from **Device settings** and choose your old Home app. If the PC is unreachable, use the device settings button on the fallback screen. This is not a managed kiosk, and it does not unlock the phone or force boot launches. In the app list, hold an app to pin it to the top, put it in a folder or rearrange the list.
+- **Dedicated tablet** is an optional Home app role approved through Android. Press Home to go back to DodoHub, or exit from **Device settings** and choose your old Home app. If the PC is unreachable, use the device settings button on the fallback screen. This is not a managed kiosk, and it does not unlock the phone or force boot launches. In the app list, hold an app to pin it to the top, put it in a folder or rearrange the list.
 
 When a paired dashboard is open, it reports battery, charge, network, Internet validation, ringer and media volume, and sends ambient light, proximity and motion for automations (see [docs/ANDROID.md](../docs/ANDROID.md)). Settings changed on the PC reach the phone within a second or two while the app is open. Switching to or from silent needs Do Not Disturb access (called Modes on recent Android). Without it, the app opens that settings page instead. The PC sees the resulting state. The Home app role cannot be set by the PC.
 
@@ -44,10 +44,10 @@ ZXing Core 3.5.3 decodes the QR code. Its Apache 2.0 license and attribution are
 
 The PC shows Android version, API level, Companion version and device uptime for a paired dashboard. The PC can ask a foreground Companion to open its own settings or Android Settings. These shortcuts open a screen only. They do not change Android settings or exit screen pinning.
 
-For a debug build connected to an authorized computer, run `adb logcat -s DashHubCompanion` to see connection transitions. The app does not log addresses, pairing codes, session credentials, media volume or ringer state.
+For a debug build connected to an authorized computer, run `adb logcat -s DodoHubCompanion` to see connection transitions. The app does not log addresses, pairing codes, session credentials, media volume or ringer state.
 
 ## Language and permissions
 
-The app follows the device language, in the same 16 languages as DashHub on the PC. **Settings → App → Language** picks another one (on Android 13 and later, the system per-app language setting works too).
+The app follows the device language, in the same 16 languages as DodoHub on the PC. **Settings → App → Language** picks another one (on Android 13 and later, the system per-app language setting works too).
 
 On first launch the app asks for the camera (to scan the pairing code) and Do Not Disturb access (so the PC can switch the device to silent). Both can be granted later from **Settings → App**. Everything else it uses (network, media volume, vibration on key presses, keeping the screen on, brightness, light, proximity and motion sensors) is granted at install without a prompt.

@@ -1432,7 +1432,7 @@ export function Editor() {
 				</button>
 				<span class="brand">
 					<Logo size={24} />
-					<span>DashHub</span>
+					<span>DodoHub</span>
 				</span>
 				{hosting.value === "server" && (
 					<span class="chip static ed-host">

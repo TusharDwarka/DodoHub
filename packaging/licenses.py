@@ -1,4 +1,4 @@
-"""Collects the licenses of the libraries shipped with DashHub into one folder.
+"""Collects the licenses of the libraries shipped with DodoHub into one folder.
 
 python packaging/licenses.py [folder] [--web web/] [--no-desktop]
 
@@ -130,8 +130,8 @@ def write(target, web, desktop=True):
         groups.append(("clips", "Clip recorder libraries (Rust)", rust_packages(ROOT / "native" / "clip" / "Cargo.toml")))
     shutil.rmtree(target, ignore_errors=True)
     target.mkdir(parents=True)
-    lines = ["# Third-party licenses", "", "DashHub is under the MIT License and includes the libraries below, unmodified, each under its own license.",
-             "The source of DashHub, with what you need to rebuild it with another version of a library, is at https://github.com/alexistb2904/DashHub.", ""]
+    lines = ["# Third-party licenses", "", "DodoHub is under the MIT License and includes the libraries below, unmodified, each under its own license.",
+             "The source of DodoHub, with what you need to rebuild it with another version of a library, is at https://github.com/TusharDwarka/DodoHub.", ""]
     for file, title, packages in groups:
         packages.sort(key=lambda p: (p["name"].lower(), p["version"]))
         fill(packages)

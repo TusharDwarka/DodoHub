@@ -73,7 +73,7 @@ def check_parsers():
 
 def check_config_text():
     text = gs.config_text("cs2", 7777, "secret-token")
-    assert text.startswith('"DashHub"\n{\n\t"uri" "http://127.0.0.1:7777/p/gamestate/gsi"\n')
+    assert text.startswith('"DodoHub"\n{\n\t"uri" "http://127.0.0.1:7777/p/gamestate/gsi"\n')
     assert '\t\t"token" "secret-token"\n' in text and '\t\t"player_state" "1"\n' in text and text.count("{") == text.count("}") == 3
     assert '\t\t"hero" "1"\n' in gs.config_text("dota2", 7777, "t")
 

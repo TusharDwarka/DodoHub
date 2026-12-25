@@ -316,7 +316,7 @@ def main():
                             raise RuntimeError(log.read()) from None
                         time.sleep(.25)
                 else:
-                    raise RuntimeError("DashHub never started")
+                    raise RuntimeError("DodoHub never started")
                 with sync_playwright() as playwright:
                     browser = playwright.chromium.launch(executable_path=args.chromium)
                     try:

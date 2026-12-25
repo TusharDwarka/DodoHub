@@ -4,7 +4,7 @@
   "sonos.description": "Lo que suena en tus altavoces Sonos, con carátulas, el volumen de cada habitación y los grupos, en tu red local.",
   "sonos.setup_help": "Los altavoces de la misma red se encuentran solos. No hace falta iniciar sesión.",
   "sonos.addresses": "Direcciones de los altavoces",
-  "sonos.addresses_help": "Si no aparece ningún altavoz, añade la dirección IP de uno, que aparece en la app Sonos en Ajustes, Sistema, Acerca de mi sistema. DashHub encuentra los demás a partir de él.",
+  "sonos.addresses_help": "Si no aparece ningún altavoz, añade la dirección IP de uno, que aparece en la app Sonos en Ajustes, Sistema, Acerca de mi sistema. DodoHub encuentra los demás a partir de él.",
   "sonos.player": "Reproductor Sonos",
   "sonos.rooms": "Habitaciones Sonos",
   "sonos.rooms_shown": "Habitaciones mostradas",

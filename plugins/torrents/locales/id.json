@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "Pilih atau ketik alamat {app}.",
   "torrents.check_the_address": "Periksa alamatnya. Bentuknya seperti http://192.168.1.20:8080.",
   "torrents.use_https": "Pakai https://, atau alamat IP di jaringan rumah Anda, agar tidak ada yang bisa membaca kata sandi di perjalanan.",
-  "torrents.password_refused": "{app} menolak nama pengguna atau kata sandi. DashHub tidak akan mencoba lagi sampai Anda menyimpan pengaturan, karena terlalu banyak percobaan bisa membuatnya diblokir.",
+  "torrents.password_refused": "{app} menolak nama pengguna atau kata sandi. DodoHub tidak akan mencoba lagi sampai Anda menyimpan pengaturan, karena terlalu banyak percobaan bisa membuatnya diblokir.",
   "torrents.key_refused": "{app} menolak kunci API. Buat kunci baru di Tools, Options, WebUI, lalu simpan di sini. Untuk versi sebelum 5.2, pakai nama pengguna dan kata sandi.",
   "torrents.needs_a_login": "{app} meminta login. Masukkan nama pengguna dan kata sandi.",
   "torrents.banned": "{app} memblokir komputer ini setelah terlalu banyak kata sandi yang salah. Tunggu satu jam atau mulai ulang {app}, periksa kata sandinya, lalu simpan pengaturan.",

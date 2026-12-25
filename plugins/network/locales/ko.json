@@ -9,7 +9,7 @@
   "network.down_after": "다운으로 간주하기까지 실패 횟수",
   "network.up_after": "다시 정상으로 간주하기까지 성공 횟수",
   "network.devices": "깨울 기기",
-  "network.devices_help": "한 줄에 하나씩: 공백 없는 이름과 기기의 MAC 주소를 입력하세요. 예: NAS AA:BB:CC:DD:EE:FF. 기기가 켜졌는지도 보려면 일반적인 켜기 설정과 기기의 IP 주소를 추가하세요: NAS AA:BB:CC:DD:EE:FF 192.168.1.255 9 192.168.1.20 (192.168.1.255에서는 기기 주소의 앞 세 숫자를 그대로 쓰세요). DashHub는 자신이 실행 중인 PC를 깨울 수 없어요. DashHub도 함께 절전되기 때문이에요. 그 PC를 깨우려면 항상 켜져 있는 기기를 쓰세요. 공유기, NAS, Raspberry Pi, 휴대폰 앱 등이 있어요.",
+  "network.devices_help": "한 줄에 하나씩: 공백 없는 이름과 기기의 MAC 주소를 입력하세요. 예: NAS AA:BB:CC:DD:EE:FF. 기기가 켜졌는지도 보려면 일반적인 켜기 설정과 기기의 IP 주소를 추가하세요: NAS AA:BB:CC:DD:EE:FF 192.168.1.255 9 192.168.1.20 (192.168.1.255에서는 기기 주소의 앞 세 숫자를 그대로 쓰세요). DodoHub는 자신이 실행 중인 PC를 깨울 수 없어요. DodoHub도 함께 절전되기 때문이에요. 그 PC를 깨우려면 항상 켜져 있는 기기를 쓰세요. 공유기, NAS, Raspberry Pi, 휴대폰 앱 등이 있어요.",
   "network.monitor": "네트워크 모니터",
   "network.bad_target": "\"{line}\"은(는) IP 주소, 호스트 이름 또는 https:// 주소가 아니에요.",
   "network.bad_device": "\"{line}\"을(를) 읽을 수 없어요. 이름, MAC 주소를 쓰고 원하면 브로드캐스트 주소, 포트, ping 주소를 쓰세요.",

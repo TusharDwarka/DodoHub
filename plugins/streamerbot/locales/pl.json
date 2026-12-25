@@ -7,7 +7,7 @@
   "streamerbot.password": "Hasło",
   "streamerbot.password_help": "Tylko jeśli włączono uwierzytelnianie w serwerze WebSocket Streamer.bot.",
   "streamerbot.events_to_follow": "Śledzone zdarzenia",
-  "streamerbot.events_to_follow_help": "Jeśli nic nie wybierzesz, DashHub śledzi typowe alerty: obserwacje, suby, prezenty, napiwki, rajdy i zamówienia. Te z Twitcha i YouTube są pomijane, gdy włączone są własne rozszerzenia Twitch i YouTube w DashHub, aby nic nie pojawiało się dwa razy.",
+  "streamerbot.events_to_follow_help": "Jeśli nic nie wybierzesz, DodoHub śledzi typowe alerty: obserwacje, suby, prezenty, napiwki, rajdy i zamówienia. Te z Twitcha i YouTube są pomijane, gdy włączone są własne rozszerzenia Twitch i YouTube w DodoHub, aby nic nie pojawiało się dwa razy.",
   "streamerbot.show_events_as_banners": "Pokazuj zdarzenia jako banery",
   "streamerbot.show_events_as_banners_help": "Każde zdarzenie i tak trafia do historii.",
   "streamerbot.event_history": "Zdarzenia Streamer.bot",

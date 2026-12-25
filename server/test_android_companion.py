@@ -19,7 +19,7 @@ async def test_http():
         calls.append(args)
         if args[0] == "devices":
             return "List of devices attached\nABC123 device model:Pixel_7\n"
-        return "package:com.dashhub.companion\n" if "pm" in args else "Status: ok"
+        return "package:com.dodohub.companion\n" if "pm" in args else "Status: ok"
 
     async def role(req):
         return web.json_response({"role": req["role"], "see": req["see"], "commands": req["commands"]})
@@ -83,7 +83,7 @@ async def test_http():
             assert "_android_usb" not in settings
             commands = [cmd[2:] for cmd in calls if cmd[0] == "-s" and "pm" not in cmd]
             assert commands[0][:2] == ("reverse", "--no-rebind")
-            assert commands[1][:6] == ("shell", "am", "start", "-W", "-n", "com.dashhub.companion/.MainActivity")
+            assert commands[1][:6] == ("shell", "am", "start", "-W", "-n", "com.dodohub.companion/.MainActivity")
             assert any(cmd[2:4] == ("reverse", "--remove") for cmd in calls)
     finally:
         await bridge.stop(settings)
@@ -94,15 +94,15 @@ async def test_install():
     apk = b"PK" + b"x" * 300_000
 
     async def release(_):
-        return web.json_response({"assets": [{"name": "notes.txt"}, {"name": "DashHub-Companion.apk", "size": len(apk),
-                                              "browser_download_url": f"{base}/download/DashHub-Companion.apk"}]})
+        return web.json_response({"assets": [{"name": "notes.txt"}, {"name": "DodoHub-Companion.apk", "size": len(apk),
+                                              "browser_download_url": f"{base}/download/DodoHub-Companion.apk"}]})
 
     async def download(_):
         return web.Response(body=apk)
 
     app = web.Application()
     app.router.add_get("/release", release)
-    app.router.add_get("/download/DashHub-Companion.apk", download)
+    app.router.add_get("/download/DodoHub-Companion.apk", download)
     runner = web.AppRunner(app, access_log=None)
     await runner.setup()
     site = web.TCPSite(runner, "127.0.0.1", 0)
@@ -130,7 +130,7 @@ async def test_install():
         with patch.object(bridge, "adb", adb), patch("dashhub.android.RELEASE", base + "/release"):
             bridge.begin_install("ABC123")
             await asyncio.wait_for(bridge.installer, 10)
-            assert bridge.install["error"] == "download", "an APK outside the DashHub releases is never fetched"
+            assert bridge.install["error"] == "download", "an APK outside the DodoHub releases is never fetched"
     finally:
         await runner.cleanup()
 
@@ -160,8 +160,8 @@ async def test_usb_wake():
         if args[0] == "devices":
             return f"List of devices attached\n{other} device model:Phone\n{tablet} device model:Tab\n"
         if "pm" in args:
-            return "package:com.dashhub.companion\n"
-        if "com.dashhub.companion/.UsbWake" in args and not alias["ok"]:
+            return "package:com.dodohub.companion\n"
+        if "com.dodohub.companion/.UsbWake" in args and not alias["ok"]:
             raise AdbError("command")
         return "Starting: Intent"
 
@@ -177,7 +177,7 @@ async def test_usb_wake():
             assert all(c[1] == tablet for c in calls if c[0] == "-s" and "pm" not in c)
             assert sent[0][:2] == ("reverse", "--no-rebind")
             assert sent[1] == ("shell", "input", "keyevent", "KEYCODE_WAKEUP")
-            assert sent[2][:5] == ("shell", "am", "start", "-n", "com.dashhub.companion/.UsbWake")
+            assert sent[2][:5] == ("shell", "am", "start", "-n", "com.dodohub.companion/.UsbWake")
             assert "profile=desk" in " ".join(sent[2])
             assert not any("dismiss-keyguard" in " ".join(c) or "unlock" in " ".join(c) for c in calls)
             assert service.tickets[bridge.screen]["profile"] == "desk"
@@ -186,7 +186,7 @@ async def test_usb_wake():
             alias["ok"] = False
             await bridge.wake_usb(settings, service, tries=1)
             sent = [c[2:] for c in calls if c[0] == "-s" and "pm" not in c]
-            assert sent[-1][:6] == ("shell", "am", "start", "-W", "-n", "com.dashhub.companion/.MainActivity"), \
+            assert sent[-1][:6] == ("shell", "am", "start", "-W", "-n", "com.dodohub.companion/.MainActivity"), \
                 "an older Companion still opens behind its prompt"
     finally:
         await bridge.stop(settings)

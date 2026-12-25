@@ -1702,7 +1702,7 @@ export function Setup() {
 			<nav class="su-rail" aria-label={t("setup.steps")}>
 				<div class="su-brand">
 					<Logo size={30} intro />
-					DashHub
+					DodoHub
 				</div>
 				<ol ref={rail}>
 					{visibleSteps.map((s, n) => {

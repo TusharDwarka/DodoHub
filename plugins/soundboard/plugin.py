@@ -15,7 +15,7 @@ TYPES = {".mp3", ".wav", ".ogg", ".flac", ".m4a", ".aac", ".wma", ".opus"}
 OUTPUTS = "/p/soundboard/outputs?first="
 LOCAL = {"127.0.0.1", "::1"}
 SITE = "https://www.myinstants.com"
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DashHub soundboard)"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DodoHub soundboard)"}
 MAX_SIZE = 10 * 1024 * 1024
 SOUND_PATH = re.compile(r"/media/sounds/[\w.\-]+\.(?:mp3|wav|ogg)")
 RESULT = re.compile(r"""onclick="play\('(/media/sounds/[\w.\-]+\.(?:mp3|wav|ogg))'[^>]*>.*?class="instant-link[^>]*>([^<]+)</a>""", re.S)

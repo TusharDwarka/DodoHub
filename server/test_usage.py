@@ -113,9 +113,9 @@ assert watcher.everything
 API = "const { html, state, run, registerWidget } = window.DashHub;\n"
 ALONE = ["", "const s = state.value.custom;", "state.value?.custom_live", 'state.value["custom"]', "state.peek().custom ?? {}", "row.state === 'on'",
          "// state.value of system, in a comment\n", "({ state: 1 })", 'run(w, "custom.go")', "window.DashHub.numpad({})", 'load("system_font.css")',
-         "// DashHub's own number pad"]
+         "// DodoHub's own number pad"]
 OTHERS = ["state.value.system.cpu", "const { system } = state.value;", "state.value[id]", "const all = state.value;", "lookup(state.value, path)",
-          "state.peek()", "{ ...state.value }", 'text("{media.title}")', "const D = window.DashHub;", "const D = window['DashHub'];", "window.DashHub.state.value.system",
+          "state.peek()", "{ ...state.value }", 'text("{media.title}")', "const D = window.DashHub;", "const D = window['DodoHub'];", "window.DashHub.state.value.system",
           "const { widgetFor } = window.DashHub;", "const { state: s } = window.DashHub;", "const { live } = window.DashHub;", "window.DashHub.live.value.system", "const { live: state } = window.DashHub; state.value.system", "const { ...api } = window.DashHub;",
           'new EventSource("/api/events")', "effect(() => draw(state))"]
 SERVER_ALONE = ["", 'self.host.state["custom"]', 'self.host.state.get("custom_feed")', 'self.host.state.get(f"{self.id}_feed")', "self.host.http",

@@ -4,7 +4,7 @@
   "jellyfin.address": "Server address",
   "jellyfin.address_help": "The address you open Jellyfin at in a browser, like http://192.168.1.10:8096 or https://jellyfin.example.com. For a server outside your home, use an address that starts with https, so the key can't be read on the way.",
   "jellyfin.api_key": "API key",
-  "jellyfin.api_key_help": "In Jellyfin, open Dashboard, API Keys, and add a key named DashHub. Anyone who has it can control the whole server, so keep it like a password. It stays on this PC and only goes to your server.",
+  "jellyfin.api_key_help": "In Jellyfin, open Dashboard, API Keys, and add a key named DodoHub. Anyone who has it can control the whole server, so keep it like a password. It stays on this PC and only goes to your server.",
   "jellyfin.user": "User",
   "jellyfin.user_help": "Whose Continue watching and Latest additions to show. Save the address and the key first to pick from the list, or type a name.",
   "jellyfin.banner_when_playback_starts": "Banner when someone starts watching",

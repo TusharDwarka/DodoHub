@@ -145,7 +145,7 @@ class Streamerbot(Plugin):
         chosen = {str(e.get("value") if isinstance(e, dict) else e) for e in self.config.get("events") or []}
         out = {}
         for source, kinds in self.available.items():
-            # DashHub's own Twitch and YouTube extensions already show these alerts: no second banner unless asked for.
+            # DodoHub's own Twitch and YouTube extensions already show these alerts: no second banner unless asked for.
             own = self.host.plugins.get(OWN.get(source))
             picked = [k for k in kinds if (f"{source}.{k}" in chosen if chosen else k in ALERTS and not (own and self.host.enabled(own)))]
             if picked:

@@ -53,7 +53,7 @@
   "torrents.enter_the_address": "Velg eller skriv adressen til {app}.",
   "torrents.check_the_address": "Sjekk adressen. Den ligner på http://192.168.1.20:8080.",
   "torrents.use_https": "Bruk https://, eller en IP-adresse på hjemmenettet ditt, så ingen kan lese passordet underveis.",
-  "torrents.password_refused": "{app} avviste brukernavnet eller passordet. DashHub prøver ikke igjen før du lagrer innstillingene, fordi for mange forsøk kan få den utestengt.",
+  "torrents.password_refused": "{app} avviste brukernavnet eller passordet. DodoHub prøver ikke igjen før du lagrer innstillingene, fordi for mange forsøk kan få den utestengt.",
   "torrents.key_refused": "{app} avviste API-nøkkelen. Lag en ny i Tools, Options, WebUI, og lagre den her. Før versjon 5.2 bruker du brukernavn og passord.",
   "torrents.needs_a_login": "{app} krever pålogging. Skriv inn brukernavn og passord.",
   "torrents.banned": "{app} stenger denne datamaskinen ute etter for mange feil passord. Vent en time eller start {app} på nytt, sjekk passordet, og lagre innstillingene.",

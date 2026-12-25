@@ -299,8 +299,8 @@ def audio_defaults():
 
 
 def _close(name):
-    if not name or name in ("com.dashhub.desktop", "dashhub", "dashhub-server"):
-        raise ValueError("Select an application other than DashHub")
+    if not name or name in ("com.dodohub.desktop", "dashhub", "dashhub-server"):
+        raise ValueError("Select an application other than DodoHub")
     with objc.autorelease_pool():
         for app in NSWorkspace.sharedWorkspace().runningApplications():
             bundle = str(app.bundleIdentifier() or "").lower()

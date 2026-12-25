@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "同时播放到",
   "soundboard.also_play_on_help": "同时播放所有声音的第二个输出。默认是电脑的声音输出（你的耳机），这样你能听到别人听到的内容。",
   "soundboard.folder": "声音文件夹",
-  "soundboard.folder_help": "留空则使用 DashHub 自己的文件夹。“声音文件夹”按键会打开它，将文件放进去即可：MP3、WAV、OGG、FLAC、M4A。",
+  "soundboard.folder_help": "留空则使用 DodoHub 自己的文件夹。“声音文件夹”按键会打开它，将文件放进去即可：MP3、WAV、OGG、FLAC、M4A。",
   "soundboard.the_pcs_microphone": "电脑的默认麦克风",
   "soundboard.the_pcs_sound_output": "电脑的声音输出",
   "soundboard.nowhere_else": "不额外播放",

@@ -8,7 +8,7 @@
   "docker.running": "Kjører",
   "docker.restart_a_container": "Start en container på nytt",
   "docker.check_the_host": "Sjekk Docker-verten: den begynner med unix://, npipe://, tcp://, http:// eller https://.",
-  "docker.cant_open_the_socket": "DashHub har ikke lov til å åpne Docker-socketen. Legg brukeren til i gruppen docker, eller bruk en socket-proxy.",
+  "docker.cant_open_the_socket": "DodoHub har ikke lov til å åpne Docker-socketen. Legg brukeren til i gruppen docker, eller bruk en socket-proxy.",
   "docker.not_docker": "Denne adressen svarer ikke som Docker. Sjekk Docker-verten.",
   "docker.server_error": "Docker fikk en feil. Prøv igjen om litt.",
   "docker.isnt_answering": "Docker svarer ikke. Sjekk at det kjører og at Docker-verten stemmer.",

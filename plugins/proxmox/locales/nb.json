@@ -8,7 +8,7 @@
   "proxmox.token": "Tokenhemmelighet",
   "proxmox.token_help": "Åpne Datacenter, Permissions, API Tokens i Proxmox og legg til et token kalt dashhub. Gi det deretter rollen PVEAuditor på / under Permissions for å se gjestene, og PVEVMUser på /vms for knappene. Kopier hemmeligheten, som bare vises én gang. Den blir på denne PC-en og sendes bare til serveren din.",
   "proxmox.self_signed": "Godta et selvsignert sertifikat",
-  "proxmox.self_signed_help": "Proxmox har et sertifikat som bare det selv går god for. Kryss av hvis adressen er din egen server på hjemmenettet. DashHub kan da ikke skille serveren din fra en bedrager underveis, så la det være av for en server utenfor hjemmet.",
+  "proxmox.self_signed_help": "Proxmox har et sertifikat som bare det selv går god for. Kryss av hvis adressen er din egen server på hjemmenettet. DodoHub kan da ikke skille serveren din fra en bedrager underveis, så la det være av for en server utenfor hjemmet.",
   "proxmox.guests": "Proxmox-gjester",
   "proxmox.only_running": "Bare gjester som kjører",
   "proxmox.running": "Kjører",

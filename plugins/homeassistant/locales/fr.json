@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "Lumières d'une pièce",
   "homeassistant.setup_help": "Vérifie l'adresse, puis crée un jeton dans Home Assistant : clique sur ton nom en bas à gauche, ouvre l'onglet Sécurité et clique sur Créer un jeton sous Jetons d'accès longue durée.",
   "homeassistant.insecure": "Accepter un certificat auto-signé",
-  "homeassistant.insecure_help": "Seulement si tu ouvres Home Assistant en https:// et que ton navigateur t'avertit au sujet de son certificat. DashHub ne peut alors plus distinguer ton serveur d'un imposteur en chemin, alors laisse cette option désactivée pour une adresse hors de chez toi.",
+  "homeassistant.insecure_help": "Seulement si tu ouvres Home Assistant en https:// et que ton navigateur t'avertit au sujet de son certificat. DodoHub ne peut alors plus distinguer ton serveur d'un imposteur en chemin, alors laisse cette option désactivée pour une adresse hors de chez toi.",
   "homeassistant.untrusted_certificate": "Le certificat de ce Home Assistant n'est pas reconnu. Si c'est ton propre serveur, active Accepter un certificat auto-signé.",
   "homeassistant.use_http": "Home Assistant n'utilise pas https ici. Commence l'adresse par http://.",
   "homeassistant.use_https": "Home Assistant utilise https ici. Commence l'adresse par https://.",

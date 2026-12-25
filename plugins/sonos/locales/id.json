@@ -4,7 +4,7 @@
   "sonos.description": "Yang diputar di speaker Sonos-mu, dengan gambar, volume tiap ruangan, dan pengelompokan, di jaringan lokalmu.",
   "sonos.setup_help": "Speaker di jaringan yang sama ditemukan otomatis. Tidak perlu masuk akun.",
   "sonos.addresses": "Alamat speaker",
-  "sonos.addresses_help": "Jika tidak ada speaker yang muncul, tambahkan alamat IP salah satunya, yang tertera di aplikasi Sonos pada Settings, System, About My System. DashHub menemukan yang lain darinya.",
+  "sonos.addresses_help": "Jika tidak ada speaker yang muncul, tambahkan alamat IP salah satunya, yang tertera di aplikasi Sonos pada Settings, System, About My System. DodoHub menemukan yang lain darinya.",
   "sonos.player": "Pemutar Sonos",
   "sonos.rooms": "Ruangan Sonos",
   "sonos.rooms_shown": "Ruangan yang ditampilkan",

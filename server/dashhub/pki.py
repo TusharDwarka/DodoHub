@@ -1,4 +1,4 @@
-"""The certificates of a DashHub server and of the PCs linked to it, made with the `cryptography` library.
+"""The certificates of a DodoHub server and of the PCs linked to it, made with the `cryptography` library.
 
 The server keeps its own small certificate authority. It signs the server's TLS certificate and the certificate of
 each PC it pairs. A PC pins the authority's fingerprint at pairing time, then both sides check each other on every
@@ -102,7 +102,7 @@ class Authority:
         x509, hashes, serialization, _, _, NameOID = _x509()
         if not (self.ca_cert.exists() and self.ca_key.exists()):
             key, pem = new_key()
-            name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, f"DashHub server CA {os.urandom(4).hex()}")])
+            name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, f"DodoHub server CA {os.urandom(4).hex()}")])
             cert = (x509.CertificateBuilder().subject_name(name).issuer_name(name).public_key(key.public_key())
                     .serial_number(x509.random_serial_number()).not_valid_before(_now() - datetime.timedelta(days=1))
                     .not_valid_after(_now() + datetime.timedelta(days=CA_DAYS))

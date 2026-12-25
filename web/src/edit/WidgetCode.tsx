@@ -418,7 +418,7 @@ export function SharedNotice({ w, onChange }: { w: Widget; onChange: (patch: Rec
 
 type SharedWidget = { slug: string; title: string; summary?: string; author?: string; flags?: { html?: boolean; runs?: boolean; risky?: boolean } | null; preview?: { icon?: string; label?: string; w?: number; h?: number } };
 
-// The list comes through the DashHub server, which keeps it a few minutes. A widget's code is only fetched for a preview, a copy or an add.
+// The list comes through the DodoHub server, which keeps it a few minutes. A widget's code is only fetched for a preview, a copy or an add.
 const sharedWidgets = signal<SharedWidget[] | "failed" | null>(null);
 let widgetsAsked = 0;
 function loadSharedWidgets() {

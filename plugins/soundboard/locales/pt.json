@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "Tocar também em",
   "soundboard.also_play_on_help": "Uma segunda saída que também toca todos os sons. Por padrão, a saída de som do PC (seu headset), para você ouvir o que os outros ouvem.",
   "soundboard.folder": "Pasta de sons",
-  "soundboard.folder_help": "Deixe vazio para usar a pasta do próprio DashHub. O botão Pasta de sons a abre; solte seus arquivos lá: MP3, WAV, OGG, FLAC, M4A.",
+  "soundboard.folder_help": "Deixe vazio para usar a pasta do próprio DodoHub. O botão Pasta de sons a abre; solte seus arquivos lá: MP3, WAV, OGG, FLAC, M4A.",
   "soundboard.the_pcs_microphone": "O microfone padrão do PC",
   "soundboard.the_pcs_sound_output": "A saída de som do PC",
   "soundboard.nowhere_else": "Em nenhum outro lugar",

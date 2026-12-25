@@ -157,8 +157,8 @@ def _pump():
 
     wc = win32gui.WNDCLASS()
     wc.lpfnWndProc = proc
-    wc.lpszClassName = "DashHubPower"
+    wc.lpszClassName = "DodoHubPower"
     wc.hInstance = win32api.GetModuleHandle(None)
     win32gui.RegisterClass(wc)
-    win32gui.CreateWindow(wc.lpszClassName, "DashHub", 0, 0, 0, 0, 0, 0, 0, wc.hInstance, None)
+    win32gui.CreateWindow(wc.lpszClassName, "DodoHub", 0, 0, 0, 0, 0, 0, 0, wc.hInstance, None)
     win32gui.PumpMessages()

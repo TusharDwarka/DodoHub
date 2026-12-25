@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "Romlys",
   "homeassistant.setup_help": "Sjekk adressen, og lag så et token i Home Assistant: klikk på navnet ditt nederst til venstre, åpne fanen Sikkerhet og klikk Opprett token under Langvarige tilgangstokener.",
   "homeassistant.insecure": "Godta et selvsignert sertifikat",
-  "homeassistant.insecure_help": "Bare hvis du åpner Home Assistant med https:// og nettleseren advarer om sertifikatet. DashHub kan da ikke lenger skille serveren din fra en bedrager underveis, så la dette være av for en adresse utenfor hjemmet.",
+  "homeassistant.insecure_help": "Bare hvis du åpner Home Assistant med https:// og nettleseren advarer om sertifikatet. DodoHub kan da ikke lenger skille serveren din fra en bedrager underveis, så la dette være av for en adresse utenfor hjemmet.",
   "homeassistant.untrusted_certificate": "Sertifikatet til denne Home Assistant er ikke klarert. Er det din egen server, slår du på Godta et selvsignert sertifikat.",
   "homeassistant.use_http": "Home Assistant bruker ikke https her. Start adressen med http:// i stedet.",
   "homeassistant.use_https": "Home Assistant bruker https her. Start adressen med https:// i stedet.",

@@ -269,7 +269,7 @@ class GitLab(Plugin):
         try:
             # never follow a redirect: it could carry the token to another server
             async with self.http.request(method, base + path, json=body, allow_redirects=False, timeout=TIMEOUT,
-                                         headers={"PRIVATE-TOKEN": token, "Accept": "application/json", "User-Agent": "DashHub"},
+                                         headers={"PRIVATE-TOKEN": token, "Accept": "application/json", "User-Agent": "DodoHub"},
                                          ssl=False if self.config.get("insecure") else True) as r:
                 status, retry = r.status, str(r.headers.get("Retry-After") or "")
                 raw = await read_capped(r, MAX_BODY)
@@ -575,7 +575,7 @@ class GitLab(Plugin):
         fresh = [r for r in review if not first and r["id"] not in seen and waiting > self.reviews_cut]
         self.reviews_cut = waiting if waiting > len(review) else 0
         failed = [m for m in mine if not first and m["ci"] == "failed" and m["id"] in self.seen_mine and self.seen_mine[m["id"]] != runs[m["id"]]]
-        # what already failed or waited when DashHub started gets no banner
+        # what already failed or waited when DodoHub started gets no banner
         self.seen_reviews = dict.fromkeys(list({**(seen if self.reviews_cut else {}), **dict.fromkeys(r["id"] for r in review)})[-SEEN:])
         self.seen_mine = runs
         if not self.config.get("notify", True):

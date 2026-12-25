@@ -312,7 +312,7 @@ class Mqtt(Plugin):
         return self._moved() or self._readers() != self.readers
 
     def _pages(self):
-        """The pages of this PC, and those of the DashHub server it is linked to."""
+        """The pages of this PC, and those of the DodoHub server it is linked to."""
         return getattr(self.host, "deck", None), getattr(getattr(self.host, "mirror", None), "server_deck", None)
 
     def _moved(self):

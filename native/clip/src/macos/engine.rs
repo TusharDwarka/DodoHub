@@ -13,7 +13,7 @@ use std::sync::{Arc, Mutex};
 use std::thread;
 use std::time::{Duration, Instant};
 
-/// What DashHub reads in the exit code: the screen may not be recorded, or the owner pressed "Stop sharing" in the menu bar.
+/// What DodoHub reads in the exit code: the screen may not be recorded, or the owner pressed "Stop sharing" in the menu bar.
 const REFUSED: i32 = 77;
 pub const HALTED: i32 = 78;
 const TICK: Duration = Duration::from_millis(500);
@@ -67,7 +67,7 @@ struct Engine {
 	slots: Vec<Slot>,
 	screen_at: Instant,
 	sources_at: Instant,
-	/// Whether the video has a problem DashHub was told about.
+	/// Whether the video has a problem DodoHub was told about.
 	told: bool,
 }
 
@@ -250,7 +250,7 @@ pub fn run(config: Config, ring: Shared) {
 			if allowed {
 				engine.screen(&mut content);
 			} else if Instant::now() >= engine.screen_at {
-				// macOS tells a program about a new permission only when it starts, so DashHub starts this one again.
+				// macOS tells a program about a new permission only when it starts, so DodoHub starts this one again.
 				complain(&fault("permission", ""), None);
 				std::process::exit(REFUSED);
 			}

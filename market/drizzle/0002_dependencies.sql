@@ -1,1 +1,0 @@
-ALTER TABLE "extensions" ADD COLUMN "dependencies" jsonb DEFAULT '[]'::jsonb NOT NULL;

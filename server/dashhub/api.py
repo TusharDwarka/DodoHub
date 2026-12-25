@@ -101,7 +101,7 @@ class Plugin:
     private_storage = False
     private_state = False  # Internal automation data must not be sent to remote screens.
     category = None
-    system = False  # True: listed with DashHub's own extensions in the Extensions dialog
+    system = False  # True: listed with DodoHub's own extensions in the Extensions dialog
     presets = ()
     settings = ()
     credits = ()

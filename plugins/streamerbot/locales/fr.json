@@ -7,7 +7,7 @@
   "streamerbot.password": "Mot de passe",
   "streamerbot.password_help": "Seulement si tu as activé l'authentification dans le serveur WebSocket de Streamer.bot.",
   "streamerbot.events_to_follow": "Événements à suivre",
-  "streamerbot.events_to_follow_help": "Si tu n'en choisis aucun, DashHub suit les alertes habituelles : follows, subs, cadeaux, dons, raids et commandes. Celles de Twitch et de YouTube sont laissées de côté tant que les extensions Twitch et YouTube de DashHub sont activées, pour ne rien afficher en double.",
+  "streamerbot.events_to_follow_help": "Si tu n'en choisis aucun, DodoHub suit les alertes habituelles : follows, subs, cadeaux, dons, raids et commandes. Celles de Twitch et de YouTube sont laissées de côté tant que les extensions Twitch et YouTube de DodoHub sont activées, pour ne rien afficher en double.",
   "streamerbot.show_events_as_banners": "Afficher les événements en bannière",
   "streamerbot.show_events_as_banners_help": "Chaque événement va quand même dans l'historique.",
   "streamerbot.event_history": "Événements Streamer.bot",

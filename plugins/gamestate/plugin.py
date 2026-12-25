@@ -106,7 +106,7 @@ def lol(data):
 
 def config_text(game, port, token):
     blocks = "\n".join(f'\t\t"{b}" "1"' for b in DATA_BLOCKS[game])
-    return (f'"DashHub"\n{{\n\t"uri" "http://127.0.0.1:{port}/p/gamestate/gsi"\n\t"timeout" "5.0"\n\t"buffer" "0.1"\n\t"throttle" "0.25"\n'
+    return (f'"DodoHub"\n{{\n\t"uri" "http://127.0.0.1:{port}/p/gamestate/gsi"\n\t"timeout" "5.0"\n\t"buffer" "0.1"\n\t"throttle" "0.25"\n'
             f'\t"heartbeat" "10.0"\n\t"auth"\n\t{{\n\t\t"token" "{token}"\n\t}}\n\t"data"\n\t{{\n{blocks}\n\t}}\n}}\n')
 
 
@@ -154,7 +154,7 @@ def cfg_folder(game, roots):
 
 def is_ours(path):
     try:
-        return path.read_text("utf-8", errors="replace").lstrip().startswith('"DashHub"')
+        return path.read_text("utf-8", errors="replace").lstrip().startswith('"DodoHub"')
     except OSError:
         return False
 

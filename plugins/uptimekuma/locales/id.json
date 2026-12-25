@@ -4,7 +4,7 @@
   "uptimekuma.address": "Alamat Uptime Kuma",
   "uptimekuma.address_help": "Alamat yang kamu buka untuk Uptime Kuma, seperti http://192.168.1.10:3001.",
   "uptimekuma.slug": "Halaman status",
-  "uptimekuma.slug_help": "Di Uptime Kuma, buka Status Pages dan buat halaman berisi monitor yang ingin ditampilkan. Masukkan akhir alamatnya: untuk http://192.168.1.10:3001/status/home, masukkan home. DashHub hanya membaca halaman publik ini.",
+  "uptimekuma.slug_help": "Di Uptime Kuma, buka Status Pages dan buat halaman berisi monitor yang ingin ditampilkan. Masukkan akhir alamatnya: untuk http://192.168.1.10:3001/status/home, masukkan home. DodoHub hanya membaca halaman publik ini.",
   "uptimekuma.monitors": "Monitor Uptime Kuma",
   "uptimekuma.only_down": "Hanya monitor yang perlu dicek",
   "uptimekuma.up_now": "Monitor aktif",

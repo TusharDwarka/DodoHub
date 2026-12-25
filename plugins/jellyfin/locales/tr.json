@@ -4,7 +4,7 @@
   "jellyfin.address": "Sunucu adresi",
   "jellyfin.address_help": "Jellyfin'i tarayıcıda açtığın adres, örneğin http://192.168.1.10:8096 veya https://jellyfin.example.com. Evinin dışındaki bir sunucu için https ile başlayan bir adres kullan, böylece anahtar yolda okunamaz.",
   "jellyfin.api_key": "API anahtarı",
-  "jellyfin.api_key_help": "Jellyfin'de Kontrol Paneli, API Anahtarları'nı aç ve DashHub adında bir anahtar ekle. Ona sahip olan herkes tüm sunucuyu kontrol edebilir, bu yüzden onu bir parola gibi sakla. Bu PC'de kalır ve yalnızca sunucuna gönderilir.",
+  "jellyfin.api_key_help": "Jellyfin'de Kontrol Paneli, API Anahtarları'nı aç ve DodoHub adında bir anahtar ekle. Ona sahip olan herkes tüm sunucuyu kontrol edebilir, bu yüzden onu bir parola gibi sakla. Bu PC'de kalır ve yalnızca sunucuna gönderilir.",
   "jellyfin.user": "Kullanıcı",
   "jellyfin.user_help": "İzlemeye devam et ve Son eklenenler listeleri gösterilecek kullanıcı. Listeden seçmek için önce adresi ve anahtarı kaydet ya da bir ad yaz.",
   "jellyfin.banner_when_playback_starts": "Biri izlemeye başladığında afiş",

@@ -29,7 +29,7 @@ MAC = re.compile(r"[0-9A-Fa-f]{2}([:-])(?:[0-9A-Fa-f]{2}\1){4}[0-9A-Fa-f]{2}")
 # a number after = or <, then a short unit and a space: "time=12ms", "temps=12 ms", "time<1ms", in any language
 TIME = re.compile(r"[=<]\s*(\d+(?:[.,]\d+)?)\s?[^\W\d_]{1,4}(?=\s|$)")
 SPEED = "https://speed.cloudflare.com"
-SPEED_HEADERS = {"User-Agent": "DashHub speed test"}
+SPEED_HEADERS = {"User-Agent": "DodoHub speed test"}
 SPEED_TIMEOUT = aiohttp.ClientTimeout(total=30)
 PING_SAMPLES = 6
 LOCATIONS = {}

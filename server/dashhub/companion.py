@@ -166,7 +166,7 @@ class Companions:
         self.sensors = {}
 
     def log(self, event, uid=None, *, transport=None, reason=None):
-        # Use the existing DashHub log, and never write ADB serials, URLs, credentials or user labels.
+        # Use the existing DodoHub log, and never write ADB serials, URLs, credentials or user labels.
         device = self.devices.get(uid, {})
         safe = device.get("transport", transport)
         fields = [f"device={uid[:8]}"] if uid else []

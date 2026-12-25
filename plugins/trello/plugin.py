@@ -19,7 +19,7 @@ from dashhub import i18n, keyart, xdg
 from dashhub.api import Plugin, action, field, preset
 
 API = "https://api.trello.com/1"
-AUTHORIZE = "https://trello.com/1/authorize?expiration=never&scope=read&response_type=token&name=DashHub&key="
+AUTHORIZE = "https://trello.com/1/authorize?expiration=never&scope=read&response_type=token&name=DodoHub&key="
 INTERVAL = 300
 MAX_BOARDS = 20
 MAX_CARDS = 100

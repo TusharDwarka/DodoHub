@@ -1,4 +1,4 @@
-"""This PC, linked to a DashHub server.
+"""This PC, linked to a DodoHub server.
 
 The PC keeps its own key and its own rights. The server can ask it to run an action; the PC checks that request
 against the rights the owner gave here, runs it with its usual extensions and sends back the result. The server can
@@ -268,7 +268,7 @@ class LinkClient:
 
     def server_name(self):
         named = ((self.overview or {}).get("server") or {}).get("name") or self.named
-        return named or urlsplit(self.config.get("server") or "").hostname or "DashHub Server"
+        return named or urlsplit(self.config.get("server") or "").hostname or "DodoHub Server"
 
     async def save_deck(self, cfg, rev=None):
         """Save the server's pages, edited in this PC's editor. The server checks that it lets this PC do it, and that
@@ -343,13 +343,13 @@ class LinkClient:
                 out.append({"id": do, "label": shown["label"], "right": right, "group": group, "icon": meta.get("icon") or (plugin.icon if plugin else None),
                             "short": shown.get("short"), "active": meta.get("active"), "select": meta.get("select", False), "fields": shown["fields"]})
             what = [[w, i18n.t(POWER_LABEL[w])] for w in POWER_WHAT]
-            out.append({"id": "link.power", "label": i18n.t("core.link_power"), "right": "shutdown", "group": "DashHub", "icon": "power",
+            out.append({"id": "link.power", "label": i18n.t("core.link_power"), "right": "shutdown", "group": "DodoHub", "icon": "power",
                         "fields": [{"key": "what", "label": i18n.t("core.link_power_what"), "kind": "select", "default": "shutdown", "choices": what},
                                    {"key": "delay", "label": i18n.t("core.link_power_delay"), "kind": "select", "default": "",
                                     "choices": [["", i18n.t("core.link_power_delay_pc")], *[[str(d), i18n.t("core.link_seconds", n=d)] for d in DELAYS]]}]})
-            out.append({"id": "link.cancel_power", "label": i18n.t("core.link_cancel_power"), "right": "control", "group": "DashHub", "icon": "close", "fields": []})
+            out.append({"id": "link.cancel_power", "label": i18n.t("core.link_cancel_power"), "right": "control", "group": "DodoHub", "icon": "close", "fields": []})
             if self.config["commands"]:
-                out.append({"id": "link.command", "label": i18n.t("core.link_command"), "right": "commands", "group": "DashHub", "icon": "terminal",
+                out.append({"id": "link.command", "label": i18n.t("core.link_command"), "right": "commands", "group": "DodoHub", "icon": "terminal",
                             "fields": [{"key": "name", "label": i18n.t("core.link_command_name"), "kind": "select",
                                         "default": self.config["commands"][0]["name"], "choices": [[c["name"], c["name"]] for c in self.config["commands"]]}]})
             return out
@@ -399,7 +399,7 @@ class LinkClient:
             except asyncio.CancelledError:
                 raise
             except _Revoked:
-                print("The DashHub server removed this PC.", flush=True)
+                print("The DodoHub server removed this PC.", flush=True)
                 await self.unlink(tell=False)
                 self.error = "revoked"
                 return
@@ -420,7 +420,7 @@ class LinkClient:
                 if ws.close_code == 4003:
                     raise _Revoked
                 self.ws, self.status, self.error = ws, "online", None
-                print(f"Linked to the DashHub server at {self.config['server']}.", flush=True)
+                print(f"Linked to the DodoHub server at {self.config['server']}.", flush=True)
                 self.wanted, self.ext_pending, self.ext_full = set(), {}, False
                 self.page_want, self.sent_pages = False, None
                 self.sent_extensions = self.extensions()
@@ -566,7 +566,7 @@ class LinkClient:
         rights = self.config["permissions"]
         if not permissions.allowed(rights, do, params):
             self._remember(do, "refused")
-            print(f"Refused {do} for the DashHub server: not allowed on this PC.", flush=True)
+            print(f"Refused {do} for the DodoHub server: not allowed on this PC.", flush=True)
             return {"refused": True, "errors": [], "client": []}
         if do == "link.power":
             return self.schedule_power(params.get("what"), params.get("delay"))
@@ -637,7 +637,7 @@ class LinkClient:
         deadline = time.time() + delay
         self.pending = {"what": what, "at": deadline, "delay": delay}
         if delay:
-            self.host.notify("DashHub", i18n.t(POWER_SOON[what], n=delay), i18n.t("core.link_power_cancel_here"), sticky=True)
+            self.host.notify("DodoHub", i18n.t(POWER_SOON[what], n=delay), i18n.t("core.link_power_cancel_here"), sticky=True)
         self.power_task = asyncio.get_running_loop().create_task(self._power_after(what, delay))
         self._remember(f"link.power:{what}", "scheduled")
         asyncio.get_running_loop().create_task(self._send({"t": "pending", "pending": self.pending}))
@@ -659,7 +659,7 @@ class LinkClient:
         else:
             out = await self._local("windows.power", what=what)
         if out["errors"]:
-            self.host.notify("DashHub", i18n.t("core.link_power_failed"), out["errors"][0])
+            self.host.notify("DodoHub", i18n.t("core.link_power_failed"), out["errors"][0])
 
     def cancel_power(self, by="pc"):
         task, self.power_task = self.power_task, None
@@ -669,7 +669,7 @@ class LinkClient:
             task.cancel()
         if was and by:
             self._remember(f"link.power:{was['what']}", f"cancelled_{by}")
-            self.host.notify("DashHub", i18n.t("core.link_power_cancelled"))
+            self.host.notify("DodoHub", i18n.t("core.link_power_cancelled"))
             with contextlib.suppress(RuntimeError):
                 asyncio.get_running_loop().create_task(self._send({"t": "pending", "pending": None}))
         return was is not None

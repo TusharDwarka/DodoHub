@@ -1,6 +1,6 @@
-# DashHub Server: releases and tests
+# DodoHub Server: releases and tests
 
-For people who build and release DashHub Server. To install and use it, see [SERVER.md](SERVER.md).
+For people who build and release DodoHub Server. To install and use it, see [SERVER.md](SERVER.md).
 
 ## Releasing a server version
 

@@ -38,7 +38,7 @@ def state(id, folder=None, port=PORT):
 
 def test_page():
     """The page the Lua app declares is the one assetto.py reads."""
-    lua = (HERE / "ac_app/DashHub.lua").read_text("utf-8")
+    lua = (HERE / "ac_app/DodoHub.lua").read_text("utf-8")
     sizes, at, offsets = {"int": 4, "float": 4, "char": 1}, 0, {}
     for kind, name, dims in re.findall(r"^  (int|float|char) (\w+)((?:\[\d+\])*);", lua, re.M):
         offsets[name] = at
@@ -114,13 +114,13 @@ def test_corsa(root):
     (game / "extension/config").mkdir(parents=True)
     (game / "extension/config/data_manifest.ini").touch()
     (game / "dwrite.dll").touch()
-    app = game / "apps/lua/DashHub"
+    app = game / "apps/lua/DodoHub"
     assert state("ac", game) == "ready" and refused("ac", folder=game) is None and state("ac", game) == "installed"
     assert sorted(f.name for f in app.iterdir()) == sorted(games.APP_FILES)
-    (app / "DashHub.lua").write_text("old")
+    (app / "DodoHub.lua").write_text("old")
     (app / "mine.txt").touch()
     assert state("ac", game) == "outdated" and refused("ac", folder=game) is None and state("ac", game) == "installed"
-    assert refused("ac", "remove", game) is None and [f.name for f in app.iterdir()] == ["mine.txt"], "only what DashHub wrote goes"
+    assert refused("ac", "remove", game) is None and [f.name for f in app.iterdir()] == ["mine.txt"], "only what DodoHub wrote goes"
     assert state("ac", game) == "taken" and refused("ac", folder=game) == "setup_state_taken" and refused("ac", "remove", game) == "setup_state_taken"
     outside = root / "outside"
     outside.mkdir()
@@ -193,14 +193,14 @@ def test_xml(root):
 
 
 def test_share(root):
-    """SimHub on the usual port: the game goes to DashHub on another one, and comes back."""
+    """SimHub on the usual port: the game goes to DodoHub on another one, and comes back."""
     main = root / "My Games/F1 25/hardwaresettings/hardware_settings_config.xml"
     main.write_text(F1_LINE.replace('enabled="false"', 'enabled="true"').replace("2023", "2025"))
     assert state("f1_25") == "installed" and [r["state"] for r in games.rows(PORT, held=True) if r["id"] == "f1_25"] == ["share"]
     port, shares = games.change("f1_25", "install", PORT, None, {}, True, lambda p: "busy.exe" if p == 20787 else None)
     assert (port, shares) == (20788, {"f1_25": {"to": PORT, "at": 20788}}) and 'port="20788"' in main.read_text()
     assert [r["state"] for r in games.rows(port, None, shares) if r["id"] == "f1_25"] == ["shared"]
-    assert [r["state"] for r in games.rows(30000, None, shares) if r["id"] == "f1_25"] == ["share"], "the port changed in DashHub"
+    assert [r["state"] for r in games.rows(30000, None, shares) if r["id"] == "f1_25"] == ["share"], "the port changed in DodoHub"
     assert games.change("f1_25", "install", 30000, None, shares) == (30000, {"f1_25": {"to": PORT, "at": 30000}}), "the other program keeps its port"
     shares = {"f1_25": {"to": PORT, "at": 30000}}
     rally = root / "My Games/DiRT Rally 2.0/hardwaresettings/hardware_settings_config.xml"

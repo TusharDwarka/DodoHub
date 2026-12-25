@@ -2,7 +2,7 @@
   "hue.name": "Philips Hue",
   "hue.description": "네트워크의 Hue 브리지를 통한 Philips Hue 조명, 방, 장면.",
   "hue.bridge_address": "브리지 주소",
-  "hue.bridge_address_help": "비워 두면 DashHub가 브리지를 알아서 찾아요. Philips Hue 웹사이트에 브리지 주소를 물어보는 방식이에요. 잘 안 되면 Hue 앱의 브리지 설정에 표시된 IP 주소를 입력하세요.",
+  "hue.bridge_address_help": "비워 두면 DodoHub가 브리지를 알아서 찾아요. Philips Hue 웹사이트에 브리지 주소를 물어보는 방식이에요. 잘 안 되면 Hue 앱의 브리지 설정에 표시된 IP 주소를 입력하세요.",
   "hue.connecting": "Hue 브리지에 연결 중…",
   "hue.looking": "Hue 브리지 찾는 중…",
   "hue.no_bridge_found": "Hue 브리지를 찾지 못했어요. 설정에서 주소를 입력하세요.",
@@ -32,6 +32,6 @@
   "hue.pick_a_color": "색상을 선택하거나 #ff8800 같은 코드를 입력하세요.",
   "hue.no_colors": "이 조명은 흰색만 표시해요. 대신 흰색 색온도를 설정하세요.",
   "hue.no_white_temperature": "이 조명은 흰색 색온도를 바꿀 수 없어요.",
-  "hue.setup_help": "DashHub가 네트워크에서 Hue 브리지를 자동으로 찾아요. 처음에는 상태 줄에 안내가 나오면 브리지의 둥근 버튼을 누르세요.",
+  "hue.setup_help": "DodoHub가 네트워크에서 Hue 브리지를 자동으로 찾아요. 처음에는 상태 줄에 안내가 나오면 브리지의 둥근 버튼을 누르세요.",
   "hue.detected": "감지된 브리지"
 }

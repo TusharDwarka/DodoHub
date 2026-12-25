@@ -257,7 +257,7 @@ class Automations:
             done = {(wid, ends) for wid, ends in runs.items() if ends <= at and (not wanted or wid == wanted)}
             before = self.rang.get(aid)
             self.rang[aid] = done
-            # The first look only remembers: a timer that ended while DashHub was off does not fire late.
+            # The first look only remembers: a timer that ended while DodoHub was off does not fire late.
             if on and before is not None and done - before:
                 self.launch(auto)
         elif kind == "time" and on and new_minute and _at(trigger.get("at")) == (now.hour, now.minute):

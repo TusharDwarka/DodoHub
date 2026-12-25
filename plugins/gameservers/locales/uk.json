@@ -2,7 +2,7 @@
   "gameservers.name": "Ігрові сервери",
   "gameservers.description": "Показує, хто грає на ваших серверах Minecraft і Steam, а також мапу й пінг.",
   "gameservers.servers": "Сервери для спостереження",
-  "gameservers.servers_help": "По одному в рядку: адреса або \"Назва | адреса\". Типово Minecraft Java. Додайте \"| source\" наприкінці для сервера Steam (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) і вкажіть його порт запитів. Вказуйте порт, якщо він нестандартний (25565 для Minecraft, 27015 для Steam): записи SRV не враховуються. DashHub опитує кожен сервер із цього ПК і більше нічого не надсилає.",
+  "gameservers.servers_help": "По одному в рядку: адреса або \"Назва | адреса\". Типово Minecraft Java. Додайте \"| source\" наприкінці для сервера Steam (Counter-Strike, Team Fortress, Garry's Mod, Rust, Valheim…) і вкажіть його порт запитів. Вказуйте порт, якщо він нестандартний (25565 для Minecraft, 27015 для Steam): записи SRV не враховуються. DodoHub опитує кожен сервер із цього ПК і більше нічого не надсилає.",
   "gameservers.status": "Стан ігрових серверів",
   "gameservers.server": "Сервер",
   "gameservers.every_server": "Усі сервери",

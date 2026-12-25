@@ -1,9 +1,9 @@
 """Opt-in system-wide Now Playing on macOS through a small helper loaded into /usr/bin/perl.
 
 Since macOS 15.4, MediaRemote (the private framework behind Control Center's Now Playing)
-only answers Apple-signed processes. native/DashHubMedia.m is built into
-libDashHubMedia.dylib with the app; /usr/bin/perl loads it with DynaLoader and runs it. The helper speaks JSON lines on stdin/stdout, pushes a line when the Now
-Playing item changes, and exits when DashHub closes its stdin.
+only answers Apple-signed processes. native/DodoHubMedia.m is built into
+libDodoHubMedia.dylib with the app; /usr/bin/perl loads it with DynaLoader and runs it. The helper speaks JSON lines on stdin/stdout, pushes a line when the Now
+Playing item changes, and exits when DodoHub closes its stdin.
 
 Because it relies on a private API that Apple can change or close, it only runs when the
 user turns on the media extension's "System Now Playing helper" setting, and every failure
@@ -22,8 +22,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-SOURCE = HERE / "native" / "DashHubMedia.m"
-DYLIB_NAME = "libDashHubMedia.dylib"
+SOURCE = HERE / "native" / "DodoHubMedia.m"
+DYLIB_NAME = "libDodoHubMedia.dylib"
 DYLIB = HERE / "native" / DYLIB_NAME
 SYMBOL = "dashhub_media_run"
 PERL = "/usr/bin/perl"

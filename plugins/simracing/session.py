@@ -1,4 +1,4 @@
-"""What DashHub works out itself, the same way for every game: the gap to your best lap, the fuel of a lap, sectors, stints and gaps on track."""
+"""What DodoHub works out itself, the same way for every game: the gap to your best lap, the fuel of a lap, sectors, stints and gaps on track."""
 import math
 import time
 from bisect import bisect_left, bisect_right

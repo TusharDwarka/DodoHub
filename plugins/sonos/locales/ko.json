@@ -4,7 +4,7 @@
   "sonos.description": "로컬 네트워크의 Sonos 스피커에서 재생 중인 것을 아트워크, 방별 볼륨, 그룹과 함께 보여 줍니다.",
   "sonos.setup_help": "같은 네트워크의 스피커는 자동으로 찾습니다. 로그인할 필요가 없습니다.",
   "sonos.addresses": "스피커 주소",
-  "sonos.addresses_help": "스피커가 보이지 않으면 그중 한 대의 IP 주소를 추가하세요. Sonos 앱의 설정, 시스템, 내 시스템 정보에 표시됩니다. DashHub가 그 스피커로 나머지를 찾습니다.",
+  "sonos.addresses_help": "스피커가 보이지 않으면 그중 한 대의 IP 주소를 추가하세요. Sonos 앱의 설정, 시스템, 내 시스템 정보에 표시됩니다. DodoHub가 그 스피커로 나머지를 찾습니다.",
   "sonos.player": "Sonos 플레이어",
   "sonos.rooms": "Sonos 방",
   "sonos.rooms_shown": "표시할 방",

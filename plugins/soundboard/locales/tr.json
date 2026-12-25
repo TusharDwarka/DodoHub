@@ -6,7 +6,7 @@
   "soundboard.also_play_on": "Şurada da çal",
   "soundboard.also_play_on_help": "Her sesi ayrıca çalan ikinci bir çıkış. Varsayılan olarak PC'nin ses çıkışı (kulaklığın); böylece diğerlerinin duyduğunu sen de duyarsın.",
   "soundboard.folder": "Ses klasörü",
-  "soundboard.folder_help": "DashHub'ın kendi klasörünü kullanmak için boş bırak. Ses klasörü tuşu onu açar; dosyalarını oraya bırak: MP3, WAV, OGG, FLAC, M4A.",
+  "soundboard.folder_help": "DodoHub'ın kendi klasörünü kullanmak için boş bırak. Ses klasörü tuşu onu açar; dosyalarını oraya bırak: MP3, WAV, OGG, FLAC, M4A.",
   "soundboard.the_pcs_microphone": "PC'nin varsayılan mikrofonu",
   "soundboard.the_pcs_sound_output": "PC'nin ses çıkışı",
   "soundboard.nowhere_else": "Başka hiçbir yerde",

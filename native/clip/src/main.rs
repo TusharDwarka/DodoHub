@@ -7,7 +7,7 @@ mod ring;
 mod platform;
 
 #[cfg(not(any(windows, target_os = "macos")))]
-compile_error!("On Linux, DashHub drives gpu-screen-recorder instead of this engine");
+compile_error!("On Linux, DodoHub drives gpu-screen-recorder instead of this engine");
 
 use ring::Ring;
 use serde::Deserialize;
@@ -18,7 +18,7 @@ use std::sync::{Arc, Mutex};
 
 pub type Shared = Arc<Mutex<Ring<platform::Frame>>>;
 
-/// `code` is what DashHub translates, `detail` what the system answered.
+/// `code` is what DodoHub translates, `detail` what the system answered.
 #[derive(Debug)]
 pub struct Fault {
 	pub code: &'static str,
@@ -154,6 +154,6 @@ fn main() {
 			Err(e) => complain(&fault("config", e), None),
 		}
 	}
-	// DashHub closed the pipe, or is gone: nothing is left running behind it.
+	// DodoHub closed the pipe, or is gone: nothing is left running behind it.
 	std::process::exit(0);
 }

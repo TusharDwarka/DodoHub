@@ -9,7 +9,7 @@
   "markets.assets": "Werte zum Verfolgen",
   "markets.assets_help": "Gib den Namen einer Kryptowährung ein, oder einer Aktie, sobald ein Twelve-Data-Schlüssel eingetragen ist. Kryptopreise kommen von CoinGecko, das nur die gewählten Werte erhält.",
   "markets.crypto_prices": "Kryptopreise",
-  "markets.slow_down": "Der Kursdienst hat DashHub gebeten, langsamer zu machen. Die Preise kommen in ein paar Minuten zurück.",
+  "markets.slow_down": "Der Kursdienst hat DodoHub gebeten, langsamer zu machen. Die Preise kommen in ein paar Minuten zurück.",
   "markets.key_refused": "Twelve Data hat den API-Schlüssel abgelehnt. Prüfe ihn in den Einstellungen der Erweiterung.",
   "markets.unreachable": "{name} antwortet nicht. Die Preise kommen zurück, sobald es wieder antwortet.",
   "markets.crypto": "Krypto",

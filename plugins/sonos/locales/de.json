@@ -4,7 +4,7 @@
   "sonos.description": "Was auf deinen Sonos-Lautsprechern läuft, mit Bildern, der Lautstärke jedes Raums und Gruppen, in deinem lokalen Netzwerk.",
   "sonos.setup_help": "Lautsprecher im selben Netzwerk werden von selbst gefunden. Keine Anmeldung nötig.",
   "sonos.addresses": "Adressen der Lautsprecher",
-  "sonos.addresses_help": "Erscheint kein Lautsprecher, füge die IP-Adresse eines davon hinzu. Du findest sie in der Sonos-App unter Einstellungen, System, Über mein System. DashHub findet die anderen darüber.",
+  "sonos.addresses_help": "Erscheint kein Lautsprecher, füge die IP-Adresse eines davon hinzu. Du findest sie in der Sonos-App unter Einstellungen, System, Über mein System. DodoHub findet die anderen darüber.",
   "sonos.player": "Sonos-Player",
   "sonos.rooms": "Sonos-Räume",
   "sonos.rooms_shown": "Angezeigte Räume",

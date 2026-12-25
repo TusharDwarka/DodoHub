@@ -350,7 +350,7 @@ const isSystem = (p: PluginInfo) => (p.builtin || p.system) && !relayedOf(p);
 
 const byName = (groups: Group[]) => groups.sort((a, b) => a.head.name.localeCompare(b.head.name, locale()));
 
-// One entry per category among the user's extensions and among those a PC shares. DashHub's own keep one entry each.
+// One entry per category among the user's extensions and among those a PC shares. DodoHub's own keep one entry each.
 function sections(list: PluginInfo[]): Sections {
 	return {
 		mine: byName(groupByCategory(list.filter((p) => !isSystem(p) && !relayedOf(p)))),

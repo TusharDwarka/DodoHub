@@ -1,4 +1,4 @@
-"""DashHub plugin template.
+"""DodoHub plugin template.
 
 Copy this folder, rename it and start editing:
 
@@ -60,7 +60,7 @@ class Template(Plugin):
     ]
 
     async def start(self):
-        # Runs when DashHub starts or when the plugin is turned on. Set up your state here, not in __init__.
+        # Runs when DodoHub starts or when the plugin is turned on. Set up your state here, not in __init__.
         # self.storage keeps data across restarts and updates of the plugin. Every call is awaited.
         self.count = await self.storage.get("count", 0)
         self.on = False
@@ -68,7 +68,7 @@ class Template(Plugin):
         self._publish()
 
     async def stop(self):
-        # Runs when DashHub stops or when the plugin is turned off. Close connections and files here.
+        # Runs when DodoHub stops or when the plugin is turned off. Close connections and files here.
         pass
 
     async def configure(self):

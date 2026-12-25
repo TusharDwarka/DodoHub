@@ -649,9 +649,9 @@ def test_clipboard():
         try:
             backend.clear()
             first = backend.seq()
-            backend.set_text("DashHub é 😀")
+            backend.set_text("DodoHub é 😀")
             assert backend.seq() != first
-            assert backend.text() == "DashHub é 😀"
+            assert backend.text() == "DodoHub é 😀"
             assert plugin.kind(backend.formats()) == "text"
             path = Path(temp) / "test.png"
             Image.new("RGB", (4,4)).save(path)

@@ -1,9 +1,9 @@
-"""The screens of one DashHub, in one list: Cast displays, browsers, Android phones and the Stream Deck.
+"""The screens of one DodoHub, in one list: Cast displays, browsers, Android phones and the Stream Deck.
 
 A server and each PC linked to it keep their own screens. The server gathers every list so that the server's editor
 and, when the server allows it, each linked PC can show which device is paired where and which PCs it may control.
 
-A device is named by its kind and its address on the DashHub it is paired to: `c:<ip>` for a Cast display,
+A device is named by its kind and its address on the DodoHub it is paired to: `c:<ip>` for a Cast display,
 `a:<id>` for an Android phone, `b:<ip>` for a browser, `s:<serial>` for a Stream Deck. On the server a device of a
 linked PC becomes `<pc id>/<device>`.
 """
@@ -247,7 +247,7 @@ class Known:
 
 
 def screen_cookie(settings):
-    # Cookies ignore the port, and two DashHubs can share an address.
+    # Cookies ignore the port, and two DodoHubs can share an address.
     return f"dashhub_screen_{settings['port']}"
 
 

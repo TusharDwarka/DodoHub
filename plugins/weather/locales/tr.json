@@ -27,7 +27,7 @@
   "weather.weather_in_city_open_the_forecast": "{city} hava durumu, tahmini aç",
   "weather.weather_not_set_up": "Hava durumu ayarlanmadı",
   "weather.no_forecast": "Henüz tahmin yok",
-  "weather.no_forecast_hint": "Şu anda okunamıyor. DashHub kendiliğinden yeniden dener.",
+  "weather.no_forecast_hint": "Şu anda okunamıyor. DodoHub kendiliğinden yeniden dener.",
   "weather.feels_like": "Hissedilen",
   "weather.humidity": "Nem",
   "weather.wind": "Rüzgâr",

@@ -1,6 +1,6 @@
 """The server's pages on the screens of a linked PC.
 
-When this PC is linked to a DashHub server, each screen paired to this PC (its Cast displays, browsers, Android phones
+When this PC is linked to a DodoHub server, each screen paired to this PC (its Cast displays, browsers, Android phones
 and Stream Deck) shows either the pages the server keeps or this PC's own, as its owner chose for that screen or for
 every screen at once. Nothing else changes for those screens: they still talk to this PC and keep the access the owner
 gave them here. The PC's editor can edit the server's pages too, when the server lets this PC do it.

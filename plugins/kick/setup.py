@@ -19,7 +19,7 @@ def main(plugin, error=""):
     given = bool(plugin.client and plugin.secret)
     wrong = error == "client_id" or problem == "bad_client"
     one = (page.text(t("kick.setup_step1_text")) + page.row(page.link(t("kick.open_developer_settings"), CONSOLE))
-           + copy("kick.app_name", "DashHub") + copy("kick.redirect_url", plugin._url("callback"))
+           + copy("kick.app_name", "DodoHub") + copy("kick.redirect_url", plugin._url("callback"))
            + page.text(t("kick.setup_step1_end")))
     two = (page.text(t("kick.setup_step2_text"))
            + page.fields(HERE, t("kick.save_and_sign_in"), [

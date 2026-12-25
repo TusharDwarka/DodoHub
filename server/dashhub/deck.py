@@ -4,8 +4,9 @@ import json
 import os
 import re
 import uuid
+from copy import deepcopy
 
-from . import devices, i18n, photos, tiles
+from . import devices, i18n, photos, themes, tiles
 from .paths import DATA, read_json, write_json
 
 FILE = DATA / "deck.json"
@@ -583,7 +584,7 @@ def page(name, icon, widgets=()):
 
 def empty():
     return {
-        "theme": {"accent": "#6b1a22"},
+        "theme": {"accent": themes.DEFAULT["accent"], "look": deepcopy(themes.DEFAULT)},
         "idle": DEFAULT_IDLE.copy(),
         "pages": [page("core.page", "grid")],
         "profiles": [],

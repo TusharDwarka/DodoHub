@@ -2,7 +2,7 @@
   "presentation.name": "Präsentationsfernbedienung",
   "presentation.description": "Nächste und vorherige Folie, schwarzer Bildschirm und Vortragstimer für PowerPoint, Keynote, Google Slides und PDFs. Mit PowerPoint unter Windows oder auf dem Mac und mit Keynote zeigt sie auch die Foliennummer und die Notizen.",
   "presentation.app": "Präsentations-App",
-  "presentation.app_help": "Davon hängen die gesendeten Tasten ab. Die Bildschirmpräsentation muss das vordere Fenster sein. Foliennummern und Notizen kommen aus PowerPoint und Keynote, und auf dem Mac fragt macOS einmal, ob DashHub sie lesen darf.",
+  "presentation.app_help": "Davon hängen die gesendeten Tasten ab. Die Bildschirmpräsentation muss das vordere Fenster sein. Foliennummern und Notizen kommen aus PowerPoint und Keynote, und auf dem Mac fragt macOS einmal, ob DodoHub sie lesen darf.",
   "presentation.powerpoint": "PowerPoint",
   "presentation.keynote": "Keynote",
   "presentation.google_slides": "Google Slides",

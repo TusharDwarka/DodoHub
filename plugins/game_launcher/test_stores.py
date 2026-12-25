@@ -97,7 +97,7 @@ def itch(folder, games):
 def registry_tests():
     import winreg
 
-    top = f"Software\\DashHubPerfTest\\{os.getpid()}"
+    top = f"Software\\DodoHubPerfTest\\{os.getpid()}"
     try:
         for name in ("a", "b"):
             with winreg.CreateKey(winreg.HKEY_CURRENT_USER, f"{top}\\{name}") as key:
@@ -113,7 +113,7 @@ def registry_tests():
         with mock.patch.object(winreg, "EnumValue", side_effect=AssertionError("a key nobody wrote to was opened again")):
             assert launchers.registry_tree("HKEY_CURRENT_USER", top) == {"a": {"Name": "new"}}
     finally:
-        for name in (f"{top}\\a", f"{top}\\b", top, "Software\\DashHubPerfTest"):
+        for name in (f"{top}\\a", f"{top}\\b", top, "Software\\DodoHubPerfTest"):
             try:
                 winreg.DeleteKey(winreg.HKEY_CURRENT_USER, name)
             except OSError:
@@ -136,7 +136,7 @@ def parser_tests(home):
         {"key": "11903", "name": "Ghost Recon Breakpoint", "dir": "E:/Ghost Recon Breakpoint/", "url": "uplay://launch/11903/0"},
         {"key": "274", "name": "Watch_Dogs", "dir": "C:/Ubisoft/games/Watch_Dogs/", "url": "uplay://launch/274/0"}]
     assert launchers.icon_program('"C:\\A b\\c.exe",-3') == "C:\\A b\\c.exe" and launchers.icon_program("C:\\a.exe") == "C:\\a.exe"
-    assert launchers.registry_tree("HKEY_LOCAL_MACHINE", "SOFTWARE\\DashHub\\Nothing\\0123456789") == {}
+    assert launchers.registry_tree("HKEY_LOCAL_MACHINE", "SOFTWARE\\DodoHub\\Nothing\\0123456789") == {}
     if sys.platform == "win32":
         registry_tests()
 

@@ -1,4 +1,4 @@
-# DashHub: gives the user at the seat access to what DashHub needs, like Steam's own rules do.
+# DodoHub: gives the user at the seat access to what DodoHub needs, like Steam's own rules do.
 # SteelSeries headsets (battery, ChatMix), read over hidraw when Arctis Sound Manager isn't running.
 KERNEL=="hidraw*", ATTRS{idVendor}=="1038", TAG+="uaccess"
 # Elgato Stream Deck keys, driven over hidraw when the Stream Deck mode has a profile.

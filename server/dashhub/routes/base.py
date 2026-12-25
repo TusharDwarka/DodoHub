@@ -141,7 +141,7 @@ def lens(settings, ip):
 
 
 def _unknown_host(server):
-    # A name this DashHub doesn't know can be a page trying to reach it through DNS rebinding: refused, but said plainly.
+    # A name this DodoHub doesn't know can be a page trying to reach it through DNS rebinding: refused, but said plainly.
     return i18n.t("core.unknown_host_server" if server else "core.unknown_host") + "\n"
 
 
@@ -175,7 +175,7 @@ def _notify_pc(title, body, buttons=(), on_answer=None, port=None):
 
 REFUSED_PAGE = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="5"><title>DashHub</title>
+<meta http-equiv="refresh" content="5"><title>DodoHub</title>
 <style>html{{color-scheme:dark}}body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#08070d;color:#d8d0cd;
 font:15px/1.35 "Google Sans","Segoe UI",Roboto,system-ui,sans-serif}}main{{max-width:420px;margin:24px;padding:24px;border-radius:14px;background:#1a191f}}
 h1{{margin:0 0 12px;font-size:22px;font-weight:500;line-height:1.15}}p{{margin:0 0 12px}}b{{font-weight:500}}
@@ -323,7 +323,7 @@ def agent_pc(req, remote):
     return pc
 
 
-# On a DashHub server, paths anyone on the network may reach: the health check, the editor's sign-in and the PCs' link.
+# On a DodoHub server, paths anyone on the network may reach: the health check, the editor's sign-in and the PCs' link.
 SERVER_PUBLIC = {"/healthz", "/login", "/api/login", "/api/logout", "/link/ca", "/link/pair", "/link/ws"}
 SESSION_LOOPBACK = "127.0.0.1"
 
@@ -340,7 +340,7 @@ def server_hosts(settings, tls_port):
 
 
 def _server_gate(req, settings, hosts):
-    """A server's editor answers only to a signed-in browser over HTTPS. Returns the request as the rest of DashHub sees it."""
+    """A server's editor answers only to a signed-in browser over HTTPS. Returns the request as the rest of DodoHub sees it."""
     from ..admin_auth import COOKIE
     from .hosting import admin_network, secure_url
 
@@ -370,7 +370,7 @@ def claim_of(app, ip):
 
 
 def _claim(app, old, ip, key):
-    """A browser DashHub knows comes from a new address while the old one is in use: the owner says whether it is the same device."""
+    """A browser DodoHub knows comes from a new address while the old one is in use: the owner says whether it is the same device."""
     claims, new = app["claims"], not claim_of(app, ip)
     claims[ip] = {"from": old, "key": key, "at": time.time()}
     while len(claims) > 16:

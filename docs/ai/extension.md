@@ -1,4 +1,4 @@
-# DashHub extension: AI agent reference
+# DodoHub extension: AI agent reference
 
 Covers: build, test, publish an extension (`plugin.py`, `widget.js`, `widget.css`, `locales/`, `dashhub.json`). Sample: `plugins/_template/`.
 Depth: [../PLUGIN_API.md](../PLUGIN_API.md) (reference), [../PLUGINS.md](../PLUGINS.md) (tour).
@@ -10,7 +10,7 @@ Truth: `server/dashhub/api.py` (Plugin, decorators), `server/dashhub/host.py` `d
 <id>/plugin.py  locales/en.json (required, fallback)  locales/<lang>.json  widget.js  widget.css  dashhub.json  test_<id>.py  *.svg|png|webp
 ```
 
-- Roots: `plugins/` (repo, dev) and `<data>/extensions/` (installed). Data: `%APPDATA%\com.dashhub.desktop`, `~/.local/share/com.dashhub.desktop`, `~/Library/Application Support/com.dashhub.desktop`, `data/` from source, or `DASHHUB_DATA`.
+- Roots: `plugins/` (repo, dev) and `<data>/extensions/` (installed). Data: `%APPDATA%\com.dodohub.desktop`, `~/.local/share/com.dodohub.desktop`, `~/Library/Application Support/com.dodohub.desktop`, `data/` from source, or `DASHHUB_DATA`.
 - Skipped: folders starting `_` or `.`. Same name in both roots: `plugins/` wins.
 - `plugins/`: every `Plugin` subclass in `plugin.py` loads. `extensions/`: MUST have exactly one subclass with `id == folder name`.
 - Import exception: plugin skipped, traceback in `dashhub.log`. Python change: restart server. JS/CSS change: reload page.
@@ -18,7 +18,7 @@ Truth: `server/dashhub/api.py` (Plugin, decorators), `server/dashhub/host.py` `d
 
 ## dashhub.json
 
-`{"id": "my_ext", "dashhub": "0.4.2"}`. `id`: mismatch means tag not listed and install refused. `dashhub`: oldest DashHub version the release runs on (tested one). Older DashHub gets the previous release. Checked against `docs/plugin-api-breaks.json`.
+`{"id": "my_ext", "dashhub": "0.4.2"}`. `id`: mismatch means tag not listed and install refused. `dashhub`: oldest DodoHub version the release runs on (tested one). Older DodoHub gets the previous release. Checked against `docs/plugin-api-breaks.json`.
 
 ## Plugin attributes
 
@@ -32,7 +32,7 @@ Truth: `server/dashhub/api.py` (Plugin, decorators), `server/dashhub/host.py` `d
 | `always` | `False` | poll with no screen |
 | `on_demand` | `False` | poll only while something uses it. Off if it watches events itself |
 | `reads` | `None` | plugin ids it reads (`("*",)`), for `on_demand` |
-| `scope` | `"local"` | `"network"` if it needs only network (web API, LAN device): a DashHub Server runs it once for all screens, started only while used. `"local"` for apps, files, audio, hardware, OAuth to `127.0.0.1` |
+| `scope` | `"local"` | `"network"` if it needs only network (web API, LAN device): a DodoHub Server runs it once for all screens, started only while used. `"local"` for apps, files, audio, hardware, OAuth to `127.0.0.1` |
 | `opt_in` | `False` | off until enabled. Use if it contacts a service/device by itself |
 | `experimental` | `False` | Experimental tag in Extensions. New after 0.4.7 |
 | `settings`, `widgets`, `presets` | `()` | see below |
@@ -109,7 +109,7 @@ MUST: knowable values (devices, channels, rooms, accounts, containers) use `kind
 - `active`: state path lighting the button (`{field}` substituted). `select`: lit on press, never off. `short`: library button. `hidden`: only own widgets.
 - Return `None` or `{"errors": [...], "client": [{"do": "flow.page", "page": "next"}]}`. Raise: screen shows `"<label>: <msg>"`, write msg for users.
 
-`@control(id, label, fields=(), value=None, muted=None, tap=None, icon=None, pool=None)`: method `(self, value, **fields)`, value 0..1. `pool`: state path of the keys active now. With it, declare fields `target` (`app|group|others`), `app`, `apps` (list), `skip` (kind `hidden`, filled by DashHub from the page's other sliders), and use `{app}` in `value`/`muted`. Example: `windows.app_level` in `server/dashhub/pc/integration.py`.
+`@control(id, label, fields=(), value=None, muted=None, tap=None, icon=None, pool=None)`: method `(self, value, **fields)`, value 0..1. `pool`: state path of the keys active now. With it, declare fields `target` (`app|group|others`), `app`, `apps` (list), `skip` (kind `hidden`, filled by DodoHub from the page's other sliders), and use `{app}` in `value`/`muted`. Example: `windows.app_level` in `server/dashhub/pc/integration.py`.
 
 `button(label, icon, do, icon_on=None, **params)`, `slider(label, icon, control, w=2, h=6, **params)`, `preset(label, icon, type, /, w=2, h=2, **props)`.
 

@@ -35,7 +35,7 @@
 	"logic.keep_your_finger_down_for_the": "Mantén el dedo durante el tiempo indicado abajo, en \"Duración de la pulsación larga\".",
 	"logic.two_quick_taps_when_this_list": "Dos toques rápidos. Si esta lista no está vacía, un toque espera un cuarto de segundo por si llega otro.",
 	"logic.actions": "Acciones",
-	"logic.when_dashhub_starts": "Al iniciar DashHub",
+	"logic.when_dashhub_starts": "Al iniciar DodoHub",
 	"logic.no_automations": "No hay automatizaciones",
 	"logic.automation_on": "Automatización activada",
 	"logic.condition_to_pick_2": "Condición por elegir",

@@ -4,7 +4,7 @@
   "trello.api_key": "API キー",
   "trello.api_key_help": "https://trello.com/power-ups/admin で Power-Up を作成します (名前は自由、iframe URL は空欄のままにします)。Trello ではこの方法でしかキーを取得できません。作成したものを開き、[API key]、[Generate a new API key] の順に進んで、API キー (英数字 32 文字) をコピーします。シークレットではありません。",
   "trello.token": "トークン",
-  "trello.token_help": "先にキーを保存してください。Trello の下のステータス行にリンクが表示されるので、それを開いて [Allow] をクリックし、Trello に表示されたコードを貼り付けます。DashHub は 5 分ごとにボードを確認し、読み取りだけを行います。キーとこのコードはこの PC の中だけに保存されます。",
+  "trello.token_help": "先にキーを保存してください。Trello の下のステータス行にリンクが表示されるので、それを開いて [Allow] をクリックし、Trello に表示されたコードを貼り付けます。DodoHub は 5 分ごとにボードを確認し、読み取りだけを行います。キーとこのコードはこの PC の中だけに保存されます。",
   "trello.boards": "ボード",
   "trello.boards_help": "空欄にすると、開いているすべてのボードを表示します (最大 20 個)。",
   "trello.only_mine": "自分に割り当てられたカードのみ",

@@ -199,7 +199,7 @@ class TrueNAS(Client):
                          for a in rows(apps)[:MAX_APPS]]}
 
     async def power(self, what):
-        await self._call("system.reboot" if what == "restart" else "system.shutdown", "DashHub", {})
+        await self._call("system.reboot" if what == "restart" else "system.shutdown", "DodoHub", {})
 
     async def close(self):
         ws, reader, self.ws, self.reader, self.live, self.subscribed = self.ws, self.reader, None, None, None, False

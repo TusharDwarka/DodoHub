@@ -24,7 +24,7 @@ MAX_ITEMS = 60
 MAX_BYTES = 2_000_000
 MAX_TITLE = 200
 MAX_WAIT = 6 * 3600
-HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DashHub feed reader)", "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5"}
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; DodoHub feed reader)", "Accept": "application/rss+xml, application/atom+xml, application/xml;q=0.9, */*;q=0.5"}
 TAG = re.compile(r"<[^>]*>")
 
 

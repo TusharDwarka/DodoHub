@@ -7,7 +7,7 @@
   "streamerbot.password": "비밀번호",
   "streamerbot.password_help": "Streamer.bot WebSocket 서버에서 인증을 켠 경우에만 입력하세요.",
   "streamerbot.events_to_follow": "팔로우할 이벤트",
-  "streamerbot.events_to_follow_help": "아무것도 선택하지 않으면 팔로우, 구독, 선물, 후원, 레이드, 주문 같은 일반 알림을 받아요. DashHub의 Twitch와 YouTube 확장 프로그램이 켜져 있으면 중복되지 않도록 Twitch와 YouTube 이벤트는 제외돼요.",
+  "streamerbot.events_to_follow_help": "아무것도 선택하지 않으면 팔로우, 구독, 선물, 후원, 레이드, 주문 같은 일반 알림을 받아요. DodoHub의 Twitch와 YouTube 확장 프로그램이 켜져 있으면 중복되지 않도록 Twitch와 YouTube 이벤트는 제외돼요.",
   "streamerbot.show_events_as_banners": "이벤트를 배너로 표시",
   "streamerbot.show_events_as_banners_help": "모든 이벤트는 기록에 남아요.",
   "streamerbot.event_history": "Streamer.bot 이벤트",

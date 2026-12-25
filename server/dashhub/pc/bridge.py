@@ -65,7 +65,7 @@ class Discovery:
         self.availability = f"{self.base}/status"
 
     def device(self):
-        return {"identifiers": [f"dashhub_{self.node}"], "name": self.name, "manufacturer": "DashHub", "model": "DashHub"}
+        return {"identifiers": [f"dashhub_{self.node}"], "name": self.name, "manufacturer": "DodoHub", "model": "DodoHub"}
 
     def _common(self, key, icon):
         out = {"name": self.label(key), "unique_id": f"dashhub_{self.node}_{key}", "object_id": f"{self.node}_{key}",

@@ -1,11 +1,11 @@
-# Builds the DashHub installers for Windows, macOS and Linux and attaches them to a draft GitHub release,
+# Builds the DodoHub installers for Windows, macOS and Linux and attaches them to a draft GitHub release,
 # along with the latest.json the app reads to update itself (see docs/BUILD.md, Updates).
-# The updater job also builds DashHub-Companion.apk, signed with the DASHHUB_ANDROID_KEYSTORE_BASE64 and
+# The updater job also builds DodoHub-Companion.apk, signed with the DASHHUB_ANDROID_KEYSTORE_BASE64 and
 # DASHHUB_ANDROID_KEYSTORE_PASSWORD secrets: the download page and the PC's ADB install both fetch it from the release.
 # Runs on a version tag (v0.1.0 for example) or by hand from the Actions tab, and only builds once test.yml passes.
 #
 # macOS: with the MACOS_SIGNING_P12_BASE64/MACOS_SIGNING_P12_PASSWORD secrets (packaging/make-macos-signing-cert.sh)
-# the app is signed with DashHub's own self-signed certificate, so Accessibility survives updates; without them it is
+# the app is signed with DodoHub's own self-signed certificate, so Accessibility survives updates; without them it is
 # signed ad hoc (signingIdentity "-" in tauri.conf.json). Neither is notarized. Gatekeeper
 # blocks the first launch until the user clicks Open Anyway, or until you add the APPLE_CERTIFICATE,
 # APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, APPLE_ID, APPLE_PASSWORD and APPLE_TEAM_ID secrets
@@ -132,7 +132,7 @@ jobs:
                     libs=$(find "$GITHUB_WORKSPACE/desktop/src-tauri/resources/server/_internal" -maxdepth 1 -type d -name '*.libs' | paste -sd: -)
                     echo "LD_LIBRARY_PATH=$libs" >> "$GITHUB_ENV"
                     # linuxdeploy embeds it in the AppImage, for AppImageUpdate and similar tools.
-                    echo "LDAI_UPDATE_INFORMATION=gh-releases-zsync|${RELEASES%%/*}|${RELEASES##*/}|latest|DashHub_*_amd64.AppImage.zsync" >> "$GITHUB_ENV"
+                    echo "LDAI_UPDATE_INFORMATION=gh-releases-zsync|${RELEASES%%/*}|${RELEASES##*/}|latest|DodoHub_*_amd64.AppImage.zsync" >> "$GITHUB_ENV"
                   fi
 
             - name: Verify native macOS build architecture
@@ -144,7 +144,7 @@ jobs:
                   test "$(python -c 'import platform; print(platform.machine())')" = "$expected"
                   /usr/bin/lipo desktop/src-tauri/resources/server/dashhub-server -verify_arch "$expected"
 
-            # macOS ties the Accessibility permission to the app's signature. With DashHub's own certificate
+            # macOS ties the Accessibility permission to the app's signature. With DodoHub's own certificate
             # (packaging/make-macos-signing-cert.sh, secrets MACOS_SIGNING_P12_BASE64 and MACOS_SIGNING_P12_PASSWORD), every
             # release has the same designated requirement and users keep the permission across updates. Without the secrets
             # the app stays ad hoc signed, as before, and each update asks for Accessibility again.
@@ -185,7 +185,7 @@ jobs:
                         || echo "::warning::$file keeps its ad hoc signature"
                     fi
                   done
-                  codesign --force --sign "$identity" --keychain "$kc" --timestamp=none --identifier com.dashhub.server "$server/dashhub-server"
+                  codesign --force --sign "$identity" --keychain "$kc" --timestamp=none --identifier com.dodohub.server "$server/dashhub-server"
                   codesign --verify --strict "$server/dashhub-server"
                   # Tauri signs with this identity instead of the ad hoc "-" in tauri.conf.json.
                   echo "APPLE_SIGNING_IDENTITY=$identity" >> "$GITHUB_ENV"
@@ -212,7 +212,7 @@ jobs:
                   repo: ${{ steps.updates.outputs.repo }}
                   includeUpdaterJson: false
                   tagName: ${{ !inputs.replace_macos && 'v__VERSION__' || '' }}
-                  releaseName: ${{ !inputs.replace_macos && 'DashHub v__VERSION__' || '' }}
+                  releaseName: ${{ !inputs.replace_macos && 'DodoHub v__VERSION__' || '' }}
                   releaseBody: Installers for Windows, macOS and Linux, and the Android Companion APK.
                   releaseDraft: true
                   prerelease: ${{ contains(github.ref_name, '-beta.') }}
@@ -227,7 +227,7 @@ jobs:
                   sudo apt-get install -y zsync
                   version=$(jq -r .version desktop/src-tauri/tauri.conf.json)
                   cd desktop/src-tauri/target/release/bundle/appimage
-                  file="DashHub_${version}_amd64.AppImage"
+                  file="DodoHub_${version}_amd64.AppImage"
                   zsyncmake -u "$file" -o "$file.zsync" "$file"
                   gh release upload "v$version" "$file.zsync" --clobber -R "$RELEASES"
 
@@ -236,28 +236,28 @@ jobs:
               if: runner.os == 'macOS'
               shell: bash
               run: |
-                  app="$GITHUB_WORKSPACE/desktop/src-tauri/target/release/bundle/macos/DashHub.app"
+                  app="$GITHUB_WORKSPACE/desktop/src-tauri/target/release/bundle/macos/DodoHub.app"
                   server="$app/Contents/Resources/server/dashhub-server"
 
                   /usr/bin/lipo "$server" -verify_arch "$(uname -m)"
                   /usr/bin/lipo "$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")" -verify_arch "$(uname -m)"
                   codesign --verify --deep --strict --verbose=2 "$app"
                   codesign -dv "$app" 2>&1 | tee "$RUNNER_TEMP/codesign.txt"
-                  grep -qE "Signature=adhoc|Authority=Developer ID|Authority=DashHub \(self-signed\)" "$RUNNER_TEMP/codesign.txt"
+                  grep -qE "Signature=adhoc|Authority=Developer ID|Authority=DodoHub \(self-signed\)" "$RUNNER_TEMP/codesign.txt"
                   if [ -n "${APPLE_SIGNING_IDENTITY:-}" ]; then
                     # The requirement macOS keeps the Accessibility permission for: the same for every release.
                     requirement="$(codesign -d -r- "$app" 2>&1 | sed -n 's/^designated => //p')"
                     echo "Designated requirement: $requirement"
                     case "$requirement" in
-                      *'identifier "com.dashhub.desktop"'*'certificate leaf = H"'* | *'identifier "com.dashhub.desktop"'*'certificate root = H"'*) ;;
+                      *'identifier "com.dodohub.desktop"'*'certificate leaf = H"'* | *'identifier "com.dodohub.desktop"'*'certificate root = H"'*) ;;
                       *) echo "::error::Unexpected designated requirement: $requirement"; exit 1 ;;
                     esac
                   fi
 
                   # What a downloaded copy gets from Gatekeeper. Logged only: an ad hoc app is always rejected here.
-                  ditto "$app" "$RUNNER_TEMP/quarantined/DashHub.app"
-                  xattr -rw com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" "$RUNNER_TEMP/quarantined/DashHub.app"
-                  spctl --assess --type execute -vv "$RUNNER_TEMP/quarantined/DashHub.app" || true
+                  ditto "$app" "$RUNNER_TEMP/quarantined/DodoHub.app"
+                  xattr -rw com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;" "$RUNNER_TEMP/quarantined/DodoHub.app"
+                  spctl --assess --type execute -vv "$RUNNER_TEMP/quarantined/DodoHub.app" || true
 
                   data="$RUNNER_TEMP/server-data"
                   (sleep 120 | "$server" --managed --data "$data" > "$RUNNER_TEMP/server.out") &
@@ -269,9 +269,9 @@ jobs:
                   open -n "$app"
                   sleep 20
                   pid=$(pgrep -f "$server" | head -1)
-                  [ -n "$pid" ] && lsof -nP -a -p "$pid" -iTCP -sTCP:LISTEN || { tail -50 "$HOME/Library/Application Support/com.dashhub.desktop/dashhub.log"; exit 1; }
+                  [ -n "$pid" ] && lsof -nP -a -p "$pid" -iTCP -sTCP:LISTEN || { tail -50 "$HOME/Library/Application Support/com.dodohub.desktop/dashhub.log"; exit 1; }
                   screencapture -x "$RUNNER_TEMP/dashhub-macos.png" || true
-                  osascript -e 'quit app "DashHub"' || pkill -f "$app/Contents/MacOS/"
+                  osascript -e 'quit app "DodoHub"' || pkill -f "$app/Contents/MacOS/"
                   for _ in $(seq 10); do pgrep -f "$server" >/dev/null || break; sleep 1; done
                   if pgrep -fl "$server"; then echo "The server outlived the app"; exit 1; fi
 
@@ -289,10 +289,10 @@ jobs:
                   arch=aarch64
                   if [ "$(uname -m)" = x86_64 ]; then arch=x64; fi
                   mkdir "$RUNNER_TEMP/up" && cd "$RUNNER_TEMP/up"
-                  cp "$GITHUB_WORKSPACE/$bundle/dmg/DashHub_${version}_${arch}.dmg" .
-                  cp "$GITHUB_WORKSPACE/$bundle/macos/DashHub.app.tar.gz" "DashHub_${arch}.app.tar.gz"
-                  cp "$GITHUB_WORKSPACE/$bundle/macos/DashHub.app.tar.gz.sig" "DashHub_${arch}.app.tar.gz.sig"
-                  gh release upload "$TAG" "DashHub_${version}_${arch}.dmg" "DashHub_${arch}.app.tar.gz" "DashHub_${arch}.app.tar.gz.sig" --clobber -R "$RELEASES"
+                  cp "$GITHUB_WORKSPACE/$bundle/dmg/DodoHub_${version}_${arch}.dmg" .
+                  cp "$GITHUB_WORKSPACE/$bundle/macos/DodoHub.app.tar.gz" "DodoHub_${arch}.app.tar.gz"
+                  cp "$GITHUB_WORKSPACE/$bundle/macos/DodoHub.app.tar.gz.sig" "DodoHub_${arch}.app.tar.gz.sig"
+                  gh release upload "$TAG" "DodoHub_${version}_${arch}.dmg" "DodoHub_${arch}.app.tar.gz" "DodoHub_${arch}.app.tar.gz.sig" --clobber -R "$RELEASES"
 
             - name: Remove the signing keychain
               if: runner.os == 'macOS' && always() && env.DASHHUB_SIGNING_KEYCHAIN != ''
@@ -366,10 +366,10 @@ jobs:
                   version=$(jq -r .version desktop/src-tauri/tauri.conf.json)
                   code=$(sed -n 's/.*versionCode = \([0-9]*\).*/\1/p' companion/app/build.gradle.kts)
                   tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)"
-                  apk="$RUNNER_TEMP/DashHub-Companion.apk"
+                  apk="$RUNNER_TEMP/DodoHub-Companion.apk"
                   previous=$(gh release list -R "$RELEASES" --exclude-drafts --limit 30 --json tagName -q '.[].tagName' | grep -vx "v$version" | head -1 || true)
-                  old="$RUNNER_TEMP/previous/DashHub-Companion.apk"
-                  if [ -n "$previous" ] && gh release download "$previous" -R "$RELEASES" -p DashHub-Companion.apk -D "$RUNNER_TEMP/previous" \
+                  old="$RUNNER_TEMP/previous/DodoHub-Companion.apk"
+                  if [ -n "$previous" ] && gh release download "$previous" -R "$RELEASES" -p DodoHub-Companion.apk -D "$RUNNER_TEMP/previous" \
                     && [ "$("$tools/aapt2" dump badging "$old" | sed -n "s/.*versionCode='\([0-9]*\)'.*/\1/p")" = "$code" ]; then
                     echo "Companion versionCode $code is unchanged since $previous: reusing its APK."
                     cp "$old" "$apk"
@@ -420,13 +420,13 @@ jobs:
                   python3 - "$version" "$RELEASES" > latest.json <<'EOF'
                   import datetime, json, os, sys
                   v, repo = sys.argv[1], sys.argv[2]
-                  app, image, exe = "DashHub_aarch64.app.tar.gz", f"DashHub_{v}_amd64.AppImage", f"DashHub_{v}_x64-setup.exe"
+                  app, image, exe = "DodoHub_aarch64.app.tar.gz", f"DodoHub_{v}_amd64.AppImage", f"DodoHub_{v}_x64-setup.exe"
                   files = {
                       "darwin-aarch64": app, "darwin-aarch64-app": app,
-                      "darwin-x86_64": "DashHub_x64.app.tar.gz", "darwin-x86_64-app": "DashHub_x64.app.tar.gz",
+                      "darwin-x86_64": "DodoHub_x64.app.tar.gz", "darwin-x86_64-app": "DodoHub_x64.app.tar.gz",
                       "linux-x86_64": image, "linux-x86_64-appimage": image,
-                      "linux-x86_64-deb": f"DashHub_{v}_amd64.deb", "linux-x86_64-rpm": f"DashHub-{v}-1.x86_64.rpm",
-                      "windows-x86_64": exe, "windows-x86_64-nsis": exe, "windows-x86_64-msi": f"DashHub_{v}_x64_en-US.msi",
+                      "linux-x86_64-deb": f"DodoHub_{v}_amd64.deb", "linux-x86_64-rpm": f"DodoHub-{v}-1.x86_64.rpm",
+                      "windows-x86_64": exe, "windows-x86_64-nsis": exe, "windows-x86_64-msi": f"DodoHub_{v}_x64_en-US.msi",
                   }
                   base = f"https://github.com/{repo}/releases/download/v{v}/"
                   platforms = {key: {"signature": open(f"{name}.sig").read().strip(), "url": base + name}
@@ -440,7 +440,7 @@ jobs:
                       "versionName": os.environ["ANDROID_VERSION_NAME"],
                       "size": int(os.environ["ANDROID_APK_SIZE"]),
                       "sha256": os.environ["ANDROID_APK_SHA256"],
-                      "url": base + "DashHub-Companion.apk",
+                      "url": base + "DodoHub-Companion.apk",
                   }
                   print(json.dumps({"version": v, "notes": "Installers for Windows, macOS and Linux.", "pub_date": now,
                                     "platforms": platforms, "android": android}, indent=2))
@@ -479,7 +479,7 @@ jobs:
                   TAG: ${{ inputs.replace_macos }}
               run: |
                   set -euo pipefail
-                  gh release download "$TAG" -R "$RELEASES" -p latest.json -p 'DashHub_aarch64.app.tar.gz.sig' -p 'DashHub_x64.app.tar.gz.sig'
+                  gh release download "$TAG" -R "$RELEASES" -p latest.json -p 'DodoHub_aarch64.app.tar.gz.sig' -p 'DodoHub_x64.app.tar.gz.sig'
                   python3 - <<'PY'
                   import json, os
                   from pathlib import Path
@@ -487,7 +487,7 @@ jobs:
                   data = json.loads(path.read_text())
                   base = f"https://github.com/{os.environ['RELEASES']}/releases/download/{os.environ['TAG']}/"
                   for target, arch in (("darwin-aarch64", "aarch64"), ("darwin-x86_64", "x64")):
-                      name = f"DashHub_{arch}.app.tar.gz"
+                      name = f"DodoHub_{arch}.app.tar.gz"
                       entry = {"url": base + name, "signature": Path(name + ".sig").read_text().strip()}
                       data["platforms"][target] = entry
                       data["platforms"][target + "-app"] = entry

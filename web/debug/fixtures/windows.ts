@@ -24,7 +24,7 @@ const make: MakeFixture = () => {
 			mixer: c,
 		},
 	});
-	const titles = ["Discover Weekly", "#general", "DashHub on GitHub", "Library", "Scene 1", "", "Weekly review", "Saved messages"];
+	const titles = ["Discover Weekly", "#general", "DodoHub on GitHub", "Library", "Scene 1", "", "Weekly review", "Saved messages"];
 	const open = (n: number, long: boolean) => ({
 		windows_open: {
 			list: Array.from({ length: n }, (_, i) => ({

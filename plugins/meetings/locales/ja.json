@@ -1,6 +1,6 @@
 {
   "meetings.name": "ビデオ通話",
-  "meetings.description": "Microsoft Teams、Zoom、Google Meet のミュート、カメラ、挙手、退出を操作します。DashHub は各アプリのキーボードショートカットをそのウィンドウに送信し、マイクとカメラを使っているアプリから通話を検出します。",
+  "meetings.description": "Microsoft Teams、Zoom、Google Meet のミュート、カメラ、挙手、退出を操作します。DodoHub は各アプリのキーボードショートカットをそのウィンドウに送信し、マイクとカメラを使っているアプリから通話を検出します。",
   "meetings.app": "アプリ",
   "meetings.the_current_call": "現在の通話",
   "meetings.teams": "Microsoft Teams",

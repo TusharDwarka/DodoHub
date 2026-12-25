@@ -4,21 +4,21 @@
   <img src="media/discord.webp" alt="The Discord page on a Nest Hub: the voice channel with who's talking, the text channel, mic and output faders, and keys for mute, deafen and push to talk" width="480">
 </p>
 
-Discord wants you to create a small app of your own before DashHub can connect. It sounds technical, but you only click and paste. There is no code to write and nothing to pay, and you do it once. It takes about two minutes.
+Discord wants you to create a small app of your own before DodoHub can connect. It sounds technical, but you only click and paste. There is no code to write and nothing to pay, and you do it once. It takes about two minutes.
 
 ## Connect in 7 steps
 
 Before you start, open the Discord app on your PC and sign in. The Discord page below is only in English, so the button names are in English here too.
 
 1. Open https://discord.com/developers/applications and sign in with your usual Discord account.
-2. Click **New Application** in the top right. Type `DashHub` as the name, tick the box to accept the terms and click **Create**.
+2. Click **New Application** in the top right. Type `DodoHub` as the name, tick the box to accept the terms and click **Create**.
 3. In the menu on the left, click **OAuth2**.
 4. Under **Redirects**, click **Add Redirect**. Type `http://localhost` and click **Save Changes** at the bottom.
-5. On the same page, turn on **Public Client** and click **Save Changes** again. Without it, Discord asks you to approve DashHub again about once a week.
-6. Under **Client ID**, click **Copy**. Paste it in DashHub, in the setup assistant or in the editor under **Extensions → Discord**.
-7. Discord opens a window on your PC and asks whether DashHub can connect. Click **Authorize**.
+5. On the same page, turn on **Public Client** and click **Save Changes** again. Without it, Discord asks you to approve DodoHub again about once a week.
+6. Under **Client ID**, click **Copy**. Paste it in DodoHub, in the setup assistant or in the editor under **Extensions → Discord**.
+7. Discord opens a window on your PC and asks whether DodoHub can connect. Click **Authorize**.
 
-DashHub stays connected after a restart. You can ignore everything else on the Discord page: the **Client Secret** isn't needed, and there are no permission boxes to tick.
+DodoHub stays connected after a restart. You can ignore everything else on the Discord page: the **Client Secret** isn't needed, and there are no permission boxes to tick.
 
 ## What you can do
 
@@ -46,7 +46,7 @@ The Voice controls widget can also show the camera and screen share keys. Turn t
 
 Join a voice channel, then press **Share screen**. If Discord detects a game, it shares the game at once. Otherwise Discord opens its window on the PC so you can pick what to share. The button stays lit while you share, and another press stops.
 
-DashHub can't show what the other people in the call are sharing, because Discord doesn't give it to other apps.
+DodoHub can't show what the other people in the call are sharing, because Discord doesn't give it to other apps.
 
 ### Soundboard
 
@@ -70,18 +70,18 @@ While the window is open, the other Discord buttons and widgets wait for your an
 | What you see | What to do |
 |---|---|
 | Nothing happens after pasting the ID | Check that the Discord app is open on this PC, not only in a browser. Its window can also hide behind the others: look at the taskbar. |
-| A message about a missing "redirect" | Step 4 is missing or has a typo. Under **Redirects**, there must be exactly `http://localhost`. Click **Save Changes**, then save the Discord settings in DashHub again. |
-| "Not authenticated or invalid scope" when you tap a sound | Your DashHub is too old to ask for this permission. Update it, then click **Ask Discord again** in **Extensions → Discord** and **Authorize** in Discord's window. |
-| Discord asks you to approve DashHub every week | Turn on **Public Client** (step 5). The Discord status in DashHub has a link to the right page. |
+| A message about a missing "redirect" | Step 4 is missing or has a typo. Under **Redirects**, there must be exactly `http://localhost`. Click **Save Changes**, then save the Discord settings in DodoHub again. |
+| "Not authenticated or invalid scope" when you tap a sound | Your DodoHub is too old to ask for this permission. Update it, then click **Ask Discord again** in **Extensions → Discord** and **Authorize** in Discord's window. |
+| Discord asks you to approve DodoHub every week | Turn on **Public Client** (step 5). The Discord status in DodoHub has a link to the right page. |
 | No window after clicking Cancel the first time | Click **Ask Discord again** in **Extensions → Discord**. |
 | "Push to talk is on but no key is set" | Nobody can hear you. Tap the warning to switch to voice activity, or set a key in Discord. |
-| The Discord soundboard isn't available | Your version of Discord may be too old. Update it. DashHub tries again after five minutes. |
+| The Discord soundboard isn't available | Your version of Discord may be too old. Update it. DodoHub tries again after five minutes. |
 
 Discord installed as Flatpak or Snap, or Vesktop, works too.
 
 ## Your privacy
 
-Your Client ID and your Discord login stay on your PC. DashHub talks to the Discord app on that PC, and asks only for the permissions of the features you use.
+Your Client ID and your Discord login stay on your PC. DodoHub talks to the Discord app on that PC, and asks only for the permissions of the features you use.
 
 | Permission in Discord's window | Used for |
 |---|---|
@@ -92,4 +92,4 @@ Your Client ID and your Discord login stay on your PC. DashHub talks to the Disc
 | `rpc.screenshare.read`, `rpc.screenshare.write` | The screen share button |
 | `rpc.video.read`, `rpc.video.write` | The camera button |
 
-Coming from an old DashHub that asked for the Client Secret? It is deleted by itself and you stay connected.
+Coming from an old DodoHub that asked for the Client Secret? It is deleted by itself and you stay connected.

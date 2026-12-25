@@ -13,7 +13,7 @@ Any program that can send an HTTP request can put something on your screens, wit
 | Your own widget in HTML, CSS and JavaScript | the **Custom HTML** widget, see [below](#your-own-widget-in-html) |
 | A full integration with settings, actions and its own widgets | an [extension](PLUGINS.md) |
 
-Webhooks sit next to [extensions](PLUGINS.md), they don't replace them. An extension runs inside DashHub, in Python, and can read devices and run actions on the PC. A webhook is the quickest way in from anything else, in any language, from any machine.
+Webhooks sit next to [extensions](PLUGINS.md), they don't replace them. An extension runs inside DodoHub, in Python, and can read devices and run actions on the PC. A webhook is the quickest way in from anything else, in any language, from any machine.
 
 ## Push a value
 
@@ -24,7 +24,7 @@ curl -X POST http://127.0.0.1:<port>/api/push/build -H "Content-Type: applicatio
 curl -X POST "http://127.0.0.1:<port>/api/push/door?ttl=600" -d open    # gone after 10 minutes
 ```
 
-`<port>` is DashHub's port, shown in **Editor → Settings → Network** and in the address of the Hub page. Plain text or a number is the value. A JSON object can say more:
+`<port>` is DodoHub's port, shown in **Editor → Settings → Network** and in the address of the Hub page. Plain text or a number is the value. A JSON object can say more:
 
 | Field | Meaning |
 | --- | --- |
@@ -50,7 +50,7 @@ The body maps each key to what you would push to it alone, 50 keys at most. If o
 
 ## Read and remove values
 
-`GET /api/push` lists the values, `GET /api/push/<key>` gives one and `DELETE /api/push/<key>` removes one. Values survive a restart. A key uses letters, digits, `-` and `_`, up to 64 characters; DashHub keeps up to 200 of them.
+`GET /api/push` lists the values, `GET /api/push/<key>` gives one and `DELETE /api/push/<key>` removes one. Values survive a restart. A key uses letters, digits, `-` and `_`, up to 64 characters; DodoHub keeps up to 200 of them.
 
 Every value is also in the live state, as `push.<key>.value`, `push.<key>.level`… so a button can show it in its label (`{push.temperature.value}°`), light up on it, and an automation can start when it changes. Buttons and automations can set or clear a value too, with **Set a webhook value** and **Remove a webhook value**.
 
@@ -98,9 +98,9 @@ curl -X POST "http://192.168.1.10:<port>/api/push/temperature?token=<key>" -d 21
 
 The keys open the webhook endpoints only: never the editor, the screens' pages or the actions of your buttons. Requests from public addresses are always refused, key or not. The header is the better choice: an address with `?token=` can end up in a proxy's or a router's logs.
 
-DashHub also limits what one address can send. After ten wrong keys in a minute, that address gets `429 Too Many Requests` for five minutes, even with the right key. A sender with a key can make 60 requests per 10 seconds; past that it gets `429` with a `Retry-After` header.
+DodoHub also limits what one address can send. After ten wrong keys in a minute, that address gets `429 Too Many Requests` for five minutes, even with the right key. A sender with a key can make 60 requests per 10 seconds; past that it gets `429` with a `Retry-After` header.
 
-To change a key, clear it, save, and DashHub makes a new one. Senders using the old key are refused from then on.
+To change a key, clear it, save, and DodoHub makes a new one. Senders using the old key are refused from then on.
 
 ### Home Assistant
 

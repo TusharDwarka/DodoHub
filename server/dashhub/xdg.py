@@ -16,7 +16,7 @@ WRAPPERS = {"env", "sh", "bash", "exec", "nohup", "setsid", "gamemoderun", "prim
 
 
 def die_with_parent():
-    """For a helper that runs as long as DashHub: it ends with it, even when DashHub is killed. A `pactl subscribe` left
+    """For a helper that runs as long as DodoHub: it ends with it, even when DodoHub is killed. A `pactl subscribe` left
     behind keeps a PulseAudio connection, and past about 64 PipeWire refuses every new client of the session."""
     import ctypes
     import signal

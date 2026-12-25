@@ -5,7 +5,7 @@
   "obs.address_help": "OBS가 이 PC에서 실행되면 127.0.0.1이에요.",
   "obs.port": "포트",
   "obs.password": "비밀번호",
-  "obs.password_help": "OBS에서: 도구 > WebSocket 서버 설정 > 연결 정보 표시. OBS가 이 PC에서 실행되면 비워 두세요. DashHub가 OBS에 저장된 비밀번호를 읽어요.",
+  "obs.password_help": "OBS에서: 도구 > WebSocket 서버 설정 > 연결 정보 표시. OBS가 이 PC에서 실행되면 비워 두세요. DodoHub가 OBS에 저장된 비밀번호를 읽어요.",
   "obs.scenes": "OBS 장면",
   "obs.current_scene": "현재 장면",
   "obs.scene": "장면",
@@ -171,5 +171,5 @@
   "obs.the_stream_stopped_by_itself_hint": "중지 요청 없이 OBS가 방송을 끝냈어요. 연결을 확인하세요.",
   "obs.password_refused": "OBS가 비밀번호를 거부했어요",
   "obs.check_the_password": "확장 프로그램 > OBS Studio에서 확인하세요.",
-  "obs.setup_help": "OBS에서 도구 > WebSocket 서버 설정을 열고 WebSocket 서버 활성화를 체크하세요. OBS가 이 PC에서 실행 중이면 DashHub가 비밀번호를 자동으로 읽어요."
+  "obs.setup_help": "OBS에서 도구 > WebSocket 서버 설정을 열고 WebSocket 서버 활성화를 체크하세요. OBS가 이 PC에서 실행 중이면 DodoHub가 비밀번호를 자동으로 읽어요."
 }

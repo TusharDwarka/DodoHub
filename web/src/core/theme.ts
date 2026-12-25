@@ -14,6 +14,8 @@ export type Look = {
 	radius?: number;
 	blur?: number;
 	opacity?: number;
+	gloss?: number;
+	scene?: string;
 	css?: string;
 	share?: { slug: string; revision: number };
 };
@@ -51,6 +53,12 @@ export function lightAt(theme: Theme | undefined, date: Date, sky?: Sky, system 
 		at = date.getHours() * 60 + date.getMinutes();
 	return from <= to ? at >= from && at < to : at >= from || at < to;
 }
+
+// The colours a theme without a palette of its own shows.
+export const BASE: Record<"dark" | "light", Palette> = {
+	dark: { ground: "#0a0607", tile: "#1a1314", text: "#d8d0cd" },
+	light: { ground: "#dcd5d1", tile: "#ebe6e3", text: "#26211f" },
+};
 
 export const LOOK_VERSION = 1;
 export const LOOK_BYTES = 64 * 1024;
@@ -126,6 +134,9 @@ export function readLook(raw: unknown): Look | string {
 		look.fontFile = v.fontFile;
 		look.fontName = typeof v.fontName === "string" && v.fontName.trim() ? v.fontName.trim().slice(0, 40) : look.fontFile;
 	}
+	const gloss = number(v.gloss, 0, 1);
+	if (gloss) look.gloss = Math.round(gloss * 100) / 100;
+	if (typeof v.scene === "string" && Object.hasOwn(SCENES, v.scene)) look.scene = v.scene;
 	if (radius !== undefined) look.radius = Math.round(radius);
 	if (blur) look.blur = Math.round(blur);
 	if (opacity !== undefined && opacity < 1) look.opacity = Math.round(opacity * 100) / 100;
@@ -156,7 +167,74 @@ export function contrast(a: string, b: string) {
 	return (hi + 0.05) / (lo + 0.05);
 }
 
-function tokens(p: Palette) {
+// What the glass sits over. Each scene is drawn from six colours: sky, horizon, light, then the far, middle and near ground.
+// Kept as colours so a theme can be checked for contrast against everything that can end up behind its text.
+type Scene = { glow: string; ground: string[]; dark: string[]; light: string[] };
+const HILLS = "V1000H0Z";
+export const SCENES: Record<string, Scene> = {
+	// Sandbars and passes of the reef, seen from the air.
+	lagoon: {
+		glow: "cx='1240' cy='120' r='760'",
+		ground: [`M0 380C320 300 520 460 860 400S1360 280 1600 360${HILLS}`, `M0 600C260 520 600 700 940 610S1420 520 1600 600${HILLS}`, `M0 820C340 740 660 900 980 820S1440 760 1600 830${HILLS}`],
+		dark: ["#06263a", "#0d4a5c", "#1f7374", "#0f5f6c", "#0c4a5e", "#082f45"],
+		light: ["#bfe9ee", "#d9f4f1", "#ffffff", "#9fe0e0", "#7fd0d6", "#5fb9c8"],
+	},
+	// Le Morne Brabant at the end of the day.
+	lemorne: {
+		glow: "cx='460' cy='600' r='700'",
+		ground: ["M700 650C800 630 860 590 890 490L922 412C950 380 1010 388 1064 374 1132 358 1196 362 1244 380 1296 396 1314 440 1340 510 1356 556 1400 620 1500 650Z", `M0 646H1600${HILLS}`, `M0 820C300 780 520 870 860 832S1380 760 1600 806${HILLS}`],
+		dark: ["#1d1838", "#6a3550", "#a5563a", "#251a38", "#33264a", "#1c1730"],
+		light: ["#cfd3f0", "#ffd9c2", "#fff1dc", "#a99cc4", "#c6c0e0", "#e8d4c6"],
+	},
+	// The seven coloured earths.
+	chamarel: {
+		glow: "cx='1180' cy='220' r='680'",
+		ground: [`M0 520C200 460 380 500 560 540S920 440 1120 480 1440 560 1600 500${HILLS}`, `M0 690C240 610 460 750 720 680S1180 590 1600 710${HILLS}`, `M0 850C280 780 560 900 860 830S1340 790 1600 870${HILLS}`],
+		dark: ["#2b1b2e", "#6b3340", "#a25638", "#7a3f32", "#5b2f42", "#3a2036"],
+		light: ["#f6dcc6", "#fbe9d6", "#fff6e6", "#e9b897", "#dba089", "#c98f93"],
+	},
+	// Pieter Both and its balanced rock, over the cane fields.
+	pieterboth: {
+		glow: "cx='420' cy='240' r='720'",
+		ground: [`M0 620L150 560 290 590 430 500 560 540 650 430C668 400 684 360 694 320 680 308 680 284 698 276 716 270 732 282 731 299 730 308 726 315 719 320 732 370 752 420 790 460L900 520 1010 470 1120 540 1290 490 1430 560 1600 530${HILLS}`, `M0 700C260 640 520 720 800 680S1340 640 1600 700${HILLS}`, `M0 850C300 810 620 880 900 840S1400 810 1600 860${HILLS}`],
+		dark: ["#0c2433", "#2a5a55", "#587140", "#1b3d40", "#275238", "#17361f"],
+		light: ["#cfe6ee", "#eaf3dc", "#fffbe2", "#a9c4bd", "#b6d59a", "#93bf7c"],
+	},
+	// No place at all: light in the theme's own colours.
+	aura: { glow: "", ground: [], dark: [], light: [] },
+};
+
+export function sceneColors(look: Look, mode: "dark" | "light", p: Palette) {
+	if (!look.scene) return [p.ground];
+	if (look.scene !== "aura") return SCENES[look.scene][mode];
+	const a = look.accent,
+		b = mix(a, mode === "dark" ? "#3a4bd0" : "#8fb4ff", 0.5);
+	return [p.ground, mix(p.ground, a, 0.25), mix(p.ground, a, 0.6), mix(p.ground, b, 0.45), mix(p.ground, b, 0.6), mix(p.ground, a, 0.4)];
+}
+
+export function sceneImage(look: Look, mode: "dark" | "light", p: Palette) {
+	if (!look.scene) return "";
+	const c = sceneColors(look, mode, p);
+	const { glow, ground } = SCENES[look.scene];
+	const fade = (id: string, color: string) => `<radialGradient id='${id}'><stop stop-color='${color}'/><stop offset='1' stop-color='${color}' stop-opacity='0'/></radialGradient>`;
+	const body = ground.length
+		? `${fade("g", c[2])}<circle ${glow} fill='url(#g)'/>${ground.map((d, i) => `<path d='${d}' fill='${c[i + 3]}'/>`).join("")}`
+		: `${fade("g", c[2])}${fade("h", c[3])}${fade("i", c[4])}<circle cx='240' cy='140' r='820' fill='url(#g)'/><circle cx='1420' cy='300' r='760' fill='url(#h)'/><circle cx='760' cy='1060' r='800' fill='url(#i)'/>`;
+	const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 1000'><linearGradient id='s' x2='0' y2='1'><stop stop-color='${c[0]}'/><stop offset='.66' stop-color='${c[1]}'/></linearGradient><path d='M0 0H1600${HILLS}' fill='url(#s)'/>${body}</svg>`;
+	return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+}
+
+// How much white the shine adds at its brightest corner, the part styles/glass.css draws over a tile.
+export const SHEEN = 0.12;
+export const isGlass = (look?: Look) => !!look && (!!look.scene || !!look.gloss);
+
+// The lowest contrast the theme's text can meet: over its tiles as they look with the scene showing through, at every colour of it.
+export function textContrast(look: Look, mode: "dark" | "light", p: Palette) {
+	const over = sceneColors(look, mode, p).map((c) => mix(mix(c, p.tile, look.opacity ?? 1), "#ffffff", SHEEN * (look.gloss ?? 0)));
+	return Math.min(...[p.tile, ...(look.scene ? [] : [p.ground]), ...over].map((on) => contrast(p.text, on)));
+}
+
+function tokens(p: Palette, glass = false) {
 	return {
 		"--ground": p.ground,
 		"--shell": mix(p.ground, p.tile, 0.5),
@@ -166,7 +244,7 @@ function tokens(p: Palette) {
 		"--hover": mix(p.tile, p.text, 0.15),
 		"--well": mix(p.tile, p.text, 0.04),
 		"--text": p.text,
-		"--text-2": mix(p.text, p.tile, 0.28),
+		"--text-2": mix(p.text, p.tile, glass ? 0.14 : 0.28),
 	};
 }
 
@@ -188,13 +266,17 @@ export function lookSheet(look: Look | undefined, editor = false) {
 		...(font ? { "--t-font": font } : {}),
 		...(look.radius !== undefined ? { "--t-r": `${look.radius}px`, "--t-round": +(look.radius / 14).toFixed(3) } : {}),
 		...(look.opacity !== undefined ? { "--t-glass": look.opacity } : {}),
-		...(look.blur ? { "--t-blur": `blur(${look.blur}px)` } : {}),
+		...(look.blur ? { "--t-blur": `blur(${look.blur}px)${isGlass(look) ? " saturate(1.6)" : ""}` } : {}),
+		...(look.gloss ? { "--t-gloss": look.gloss } : {}),
 	};
+	const scene = (mode: "dark" | "light") => (look.scene ? block(at.map((s) => (mode === "light" ? `${s}[data-light]` : s)).join(","), { "--t-scene": sceneImage(look, mode, look[mode] ?? BASE[mode]) }) : "");
 	return [
 		fontFace(look),
 		Object.keys(knobs).length ? block(at.join(","), knobs) : "",
-		look.dark ? block(on(look.dark), tokens(look.dark)) : "",
-		look.light ? block(on(look.light, "[data-light]"), tokens(look.light)) : "",
+		look.dark ? block(on(look.dark), tokens(look.dark, isGlass(look))) : "",
+		scene("dark"),
+		look.light ? block(on(look.light, "[data-light]"), tokens(look.light, isGlass(look))) : "",
+		scene("light"),
 	].join("");
 }
 

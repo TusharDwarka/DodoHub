@@ -76,7 +76,7 @@ MAX_DIFFS = 200
 MAX_WATCHES = 64
 MAX_WATCHED_TEXT = 16_000_000
 FORK_COPY = 5
-# These send the call without waiting for DashHub, so the file may already be changed when it is first read.
+# These send the call without waiting for DodoHub, so the file may already be changed when it is first read.
 UNWAITED = {"claude", "opencode", "amp", "pi", "hermes"}
 CODEX_ID = re.compile(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$", re.I)
 CLAUDE_EVENTS = {
@@ -838,7 +838,7 @@ class Agents(Plugin):
 
     def _providers(self, state, now):
         """Grok, Vibe, Z.ai, Ollama and CodexBar's providers, each with its live windows and their pace. A reading of
-        DashHub's own (Claude, Codex, Gemini, or a provider read directly) wins over CodexBar's."""
+        DodoHub's own (Claude, Codex, Gemini, or a provider read directly) wins over CodexBar's."""
         out = {}
         for pid, found in {**self.codexbar, **self.providers, **self.extra_usage}.items():
             if pid in state:

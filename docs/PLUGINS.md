@@ -1,8 +1,8 @@
 # Writing a plugin
 
-A plugin adds things to DashHub: state that screens can show, actions that buttons can run, sliders, and widgets of its own. Every integration in DashHub (Discord, media, weather, AI agents…) is a plugin, and yours works the same way. The editor calls them **extensions**.
+A plugin adds things to DodoHub: state that screens can show, actions that buttons can run, sliders, and widgets of its own. Every integration in DodoHub (Discord, media, weather, AI agents…) is a plugin, and yours works the same way. The editor calls them **extensions**.
 
-A plugin is a folder with a Python file. DashHub finds it at startup; there is nothing to register anywhere else.
+A plugin is a folder with a Python file. DodoHub finds it at startup; there is nothing to register anywhere else.
 
 ```
 my_plugin/
@@ -27,20 +27,20 @@ cp -r plugins/_template plugins/my_plugin
 
 Then replace `template` with your plugin id everywhere: the `id` in `plugin.py`, the widget type, the action paths, the keys in `locales/*.json`, and the class names in `widget.js` and `widget.css`. Keep the folder name, the id and the key prefix identical.
 
-DashHub skips folders whose name starts with `_` or `.`, which is why the template itself never appears in the app.
+DodoHub skips folders whose name starts with `_` or `.`, which is why the template itself never appears in the app.
 
 ## Where plugins live
 
-DashHub loads plugins from two places:
+DodoHub loads plugins from two places:
 
 | Folder                           | Used for                                                     |
 | -------------------------------- | ------------------------------------------------------------ |
 | `plugins/` in the repository     | built-in plugins, and your own while you develop from source |
-| `extensions/` in the data folder | plugins added to an installed DashHub, without rebuilding it |
+| `extensions/` in the data folder | plugins added to an installed DodoHub, without rebuilding it |
 
-The data folder is `%APPDATA%\com.dashhub.desktop` on Windows, `~/.local/share/com.dashhub.desktop` on Linux and `~/Library/Application Support/com.dashhub.desktop` on macOS. When you run the server from source, it is `data/` at the root of the repository, unless `DASHHUB_DATA` points elsewhere.
+The data folder is `%APPDATA%\com.dodohub.desktop` on Windows, `~/.local/share/com.dodohub.desktop` on Linux and `~/Library/Application Support/com.dodohub.desktop` on macOS. When you run the server from source, it is `data/` at the root of the repository, unless `DASHHUB_DATA` points elsewhere.
 
-If both places hold a folder with the same name, the one in `plugins/` wins. Restart DashHub (tray icon → Restart the server) after you add or change a plugin's Python code. Changes to `widget.js` and `widget.css` only need a page reload.
+If both places hold a folder with the same name, the one in `plugins/` wins. Restart DodoHub (tray icon → Restart the server) after you add or change a plugin's Python code. Changes to `widget.js` and `widget.css` only need a page reload.
 
 ## A first plugin
 
@@ -95,10 +95,10 @@ After a restart:
 
 | Method        | When it runs                                                                                                          |
 | ------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `start()`     | When DashHub starts, or when the user turns the plugin on. Set up your state and connections here, not in `__init__`. |
+| `start()`     | When DodoHub starts, or when the user turns the plugin on. Set up your state and connections here, not in `__init__`. |
 | `poll()`      | Every `interval` seconds, while at least one screen is connected (always, with `always = True`).                      |
 | `configure()` | After the user saves the plugin's settings. `self.config` already holds the new values.                               |
-| `stop()`      | When DashHub stops, or when the user turns the plugin off. Close connections, cancel tasks.                           |
+| `stop()`      | When DodoHub stops, or when the user turns the plugin off. Close connections, cancel tasks.                           |
 | `status()`    | When the editor lists the plugin. Return a short sentence, or `None` when all is well.                                |
 
 These methods are `async`, except `status()`.
@@ -150,7 +150,7 @@ settings = [
 - The settings of a plugin's widget also show the plugin settings that widget relies on: the `required` ones, or the keys in its `needs`. `quick=True` adds any other field there, so the user can change it without opening **Extensions**. It is the same value in both places.
 - A `secret` field is never sent back to the browser. Leaving it empty in the editor keeps the stored value.
 
-After a save, DashHub calls `configure()` and then polls again.
+After a save, DodoHub calls `configure()` and then polls again.
 
 ## Actions
 
@@ -264,7 +264,7 @@ Build on the theme variables, so the widget follows the user's accent color: `--
 
 ### Stream Deck keys
 
-On a Stream Deck page, DashHub draws each widget itself as small key pictures. A widget your plugin doesn't describe shows its icon and its name, and does nothing when pressed. To do better, add a `stream_deck` method and say how well it works:
+On a Stream Deck page, DodoHub draws each widget itself as small key pictures. A widget your plugin doesn't describe shows its icon and its name, and does nothing when pressed. To do better, add a `stream_deck` method and say how well it works:
 
 ```python
 from dashhub import keyart
@@ -337,7 +337,7 @@ field("city", "weather.city", kind="remote", url="/p/weather/cities?q={query}&co
 - Where a field has no `{query}`, nothing changes: the list is loaded once and the editor filters it.
 - A single choice is saved as before, the value alone, plus the label next to it under `<key>_label`, so the choice keeps its name when it is not in the current results. A `multi` field already saves `{"value", "label"}` for each choice.
 - `query` is reserved in a `remote` URL: do not name a field `query` if another field's URL uses it as a dependency.
-- New after 0.3.6. A DashHub that does not know it asks the route with an empty `q`, so give a plugin that needs it a `dashhub` version in `dashhub.json` that includes it.
+- New after 0.3.6. A DodoHub that does not know it asks the route with an empty `q`, so give a plugin that needs it a `dashhub` version in `dashhub.json` that includes it.
 
 **Security.** Routes answer every screen allowed to connect, not only the PC. Screens with view-only access can only send `GET`. A route that reads private data or changes something on the PC must check where the request comes from:
 
@@ -350,7 +350,7 @@ async def tokens(self, req):
     ...
 ```
 
-`req["role"]` tells what the screen may do: `admin` (the PC itself), `control` or `view`. A route that shows private details, such as a diff or a log, can refuse view-only screens with `if req["role"] == "view": raise web.HTTPForbidden()`. For the state itself, override `redact(key, value)` (see [PLUGIN_API.md](PLUGIN_API.md)): DashHub calls it before sending a change to a view-only screen. `req["see"]` is the role the screen is treated as (a device that isn't paired is always `view`, whatever the LAN setting allows), and `req["commands"]` is `False` when the owner turned off **Show agent commands** for it or the device isn't paired. A route that returns what the plugin runs can check it, and `hide_commands(key, value)` does the same for state. Both are optional, so a plugin that doesn't use them keeps working.
+`req["role"]` tells what the screen may do: `admin` (the PC itself), `control` or `view`. A route that shows private details, such as a diff or a log, can refuse view-only screens with `if req["role"] == "view": raise web.HTTPForbidden()`. For the state itself, override `redact(key, value)` (see [PLUGIN_API.md](PLUGIN_API.md)): DodoHub calls it before sending a change to a view-only screen. `req["see"]` is the role the screen is treated as (a device that isn't paired is always `view`, whatever the LAN setting allows), and `req["commands"]` is `False` when the owner turned off **Show agent commands** for it or the device isn't paired. A route that returns what the plugin runs can check it, and `hide_commands(key, value)` does the same for state. Both are optional, so a plugin that doesn't use them keeps working.
 
 ## Notifications
 
@@ -380,7 +380,7 @@ registerOpener("downloads", ({ file }) => openSheet(DownloadSheet, { file }));
 
 ## Translations
 
-DashHub is in English and French. English is the default; the user can pick French, or follow the system language, in the settings. Plugin code holds no text, only keys. Each language has a `locales/<language>.json` file that maps every key to its text:
+DodoHub is in English and French. English is the default; the user can pick French, or follow the system language, in the settings. Plugin code holds no text, only keys. Each language has a `locales/<language>.json` file that maps every key to its text:
 
 ```json
 // locales/en.json
@@ -403,15 +403,15 @@ DashHub is in English and French. English is the default; the user can pick Fren
 - For text built at run time, use `self.t()`: `self.notify(self.t("counter.volume_set_to_n", n=40))`. Each `{name}` is replaced by the value given.
 - In `widget.js`, call `t("counter.no_device")` inside the component, never when the file loads: the language arrives after the script runs. `locale()` gives the code to pass to `toLocaleDateString` and the like.
 - A key with no text shows as the key itself, which is easy to spot. Text that isn't a key (`name = "Counter"`) shows as it is, untranslated. That's fine for a plugin only you will use.
-- English is the reference language: when a key is missing from the current language, DashHub takes the English text. `en.json` is the one file every plugin needs; the other languages are optional and can be partial.
+- English is the reference language: when a key is missing from the current language, DodoHub takes the English text. `en.json` is the one file every plugin needs; the other languages are optional and can be partial.
 
-`python server/test_i18n.py` checks every plugin in `plugins/`: each language has the same keys as English (plugins shipped with DashHub are fully translated), every `t("…")` points to an existing key, and no key is unused. Run it before you open a pull request.
+`python server/test_i18n.py` checks every plugin in `plugins/`: each language has the same keys as English (plugins shipped with DodoHub are fully translated), every `t("…")` points to an existing key, and no key is unused. Run it before you open a pull request.
 
-To add a language to the whole of DashHub, declare it in `LANGUAGES` (`server/dashhub/i18n.py`), then add `server/dashhub/locales/<language>.json`, a `web/src/i18n/<language>/` folder (one file per area, as in `en/`) and a `locales/<language>.json` for every plugin.
+To add a language to the whole of DodoHub, declare it in `LANGUAGES` (`server/dashhub/i18n.py`), then add `server/dashhub/locales/<language>.json`, a `web/src/i18n/<language>/` folder (one file per area, as in `en/`) and a `locales/<language>.json` for every plugin.
 
 ## Platform-specific plugins
 
-If importing `plugin.py` raises `ImportError`, DashHub skips the plugin and writes `Extension <name> is not available on this system` to the log. Import platform-only modules at the top of the file, and the plugin quietly stays away on other systems:
+If importing `plugin.py` raises `ImportError`, DodoHub skips the plugin and writes `Extension <name> is not available on this system` to the log. Import platform-only modules at the top of the file, and the plugin quietly stays away on other systems:
 
 ```python
 import sys
@@ -434,7 +434,7 @@ For a plugin that works everywhere with a different backend per system, pick the
 - A plugin that fails to import, or whose `start()` raises, gets its traceback in the log.
 - `print(..., flush=True)` from a plugin ends up in the log too. Prefix lines with the plugin id.
 - `http://127.0.0.1:<port>/api/manifest` shows what the editor sees: your actions, controls, widgets and presets, already translated.
-- Open the Hub page in a desktop browser (`http://127.0.0.1:<port>/`) to use the developer tools on your widget. In the console, `DashHub.state.value` is the whole live state.
+- Open the Hub page in a desktop browser (`http://127.0.0.1:<port>/`) to use the developer tools on your widget. In the console, `DodoHub.state.value` is the whole live state.
 
 ## Good practices
 
@@ -447,7 +447,7 @@ For a plugin that works everywhere with a different backend per system, pick the
 
 ## Publishing on the marketplace
 
-The marketplace lists extensions and installs them in one click: its Install button opens DashHub, which shows what it's about to install and asks first. It reads everything from your public Git repository, on GitHub or GitLab.
+The marketplace lists extensions and installs them in one click: its Install button opens DodoHub, which shows what it's about to install and asks first. It reads everything from your public Git repository, on GitHub or GitLab.
 
 ### The repository
 
@@ -460,8 +460,8 @@ The root of the repository is the plugin folder: `plugin.py` sits at the top, ne
 }
 ```
 
-- `id` is the plugin id. It's also the folder name DashHub installs into and the name of the extension on the marketplace, so the three must match.
-- `dashhub` is the oldest DashHub this release runs on, usually the one you built and tested it with. DashHub never offers this release to an older version. If your release uses something added in DashHub 0.2.9, set `"dashhub": "0.2.9"`, and people still on 0.2.8 keep getting your previous release (as an install and as an update). The marketplace also compares it with the versions where the plugin API changed ([`plugin-api-breaks.json`](plugin-api-breaks.json)): when someone runs a DashHub on the other side of such a change, it warns them and offers the last release that fits their version instead.
+- `id` is the plugin id. It's also the folder name DodoHub installs into and the name of the extension on the marketplace, so the three must match.
+- `dashhub` is the oldest DodoHub this release runs on, usually the one you built and tested it with. DodoHub never offers this release to an older version. If your release uses something added in DodoHub 0.2.9, set `"dashhub": "0.2.9"`, and people still on 0.2.8 keep getting your previous release (as an install and as an update). The marketplace also compares it with the versions where the plugin API changed ([`plugin-api-breaks.json`](plugin-api-breaks.json)): when someone runs a DodoHub on the other side of such a change, it warns them and offers the last release that fits their version instead.
 
 ### Releases are tags
 

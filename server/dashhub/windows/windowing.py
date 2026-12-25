@@ -394,7 +394,7 @@ def watch(wake):
             return win32gui.DefWindowProc(hwnd, message, wparam, lparam)
 
         kind = win32gui.WNDCLASS()
-        kind.lpszClassName, kind.lpfnWndProc, kind.hInstance = f"DashHubWindows{threading.get_ident()}", received, win32api.GetModuleHandle(None)
+        kind.lpszClassName, kind.lpfnWndProc, kind.hInstance = f"DodoHubWindows{threading.get_ident()}", received, win32api.GetModuleHandle(None)
         try:
             win32gui.RegisterClass(kind)
             hidden.append(win32gui.CreateWindow(kind.lpszClassName, "", 0, 0, 0, 0, 0, 0, 0, kind.hInstance, None))

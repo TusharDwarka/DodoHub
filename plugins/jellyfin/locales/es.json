@@ -4,7 +4,7 @@
   "jellyfin.address": "Dirección del servidor",
   "jellyfin.address_help": "La dirección con la que abres Jellyfin en un navegador, como http://192.168.1.10:8096 o https://jellyfin.example.com. Para un servidor fuera de casa, usa una dirección que empiece por https, para que la clave no se pueda leer por el camino.",
   "jellyfin.api_key": "Clave de API",
-  "jellyfin.api_key_help": "En Jellyfin, abre Panel de control, Claves de API, y añade una clave llamada DashHub. Quien la tenga puede controlar todo el servidor, así que guárdala como una contraseña. Se queda en este PC y solo va a tu servidor.",
+  "jellyfin.api_key_help": "En Jellyfin, abre Panel de control, Claves de API, y añade una clave llamada DodoHub. Quien la tenga puede controlar todo el servidor, así que guárdala como una contraseña. Se queda en este PC y solo va a tu servidor.",
   "jellyfin.user": "Usuario",
   "jellyfin.user_help": "De quién mostrar Seguir viendo y Añadidos recientemente. Guarda primero la dirección y la clave para elegir de la lista, o escribe un nombre.",
   "jellyfin.banner_when_playback_starts": "Banner cuando alguien empieza a ver algo",

@@ -1,4 +1,4 @@
-"""What DashHub sets up in the games of this PC: its app in Assetto Corsa, and the telemetry the others turn on in a file."""
+"""What DodoHub sets up in the games of this PC: its app in Assetto Corsa, and the telemetry the others turn on in a file."""
 import json
 import os
 import re
@@ -10,8 +10,8 @@ from .assetto import EXES as KUNOS
 from .model import process
 
 APP = Path(__file__).resolve().parent / "ac_app"
-APP_FILES = ("manifest.ini", "DashHub.lua", "icon.png")
-MARK = b"AUTHOR = DashHub"
+APP_FILES = ("manifest.ini", "DodoHub.lua", "icon.png")
+MARK = b"AUTHOR = DodoHub"
 ACC_PORT, LOCAL = 9000, "127.0.0.1"
 F1_YEARS = (2023, 2024, 2025)
 XML = ("hardware_settings_config.xml", "hardware_settings_config_vr.xml")
@@ -20,7 +20,7 @@ UDP_TAG, ACC_KEY = re.compile(r"<udp\b[^>]*?/?>"), re.compile(r'("(?:upd|udp)Lis
 VDF_PATH = re.compile(r'"path"\s+"([^"]+)"')
 MAX_FILE = 4 << 20
 BACKUP = ".dashhub-backup"
-# Where DashHub listens when the usual port is the one of another program
+# Where DodoHub listens when the usual port is the one of another program
 SHARED_PORTS = range(20787, 20887)
 SIMHUB, SIMHUB_PORT = "simhubwpf.exe", 20777
 
@@ -54,7 +54,7 @@ def read(path):
 
 
 def write(path, data):
-    """The file as it was before DashHub stays next to it, once."""
+    """The file as it was before DodoHub stays next to it, once."""
     backup, fresh = path.with_name(path.name + BACKUP), path.with_name(path.name + ".dashhub-new")
     try:
         if not backup.exists():
@@ -107,7 +107,7 @@ class Corsa(Setup):
 
     @staticmethod
     def app(path):
-        return path / "apps" / "lua" / "DashHub"
+        return path / "apps" / "lua" / "DodoHub"
 
     def state(self, path):
         app = self.app(path)
@@ -279,14 +279,14 @@ def simhub():
 
 
 def look(one, shares, held, hub):
-    """(path, state) of a game, "missing" when it is not on this PC. `held` says that another program has the port of DashHub, `hub` that SimHub is here."""
+    """(path, state) of a game, "missing" when it is not on this PC. `held` says that another program has the port of DodoHub, `hub` that SimHub is here."""
     try:
         path = one.path()
         state = one.state(path) if path else "missing"
         if state == "installed" and one.id in shares:
             state = "shared"
         elif state in ("installed", "other") and (to := one.sends(path)):
-            # SimHub reads F1 and DiRT Rally on the port DashHub also starts with
+            # SimHub reads F1 and DiRT Rally on the port DodoHub also starts with
             crowded = held or hub and to == SIMHUB_PORT and isinstance(one, Codemasters)
             if to != one.port or state == "installed" and crowded:
                 state = "share"
@@ -300,7 +300,7 @@ def removable(one, state):
 
 
 def rows(port, folder=None, shares=None, held=False):
-    """`shares` is {id: {"to": the port of the other program, "at": the one of DashHub}}."""
+    """`shares` is {id: {"to": the port of the other program, "at": the one of DodoHub}}."""
     if sys.platform != "win32":
         return []
     out, shares, hub = [], shares or {}, simhub()
@@ -314,9 +314,9 @@ def rows(port, folder=None, shares=None, held=False):
 
 
 def share(one, path, shares, held, holder):
-    """The game sends to DashHub, which passes everything on to the port the game used. Returns (port of DashHub, shares)."""
+    """The game sends to DodoHub, which passes everything on to the port the game used. Returns (port of DodoHub, shares)."""
     now, before = one.sends(path), shares.get(one.id)
-    # After a change of port in DashHub the game still sends to the old one, which is not the one of the other program
+    # After a change of port in DodoHub the game still sends to the old one, which is not the one of the other program
     to = before["to"] if before and now == before["at"] else now
     port = one.port
     if held or to == port:
@@ -329,7 +329,7 @@ def share(one, path, shares, held, holder):
 
 
 def change(id, what, port, folder=None, shares=None, held=False, holder=lambda port: None):
-    """Installs or removes. Returns (port of DashHub, shares), and raises Refused with the text to show."""
+    """Installs or removes. Returns (port of DodoHub, shares), and raises Refused with the text to show."""
     shares = shares or {}
     kind = next((k for k in GAMES if k.id == id), None)
     if not kind or sys.platform != "win32" or what not in ("install", "remove"):

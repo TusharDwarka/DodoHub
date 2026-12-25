@@ -262,7 +262,7 @@
   "homeassistant.area_lights": "Lampen in een ruimte",
   "homeassistant.setup_help": "Controleer het adres en maak dan in Home Assistant een token aan: klik linksonder op je naam, open het tabblad Beveiliging en klik onder Toegangstokens met lange levensduur op Token aanmaken.",
   "homeassistant.insecure": "Zelfondertekend certificaat accepteren",
-  "homeassistant.insecure_help": "Alleen als je Home Assistant met https:// opent en je browser waarschuwt voor het certificaat. DashHub kan je server dan niet meer van een bedrieger onderweg onderscheiden, dus laat het uit voor een adres buiten je huis.",
+  "homeassistant.insecure_help": "Alleen als je Home Assistant met https:// opent en je browser waarschuwt voor het certificaat. DodoHub kan je server dan niet meer van een bedrieger onderweg onderscheiden, dus laat het uit voor een adres buiten je huis.",
   "homeassistant.untrusted_certificate": "Het certificaat van deze Home Assistant wordt niet vertrouwd. Is het je eigen server, zet dan Zelfondertekend certificaat accepteren aan.",
   "homeassistant.use_http": "Home Assistant gebruikt hier geen https. Laat het adres met http:// beginnen.",
   "homeassistant.use_https": "Home Assistant gebruikt hier https. Laat het adres met https:// beginnen.",

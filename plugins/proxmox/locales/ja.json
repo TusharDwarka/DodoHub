@@ -8,7 +8,7 @@
   "proxmox.token": "トークンのシークレット",
   "proxmox.token_help": "Proxmox で Datacenter、Permissions、API Tokens を開き、dashhub という名前のトークンを追加します。次に Permissions で、ゲストを見るために / に PVEAuditor ロールを、ボタン用に /vms に PVEVMUser ロールを付けます。一度だけ表示されるシークレットをコピーしてください。この PC に保存され、サーバーにだけ送られます。",
   "proxmox.self_signed": "自己署名証明書を受け入れる",
-  "proxmox.self_signed_help": "Proxmox には Proxmox 自身だけが保証する証明書が付いています。アドレスが家庭内ネットワークにある自分のサーバーならオンにしてください。オンにすると DashHub は途中のなりすましと区別できなくなるので、家の外のサーバーではオフのままにしてください。",
+  "proxmox.self_signed_help": "Proxmox には Proxmox 自身だけが保証する証明書が付いています。アドレスが家庭内ネットワークにある自分のサーバーならオンにしてください。オンにすると DodoHub は途中のなりすましと区別できなくなるので、家の外のサーバーではオフのままにしてください。",
   "proxmox.guests": "Proxmox のゲスト",
   "proxmox.only_running": "実行中のゲストだけ",
   "proxmox.running": "実行中",

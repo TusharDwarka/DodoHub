@@ -212,7 +212,7 @@ settings = agents.remote_settings("192.168.1.2:47615", "k")
 hook = settings["hooks"]["PermissionRequest"][0]["hooks"][0]
 assert hook["type"] == "http" and hook["url"].startswith("http://192.168.1.2:47615/p/agents/remote") and hook["headers"]["Authorization"] == "Bearer k"
 
-assert install.linux_path("C:\\Program Files\\DashHub\\dashhub.exe") == "/mnt/c/Program Files/DashHub/dashhub.exe"
+assert install.linux_path("C:\\Program Files\\DodoHub\\dodohub.exe") == "/mnt/c/Program Files/DodoHub/dodohub.exe"
 root = H / "wslroot"
 (root / "etc").mkdir(parents=True)
 (root / "etc" / "wsl.conf").write_text("[boot]\nsystemd=true\n[automount]\nroot = /win/\n", "utf-8")

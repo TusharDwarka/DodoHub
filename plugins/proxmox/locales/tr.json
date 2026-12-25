@@ -8,7 +8,7 @@
   "proxmox.token": "Token gizli anahtarı",
   "proxmox.token_help": "Proxmox'ta Datacenter, Permissions, API Tokens'ı aç ve dashhub adlı bir token ekle. Sonra Permissions altında konukları görmek için ona / üzerinde PVEAuditor rolünü, düğmeler için /vms üzerinde PVEVMUser rolünü ver. Yalnızca bir kez gösterilen gizli anahtarı kopyala. Bu bilgisayarda kalır ve yalnızca sunucuna gönderilir.",
   "proxmox.self_signed": "Kendinden imzalı sertifikayı kabul et",
-  "proxmox.self_signed_help": "Proxmox, yalnızca kendisinin kefil olduğu bir sertifikayla gelir. Adres ev ağındaki kendi sunucunsa bunu işaretle. DashHub o zaman sunucunu yoldaki bir sahtekârdan ayırt edemez, bu yüzden ev dışındaki bir sunucu için işaretleme.",
+  "proxmox.self_signed_help": "Proxmox, yalnızca kendisinin kefil olduğu bir sertifikayla gelir. Adres ev ağındaki kendi sunucunsa bunu işaretle. DodoHub o zaman sunucunu yoldaki bir sahtekârdan ayırt edemez, bu yüzden ev dışındaki bir sunucu için işaretleme.",
   "proxmox.guests": "Proxmox konukları",
   "proxmox.only_running": "Yalnızca çalışan konuklar",
   "proxmox.running": "Çalışıyor",

@@ -1,6 +1,6 @@
 {
   "meetings.name": "Videosamtaler",
-  "meetings.description": "Demping, kamera, rakt hånd og forlat i Microsoft Teams, Zoom og Google Meet. DashHub sender hurtigtasten til hver app til vinduet dens og ser en samtale ut fra appene som bruker mikrofonen og kameraet.",
+  "meetings.description": "Demping, kamera, rakt hånd og forlat i Microsoft Teams, Zoom og Google Meet. DodoHub sender hurtigtasten til hver app til vinduet dens og ser en samtale ut fra appene som bruker mikrofonen og kameraet.",
   "meetings.app": "App",
   "meetings.the_current_call": "Den aktive samtalen",
   "meetings.teams": "Microsoft Teams",

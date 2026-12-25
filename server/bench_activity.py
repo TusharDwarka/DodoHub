@@ -1,4 +1,4 @@
-"""Measure fresh DashHub processes on one host. Use a disposable graphical session."""
+"""Measure fresh DodoHub processes on one host. Use a disposable graphical session."""
 import argparse
 import asyncio
 import json

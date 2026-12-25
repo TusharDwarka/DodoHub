@@ -72,7 +72,7 @@ def _device(kind):
         for code in (ABS_X, ABS_Y):
             _ioctl(fd, UI_SET_ABSBIT, code)
             _ioctl(fd, UI_ABS_SETUP, struct.pack("HHiiiiii", code, 0, 0, 0, ABS_RANGE, 0, 0, 0))
-    name = f"DashHub virtual {kind}".encode()
+    name = f"DodoHub virtual {kind}".encode()
     _ioctl(fd, UI_DEV_SETUP, struct.pack("HHHH80sI", 0x06, 0x1D6B, 0x0104 + len(_devices), 1, name, 0))
     _ioctl(fd, UI_DEV_CREATE, 0)
     _devices[kind] = fd
@@ -446,8 +446,8 @@ class Watch:
             if str(node) in open_devices:
                 continue
             try:
-                # DashHub's own virtual keyboard and mouse are left out, so its actions never trigger anything.
-                own = Path(f"/sys/class/input/{node.name}/device/name").read_text().startswith("DashHub virtual")
+                # DodoHub's own virtual keyboard and mouse are left out, so its actions never trigger anything.
+                own = Path(f"/sys/class/input/{node.name}/device/name").read_text().startswith("DodoHub virtual")
             except OSError:
                 own = False
             try:

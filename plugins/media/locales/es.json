@@ -8,10 +8,10 @@
   "media.s_early": "s antes",
   "media.s_late": "s después",
   "media.no_offset": "Sin desfase",
-  "media.sound_takes_a_moment_to_come": "El sonido tarda un momento en salir, así que DashHub muestra la letra un poco antes. Si las palabras se iluminan después de la voz, aumenta el adelanto. Si se iluminan antes, redúcelo.",
+  "media.sound_takes_a_moment_to_come": "El sonido tarda un momento en salir, así que DodoHub muestra la letra un poco antes. Si las palabras se iluminan después de la voz, aumenta el adelanto. Si se iluminan antes, redúcelo.",
   "media.word_by_word_lyrics_when_available": "Letra palabra por palabra cuando esté disponible",
   "media.whole_line_without_word_timing": "Mostrar la línea entera cuando una canción no tiene tiempos por palabra",
-  "media.whole_line_help": "Sin esto, DashHub calcula cuándo se canta cada palabra a partir de la longitud de la línea. Con esto, una línea sin tiempos por palabra aparece entera de golpe, en todos los estilos de letra. Las canciones sincronizadas palabra por palabra conservan su animación.",
+  "media.whole_line_help": "Sin esto, DodoHub calcula cuándo se canta cada palabra a partir de la longitud de la línea. Con esto, una línea sin tiempos por palabra aparece entera de golpe, en todos los estilos de letra. Las canciones sincronizadas palabra por palabra conservan su animación.",
   "media.only_the_title_and_artist_are": "Solo el título y el artista se envían a LRCLIB, Unison, lrc.red y lrcmux, y solo cuando una pantalla muestra la letra.",
   "media.now_playing_any_app": "Reproduciendo ahora (cualquier app)",
   "media.lyrics_text": "Letra",
@@ -23,5 +23,5 @@
   "media.play_something_on_spotify_or_in_2": "Reproduce algo en Spotify o en tu navegador.",
   "media.look_up_lyrics_online": "Buscar la letra en internet",
   "media.system_now_playing_helper": "Leer lo que se reproduce en cualquier app",
-  "media.system_now_playing_helper_help": "Muestra lo que reproduce cualquier app, incluidos navegadores y Podcasts, mediante un pequeño ayudante que se ejecuta dentro del Perl incluido en macOS. Depende de una interfaz privada de Apple que una actualización de macOS puede romper. Si no, DashHub usa nowplaying-cli si está instalado, o Música y Spotify."
+  "media.system_now_playing_helper_help": "Muestra lo que reproduce cualquier app, incluidos navegadores y Podcasts, mediante un pequeño ayudante que se ejecuta dentro del Perl incluido en macOS. Depende de una interfaz privada de Apple que una actualización de macOS puede romper. Si no, DodoHub usa nowplaying-cli si está instalado, o Música y Spotify."
 }

@@ -295,7 +295,7 @@ function answer() {
 }
 var said;
 try { said = JSON.stringify(answer()); } catch (e) { said = JSON.stringify({ failed: String(e) }); }
-callDBus("com.dashhub.Windows", "/Windows", "com.dashhub.Windows", "Answer", request.token, said);
+callDBus("com.dodohub.Windows", "/Windows", "com.dodohub.Windows", "Answer", request.token, said);
 """
 _kwin = {"bus": None, "waiting": {}, "count": 0, "lock": None}
 
@@ -309,7 +309,7 @@ async def _kwin_ask(**request):
     if _kwin["bus"] is not bus:
         class Windows(ServiceInterface):
             def __init__(self):
-                super().__init__("com.dashhub.Windows")
+                super().__init__("com.dodohub.Windows")
 
             @method()
             def Answer(self, token: "s", said: "s"):  # noqa: F821, N802
@@ -318,7 +318,7 @@ async def _kwin_ask(**request):
                     waiting.set_result(said)
 
         bus.export("/Windows", Windows())
-        await bus.request_name("com.dashhub.Windows")
+        await bus.request_name("com.dodohub.Windows")
         _kwin["bus"], _kwin["lock"] = bus, asyncio.Lock()
     async with _kwin["lock"]:
         _kwin["count"] += 1

@@ -20,7 +20,7 @@ def make_backend(http):
     return Backend(http)
 
 
-HEADERS = {"User-Agent": "DashHub (https://github.com/alexistb2904/DashHub; contact@alexitb.com)"}
+HEADERS = {"User-Agent": "DodoHub (https://github.com/TusharDwarka/DodoHub; contact@alexitb.com)"}
 LOOKUP_TIMEOUT = 8
 
 PLAIN, LINE_SYNC, WORD_SYNC = 0, 1, 2

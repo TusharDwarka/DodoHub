@@ -1,4 +1,4 @@
-"""What a DashHub server may ask a linked PC to do. The PC decides: it keeps these rights in its own data folder,
+"""What a DodoHub server may ask a linked PC to do. The PC decides: it keeps these rights in its own data folder,
 checks every request against them and reports a copy to the server, which can only show that copy."""
 
 from .profiles import SENSITIVE, SENSITIVE_PLUGINS

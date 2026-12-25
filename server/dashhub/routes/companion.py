@@ -130,7 +130,7 @@ async def qr(req):
     return web.Response(body=out.getvalue(), content_type="image/svg+xml", headers=NO_STORE)
 
 
-RELEASES = "https://github.com/alexistb2904/DashHub/releases/latest"
+RELEASES = "https://github.com/TusharDwarka/DodoHub/releases/latest"
 
 
 @routes.get("/api/admin/companion/download-qr")

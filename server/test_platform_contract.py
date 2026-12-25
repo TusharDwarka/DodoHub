@@ -96,5 +96,5 @@ with tempfile.TemporaryDirectory(prefix="dashhub-contract-") as data:
     asyncio.run(authorization())
     from dashhub import heaps
 
-    assert heaps.release() or sys.platform != "win32", "Windows takes back the memory DashHub freed"
+    assert heaps.release() or sys.platform != "win32", "Windows takes back the memory DodoHub freed"
 print("platform contracts: ok")

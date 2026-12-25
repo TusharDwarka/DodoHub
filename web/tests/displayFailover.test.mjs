@@ -47,7 +47,7 @@ assert.equal(await probeBackup(backup, async (url, opts) => {
 	assert.equal(opts.cache, "no-store");
 	return new Response("dashhub-display-ready-v1");
 }), true);
-assert.equal(await probeBackup(backup, async () => new Response("OK")), false, "only an explicit DashHub marker counts");
+assert.equal(await probeBackup(backup, async () => new Response("OK")), false, "only an explicit DodoHub marker counts");
 assert.equal(await probeBackup(backup, async () => new Response("dashhub-display-ready-v1", { status: 403 })), false, "mirrors screen authorization");
 assert.equal(await probeBackup(backup, async () => { throw Error("CORS / timeout"); }), false);
 

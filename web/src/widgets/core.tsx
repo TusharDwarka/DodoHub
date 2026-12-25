@@ -991,7 +991,7 @@ function Web({ w }: WidgetProps) {
 // `dashhub.theme` (the tile's colours and whether it is in light or dark mode), `dashhub.tile` (how the owner dressed the tile),
 // `dashhub.on(fn)`, called with all four at once and on every change, `dashhub.press()`, which runs the actions set on the widget
 // (all of them, or the one whose number it gives), and `dashhub.now()`, the PC's clock in milliseconds, which the times in the
-// state are measured on. The frame is sandboxed without same-origin, so it can't reach DashHub itself.
+// state are measured on. The frame is sandboxed without same-origin, so it can't reach DodoHub itself.
 const bridge = (settings: string, theme: string, tile: string, up: string) => `<script>
   (function () {
     var l = [],
@@ -1093,7 +1093,7 @@ function palette(at?: Element | null) {
 // address the code hides or builds later is refused all the same. The policy comes first, before the code can act.
 export const ORIGIN = /^(?:https?|wss?):\/\/[a-z0-9.-]+(?::\d{1,5})?$/i;
 const portOf = (u: { port: string; protocol: string }) => u.port || (/^(?:https|wss):$/.test(u.protocol) ? "443" : "80");
-// Never DashHub's own server: shared code would read it with the hub's address.
+// Never DodoHub's own server: shared code would read it with the hub's address.
 const ownServer = (origin: string) => {
 	const u = new URL(origin);
 	return portOf(u) === portOf(location) && (u.hostname === location.hostname || /^(?:localhost|127(?:\.\d+){3}|0\.0\.0\.0)$/.test(u.hostname));

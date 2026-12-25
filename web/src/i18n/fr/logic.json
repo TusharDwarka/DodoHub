@@ -35,7 +35,7 @@
 	"logic.keep_your_finger_down_for_the": "Le doigt reste posé le temps réglé plus bas, dans « Durée de l'appui long ».",
 	"logic.two_quick_taps_when_this_list": "Deux appuis rapides. Quand cette liste n'est pas vide, l'appui simple attend un quart de seconde pour savoir s'il y en a un second.",
 	"logic.actions": "Actions",
-	"logic.when_dashhub_starts": "Au démarrage de DashHub",
+	"logic.when_dashhub_starts": "Au démarrage de DodoHub",
 	"logic.no_automations": "Aucune automatisation",
 	"logic.automation_on": "Automatisation active",
 	"logic.condition_to_pick_2": "Condition à choisir",

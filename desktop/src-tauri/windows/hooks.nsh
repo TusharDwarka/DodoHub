@@ -35,7 +35,7 @@
 !macro NSIS_HOOK_PREUNINSTALL
   !insertmacro DASHHUB_FREE_SERVER
   Push $0
-  nsExec::Exec 'schtasks /Delete /TN DashHub /F'
+  nsExec::Exec 'schtasks /Delete /TN DodoHub /F'
   Pop $0
   Pop $0
 !macroend

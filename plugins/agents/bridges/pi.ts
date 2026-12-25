@@ -23,7 +23,7 @@ export default function (pi: any): void {
   pi.on("session_shutdown", (_e: any, ctx: any) => send("SessionEnd", who(ctx)));
   pi.on("input", (e: any, ctx: any) => { if (e?.source !== "extension") send("UserPromptSubmit", who(ctx)); });
   pi.on("tool_call", (e: any, ctx: any) => new Promise<void>((resolve) => {
-    // DashHub reads the file before the tool changes it.
+    // DodoHub reads the file before the tool changes it.
     const writes = /write|edit|patch|bash|shell/i.test(String(e?.toolName ?? ""));
     const cap = setTimeout(resolve, writes ? 1000 : 0);
     send("PreToolUse", {

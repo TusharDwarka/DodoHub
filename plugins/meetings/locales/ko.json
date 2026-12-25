@@ -1,6 +1,6 @@
 {
   "meetings.name": "화상 통화",
-  "meetings.description": "Microsoft Teams, Zoom, Google Meet에서 음소거, 카메라, 손들기, 나가기를 제어합니다. DashHub는 각 앱의 단축키를 해당 창으로 보내고, 마이크와 카메라를 쓰는 앱으로 통화를 알아냅니다.",
+  "meetings.description": "Microsoft Teams, Zoom, Google Meet에서 음소거, 카메라, 손들기, 나가기를 제어합니다. DodoHub는 각 앱의 단축키를 해당 창으로 보내고, 마이크와 카메라를 쓰는 앱으로 통화를 알아냅니다.",
   "meetings.app": "앱",
   "meetings.the_current_call": "현재 통화",
   "meetings.teams": "Microsoft Teams",

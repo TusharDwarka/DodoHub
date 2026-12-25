@@ -9,7 +9,7 @@
   "markets.assets": "Aset yang dipantau",
   "markets.assets_help": "Ketik nama kripto, atau saham setelah kunci Twelve Data diisi. Harga kripto berasal dari CoinGecko, yang hanya menerima aset yang Anda pilih.",
   "markets.crypto_prices": "Harga kripto",
-  "markets.slow_down": "Layanan harga meminta DashHub memperlambat permintaan. Harga kembali dalam beberapa menit.",
+  "markets.slow_down": "Layanan harga meminta DodoHub memperlambat permintaan. Harga kembali dalam beberapa menit.",
   "markets.key_refused": "Twelve Data menolak kunci API. Periksa di pengaturan ekstensi.",
   "markets.unreachable": "{name} tidak menjawab. Harga kembali begitu layanan menjawab.",
   "markets.crypto": "Kripto",

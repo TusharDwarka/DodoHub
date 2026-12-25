@@ -1,6 +1,6 @@
 # Code of conduct
 
-DashHub follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). It applies in the issues, the pull requests and every other place the project lives.
+DodoHub follows the [Contributor Covenant, version 2.1](https://www.contributor-covenant.org/version/2/1/code_of_conduct/). It applies in the issues, the pull requests and every other place the project lives.
 
 In short:
 

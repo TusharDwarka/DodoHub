@@ -90,7 +90,7 @@ async def healthz(_):
 
 SHELL = """<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark"><meta name="theme-color" content="#08070d"><title>{title} · DashHub</title>
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#08070d"><title>{title} · DodoHub</title>
 <style>
 :root{{--accent:oklch(36% .12 18);--accent-hi:oklch(72% .13 20);--on-accent:#f1e7e4;--ground:color-mix(in oklab,var(--accent) 8%,#050506);
 --panel:color-mix(in oklab,var(--accent) 12%,#0a0a0b);--field:color-mix(in oklab,var(--accent) 6%,#1c1c1e);
@@ -143,7 +143,7 @@ font:13px/1.45 ui-monospace,"Cascadia Mono",Consolas,monospace;overflow-wrap:any
 </style></head>
 <body><main>{logo}<h1>{title}</h1>{content}</main></body></html>"""
 
-# The DashHub mark of web/src/core/logo.tsx, drawn once: keys slide out from the centre as in the app's boot screen.
+# The DodoHub mark of web/src/core/logo.tsx, drawn once: keys slide out from the centre as in the app's boot screen.
 LOGO = ('<svg class="logo" width="52" height="52" viewBox="0 0 320 320" aria-hidden="true"><defs>'
         '<linearGradient id="b" x1="0" y1="0" x2=".16" y2="1"><stop offset="0" stop-color="#3b3f46"/><stop offset="1" stop-color="#292c33"/></linearGradient>'
         '<linearGradient id="r" x1="0" y1="0" x2=".1" y2="1"><stop offset="0" stop-color="#d52b3e"/><stop offset="1" stop-color="#cd2637"/></linearGradient>'
@@ -401,7 +401,7 @@ async def hosting(req):
     port, tls = settings["port"], req.app["tls_port"]
     address = settings["pc_ip"]
     return web.json_response({
-        "mode": "server", "name": settings.get("server_name") or "DashHub Server", "filled": filled(req.app["host"].deck),
+        "mode": "server", "name": settings.get("server_name") or "DodoHub Server", "filled": filled(req.app["host"].deck),
         "shared": shared_address(), "timezone": _timezone(),
         "address": address, "port": port, "tls_port": tls, "addresses": _addresses(req),
         "display_url": f"http://{address}:{port}/", "editor_url": f"https://{address}:{tls}/edit",
@@ -427,7 +427,7 @@ async def hosting_start(req):
 async def hosting_name(req):
     hub, _ = _server(req)
     body = await _json(req)
-    name = _name(body.get("name"), "DashHub Server")
+    name = _name(body.get("name"), "DodoHub Server")
     req.app["settings"]["server_name"] = save_settings({"server_name": name})["server_name"]
     for cid in list(hub.sockets):
         hub.send_overview(cid)
@@ -601,7 +601,7 @@ async def link_client_pair(req):
     except Exception as e:
         name = type(e).__name__
         key = "core.link_wrong_server" if "SSL" in name or "fingerprint" in str(e) else "core.link_unreachable"
-        print(f"Pairing with the DashHub server failed: {name}: {e}", flush=True)
+        print(f"Pairing with the DodoHub server failed: {name}: {e}", flush=True)
         return web.json_response({"ok": False, "error": i18n.t(key)}, status=502)
 
 
@@ -770,8 +770,8 @@ async def link_client_get(req):
 def server_banner(app):
     settings, auth, hub = app["settings"], app["admin_auth"], app["link_hub"]
     address, port, tls = settings["pc_ip"], settings["port"], app["tls_port"]
-    lines = ["", "DashHub server is running.", f"  Version:          {app['updates'].snapshot()['current']}", f"  Screens and Cast: http://{address}:{port}/", f"  Editor:           https://{address}:{tls}/edit",
-             f"  Root certificate (DashHub server CA) fingerprint, SHA-256: {hub.authority.ca_fingerprint()}"]
+    lines = ["", "DodoHub server is running.", f"  Version:          {app['updates'].snapshot()['current']}", f"  Screens and Cast: http://{address}:{port}/", f"  Editor:           https://{address}:{tls}/edit",
+             f"  Root certificate (DodoHub server CA) fingerprint, SHA-256: {hub.authority.ca_fingerprint()}"]
     if shared_address():
         lines.append(f"  Warning: devices reach this container through {shared_address()}, so it cannot tell them apart. See docs/SERVER.md.")
     path = app["server_folder"] / "setup-code.txt"

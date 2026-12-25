@@ -1,6 +1,6 @@
 {
   "meetings.name": "Videochamadas",
-  "meetings.description": "Mudo, câmera, mão levantada e sair no Microsoft Teams, Zoom e Google Meet. O DashHub envia o atalho de teclado de cada app para a janela dele e reconhece uma chamada pelos apps que usam o microfone e a câmera.",
+  "meetings.description": "Mudo, câmera, mão levantada e sair no Microsoft Teams, Zoom e Google Meet. O DodoHub envia o atalho de teclado de cada app para a janela dele e reconhece uma chamada pelos apps que usam o microfone e a câmera.",
   "meetings.app": "App",
   "meetings.the_current_call": "A chamada atual",
   "meetings.teams": "Microsoft Teams",

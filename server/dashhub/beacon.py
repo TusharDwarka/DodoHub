@@ -9,13 +9,13 @@ RETRY = 300
 
 
 def advert(settings):
-    """What a paired phone needs to try this DashHub again. It still asks for a proof before it trusts an address."""
+    """What a paired phone needs to try this DodoHub again. It still asks for a proof before it trusts an address."""
     addresses = list(dict.fromkeys([settings["pc_ip"], *(settings.get("_addresses") or settings.get("_local") or ())]))
     return tuple(ip for ip in addresses if not ip.startswith("127."))[:MAX_ADDRESSES], settings["port"]
 
 
 class Beacon:
-    """Announces DashHub on the local network, only while an Android device is paired over Wi-Fi: nothing else looks for it."""
+    """Announces DodoHub on the local network, only while an Android device is paired over Wi-Fi: nothing else looks for it."""
 
     def __init__(self):
         self.zeroconf = self.sent = self.failed = None
@@ -39,7 +39,7 @@ class Beacon:
         try:
             self.zeroconf = AsyncZeroconf(ip_version=IPVersion.V4Only)
             await self.zeroconf.async_register_service(ServiceInfo(
-                SERVICE, f"DashHub-{tag}.{SERVICE}", port=port, parsed_addresses=list(addresses),
+                SERVICE, f"DodoHub-{tag}.{SERVICE}", port=port, parsed_addresses=list(addresses),
                 properties={"ip": ",".join(addresses)}, server=f"dashhub-{tag}.local."), allow_name_change=True)
             self.sent, self.failed = now, None
         except Exception:

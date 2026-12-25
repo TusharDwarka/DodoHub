@@ -27,7 +27,7 @@ def digest(b):
 class PackFixture:
     def __init__(self):
         self.key = SigningKey.generate()
-        self.release = packs.Release("alexistb2904/DashHub", "1.2.3-beta.1", bytes(self.key.verify_key), "linux", "x64")
+        self.release = packs.Release("TusharDwarka/DodoHub", "1.2.3-beta.1", bytes(self.key.verify_key), "linux", "x64")
 
     def assets(self, entries=None, change=None):
         entries = entries or [("dashhub-ocr", b"worker", 0), ("_internal/weights.onnx", b"weights", 0)]

@@ -1,6 +1,6 @@
 {
   "meetings.name": "Appels vidéo",
-  "meetings.description": "Micro, caméra, main levée et départ dans Microsoft Teams, Zoom et Google Meet. DashHub envoie le raccourci clavier de chaque app à sa fenêtre et repère un appel grâce aux apps qui utilisent le micro et la caméra.",
+  "meetings.description": "Micro, caméra, main levée et départ dans Microsoft Teams, Zoom et Google Meet. DodoHub envoie le raccourci clavier de chaque app à sa fenêtre et repère un appel grâce aux apps qui utilisent le micro et la caméra.",
   "meetings.app": "App",
   "meetings.the_current_call": "L'appel en cours",
   "meetings.teams": "Microsoft Teams",

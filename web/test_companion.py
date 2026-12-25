@@ -58,7 +58,7 @@ def smoke(page, base, *, capture):
     panel.get_by_role("button", name="Pair an Android device", exact=True).click()
     pairing = page.get_by_role("dialog", name="Pair an Android device")
     pairing.get_by_role("button", name="The app is installed", exact=True).click()
-    image = pairing.get_by_role("img", name="One-time QR code for DashHub Companion")
+    image = pairing.get_by_role("img", name="One-time QR code for DodoHub Companion")
     image.wait_for()
     image.evaluate("el => el.decode()")
     assert links and "companion_pair" not in image.get_attribute("src")

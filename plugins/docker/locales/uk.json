@@ -8,7 +8,7 @@
   "docker.running": "Запущено",
   "docker.restart_a_container": "Перезапустити контейнер",
   "docker.check_the_host": "Перевірте хост Docker: він починається з unix://, npipe://, tcp://, http:// або https://.",
-  "docker.cant_open_the_socket": "DashHub не може відкрити сокет Docker. Додайте його користувача до групи docker або скористайтеся проксі сокета.",
+  "docker.cant_open_the_socket": "DodoHub не може відкрити сокет Docker. Додайте його користувача до групи docker або скористайтеся проксі сокета.",
   "docker.not_docker": "За цією адресою відповідає не Docker. Перевірте хост Docker.",
   "docker.server_error": "У Docker сталася помилка. Спробуйте трохи згодом.",
   "docker.isnt_answering": "Docker не відповідає. Перевірте, що він запущений і хост Docker правильний.",

@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "DashHub",
+  "productName": "DodoHub",
   "version": "0.4.8",
-  "identifier": "com.dashhub.desktop",
+  "identifier": "com.dodohub.desktop",
   "build": {
     "frontendDist": "../splash"
   },
@@ -19,7 +19,7 @@
     },
     "updater": {
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEUzMUMyMTIyRUQ3NEIxMDkKUldRSnNYVHRJaUVjNDU1V2dXZ3BiQ01PRkI2cE5qcXNLaEgraXB5ckJVNmtocm8wYzRCMzBUS1gK",
-      "endpoints": ["https://github.com/alexistb2904/DashHub/releases/latest/download/latest.json"],
+      "endpoints": ["https://github.com/TusharDwarka/DodoHub/releases/latest/download/latest.json"],
       "windows": { "installMode": "passive" }
     }
   },

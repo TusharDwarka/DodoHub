@@ -2,7 +2,7 @@
   "gameservers.name": "ゲームサーバー",
   "gameservers.description": "Minecraft と Steam のサーバーで誰が遊んでいるかを、マップと Ping とあわせて表示します。",
   "gameservers.servers": "監視するサーバー",
-  "gameservers.servers_help": "1 行に 1 つ、アドレスまたは \"名前 | アドレス\" を入力します。既定は Minecraft Java です。Steam サーバー (Counter-Strike、Team Fortress、Garry's Mod、Rust、Valheim など) は末尾に \"| source\" を付け、クエリポートを指定します。ポートが通常と異なる場合 (Minecraft は 25565、Steam は 27015) は指定してください。SRV レコードはたどりません。DashHub はこの PC から各サーバーに問い合わせるだけで、ほかには何も送信しません。",
+  "gameservers.servers_help": "1 行に 1 つ、アドレスまたは \"名前 | アドレス\" を入力します。既定は Minecraft Java です。Steam サーバー (Counter-Strike、Team Fortress、Garry's Mod、Rust、Valheim など) は末尾に \"| source\" を付け、クエリポートを指定します。ポートが通常と異なる場合 (Minecraft は 25565、Steam は 27015) は指定してください。SRV レコードはたどりません。DodoHub はこの PC から各サーバーに問い合わせるだけで、ほかには何も送信しません。",
   "gameservers.status": "ゲームサーバーの状態",
   "gameservers.server": "サーバー",
   "gameservers.every_server": "すべてのサーバー",

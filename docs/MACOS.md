@@ -1,4 +1,4 @@
-# DashHub on macOS
+# DodoHub on macOS
 
 The macOS backend runs the same Python server as Windows and Linux. The native parts are new and have only run in CI and on a few Macs: check the CI jobs and the checklist below before publishing a release.
 
@@ -11,7 +11,7 @@ The macOS backend runs the same Python server as Windows and Linux. The native p
 - Clipboard: text, images and file URLs through NSPasteboard. Reading and watching stay opt-in; view-only screens never receive the content.
 - Batteries: the MacBook battery, Bluetooth HID devices that report a level in IORegistry (Magic Mouse, Keyboard, Trackpad), AirPods and other headphones listed by `system_profiler SPBluetoothDataType` (read at most once a minute, in the background; the lowest bud is shown, the case is left out), game controllers through Apple's GameController framework, Logitech G HUB and DualSense over HID (both need device testing).
 - System metrics: CPU, memory, disk, network and swap. GPU load comes from IORegistry performance counters when the driver publishes them; shared GPU memory is shown as such and no dedicated VRAM figure is made up. CPU and GPU temperatures come from the SMC (see below).
-- Notifications show DashHub's own banners and, once **Show the Mac's notifications** is on and DashHub has Full Disk Access, the Mac's own ones. They are read from Notification Center's database, read-only, only when the database file changes, and a tap can open the app that sent them.
+- Notifications show DodoHub's own banners and, once **Show the Mac's notifications** is on and DodoHub has Full Disk Access, the Mac's own ones. They are read from Notification Center's database, read-only, only when the database file changes, and a tap can open the app that sent them.
 - Sleep and wake use NSWorkspace notifications to recover Cast, and a shutdown counts as sleep, as on Linux. Discord IPC discovery searches the macOS temporary folders.
 - The soundboard plays through AVFoundation, loaded from the system at run time. **The PC's microphone** means the default input when it is also an output, as a loopback device such as BlackHole is, so the apps that record it hear the sound. Any other output can be picked by name. MP3, WAV, AAC, M4A and FLAC play, OGG and Opus don't.
 - The radio streams through AVFoundation too, so no player has to be installed. AVPlayer only moves forward while the main run loop turns, which the server does a few times a second while a station plays.
@@ -23,7 +23,7 @@ The macOS backend runs the same Python server as Windows and Linux. The native p
 - Media keys from the keyboard extension work without the music extension, except stop, which has no Mac key.
 - The presentation remote reads the slide number and speaker notes of Keynote and PowerPoint slide shows through Apple events, in the server's own process and only while the app runs. macOS asks once for Automation.
 - The game library lists the games GOG Galaxy installed, from Galaxy's own database, and starts their app.
-- With no language set, DashHub follows the Mac's preferred languages, also when it starts from the Finder.
+- With no language set, DodoHub follows the Mac's preferred languages, also when it starts from the Finder.
 
 ### Volume, mute and sound devices
 
@@ -40,7 +40,7 @@ The "Switch the sound device" action (`windows.audio_device`) lists outputs and 
 Now Playing is opt-in (enable the Now Playing extension). The server asks these sources in order and uses the first that answers:
 
 1. The system Now Playing helper, if "Read Now Playing from every app" is on in the extension's settings. It shows what any app is playing, browsers and Podcasts included, and controls it. See below.
-2. [`nowplaying-cli`](https://github.com/kirtan-shah/nowplaying-cli), if you installed it (`brew install nowplaying-cli`). DashHub looks for it on PATH, in `/opt/homebrew/bin` and in `/usr/local/bin`, reads `get-raw` (or `get title artist ...` on older versions) and sends `togglePlayPause`, `next`, `previous`, `pause` and `seek`. DashHub never installs or downloads it. On recent macOS versions it may return nothing; DashHub then moves on.
+2. [`nowplaying-cli`](https://github.com/kirtan-shah/nowplaying-cli), if you installed it (`brew install nowplaying-cli`). DodoHub looks for it on PATH, in `/opt/homebrew/bin` and in `/usr/local/bin`, reads `get-raw` (or `get title artist ...` on older versions) and sends `togglePlayPause`, `next`, `previous`, `pause` and `seek`. DodoHub never installs or downloads it. On recent macOS versions it may return nothing; DodoHub then moves on.
 3. AppleScript for the running Apple Music and Spotify apps (Automation permission). Stop becomes pause on Spotify. When Now Playing gives Music or Spotify without a usable position, which is common since macOS 15.4, the app's own AppleScript reading is used for the position.
 4. When nothing above finds a player, play/pause, next and previous are sent as system media keys (NX_KEYTYPE_PLAY, NEXT and PREVIOUS through `NSEvent` system-defined events and `CGEventPost`). This needs Accessibility and works with whatever app macOS routes media keys to. If no app owns Now Playing, macOS may open Apple Music on play, exactly as the keyboard key does. Seek and stop have no media key.
 
@@ -48,9 +48,9 @@ Artwork comes from the Now Playing source when it has one, else from Apple Music
 
 #### System Now Playing helper
 
-Since macOS 15.4, MediaRemote, the private framework behind Control Center's Now Playing, only answers processes signed by Apple. The helper (`plugins/media/native/DashHubMedia.m`) is a small Foundation-only library that the build compiles to `libDashHubMedia.dylib`. When the setting is on, the server starts `/usr/bin/perl`, which is signed by Apple, loads the library with DynaLoader and runs it. The helper subscribes to MediaRemote change notifications, answers JSON lines on stdin/stdout and exits when DashHub closes its stdin. It links no AppKit, so it opens no WindowServer connection.
+Since macOS 15.4, MediaRemote, the private framework behind Control Center's Now Playing, only answers processes signed by Apple. The helper (`plugins/media/native/DodoHubMedia.m`) is a small Foundation-only library that the build compiles to `libDodoHubMedia.dylib`. When the setting is on, the server starts `/usr/bin/perl`, which is signed by Apple, loads the library with DynaLoader and runs it. The helper subscribes to MediaRemote change notifications, answers JSON lines on stdin/stdout and exits when DodoHub closes its stdin. It links no AppKit, so it opens no WindowServer connection.
 
-It is off by default because it uses a private API that a macOS update can change or close. If the library is missing, Perl cannot load it, MediaRemote refuses, or the helper does not answer within 2 seconds, DashHub falls back to `nowplaying-cli`, then AppleScript, and does not start the helper again: after a refusal, until DashHub restarts or the setting is turned off and on; after a crash or timeout, for a pause that grows from 2 seconds to a minute.
+It is off by default because it uses a private API that a macOS update can change or close. If the library is missing, Perl cannot load it, MediaRemote refuses, or the helper does not answer within 2 seconds, DodoHub falls back to `nowplaying-cli`, then AppleScript, and does not start the helper again: after a refusal, until DodoHub restarts or the setting is turned off and on; after a crash or timeout, for a pause that grows from 2 seconds to a minute.
 
 The PyInstaller spec builds the library on macOS with the Xcode command line tools and ships it in the server bundle. From a source checkout, build it once with `python plugins/media/mediaremote.py build`. The macOS CI job builds it, runs it once (`mediaremote.py smoke`) and checks that the DMG contains it for the right architecture.
 
@@ -63,7 +63,7 @@ CPU and GPU temperatures and fan speeds are read from the System Management Cont
 - SteelSeries Sonar and Voicemeeter: both are Windows-only programs with Windows-only APIs. The Linux Arctis mixer is also left out.
 - **Keep a window on top**: macOS doesn't let an app keep another app's window on top.
 - Per-app volume: macOS has no per-app volume API. It needs either Core Audio process taps (macOS 14.2 and later), which means a dedicated audio engine with device switching and safe restoration, or a virtual audio driver. Both are large projects; neither is started, and none should ship without an explicit opt-in and real-device testing. FineTune (process taps) and Background Music (driver) are reference designs, not dependencies.
-- Claude account usage when the credentials live only in the Keychain: DashHub does not read the Keychain.
+- Claude account usage when the credentials live only in the Keychain: DodoHub does not read the Keychain.
 - Hibernate: macOS chooses on its own when to hibernate, and changing that needs root.
 
 ## Permissions
@@ -71,18 +71,18 @@ CPU and GPU temperatures and fan speeds are read from the System Management Cont
 On first launch the macOS onboarding step explains each permission, requests Accessibility explicitly and can request Music/Spotify Automation while the target app is open. It checks Accessibility for real and links to the System Settings panes. Network access is checked in the screen discovery step, not inferred from the TCC database. Reopen the guide from Editor > Settings > macOS permissions; your layout stays. Grant only what the features you use need:
 
 - Local Network: device discovery and Cast.
-- Accessibility: keyboard and mouse events, media keys, moving windows and restoring layouts, some other window actions and the keyboard and mouse triggers. If a trigger still reports that DashHub cannot listen, also allow DashHub under Input Monitoring.
+- Accessibility: keyboard and mouse events, media keys, moving windows and restoring layouts, some other window actions and the keyboard and mouse triggers. If a trigger still reports that DodoHub cannot listen, also allow DodoHub under Input Monitoring.
 - Automation: Apple Music/Spotify and System Events/Finder commands, when macOS asks.
-- Screen & System Audio Recording: lets Dynamic lyrics react to local playback on macOS 13 or later. Restart DashHub after granting it. Timed lyrics still drive the animation without it.
+- Screen & System Audio Recording: lets Dynamic lyrics react to local playback on macOS 13 or later. Restart DodoHub after granting it. Timed lyrics still drive the animation without it.
 - The same permission, and Microphone if you add one, for the **Clips** extension. The recorder is a separate program, `dashhub-clip`, written with ScreenCaptureKit and VideoToolbox. It has been compiled for both architectures but still needs testing on real Macs.
 - Full Disk Access: only for **Show the Mac's notifications**.
-- Bluetooth: only if macOS asks when DashHub switches Bluetooth.
+- Bluetooth: only if macOS asks when DodoHub switches Bluetooth.
 
-DashHub or its bundled server may appear as the requesting process. The app never modifies TCC, grants itself access or asks for sudo. A denied permission produces an error and the action is not run.
+DodoHub or its bundled server may appear as the requesting process. The app never modifies TCC, grants itself access or asks for sudo. A denied permission produces an error and the action is not run.
 
 ### Signing and Accessibility across updates
 
-macOS ties the Accessibility permission to the app's designated requirement. An ad hoc signature makes that requirement a hash of the build, so each update asks for Accessibility again. With DashHub's own certificate, every release has the requirement `identifier "com.dashhub.desktop"` plus that certificate, and the permission carries over.
+macOS ties the Accessibility permission to the app's designated requirement. An ad hoc signature makes that requirement a hash of the build, so each update asks for Accessibility again. With DodoHub's own certificate, every release has the requirement `identifier "com.dodohub.desktop"` plus that certificate, and the permission carries over.
 
 What the owner has to do, once:
 
@@ -106,7 +106,7 @@ Before a release, on a real Mac:
 - [ ] Turn on start at sign-in, log out and in, test hidden start and Quit.
 - [ ] Wake from sleep, change networks, reconnect Cast, test Discord IPC/auth/voice actions.
 - [ ] Shortcuts on US and non-US layouts, Unicode text, mouse; with Accessibility denied, no event is posted.
-- [ ] Keyboard and mouse triggers: Ctrl + F1, a shortcut with Shift on a digit, three wheel clicks. With Accessibility denied the run shows as failed and no prompt appears. A key sent by a DashHub action triggers nothing.
+- [ ] Keyboard and mouse triggers: Ctrl + F1, a shortcut with Shift on a digit, three wheel clicks. With Accessibility denied the run shows as failed and no prompt appears. A key sent by a DodoHub action triggers nothing.
 - [ ] Volume slider and mute on built-in speakers, AirPods, a USB headset and an HDMI display. On HDMI, check in Activity Monitor that `osascript` does not run more than about every 10 s.
 - [ ] Switch output and input devices, including a USB headset with both directions; microphone mute on the built-in mic and a USB mic.
 - [ ] Now Playing with the helper on (Safari, Chrome, Music, Spotify, Podcasts), with only `nowplaying-cli`, and with neither; media keys with Accessibility granted and denied; seek and artwork; no app opens unexpectedly.
@@ -120,13 +120,13 @@ Before a release, on a real Mac:
 - [ ] Show the Mac's notifications with Full Disk Access granted and denied; a tap opens Mail or Slack.
 - [ ] Keynote and PowerPoint slide shows show the slide number and notes. GOG Galaxy games start.
 - [ ] Internal notifications, agent hooks/approvals/timeouts, Logitech and DualSense batteries.
-- [ ] Updater from the previous release: Accessibility is kept when both releases carry the DashHub certificate. Gatekeeper with the real distribution signature.
+- [ ] Updater from the previous release: Accessibility is kept when both releases carry the DodoHub certificate. Gatekeeper with the real distribution signature.
 
 The release workflow builds separate Apple silicon (aarch64) and Intel (x64) DMGs and signed updater archives. Both must pass the native build and smoke tests before a release is published.
 
 ## Dependencies
 
-The only runtime dependency family added for macOS is PyObjC (Cocoa, Quartz, ApplicationServices and GameController bindings), installed on macOS only. CoreAudio, CoreFoundation, CoreMediaIO and IOKit are called through the standard library's ctypes. AVFoundation is loaded from the system with PyObjC's `loadBundle`, so no extra binding ships. DisplayServices, IOAVService, `IOBluetoothPreference*`, `SACLockScreenImmediate` and `responsibility_get_pid_responsible_for_pid` are undocumented: each is looked up at run time, and DashHub falls back to the previous behaviour when one is missing. The Now Playing helper is compiled from source in this repository and runs in the system Perl. `nowplaying-cli` is optional, installed by the user, and never downloaded by DashHub. No Rust or JS runtime package was added. psutil, Pillow and hidapi are unchanged.
+The only runtime dependency family added for macOS is PyObjC (Cocoa, Quartz, ApplicationServices and GameController bindings), installed on macOS only. CoreAudio, CoreFoundation, CoreMediaIO and IOKit are called through the standard library's ctypes. AVFoundation is loaded from the system with PyObjC's `loadBundle`, so no extra binding ships. DisplayServices, IOAVService, `IOBluetoothPreference*`, `SACLockScreenImmediate` and `responsibility_get_pid_responsible_for_pid` are undocumented: each is looked up at run time, and DodoHub falls back to the previous behaviour when one is missing. The Now Playing helper is compiled from source in this repository and runs in the system Perl. `nowplaying-cli` is optional, installed by the user, and never downloaded by DodoHub. No Rust or JS runtime package was added. psutil, Pillow and hidapi are unchanged.
 
 Before adopting a new dependency, check its maintenance history, recent releases, adoption, license, OS and Python support, security advisories and native CI coverage. A recent one-off repository is not adopted just because it fills a gap, and stars are no security guarantee. Prefer the standard library and public platform APIs, and record the source and the reason for any exception before merging.
 
